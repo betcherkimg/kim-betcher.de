@@ -12776,7 +12776,11 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
       state.regularGoalsByMonth??={};state.regularGoalsByMonth[month]=p.goals;
       state.payrollPreparation={...p,owner};$("calendarPayrollCheck").hidden=!p.active;
       const early=p.period?.early,closedNow=state.closings.some(c=>c.payroll_month===month);
-      const earlyNote=early?`<div class="duty"><div><b>Vorzeitig abgeschlossen</b><small>Zeitraum ${esc(fmtDate(p.period.from))} – ${esc(fmtDate(p.period.to))} · ab ${esc(fmtDate(shiftIso(p.period.to,1)))} zählt alles zum ${esc(monthWord(nextMonthKey(month)))}</small></div>${closedNow?'':`<button class="btn ghost small" type="button" data-undo-early="${esc(month)}">Aufheben</button>`}</div>`:'';
+      // Kim kann den Monat in den letzten 7 Tagen selbst beenden (zum Vortag, heute zählt dann schon zum Folgemonat)
+      const today=isoDate(),endDay=today>shiftIso(monthEnd(month),-1)?shiftIso(monthEnd(month),-1):shiftIso(today,-1);
+      const canEnd=!early&&!closedNow&&today<=monthEnd(month)&&endDay>=shiftIso(monthEnd(month),-7)&&endDay.slice(0,7)===month;
+      const earlyNote=early?`<div class="duty"><div><b>Vorzeitig abgeschlossen</b><small>Zeitraum ${esc(fmtDate(p.period.from))} – ${esc(fmtDate(p.period.to))} · ab ${esc(fmtDate(shiftIso(p.period.to,1)))} zählt alles zum ${esc(monthWord(nextMonthKey(month)))}</small></div>${closedNow?'':`<button class="btn ghost small" type="button" data-undo-early="${esc(month)}">Aufheben</button>`}</div>`
+        :canEnd?`<div class="duty"><div><b>${esc(monthWord(month))} vorzeitig beenden</b><small>Endet am ${esc(fmtDate(endDay))}. Ab ${esc(fmtDate(shiftIso(endDay,1)))} zählt alles zum ${esc(monthWord(nextMonthKey(month)))}.</small></div><button class="btn primary small" type="button" data-end-early="${esc(month)}" data-end-date="${esc(endDay)}">Jetzt beenden</button></div>`:'';
       $("calendarPayrollLines").innerHTML=earlyNote+p.items.map(i=>`<div class="duty"><div><b>${esc(fmtDate(i.date))} · ${i.kind==='holiday'?'Feiertag':i.kind==='paid_leave'?'Bezahlte Freistellung':'Genehmigter Urlaub'}</b><small>${esc(fmtMinutes(i.minutes))}${i.manual?' · gesondert geprüfter Betrag':' · automatisch berechnet'}</small></div><b>${euro(i.amount_cents/100)}</b></div>`).join('')+(p.payroll.targetBonus?`<p>Zielbonus: ${euro(p.payroll.targetBonus)}</p>`:'')+`<p><b>Brutto ${euro(p.payroll.gross)} · Auszahlung ${euro(p.payroll.net)}</b></p>`;
       $("calendarPayrollStatus").textContent=p.blockers.length?p.blockers.join(' '):p.checked?'Berechnung geprüft. Bei späteren Änderungen wird eine neue Bestätigung nötig.':p.provisional?'Aktueller Zwischenstand. Nach Monatsende erneut prüfen; endgültige Berechnungsgrundlagen können sich noch ändern.':'Alle Beträge berechnet. Bitte die angezeigten Grundlagen prüfen und übernehmen.';
       $("calendarPayrollConfirm").disabled=p.blockers.length>0||p.checked||p.provisional||state.closings.some(c=>c.payroll_month===month);
@@ -12784,6 +12788,14 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
     }catch(error){state.payrollPreparation=null;$("calendarPayrollCheck").hidden=false;$("calendarPayrollStatus").textContent='Abrechnungsprüfung nicht verfügbar: '+error.message;}
   }
   $("calendarPayrollReload").addEventListener('click',loadCalendarPayroll);
+  $("calendarPayrollLines").addEventListener('click',event=>{
+    const end=event.target.closest('[data-end-early]');if(!end)return;
+    const userId=state.selectedUserId,month=end.dataset.endEarly,date=end.dataset.endDate,first=employeeName(findEmployee(userId)).split(' ')[0]||'Die Mitarbeiterin';
+    if(!confirm(`${monthWord(month)} zum ${fmtDate(date)} beenden? Alles ab ${fmtDate(shiftIso(date,1))} zählt zum ${monthWord(nextMonthKey(month))}. ${first} bekommt eine Mitteilung.`))return;
+    withBusy(end,async()=>{
+      try{await api(forUser('/admin/month-cutoffs',userId),'POST',{month,end_date:date});state.employeeCuts=cutsFrom(await api(forUser('/admin/month-cutoffs',userId)));await loadCalendarPayroll();renderCloseAsk();toast(`${monthWord(month)} endet am ${fmtDate(date)} ✓`);}catch(error){alert(error.message);}
+    });
+  });
   $("calendarPayrollLines").addEventListener('click',event=>{
     const button=event.target.closest('[data-undo-early]');if(!button)return;
     const userId=state.selectedUserId,month=button.dataset.undoEarly,first=employeeName(findEmployee(userId)).split(' ')[0]||'Die Mitarbeiterin';

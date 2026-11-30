@@ -2214,6 +2214,26 @@ async function closeMonthEarly({ request, env, userId, exec }) {
   });
   return ok({ month, end_date: today, next: shiftMonth(month, 1) });
 }
+// Kim beendet den Monat für die Mitarbeiterin (z. B. zum Vortag, damit heute schon zum Folgemonat zählt).
+async function closeMonthEarlyByBoss({ request, env, owner, exec }) {
+  await ensureCutoffs(env);
+  const body = (await readJson(request)) || {}, month = String(body.month || ""), endDate = String(body.end_date || ""), today = berlinToday();
+  if (!validMonth(month) || !/^\d{4}-\d{2}-\d{2}$/.test(endDate) || endDate.slice(0, 7) !== month) return err("Ungültiges Datum.");
+  if (endDate >= monthEnd(month)) return err("Das Datum muss vor dem Monatsletzten liegen.");
+  if (endDate < addDays(monthEnd(month), -EARLY_CLOSE_DAYS)) return err(`Vorzeitig beenden geht nur in den letzten ${EARLY_CLOSE_DAYS} Tagen des Monats.`);
+  if (endDate > today) return err("Das Datum darf nicht in der Zukunft liegen.");
+  const cuts = await cutoffMap(env, owner);
+  if (cuts[month]) return err(`Der Monat endet bereits am ${fmtDe(cuts[month])}.`, 409);
+  if (await first(env, "SELECT 1 FROM monthly_closings WHERE clerk_user_id = ? AND payroll_month IN (?, ?)", owner, month, shiftMonth(month, 1))) return err("Der Monat ist bereits abgeschlossen.", 409);
+  await run(env, "INSERT INTO month_cutoffs (clerk_user_id, payroll_month, end_date, created_by) VALUES (?, ?, ?, 'boss')", owner, month, endDate);
+  await runLater(exec, notifyUser(env, owner, {
+    title: `${monthLabelOf(month)} beendet`,
+    body: `Kim hat den ${monthLabelOf(month)} zum ${fmtDe(endDate)} beendet. Ab ${fmtDe(addDays(endDate, 1))} zählt alles zum ${monthLabelOf(shiftMonth(month, 1))}.`,
+    tag: `early-close-${month}`,
+    url: hrUrl("zeiten")
+  }));
+  return ok({ month, end_date: endDate, next: shiftMonth(month, 1) });
+}
 async function reopenMonthEarly({ env, owner, url, exec }) {
   const month = String(url.searchParams.get("month") || "");
   if (!validMonth(month)) return err("Ungültiger Monat.");
@@ -5701,6 +5721,7 @@ const routes = [
   route("GET", "/admin/close-requests", listAdminCloseRequests, { target: true }),
   route("GET", "/admin/month-cutoffs", listAdminCutoffs, { target: true }),
   route("DELETE", "/admin/month-cutoffs", reopenMonthEarly, { target: true }),
+  route("POST", "/admin/month-cutoffs", closeMonthEarlyByBoss, { target: true }),
   route("POST", "/admin/close-requests", createCloseRequest, { target: true }),
   route("POST", "/admin/payslips/sign", signAdminPayslip, { target: true }),
   route("GET", "/admin/uv-lohnnachweis", getUvLohnnachweis),

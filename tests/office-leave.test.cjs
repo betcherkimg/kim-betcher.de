@@ -7,7 +7,7 @@ function fixture(now='2026-10-27T10:00:00Z'){
  const DB={prepare:statement,async batch(items){db.exec('BEGIN');try{const out=[];for(const x of items)out.push(await x.run());db.exec('COMMIT');return out}catch(e){db.exec('ROLLBACK');throw e}}};
  let time=Date.parse(now);class Clock extends Date{constructor(...a){super(...(a.length?a:[time]))}static now(){return time}}
  const context=vm.createContext({console,Request,Response,Headers,URL,TextEncoder,TextDecoder,crypto:webcrypto,atob,btoa,AbortSignal,Date:Clock,Intl});
- vm.runInContext(source.replace('export default {','const worker={')+`;globalThis.t={worker,deleteEntry,saveRegularSlot,autoCompleteRegularWeeks,groupLegacyRegularWeek,regularMonthInfo,yearRules,calculatePayroll,calculateMinijobContributions,reopenRegularWeek,regularReminderSlot,remindRegularSubmissions,prepareCalendarPayroll,confirmPayrollPreparation,createMonthlyClosing,ensureRegular,regularAt,regularActive,regularPatterns,chooseRegularPattern,getRegularPattern,getRegularWeek,completeRegularWeek,regularHolidayRows,getRegularHolidays,decideRegularHoliday,regularClosingError,regularEntryError,createEntry,updateEntry,getLeaveSummary,ensureAdjustments,ensureLeave,leaveYearValue,leaveWaitingEnd,leaveHolidays,leaveAccount,leaveContext,getLeaveCalendar,addLeaveRequest,previewLeaveDecision,decideLeaveRequest,withdrawLeaveRequest,transferLeave,adjustLeave,setLeaveRate,getOwnAddendum,signOwnAddendum,signAdminAddendum,addendumState,renderAddendum,addendumBundle,replayCalendarIntro,seedCalendarTest,closeMonthEarly,reopenMonthEarly,cutoffMap,payMonthOf,payPeriod,monthGrossCents,mondayOfWeek,addDays,TEST_LEAVE_USER_ID,CALENDAR_ADDENDUM,ADDENDUM};notifyUser=async()=>[];pushBoss=async()=>{};notifyCalls=async()=>{};`,context);
+ vm.runInContext(source.replace('export default {','const worker={')+`;globalThis.t={worker,deleteEntry,saveRegularSlot,autoCompleteRegularWeeks,groupLegacyRegularWeek,regularMonthInfo,yearRules,calculatePayroll,calculateMinijobContributions,reopenRegularWeek,regularReminderSlot,remindRegularSubmissions,prepareCalendarPayroll,confirmPayrollPreparation,createMonthlyClosing,ensureRegular,regularAt,regularActive,regularPatterns,chooseRegularPattern,getRegularPattern,getRegularWeek,completeRegularWeek,regularHolidayRows,getRegularHolidays,decideRegularHoliday,regularClosingError,regularEntryError,createEntry,updateEntry,getLeaveSummary,ensureAdjustments,ensureLeave,leaveYearValue,leaveWaitingEnd,leaveHolidays,leaveAccount,leaveContext,getLeaveCalendar,addLeaveRequest,previewLeaveDecision,decideLeaveRequest,withdrawLeaveRequest,transferLeave,adjustLeave,setLeaveRate,getOwnAddendum,signOwnAddendum,signAdminAddendum,addendumState,renderAddendum,addendumBundle,replayCalendarIntro,seedCalendarTest,closeMonthEarly,closeMonthEarlyByBoss,reopenMonthEarly,cutoffMap,payMonthOf,payPeriod,monthGrossCents,mondayOfWeek,addDays,TEST_LEAVE_USER_ID,CALENDAR_ADDENDUM,ADDENDUM};notifyUser=async()=>[];pushBoss=async()=>{};notifyCalls=async()=>{};`,context);
  db.prepare("INSERT INTO office_employer(id,name,street,zip_city) VALUES(1,'Firma Test','Musterweg 1','89518 Heidenheim')").run();
  for(const [id,name,email] of [['sasi','Saskia Test','schreitersaskia@gmail.com'],[context.t.TEST_LEAVE_USER_ID,'Kim Test','betcherkimg@gmail.com'],['other','Andere Person','other@example.test']]){
   db.prepare('INSERT INTO employee_profiles(clerk_user_id,full_name,street,zip_city,birth_date,start_date)VALUES(?,?,?,?,?,?)').run(id,name,'Testweg 1','89567 Sontheim','2000-01-01','2026-10-01');
@@ -470,6 +470,19 @@ test('employee closes the month early: later days count to the next month, Kim c
   const dec=await f.t.regularMonthInfo(f.env,'sasi','2026-12');assert.equal(dec.from,'2026-11-28');
   const week=await weekData(f,'2026-11-30');assert.equal(week.monthGoals.map(m=>m.month).join(),"2026-12");
   assert.ok(await f.t.monthGrossCents(f.env,'sasi','2026-12')>0,'Montag zählt im Dezember');
+ }finally{f.close()}
+});
+
+test('Kim can end the month himself so that today already counts to the next month',async()=>{
+ const f=fixture();try{
+  await f.t.ensureLeave(f.env);f.setTime('2026-11-30T06:45:00Z');
+  const end=body=>f.t.closeMonthEarlyByBoss({env:f.env,owner:'sasi',exec:f.exec,request:f.request(body)});
+  assert.equal((await end({month:'2026-11',end_date:'2026-11-30'})).status,400,'nicht am Monatsletzten');
+  assert.equal((await end({month:'2026-11',end_date:'2026-11-20'})).status,400,'nur letzte 7 Tage');
+  assert.equal((await end({month:'2026-11',end_date:'2026-11-29'})).status,200);
+  const cuts=await f.t.cutoffMap(f.env,'sasi');assert.equal(f.t.payMonthOf(cuts,'2026-11-30'),'2026-12');assert.equal(f.t.payMonthOf(cuts,'2026-11-29'),'2026-11');
+  assert.equal((await end({month:'2026-11',end_date:'2026-11-28'})).status,409,'nur einmal');
+  const p=await f.t.prepareCalendarPayroll(f.env,'sasi','2026-11');assert.equal(p.provisional,false);assert.equal(p.period.to,'2026-11-29');
  }finally{f.close()}
 });
 
