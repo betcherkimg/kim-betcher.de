@@ -1,0 +1,18 @@
+# GitHub Pages (Jekyll): interne Dateien nicht veröffentlichen.
+# Achtung: Diese Liste ersetzt Jekylls Standard-Ausschlüsse, daher stehen die Standardeinträge mit drin.
+exclude:
+  - CLAUDE.md
+  - README.md
+  - docs/
+  - tests/
+  - scripts/
+  - tools/
+  - cloudflare/
+  - smartadm/office/vendor/README.md
+  - Gemfile
+  - Gemfile.lock
+  - node_modules/
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
