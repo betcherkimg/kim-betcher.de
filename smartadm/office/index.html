@@ -5414,12 +5414,16 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
       ? `${adjust < 0 ? "−" : "+"}${Math.abs(adjust)} durch Korrektur (${appts} erfasst)`
       : el.matches(".kpi-foot span") ? "gesamt" : ""));
     const monthClosed = state.closings.some(c => c.payroll_month === month);
+    // Beendeter Monat: keine Korrektur mehr, Absagen zählen im Folgemonat
+    const monthEnded = !!(state.employeeCuts || {})[month];
     $$("[data-appt-adjust]").forEach(btn => {
       const minus = btn.dataset.apptAdjust === "-1";
-      btn.disabled = !state.selectedUserId || !Array.isArray(state.employeeAdjustments) || monthClosed ||
+      btn.disabled = !state.selectedUserId || !Array.isArray(state.employeeAdjustments) || monthClosed || monthEnded ||
         (minus ? appts + adjust <= 0 : adjust >= 0);
       btn.title = !Array.isArray(state.employeeAdjustments) ? "Dafür braucht es den neuen Worker."
-        : monthClosed ? "Monat ist abgeschlossen." : minus ? "Einen Termin abziehen" : "Abzug zurücknehmen";
+        : monthClosed ? "Monat ist abgeschlossen."
+        : monthEnded ? `${monthWord(month)} ist beendet. Absagen bitte im ${monthWord(nextMonthKey(month))} verrechnen.`
+        : minus ? "Einen Termin abziehen" : "Abzug zurücknehmen";
     });
     setText("bossTotalHours", fmtMinutes(mins));
     setText("bossTotalAppointments", appts);
@@ -12793,7 +12797,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
     const userId=state.selectedUserId,month=end.dataset.endEarly,date=end.dataset.endDate,first=employeeName(findEmployee(userId)).split(' ')[0]||'Die Mitarbeiterin';
     if(!confirm(`${monthWord(month)} zum ${fmtDate(date)} beenden? Alles ab ${fmtDate(shiftIso(date,1))} zählt zum ${monthWord(nextMonthKey(month))}. ${first} bekommt eine Mitteilung.`))return;
     withBusy(end,async()=>{
-      try{await api(forUser('/admin/month-cutoffs',userId),'POST',{month,end_date:date});state.employeeCuts=cutsFrom(await api(forUser('/admin/month-cutoffs',userId)));await loadCalendarPayroll();renderCloseAsk();toast(`${monthWord(month)} endet am ${fmtDate(date)} ✓`);}catch(error){alert(error.message);}
+      try{await api(forUser('/admin/month-cutoffs',userId),'POST',{month,end_date:date});state.employeeCuts=cutsFrom(await api(forUser('/admin/month-cutoffs',userId)));await loadCalendarPayroll();renderCloseAsk();renderEmployeeData();toast(`${monthWord(month)} endet am ${fmtDate(date)} ✓`);}catch(error){alert(error.message);}
     });
   });
   $("calendarPayrollLines").addEventListener('click',event=>{
@@ -12801,7 +12805,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
     const userId=state.selectedUserId,month=button.dataset.undoEarly,first=employeeName(findEmployee(userId)).split(' ')[0]||'Die Mitarbeiterin';
     if(!confirm(`Vorzeitigen Abschluss für ${monthWord(month)} aufheben? Die Tage bis ${fmtDate(monthEnd(month))} zählen dann wieder zum ${monthWord(month)}. ${first} bekommt eine Mitteilung.`))return;
     withBusy(button,async()=>{
-      try{await api(forUser('/admin/month-cutoffs',userId)+'&month='+month,'DELETE');state.employeeCuts=cutsFrom(await api(forUser('/admin/month-cutoffs',userId)));await loadCalendarPayroll();renderCloseAsk();toast('Vorzeitiger Abschluss aufgehoben.');}catch(error){alert(error.message);}
+      try{await api(forUser('/admin/month-cutoffs',userId)+'&month='+month,'DELETE');state.employeeCuts=cutsFrom(await api(forUser('/admin/month-cutoffs',userId)));await loadCalendarPayroll();renderCloseAsk();renderEmployeeData();toast('Vorzeitiger Abschluss aufgehoben.');}catch(error){alert(error.message);}
     });
   });
   $("calendarPayrollConfirm").addEventListener('click',event=>withBusy(event.currentTarget,async()=>{

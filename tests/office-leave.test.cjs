@@ -7,7 +7,7 @@ function fixture(now='2026-10-27T10:00:00Z'){
  const DB={prepare:statement,async batch(items){db.exec('BEGIN');try{const out=[];for(const x of items)out.push(await x.run());db.exec('COMMIT');return out}catch(e){db.exec('ROLLBACK');throw e}}};
  let time=Date.parse(now);class Clock extends Date{constructor(...a){super(...(a.length?a:[time]))}static now(){return time}}
  const context=vm.createContext({console,Request,Response,Headers,URL,TextEncoder,TextDecoder,crypto:webcrypto,atob,btoa,AbortSignal,Date:Clock,Intl});
- vm.runInContext(source.replace('export default {','const worker={')+`;globalThis.t={worker,deleteEntry,saveRegularSlot,autoCompleteRegularWeeks,groupLegacyRegularWeek,regularMonthInfo,yearRules,calculatePayroll,calculateMinijobContributions,reopenRegularWeek,regularReminderSlot,remindRegularSubmissions,prepareCalendarPayroll,confirmPayrollPreparation,createMonthlyClosing,ensureRegular,regularAt,regularActive,regularPatterns,chooseRegularPattern,getRegularPattern,getRegularWeek,completeRegularWeek,regularHolidayRows,getRegularHolidays,decideRegularHoliday,regularClosingError,regularEntryError,createEntry,updateEntry,getLeaveSummary,ensureAdjustments,ensureLeave,leaveYearValue,leaveWaitingEnd,leaveHolidays,leaveAccount,leaveContext,getLeaveCalendar,addLeaveRequest,previewLeaveDecision,decideLeaveRequest,withdrawLeaveRequest,transferLeave,adjustLeave,setLeaveRate,getOwnAddendum,signOwnAddendum,signAdminAddendum,addendumState,renderAddendum,addendumBundle,replayCalendarIntro,seedCalendarTest,closeMonthEarly,closeMonthEarlyByBoss,reopenMonthEarly,cutoffMap,payMonthOf,payPeriod,monthGrossCents,mondayOfWeek,addDays,TEST_LEAVE_USER_ID,CALENDAR_ADDENDUM,ADDENDUM};notifyUser=async()=>[];pushBoss=async()=>{};notifyCalls=async()=>{};`,context);
+ vm.runInContext(source.replace('export default {','const worker={')+`;globalThis.t={worker,deleteEntry,saveRegularSlot,autoCompleteRegularWeeks,groupLegacyRegularWeek,regularMonthInfo,yearRules,calculatePayroll,calculateMinijobContributions,reopenRegularWeek,regularReminderSlot,remindRegularSubmissions,prepareCalendarPayroll,confirmPayrollPreparation,createMonthlyClosing,ensureRegular,regularAt,regularActive,regularPatterns,chooseRegularPattern,getRegularPattern,getRegularWeek,completeRegularWeek,regularHolidayRows,getRegularHolidays,decideRegularHoliday,regularClosingError,regularEntryError,createEntry,updateEntry,getLeaveSummary,ensureAdjustments,ensureLeave,leaveYearValue,leaveWaitingEnd,leaveHolidays,leaveAccount,leaveContext,getLeaveCalendar,addLeaveRequest,previewLeaveDecision,decideLeaveRequest,withdrawLeaveRequest,transferLeave,adjustLeave,setLeaveRate,getOwnAddendum,signOwnAddendum,signAdminAddendum,addendumState,renderAddendum,addendumBundle,replayCalendarIntro,seedCalendarTest,closeMonthEarly,closeMonthEarlyByBoss,createAdjustment,ensureAdjustments,reopenMonthEarly,cutoffMap,payMonthOf,payPeriod,monthGrossCents,mondayOfWeek,addDays,TEST_LEAVE_USER_ID,CALENDAR_ADDENDUM,ADDENDUM};notifyUser=async()=>[];pushBoss=async()=>{};notifyCalls=async()=>{};`,context);
  db.prepare("INSERT INTO office_employer(id,name,street,zip_city) VALUES(1,'Firma Test','Musterweg 1','89518 Heidenheim')").run();
  for(const [id,name,email] of [['sasi','Saskia Test','schreitersaskia@gmail.com'],[context.t.TEST_LEAVE_USER_ID,'Kim Test','betcherkimg@gmail.com'],['other','Andere Person','other@example.test']]){
   db.prepare('INSERT INTO employee_profiles(clerk_user_id,full_name,street,zip_city,birth_date,start_date)VALUES(?,?,?,?,?,?)').run(id,name,'Testweg 1','89567 Sontheim','2000-01-01','2026-10-01');
@@ -492,5 +492,14 @@ test('Kim can undo an early close while the month is still open',async()=>{
   f.db.prepare("INSERT INTO month_cutoffs(clerk_user_id,payroll_month,end_date,created_by)VALUES('sasi','2026-11','2026-11-27','sasi')").run();
   await read(await f.t.reopenMonthEarly({env:f.env,owner:'sasi',exec:f.exec,url:url('/admin/month-cutoffs?month=2026-11')}));
   assert.deepEqual({...await f.t.cutoffMap(f.env,'sasi')},{});
+ }finally{f.close()}
+});
+
+test('no appointment corrections in an ended month',async()=>{
+ const f=fixture();try{
+  await f.t.ensureLeave(f.env);await f.t.ensureAdjustments(f.env);
+  f.db.prepare("INSERT INTO month_cutoffs(clerk_user_id,payroll_month,end_date,created_by)VALUES('sasi','2026-11','2026-11-29','boss')").run();
+  const r=await f.t.createAdjustment({env:f.env,owner:'sasi',userId:'boss',request:f.request({month:'2026-11',delta:-1})});
+  assert.equal(r.status,409);assert.match(await r.text(),/beendet/);
  }finally{f.close()}
 });

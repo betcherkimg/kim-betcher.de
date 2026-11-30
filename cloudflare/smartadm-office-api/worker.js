@@ -1262,6 +1262,9 @@ async function createAdjustment({ request, env, owner, userId }) {
   const closed = await first(env,
     "SELECT id FROM monthly_closings WHERE clerk_user_id = ? AND payroll_month = ?", owner, month);
   if (closed) return err("Der Monat ist bereits abgeschlossen – Termine lassen sich nicht mehr ändern.", 409);
+  // Beendeter Monat: keine Abzüge/Gutschriften mehr – Absagen werden im Folgemonat verrechnet.
+  const cuts = await cutoffMap(env, owner);
+  if (cuts[month]) return err(`Der ${monthLabelOf(month)} ist beendet. Absagen bitte im ${monthLabelOf(shiftMonth(month, 1))} verrechnen.`, 409);
 
   const perf = await first(env,
     `SELECT COALESCE(SUM(appointments), 0) AS appts FROM performance_entries
