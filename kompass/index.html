@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#F6F6F3">
+<title>Kompass</title>
+<link rel="icon" href="/smartadm/office/office-icon-192-v4.png">
+<link rel="apple-touch-icon" href="/smartadm/office/office-touch-180-v4.png">
+<style>
+:root{
+  --bg:#F6F6F3; --card:#FFFFFF; --ink:#1C2230; --soft:#5E6573; --faint:#9AA0AA; --line:#E7E6E1;
+  --accent:#0D417F; --accent-soft:#E9EFF7; --ok:#2E7D57; --ok-soft:#E8F3EC; --warn:#A86A12; --warn-soft:#FBF1E1;
+  --bad:#B3392F; --bad-soft:#FBEAE8; --radius:14px; --shadow:0 1px 2px rgba(28,34,48,.05);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{margin:0;font-weight:650;letter-spacing:-.01em}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px}
+
+/* Kopf */
+.top{position:sticky;top:0;z-index:5;background:rgba(246,246,243,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:60px}
+.brand{display:flex;flex-direction:column;line-height:1.15;margin-right:auto}
+.brand b{font-size:17px}.brand span{font-size:12px;color:var(--soft)}
+.sync{font-size:12px;color:var(--faint);white-space:nowrap}
+.sync.is-busy{color:var(--soft)}.sync.is-error{color:var(--bad)}
+#userButton{min-width:32px;min-height:32px}
+.tabs{display:flex;gap:4px;padding:0 0 10px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{border:0;background:none;padding:7px 12px;border-radius:999px;color:var(--soft);cursor:pointer;white-space:nowrap;font-size:14px}
+.tab[aria-selected="true"]{background:var(--ink);color:#fff}
+
+main{padding:20px 0 96px}
+.page[hidden]{display:none}
+.grid{display:grid;gap:14px}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:720px){.grid.two{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);min-width:0}
+.card h2{font-size:15px;margin-bottom:12px}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.card-head h2{margin:0}
+.muted{color:var(--soft)}.small{font-size:13px}.tiny{font-size:12px;color:var(--faint)}
+
+/* Ziel */
+.goal{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.goal .big{font-size:44px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.goal .big small{font-size:15px;font-weight:500;color:var(--soft);letter-spacing:0;margin-left:6px}
+.bar{height:6px;background:#EEEDE8;border-radius:999px;overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:999px}
+
+/* Listen */
+.list{display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0;padding-top:0}
+.row:last-child{padding-bottom:0}
+.row .title{overflow-wrap:anywhere}
+.row.is-done .title{color:var(--faint);text-decoration:line-through}
+.row .meta{font-size:12.5px;color:var(--soft);margin-top:2px;display:flex;gap:8px;flex-wrap:wrap}
+.date{font-size:13px;color:var(--soft);white-space:nowrap;text-align:right}
+.date.today{color:var(--accent);font-weight:600}.date.late{color:var(--bad);font-weight:600}
+.check{appearance:none;width:22px;height:22px;border:1.5px solid #C9C8C1;border-radius:7px;margin:1px 0 0;cursor:pointer;display:grid;place-content:center;background:#fff;flex:none}
+.check:checked{background:var(--ink);border-color:var(--ink)}
+.check:checked::after{content:"";width:10px;height:6px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:1px 8px;border-radius:999px;background:#F1F0EC;color:var(--soft)}
+.tag.hard{background:var(--bad-soft);color:var(--bad)}
+.tag.who{background:var(--accent-soft);color:var(--accent)}
+.openbtn{all:unset;cursor:pointer;display:block}
+.openbtn:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.month-head{display:flex;align-items:baseline;justify-content:space-between;margin:22px 4px 8px}
+.month-head h3{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}
+.empty{color:var(--faint);font-size:14px;padding:6px 0}
+
+/* Steuerung */
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;cursor:pointer;font-size:14px;font-weight:550}
+.btn:hover{border-color:#D3D2CB}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.ghost{background:none;border-color:transparent;color:var(--soft)}
+.btn.danger{color:var(--bad)}
+.btn:disabled{opacity:.5;cursor:default}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;color:var(--soft)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+
+/* Formulare */
+label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--soft)}
+.in{width:100%;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 11px;font-size:15px;color:var(--ink)}
+.in:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+textarea.in{resize:vertical;min-height:84px}
+.num{text-align:right}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:520px){.form-grid{grid-template-columns:minmax(0,1fr)}}
+.form-grid .full{grid-column:1/-1}
+.inline-check{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink)}
+
+/* Finanzen */
+.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;font-size:14px}
+.kv dt{color:var(--soft)}.kv dd{margin:0;text-align:right;font-weight:600}
+.kv .sum{border-top:1px solid var(--line);padding-top:8px}
+.state{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;font-size:14px}
+.state b{display:block}
+.state.ok{background:var(--ok-soft);color:#1F5A3E}.state.warn{background:var(--warn-soft);color:#7A4C0C}.state.bad{background:var(--bad-soft);color:#86261E}.state.none{background:#F1F0EC;color:var(--soft)}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor;margin-top:7px;flex:none}
+.table-wrap{overflow-x:auto;margin:0 -4px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:12px;font-weight:600;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
+td .in{padding:6px 8px;font-size:14px;width:100%;max-width:130px;min-width:72px}
+@media (max-width:520px){th,td{padding:7px 3px}td:first-child{white-space:normal}}
+td.neg{color:var(--bad);font-weight:600}td.pos{font-weight:600}
+
+/* Entscheidungen */
+.decision .opts{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.decision .chosen{font-size:13px;color:var(--ok);font-weight:600}
+
+/* Dialog */
+dialog{border:0;border-radius:18px;padding:0;width:min(560px,calc(100vw - 24px));box-shadow:0 20px 60px rgba(28,34,48,.25)}
+dialog::backdrop{background:rgba(28,34,48,.35)}
+.dlg-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)}
+.dlg-body{padding:18px}
+.dlg-foot{display:flex;gap:8px;justify-content:flex-end;padding:0 18px 18px;flex-wrap:wrap}
+.dlg-foot .left{margin-right:auto}
+
+/* Login / Zustände */
+.center{min-height:70vh;display:grid;place-items:center;text-align:center;padding:24px}
+.center .card{max-width:460px;text-align:left}
+#signIn{display:flex;justify-content:center;margin-top:12px}
+body.signed-out .app,body.signed-out .top .tabs{display:none}
+body:not(.signed-out) #loginView{display:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;box-shadow:0 8px 30px rgba(0,0,0,.2);z-index:50;max-width:calc(100vw - 32px)}
+.toast[hidden]{display:none}
+@media print{.top,.toolbar,.btn,.chips{display:none!important}body{background:#fff}.card{box-shadow:none}}
+</style>
+</head>
+<body class="signed-out">
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><b>Kompass</b><span id="goalLine">Plan bis 1. März 2027</span></div>
+    <span class="sync" id="sync" aria-live="polite"></span>
+    <div id="userButton"></div>
+  </div>
+  <div class="wrap">
+    <nav class="tabs" role="tablist" aria-label="Bereiche">
+      <button class="tab" role="tab" data-tab="heute" aria-selected="true">Übersicht</button>
+      <button class="tab" role="tab" data-tab="plan" aria-selected="false">Plan</button>
+      <button class="tab" role="tab" data-tab="geld" aria-selected="false">Finanzen</button>
+      <button class="tab" role="tab" data-tab="entscheidungen" aria-selected="false">Entscheidungen</button>
+      <button class="tab" role="tab" data-tab="notizen" aria-selected="false">Notizen</button>
+    </nav>
+  </div>
+</header>
+
+<section id="loginView" class="center">
+  <div class="card">
+    <h2>Kompass</h2>
+    <p class="muted small" id="loginText">Bitte mit deinem SmartADM-Konto anmelden.</p>
+    <div id="signIn"></div>
+  </div>
+</section>
+
+<main class="app wrap">
+  <!-- Einrichten (noch kein Plan gespeichert) -->
+  <section class="page" id="page-setup" hidden>
+    <div class="card">
+      <h2>Plan einrichten</h2>
+      <p class="muted">Lade einmal die Datei <b>kompass-start.json</b> hoch. Danach liegt dein Plan nur hier in deinem Konto und ist auf jedem Gerät gleich.</p>
+      <div class="chips" style="margin-top:12px">
+        <label class="btn primary" for="importFile">Datei auswählen</label>
+        <button class="btn" type="button" id="startEmpty">Leer starten</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="page-heute" hidden>
+    <div class="grid">
+      <div class="card">
+        <div class="goal">
+          <div>
+            <div class="muted small" id="goalLabel"></div>
+            <div class="big" id="goalDays"></div>
+          </div>
+          <div class="muted small" id="progressText"></div>
+        </div>
+        <div class="bar"><i id="progressBar" style="width:0"></i></div>
+      </div>
+      <div class="grid two">
+        <div class="card"><div class="card-head"><h2>Diese Woche</h2><button class="btn ghost small" data-go="plan">Ganzer Plan</button></div><div class="list" id="nextList"></div></div>
+        <div class="card"><div class="card-head"><h2>Danach</h2></div><div class="list" id="hardList"></div></div>
+      </div>
+      <div class="grid two">
+        <div class="card"><div class="card-head"><h2>Geld</h2><button class="btn ghost small" data-go="geld">Details</button></div><div id="moneyMini"></div></div>
+        <div class="card"><div class="card-head"><h2>Offene Entscheidungen</h2><button class="btn ghost small" data-go="entscheidungen">Alle</button></div><div class="list" id="decMini"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="page-plan" hidden>
+    <div class="toolbar">
+      <div class="chips" id="planFilter">
+        <button class="chip" data-f="open" aria-pressed="true">Offen</button>
+        <button class="chip" data-f="all" aria-pressed="false">Alle</button>
+        <button class="chip" data-f="Kim" aria-pressed="false">Kim</button>
+        <button class="chip" data-f="Maksim" aria-pressed="false">Maksim</button>
+        <button class="chip" data-f="hard" aria-pressed="false">Fristen</button>
+      </div>
+      <button class="btn primary" type="button" id="addTask">+ Aufgabe</button>
+    </div>
+    <div id="planList"></div>
+  </section>
+
+  <section class="page" id="page-geld" hidden>
+    <div class="grid">
+      <div class="grid two">
+        <div class="card">
+          <h2>Deine Zahlen</h2>
+          <div class="form-grid" id="moneyInputs"></div>
+        </div>
+        <div class="card">
+          <h2>Ergebnis</h2>
+          <div id="moneyResult"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Monatsplan</h2><span class="tiny">Start: frei verfügbares Geld</span></div>
+        <div class="table-wrap"><table id="monthTable"></table></div>
+      </div>
+      <div class="card">
+        <h2>Annahmen</h2>
+        <div class="form-grid" id="assumptions"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="page-entscheidungen" hidden>
+    <div class="toolbar"><span class="muted small" id="decCount"></span><button class="btn primary" type="button" id="addDecision">+ Entscheidung</button></div>
+    <div class="grid" id="decList"></div>
+  </section>
+
+  <section class="page" id="page-notizen" hidden>
+    <div class="grid">
+      <div class="card"><h2>Wichtige Befunde</h2><div class="list" id="warnList"></div></div>
+      <div class="card"><div class="card-head"><h2>Wer macht was</h2><button class="btn ghost small" type="button" id="addContact">+ Eintrag</button></div><div class="list" id="contactList"></div></div>
+      <div class="card"><h2>Notizen</h2><textarea class="in" id="notes" rows="8" placeholder="Was du nicht vergessen willst …"></textarea></div>
+      <div class="card">
+        <h2>Sicherung</h2>
+        <p class="muted small">Dein Plan liegt in deinem Konto. Zur Sicherheit kannst du ihn als Datei herunterladen oder eine Sicherung zurückspielen.</p>
+        <div class="chips"><button class="btn" type="button" id="exportBtn">Sicherung herunterladen</button><label class="btn" for="importFile">Sicherung einspielen</label></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+
+<dialog id="taskDialog" aria-labelledby="taskDialogTitle">
+  <form method="dialog" id="taskForm">
+    <div class="dlg-head"><strong id="taskDialogTitle">Aufgabe</strong><button class="btn ghost" value="cancel" aria-label="Schließen">✕</button></div>
+    <div class="dlg-body form-grid">
+      <label class="f full">Aufgabe<textarea class="in" name="title" rows="2" required></textarea></label>
+      <label class="f">Datum<input class="in" type="date" name="date"></label>
+      <label class="f">Wer<select class="in" name="who"><option>Kim</option><option>Maksim</option><option>Kim &amp; Maksim</option><option>Franzi</option><option value="">—</option></select></label>
+      <label class="f">Bereich<select class="in" name="area"></select></label>
+      <label class="inline-check" style="align-self:end;padding-bottom:10px"><input type="checkbox" class="check" name="hard"> Harte Frist</label>
+      <label class="f full">Notiz<textarea class="in" name="note" rows="3"></textarea></label>
+    </div>
+    <div class="dlg-foot">
+      <button class="btn danger left" type="button" id="deleteTask">Löschen</button>
+      <button class="btn" value="cancel">Abbrechen</button>
+      <button class="btn primary" value="save" id="saveTask">Speichern</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" hidden></div>
+
+<script defer crossorigin="anonymous" src="https://clerk.kim-betcher.de/npm/@clerk/ui@1/dist/ui.browser.js"></script>
+<script defer crossorigin="anonymous" data-clerk-publishable-key="pk_live_Y2xlcmsua2ltLWJldGNoZXIuZGUk" src="https://clerk.kim-betcher.de/npm/@clerk/clerk-js@6/dist/clerk.browser.js"></script>
+<script>
+(() => {
+"use strict";
+/* Kompass: Inhalte liegen nur im Konto (Worker /admin/kompass), nie in dieser Datei. */
+const API = "https://smartadm-office-api.betcherkimg.workers.dev";
+const APP_URL = "/kompass/";
+const AREAS = { bsh: "BSH", ug: "UG", saskia: "Saskia", bank: "Bank", geld: "Finanzen", sonst: "Sonstiges" };
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const uid = () => Math.random().toString(36).slice(2, 10);
+const today = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date());
+const dayDiff = (a, b) => Math.round((Date.parse(b + "T12:00:00Z") - Date.parse(a + "T12:00:00Z")) / 864e5);
+const fmtDay = d => d ? new Intl.DateTimeFormat("de-DE", { weekday: "short", day: "2-digit", month: "2-digit", timeZone: "UTC" }).format(new Date(d + "T12:00:00Z")) : "ohne Datum";
+const fmtDate = d => d ? new Intl.DateTimeFormat("de-DE", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" }).format(new Date(d + "T12:00:00Z")) : "";
+const monthName = m => new Intl.DateTimeFormat("de-DE", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(m + "-15T12:00:00Z"));
+const eur = n => n == null || Number.isNaN(n) ? "–" : new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" }).format(n);
+const parseNum = v => { const s = String(v ?? "").trim().replace(/\s|€/g, ""); if (!s) return null; const n = Number(s.includes(",") ? s.replace(/\./g, "").replace(",", ".") : s); return Number.isFinite(n) ? n : null; };
+const numText = n => n == null ? "" : new Intl.NumberFormat("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
+
+let data = null, version = 0, saveTimer = null, saving = false, dirty = false, filter = "open", editId = null;
+
+/* ---------- Server ---------- */
+async function api(method, body) {
+  const token = await window.Clerk?.session?.getToken();
+  if (!token) throw new Error("Bitte neu anmelden.");
+  let res;
+  try { res = await fetch(API + "/admin/kompass", { method, headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` }, body: body ? JSON.stringify(body) : undefined }); }
+  catch { throw Object.assign(new Error("Keine Verbindung."), { offline: true }); }
+  const out = await res.json().catch(() => null);
+  if (!res.ok) throw Object.assign(new Error(out?.error || `Fehler ${res.status}`), { status: res.status, payload: out });
+  return out;
+}
+function setSync(text, cls = "") { const el = $("sync"); el.textContent = text; el.className = "sync " + cls; }
+function changed() { dirty = true; setSync("Nicht gespeichert …", "is-busy"); clearTimeout(saveTimer); saveTimer = setTimeout(save, 700); }
+async function save() {
+  if (saving) { clearTimeout(saveTimer); saveTimer = setTimeout(save, 400); return; }
+  saving = true; dirty = false; setSync("Speichert …", "is-busy");
+  try {
+    const r = await api("PUT", { data, version });
+    version = r.version;
+    setSync("Gespeichert " + new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }));
+  } catch (e) {
+    if (e.status === 409 && e.payload) {
+      data = normalize(e.payload.data); version = e.payload.version || 0; render();
+      toast("Auf einem anderen Gerät wurde gespeichert – der neue Stand ist geladen.");
+      setSync("Neu geladen");
+    } else { dirty = true; setSync(e.offline ? "Offline – wird nachgeholt" : "Nicht gespeichert", "is-error"); clearTimeout(saveTimer); saveTimer = setTimeout(save, 5000); }
+  } finally { saving = false; }
+}
+window.addEventListener("beforeunload", e => { if (dirty || saving) { e.preventDefault(); e.returnValue = ""; } });
+document.addEventListener("visibilitychange", async () => {
+  if (document.visibilityState !== "visible" || !data || dirty || saving) return;
+  try { const r = await api("GET"); if (r.version > version) { data = normalize(r.data); version = r.version; render(); setSync("Aktualisiert"); } } catch {}
+});
+
+/* ---------- Daten ---------- */
+function normalize(d) {
+  d = d && typeof d === "object" ? d : {};
+  return {
+    goal: { date: "2027-03-01", label: "Erstes Gehalt aus der UG", ...(d.goal || {}) },
+    tasks: Array.isArray(d.tasks) ? d.tasks.map(t => ({ id: t.id || uid(), title: String(t.title || ""), date: t.date || "", who: t.who ?? "Kim", area: t.area || "sonst", hard: !!t.hard, done: !!t.done, note: t.note || "" })) : [],
+    decisions: Array.isArray(d.decisions) ? d.decisions.map(x => ({ id: x.id || uid(), title: String(x.title || ""), deadline: x.deadline || "", options: Array.isArray(x.options) ? x.options.map(String) : [], choice: x.choice || "", note: x.note || "" })) : [],
+    finance: { inputs: { ...(d.finance?.inputs || {}) }, assumptions: { ...(d.finance?.assumptions || {}) }, months: Array.isArray(d.finance?.months) ? d.finance.months : [] },
+    warnings: Array.isArray(d.warnings) ? d.warnings.map(w => ({ id: w.id || uid(), text: String(w.text || ""), done: !!w.done })) : [],
+    contacts: Array.isArray(d.contacts) ? d.contacts.map(c => ({ id: c.id || uid(), who: c.who || "", what: c.what || "" })) : [],
+    notes: String(d.notes || "")
+  };
+}
+
+/* ---------- Ansicht ---------- */
+function show(tab) {
+  document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === tab)));
+  document.querySelectorAll(".page").forEach(p => p.hidden = p.id !== "page-" + tab);
+  try { localStorage.setItem("kompass.tab", tab); } catch {}
+  window.scrollTo({ top: 0 });
+}
+document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => show(b.dataset.tab)));
+document.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if (g) show(g.dataset.go); });
+
+function dateCls(t) { if (!t.date || t.done) return ""; const d = t.date, n = today(); return d < n ? "late" : d === n ? "today" : ""; }
+function dateLabel(t) { if (!t.date) return ""; const n = today(); if (!t.done && t.date < n) return "überfällig · " + fmtDay(t.date); if (t.date === n) return "heute"; const diff = dayDiff(n, t.date); return diff === 1 ? "morgen" : fmtDay(t.date); }
+function taskRow(t, { compact = false } = {}) {
+  const tags = [t.hard ? '<span class="tag hard">Frist</span>' : "", t.who ? `<span class="tag who">${esc(t.who)}</span>` : "", `<span class="tag">${esc(AREAS[t.area] || "Sonstiges")}</span>`].join("");
+  return `<div class="row ${t.done ? "is-done" : ""}">
+    <input type="checkbox" class="check" data-done="${t.id}" ${t.done ? "checked" : ""} aria-label="Erledigt">
+    <button class="openbtn" data-edit="${t.id}"><div class="title">${esc(t.title)}</div>${compact ? "" : `<div class="meta">${tags}${t.note ? `<span>${esc(t.note.split("\n")[0]).slice(0, 90)}</span>` : ""}</div>`}</button>
+    <div class="date ${dateCls(t)}">${esc(dateLabel(t))}</div></div>`;
+}
+const shiftDays = (d, n) => { const x = new Date(d + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+const byDate = (a, b) => (a.date || "9999") < (b.date || "9999") ? -1 : (a.date || "9999") > (b.date || "9999") ? 1 : 0;
+
+function renderHeute() {
+  const n = today(), g = data.goal, days = dayDiff(n, g.date), done = data.tasks.filter(t => t.done).length, total = data.tasks.length;
+  $("goalLine").textContent = "Plan bis " + fmtDate(g.date);
+  $("goalLabel").textContent = `${g.label} · ${fmtDate(g.date)}`;
+  $("goalDays").innerHTML = days > 0 ? `${days}<small>Tage</small>` : days === 0 ? "Heute" : "Erreicht";
+  $("progressText").textContent = `${done} von ${total} Aufgaben erledigt`;
+  $("progressBar").style.width = total ? Math.round(done / total * 100) + "%" : "0";
+  // Diese Woche: überfällig + die nächsten 7 Tage. Danach: nur die nächsten 3 harten Fristen.
+  const open = data.tasks.filter(t => !t.done && t.date).sort(byDate), week = shiftDays(n, 7);
+  const soon = open.filter(t => t.date <= week), later = open.filter(t => t.date > week && t.hard).slice(0, 3);
+  $("nextList").innerHTML = soon.map(t => taskRow(t, { compact: true })).join("") || '<div class="empty">Diese Woche ist nichts fällig.</div>';
+  $("hardList").innerHTML = later.map(t => taskRow(t, { compact: true })).join("") || '<div class="empty">Keine weiteren Fristen.</div>';
+  const m = money();
+  $("moneyMini").innerHTML = `<dl class="kv"><dt>Frei verfügbar</dt><dd>${eur(m.free)}</dd><dt>Nach Dezember</dt><dd>${m.decBuffer == null ? '<span class="muted">BSH-Dezember eintragen</span>' : eur(m.decBuffer)}</dd></dl><div style="margin-top:12px">${stateBox(m.go)}</div>`;
+  const openDec = data.decisions.filter(d => !d.choice).sort((a, b) => (a.deadline || "9") < (b.deadline || "9") ? -1 : 1);
+  $("decMini").innerHTML = openDec.slice(0, 3).map(d => `<div class="row"><span></span><button class="openbtn" data-go="entscheidungen"><div class="title">${esc(d.title)}</div></button><div class="date ${d.deadline && d.deadline < n ? "late" : ""}">${d.deadline ? esc(fmtDay(d.deadline)) : ""}</div></div>`).join("") || '<div class="empty">Alles entschieden.</div>';
+}
+
+function renderPlan() {
+  document.querySelectorAll("#planFilter .chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.f === filter)));
+  const list = data.tasks.filter(t => filter === "all" ? true : filter === "open" ? !t.done : filter === "hard" ? t.hard : (!t.done && (t.who || "").includes(filter))).sort(byDate);
+  const groups = new Map();
+  for (const t of list) { const k = t.date ? t.date.slice(0, 7) : "ohne"; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(t); }
+  $("planList").innerHTML = [...groups].map(([k, ts]) => `<div class="month-head"><h3>${k === "ohne" ? "Ohne Datum" : esc(monthName(k))}</h3><span class="tiny">${ts.filter(t => !t.done).length} offen</span></div><div class="card"><div class="list">${ts.map(t => taskRow(t)).join("")}</div></div>`).join("")
+    || '<div class="card"><div class="empty">Keine Aufgaben in dieser Ansicht.</div></div>';
+}
+$("planFilter").addEventListener("click", e => { const c = e.target.closest(".chip"); if (c) { filter = c.dataset.f; renderPlan(); } });
+
+document.addEventListener("change", e => {
+  const id = e.target.dataset?.done; if (!id) return;
+  const t = data.tasks.find(x => x.id === id); if (!t) return;
+  t.done = e.target.checked; changed(); render();
+});
+document.addEventListener("click", e => { const b = e.target.closest("[data-edit]"); if (b) openTask(b.dataset.edit); });
+
+const dlg = $("taskDialog"), form = $("taskForm");
+form.area.innerHTML = Object.entries(AREAS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+function openTask(id) {
+  editId = id; const t = data.tasks.find(x => x.id === id) || { title: "", date: "", who: "Kim", area: "sonst", hard: false, note: "" };
+  $("taskDialogTitle").textContent = id ? "Aufgabe bearbeiten" : "Neue Aufgabe";
+  form.title.value = t.title; form.date.value = t.date; form.who.value = t.who; form.area.value = t.area; form.hard.checked = t.hard; form.note.value = t.note;
+  $("deleteTask").hidden = !id; dlg.showModal(); if (!id) form.title.focus();
+}
+$("addTask").addEventListener("click", () => openTask(null));
+form.addEventListener("submit", e => {
+  if (e.submitter?.value !== "save") return;
+  const title = form.title.value.trim(); if (!title) { e.preventDefault(); form.title.focus(); return; }
+  const v = { title, date: form.date.value, who: form.who.value, area: form.area.value, hard: form.hard.checked, note: form.note.value.trim() };
+  if (editId) Object.assign(data.tasks.find(x => x.id === editId), v); else data.tasks.push({ id: uid(), done: false, ...v });
+  changed(); render();
+});
+$("deleteTask").addEventListener("click", () => {
+  if (!editId || !confirm("Diese Aufgabe löschen?")) return;
+  data.tasks = data.tasks.filter(x => x.id !== editId); dlg.close(); changed(); render();
+});
+
+/* ---------- Finanzen ---------- */
+const INPUTS = [
+  ["konto", "Kontostand heute"], ["ruecklage", "Rücklage Steuer & AOK (tabu)"],
+  ["decOut", "Abgänge im Dezember"], ["bshDec", "BSH Dezember (netto)"], ["bshJan", "BSH Januar (netto)"]
+];
+const ASSUME = [
+  ["goWith", "Bedarf Austritt 31.01. (mit Raten-Zusage)"], ["goWithout", "Bedarf Austritt 31.01. (ohne Raten-Zusage)"],
+  ["gfNet", "GF-Gehalt netto (geplant)"]
+];
+function money() {
+  const i = data.finance.inputs, a = data.finance.assumptions, v = k => parseNum(i[k]);
+  const free = v("konto") != null && v("ruecklage") != null ? v("konto") - v("ruecklage") : null;
+  const decBuffer = free != null && v("bshDec") != null ? free + v("bshDec") - (v("decOut") || 0) : null;
+  const need = i.ratenZusage ? parseNum(a.goWith) : parseNum(a.goWithout);
+  let go;
+  if (v("bshDec") == null || v("bshJan") == null || need == null) go = { cls: "none", head: "Austritt 31.01.: noch offen", text: "Trag die BSH-Auszahlungen für Dezember und Januar ein." };
+  else { const sum = v("bshDec") + v("bshJan"), gap = need - sum;
+    go = gap <= 0 ? { cls: "ok", head: "Austritt 31.01. ist gedeckt", text: `Dezember + Januar: ${eur(sum)} (Bedarf ${eur(need)}).` }
+      : { cls: gap < need * .15 ? "warn" : "bad", head: `Austritt 31.01.: es fehlen ${eur(gap)}`, text: `Dezember + Januar: ${eur(sum)} von ${eur(need)}. Austritt 31.03. prüfen (Kündigung bis 27.01.).` }; }
+  return { free, decBuffer, go, need };
+}
+const stateBox = s => `<div class="state ${s.cls}"><span class="dot"></span><div><b>${esc(s.head)}</b>${esc(s.text)}</div></div>`;
+function renderGeld() {
+  const i = data.finance.inputs, a = data.finance.assumptions;
+  $("moneyInputs").innerHTML = INPUTS.map(([k, l]) => `<label class="f">${l}<input class="in num" inputmode="decimal" data-fin="${k}" value="${esc(numText(parseNum(i[k])))}" placeholder="0,00"></label>`).join("")
+    + `<label class="inline-check full" style="margin-top:4px"><input type="checkbox" class="check" data-fin-check="ratenZusage" ${i.ratenZusage ? "checked" : ""}> BSH hat Ratenzahlung für die 4.500 € zugesagt</label>`;
+  $("assumptions").innerHTML = ASSUME.map(([k, l]) => `<label class="f">${l}<input class="in num" inputmode="decimal" data-ass="${k}" value="${esc(numText(parseNum(a[k])))}" placeholder="0,00"></label>`).join("");
+  renderMoneyResult(); renderMonths();
+}
+function renderMoneyResult() {
+  const m = money(), i = data.finance.inputs;
+  $("moneyResult").innerHTML = `<dl class="kv"><dt>Kontostand</dt><dd>${eur(parseNum(i.konto))}</dd><dt>− Rücklage (tabu)</dt><dd>${eur(parseNum(i.ruecklage))}</dd>
+    <dt class="sum">Frei verfügbar</dt><dd class="sum">${eur(m.free)}</dd>
+    <dt>+ BSH Dezember − Abgänge</dt><dd>${m.decBuffer == null ? "–" : eur(m.decBuffer - (m.free || 0))}</dd>
+    <dt class="sum">Nach Dezember</dt><dd class="sum">${eur(m.decBuffer)}</dd></dl>
+    ${m.decBuffer != null && m.decBuffer < 0 ? `<div style="margin-top:12px">${stateBox({ cls: "bad", head: "Dezember greift in die Rücklage", text: `Es fehlen ${eur(-m.decBuffer)}.` })}</div>` : ""}
+    <div style="margin-top:12px">${stateBox(m.go)}</div>`;
+  if (!$("page-heute").hidden) renderHeute();
+}
+function renderMonths() {
+  const months = data.finance.months; let run = money().free ?? 0;
+  const rows = months.map((r, idx) => { const inn = parseNum(r.in) || 0, out = parseNum(r.out) || 0; run += inn - out;
+    return `<tr><td>${esc(monthName(r.month).replace(/ 20(\d\d)$/, " ’$1"))}</td><td><input class="in num" inputmode="decimal" data-mon="${idx}" data-k="in" value="${esc(numText(parseNum(r.in)))}" placeholder="0"></td><td><input class="in num" inputmode="decimal" data-mon="${idx}" data-k="out" value="${esc(numText(parseNum(r.out)))}" placeholder="0"></td><td class="${run < 0 ? "neg" : "pos"}">${eur(run)}</td></tr>`; }).join("");
+  $("monthTable").innerHTML = `<thead><tr><th>Monat</th><th>Rein</th><th>Raus</th><th>Stand</th></tr></thead><tbody>${rows}</tbody>`;
+}
+document.addEventListener("change", e => {
+  const t = e.target, fin = data && data.finance;
+  if (!fin) return;
+  if (t.dataset.fin) { fin.inputs[t.dataset.fin] = parseNum(t.value); t.value = numText(fin.inputs[t.dataset.fin]); changed(); renderMoneyResult(); renderMonths(); }
+  else if (t.dataset.finCheck) { fin.inputs[t.dataset.finCheck] = t.checked; changed(); renderMoneyResult(); }
+  else if (t.dataset.ass) { fin.assumptions[t.dataset.ass] = parseNum(t.value); t.value = numText(fin.assumptions[t.dataset.ass]); changed(); renderMoneyResult(); }
+  else if (t.dataset.mon != null && t.dataset.k) { fin.months[+t.dataset.mon][t.dataset.k] = parseNum(t.value); changed(); renderMonths(); }
+});
+
+/* ---------- Entscheidungen ---------- */
+function renderDecisions() {
+  const n = today(), list = [...data.decisions].sort((a, b) => (!!a.choice - !!b.choice) || ((a.deadline || "9") < (b.deadline || "9") ? -1 : 1));
+  $("decCount").textContent = `${data.decisions.filter(d => !d.choice).length} offen · ${data.decisions.filter(d => d.choice).length} entschieden`;
+  $("decList").innerHTML = list.map(d => `<div class="card decision">
+    <div class="card-head"><h2>${esc(d.title)}</h2>${d.deadline ? `<span class="date ${!d.choice && d.deadline < n ? "late" : ""}">bis ${esc(fmtDay(d.deadline))}</span>` : ""}</div>
+    ${d.choice ? `<div class="chosen">Entschieden: ${esc(d.choice)}</div>` : '<div class="tiny">noch offen</div>'}
+    <div class="opts">${d.options.map(o => `<button class="chip" data-dec="${d.id}" data-opt="${esc(o)}" aria-pressed="${d.choice === o}">${esc(o)}</button>`).join("")}
+      <button class="chip" data-dec-add="${d.id}">+ Option</button></div>
+    <textarea class="in" rows="2" data-dec-note="${d.id}" placeholder="Begründung, Zahlen, mit wem besprochen …">${esc(d.note)}</textarea>
+    <div style="text-align:right;margin-top:6px"><button class="btn ghost small" data-dec-del="${d.id}">Entfernen</button></div></div>`).join("") || '<div class="card"><div class="empty">Keine Entscheidungen.</div></div>';
+}
+document.addEventListener("click", e => {
+  const o = e.target.closest("[data-opt]");
+  if (o) { const d = data.decisions.find(x => x.id === o.dataset.dec); d.choice = d.choice === o.dataset.opt ? "" : o.dataset.opt; changed(); render(); return; }
+  const a = e.target.closest("[data-dec-add]");
+  if (a) { const v = prompt("Neue Option:"); if (v?.trim()) { data.decisions.find(x => x.id === a.dataset.decAdd).options.push(v.trim()); changed(); render(); } return; }
+  const del = e.target.closest("[data-dec-del]");
+  if (del && confirm("Diese Entscheidung entfernen?")) { data.decisions = data.decisions.filter(x => x.id !== del.dataset.decDel); changed(); render(); }
+});
+document.addEventListener("input", e => {
+  const t = e.target; if (!data) return;
+  if (t.dataset.decNote) { data.decisions.find(x => x.id === t.dataset.decNote).note = t.value; changed(); }
+  else if (t.id === "notes") { data.notes = t.value; changed(); }
+  else if (t.dataset.cWho || t.dataset.cWhat) { const c = data.contacts.find(x => x.id === (t.dataset.cWho || t.dataset.cWhat)); c[t.dataset.cWho ? "who" : "what"] = t.value; changed(); }
+});
+$("addDecision").addEventListener("click", () => {
+  const title = prompt("Was ist zu entscheiden?"); if (!title?.trim()) return;
+  data.decisions.push({ id: uid(), title: title.trim(), deadline: "", options: ["Ja", "Nein"], choice: "", note: "" }); changed(); render();
+});
+
+/* ---------- Notizen ---------- */
+function renderNotizen() {
+  $("warnList").innerHTML = data.warnings.map(w => `<div class="row ${w.done ? "is-done" : ""}"><input type="checkbox" class="check" data-warn="${w.id}" ${w.done ? "checked" : ""} aria-label="Erledigt"><div class="title">${esc(w.text)}</div><span></span></div>`).join("") || '<div class="empty">Keine Befunde.</div>';
+  $("contactList").innerHTML = data.contacts.map(c => `<div class="row" style="grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr) auto"><input class="in" data-c-who="${c.id}" value="${esc(c.who)}" placeholder="Wer"><input class="in" data-c-what="${c.id}" value="${esc(c.what)}" placeholder="Was"><button class="btn ghost small" data-c-del="${c.id}" aria-label="Entfernen">✕</button></div>`).join("") || '<div class="empty">Noch keine Einträge.</div>';
+  if (document.activeElement !== $("notes")) $("notes").value = data.notes;
+}
+document.addEventListener("change", e => { const id = e.target.dataset?.warn; if (!id) return; data.warnings.find(w => w.id === id).done = e.target.checked; changed(); renderNotizen(); });
+document.addEventListener("click", e => { const d = e.target.closest("[data-c-del]"); if (d) { data.contacts = data.contacts.filter(c => c.id !== d.dataset.cDel); changed(); renderNotizen(); } });
+$("addContact").addEventListener("click", () => { data.contacts.push({ id: uid(), who: "", what: "" }); changed(); renderNotizen(); });
+
+/* ---------- Sicherung / Import ---------- */
+$("exportBtn").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: `kompass-sicherung-${today()}.json` });
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+});
+$("importFile").addEventListener("change", async e => {
+  const file = e.target.files?.[0]; e.target.value = ""; if (!file) return;
+  let parsed; try { parsed = JSON.parse(await file.text()); } catch { toast("Die Datei konnte nicht gelesen werden."); return; }
+  if (!parsed || !Array.isArray(parsed.tasks)) { toast("Das ist keine Kompass-Datei."); return; }
+  if (data && data.tasks.length && !confirm("Den aktuellen Plan durch diese Datei ersetzen?")) return;
+  data = normalize(parsed); render(); changed(); show("heute"); toast("Plan übernommen.");
+});
+$("startEmpty").addEventListener("click", () => { data = normalize({}); render(); changed(); show("plan"); });
+
+function toast(text) { const t = $("toast"); t.textContent = text; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 3500); }
+function render() {
+  if (!data) return;
+  renderHeute(); renderPlan(); renderGeld(); renderDecisions(); renderNotizen();
+}
+
+/* ---------- Start ---------- */
+async function boot() {
+  document.body.classList.remove("signed-out");
+  setSync("Lädt …", "is-busy");
+  try {
+    const r = await api("GET");
+    version = r.version || 0;
+    if (!r.data) { setSync(""); document.querySelectorAll(".page").forEach(p => p.hidden = p.id !== "page-setup"); return; }
+    data = normalize(r.data); render();
+    let tab = "heute"; try { tab = localStorage.getItem("kompass.tab") || "heute"; } catch {}
+    show($("page-" + tab) ? tab : "heute");
+    setSync("Aktuell");
+  } catch (e) {
+    document.body.classList.add("signed-out");
+    $("loginText").textContent = e.status === 403 ? "Mit diesem Konto ist der Kompass nicht freigegeben." : "Der Plan konnte nicht geladen werden: " + e.message;
+  }
+}
+window.addEventListener("load", async () => {
+  let mounted = false, started = false;
+  try {
+    await Clerk.load({ ui: { ClerkUI: window.__internal_ClerkUICtor }, afterSignOutUrl: APP_URL });
+    const update = () => {
+      if (Clerk.session && Clerk.user) {
+        if (mounted) { try { Clerk.unmountSignIn($("signIn")); } catch {} mounted = false; }
+        if (!started) { started = true; Clerk.mountUserButton($("userButton"), { afterSignOutUrl: APP_URL }); boot(); }
+      } else if (!mounted) {
+        started = false; data = null; document.body.classList.add("signed-out");
+        Clerk.mountSignIn($("signIn"), { routing: "hash", withSignUp: false, forceRedirectUrl: APP_URL, fallbackRedirectUrl: APP_URL, appearance: { variables: { colorPrimary: "#1C2230", borderRadius: "10px" } } });
+        mounted = true;
+      }
+    };
+    update(); Clerk.addListener?.(update);
+  } catch (e) { $("loginText").textContent = "Die Anmeldung konnte nicht geladen werden. Bitte Seite neu laden."; }
+});
+})();
+</script>
+</body>
+</html>

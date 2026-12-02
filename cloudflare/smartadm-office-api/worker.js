@@ -5577,8 +5577,40 @@ const route = (method, path, handler, opts = {}) => ({
   ...opts
 });
 
+/* ================= Kompass (privater Plan, nur Boss) =================
+ * Liegt unter /admin/ → nur Boss-Konten. Inhalt steht ausschließlich hier in D1, nie im Repo.
+ * version schützt vor Überschreiben, wenn auf zwei Geräten gleichzeitig gearbeitet wird. */
+const KOMPASS_MAX_BYTES = 400000;
+async function ensureKompass(env) {
+  await run(env, `CREATE TABLE IF NOT EXISTS kompass_state (clerk_user_id TEXT PRIMARY KEY, data_json TEXT NOT NULL,
+    version INTEGER NOT NULL DEFAULT 1, updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)`);
+}
+async function getKompass({ env, userId }) {
+  await ensureKompass(env);
+  const row = await first(env, "SELECT data_json, version, updated_at FROM kompass_state WHERE clerk_user_id = ?", userId);
+  return json(row ? { data: safeParse(row.data_json), version: row.version, updated_at: row.updated_at } : { data: null, version: 0 });
+}
+async function saveKompass({ request, env, userId }) {
+  await ensureKompass(env);
+  const body = await readJson(request);
+  if (!body || typeof body.data !== "object" || body.data === null || Array.isArray(body.data)) return err("Ungültige Daten.");
+  const text = JSON.stringify(body.data);
+  if (text.length > KOMPASS_MAX_BYTES) return err("Der Plan ist zu groß zum Speichern.", 413);
+  const version = Number(body.version || 0);
+  const row = await first(env, "SELECT data_json, version, updated_at FROM kompass_state WHERE clerk_user_id = ?", userId);
+  if ((row?.version || 0) !== version) return json({ error: "Auf einem anderen Gerät wurde inzwischen gespeichert.", data: row ? safeParse(row.data_json) : null, version: row?.version || 0, updated_at: row?.updated_at }, 409);
+  const next = version + 1;
+  if (row) await run(env, "UPDATE kompass_state SET data_json = ?, version = ?, updated_at = CURRENT_TIMESTAMP WHERE clerk_user_id = ? AND version = ?", text, next, userId, version);
+  else await run(env, "INSERT INTO kompass_state (clerk_user_id, data_json, version) VALUES (?, ?, ?)", userId, text, next);
+  const saved = await first(env, "SELECT version, updated_at FROM kompass_state WHERE clerk_user_id = ?", userId);
+  if (saved?.version !== next) return err("Auf einem anderen Gerät wurde inzwischen gespeichert.", 409);
+  return json({ version: next, updated_at: saved.updated_at });
+}
+
 // target: true → Admin-Route, die ?user_id= benötigt (wird zu ctx.owner)
 const routes = [
+  route("GET", "/admin/kompass", getKompass),
+  route("PUT", "/admin/kompass", saveKompass),
   route("GET","/admin/payroll-preparation",getPayrollPreparation,{target:true}),
   route("POST","/admin/payroll-preparation",confirmPayrollPreparation,{target:true}),
   route("GET","/regular-pattern",getRegularPattern),
