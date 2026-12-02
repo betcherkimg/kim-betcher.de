@@ -287,7 +287,7 @@ body:not(.signed-out) #loginView{display:none}
 /* Kompass: Inhalte liegen nur im Konto (Worker /admin/kompass), nie in dieser Datei. */
 const API = "https://smartadm-office-api.betcherkimg.workers.dev";
 const APP_URL = "/kompass/";
-const AREAS = { bsh: "BSH", ug: "UG", saskia: "Saskia", bank: "Bank", geld: "Finanzen", sonst: "Sonstiges" };
+const AREAS = { bsh: "BSH", ug: "UG", team: "Team", bank: "Bank", geld: "Finanzen", sonst: "Sonstiges" };
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const uid = () => Math.random().toString(36).slice(2, 10);
