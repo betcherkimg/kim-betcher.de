@@ -207,6 +207,7 @@ body:not(.signed-out) #loginView{display:none}
         <button class="chip" data-f="all" aria-pressed="false">Alle</button>
         <button class="chip" data-f="Kim" aria-pressed="false">Kim</button>
         <button class="chip" data-f="Maksim" aria-pressed="false">Maksim</button>
+        <button class="chip" data-f="vertrieb" aria-pressed="false">Vertrieb</button>
         <button class="chip" data-f="hard" aria-pressed="false">Fristen</button>
       </div>
       <button class="btn primary" type="button" id="addTask">+ Aufgabe</button>
@@ -287,7 +288,7 @@ body:not(.signed-out) #loginView{display:none}
 /* Kompass: Inhalte liegen nur im Konto (Worker /admin/kompass), nie in dieser Datei. */
 const API = "https://smartadm-office-api.betcherkimg.workers.dev";
 const APP_URL = "/kompass/";
-const AREAS = { bsh: "BSH", ug: "UG & Bank", team: "Team", bank: "Bank", geld: "Finanzen", sonst: "Sonstiges" };
+const AREAS = { bsh: "BSH", ug: "UG & Bank", team: "Team", bank: "Bank", geld: "Finanzen", vertrieb: "Vertrieb", sonst: "Sonstiges" };
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const uid = () => Math.random().toString(36).slice(2, 10);
@@ -393,7 +394,7 @@ function renderHeute() {
 
 function renderPlan() {
   document.querySelectorAll("#planFilter .chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.f === filter)));
-  const list = data.tasks.filter(t => filter === "all" ? true : filter === "open" ? !t.done : filter === "hard" ? t.hard : (!t.done && (t.who || "").includes(filter))).sort(byDate);
+  const list = data.tasks.filter(t => filter === "all" ? true : filter === "open" ? !t.done : filter === "hard" ? t.hard : filter === "vertrieb" ? (!t.done && t.area === "vertrieb") : (!t.done && (t.who || "").includes(filter))).sort(byDate);
   const groups = new Map();
   for (const t of list) { const k = t.date ? t.date.slice(0, 7) : "ohne"; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(t); }
   $("planList").innerHTML = [...groups].map(([k, ts]) => `<div class="month-head"><h3>${k === "ohne" ? "Ohne Datum" : esc(monthName(k))}</h3><span class="tiny">${ts.filter(t => !t.done).length} offen</span></div><div class="card"><div class="list">${ts.map(t => taskRow(t)).join("")}</div></div>`).join("")
