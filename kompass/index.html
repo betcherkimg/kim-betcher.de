@@ -5,42 +5,57 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#F6F6F3">
+<meta name="theme-color" content="#292C2E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Kompass</title>
-<link rel="icon" href="/smartadm/office/office-icon-192-v4.png">
-<link rel="apple-touch-icon" href="/smartadm/office/office-touch-180-v4.png">
 <style>
+@font-face{font-family:"Bricolage";src:url("bricolage.woff2") format("woff2");font-weight:400 700;font-display:swap}
 :root{
-  --bg:#F6F6F3; --card:#FFFFFF; --ink:#1C2230; --soft:#5E6573; --faint:#9AA0AA; --line:#E7E6E1;
-  --accent:#0D417F; --accent-soft:#E9EFF7; --ok:#2E7D57; --ok-soft:#E8F3EC; --warn:#A86A12; --warn-soft:#FBF1E1;
-  --bad:#B3392F; --bad-soft:#FBEAE8; --radius:14px; --shadow:0 1px 2px rgba(28,34,48,.05);
+  /* J&B Labs: Graphit, Oberfläche, Kreide, Stein, Messing, Linie, Tinte */
+  --bg:#292C2E; --card:#34383B; --ink:#F1EEE6; --soft:#B8B5AA; --faint:#8C8A82; --line:#45494B; --line-strong:#555853;
+  --accent:#D7C791; --accent-soft:rgba(215,199,145,.14); --tinte:#25282A;
+  --ok:#9FCBA9; --ok-soft:rgba(159,203,169,.13); --warn:#E5BE74; --warn-soft:rgba(229,190,116,.13);
+  --bad:#EB9A8D; --bad-soft:rgba(235,154,141,.13); --chip:rgba(241,238,230,.07); --radius:14px;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums}
+html{-webkit-text-size-adjust:100%;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Bricolage",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums}
+@media (min-width:1800px){body{font-size:16px}}
 button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--accent)}
 h1,h2,h3{margin:0;font-weight:650;letter-spacing:-.01em}
-.wrap{max-width:920px;margin:0 auto;padding:0 16px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.wrap{max-width:3200px;margin:0 auto;padding:0 20px;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+@media (min-width:1400px){.wrap{padding:0 40px}}
+main.wrap{padding-top:22px;padding-bottom:max(110px,calc(env(safe-area-inset-bottom) + 80px))}
 
 /* Kopf */
-.top{position:sticky;top:0;z-index:5;background:rgba(246,246,243,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:12px;height:60px}
-.brand{display:flex;flex-direction:column;line-height:1.15;margin-right:auto}
-.brand b{font-size:17px}.brand span{font-size:12px;color:var(--soft)}
+.top{position:sticky;top:0;z-index:5;background:rgba(41,44,46,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:62px}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto;min-width:0}
+.brand .mark{font-weight:700;letter-spacing:.02em;color:var(--accent);border:1px solid var(--accent);border-radius:8px;padding:2px 7px;font-size:13px}
+.brand .names{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand b{font-size:18px}.brand span{font-size:12px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sync{font-size:12px;color:var(--faint);white-space:nowrap}
 .sync.is-busy{color:var(--soft)}.sync.is-error{color:var(--bad)}
-#userButton{min-width:32px;min-height:32px}
+.me{font-size:13px;color:var(--soft);white-space:nowrap}
 .tabs{display:flex;gap:4px;padding:0 0 10px;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-.tab{border:0;background:none;padding:7px 12px;border-radius:999px;color:var(--soft);cursor:pointer;white-space:nowrap;font-size:14px}
-.tab[aria-selected="true"]{background:var(--ink);color:#fff}
+.tab{border:0;background:none;padding:7px 14px;border-radius:999px;color:var(--soft);cursor:pointer;white-space:nowrap;font-size:14px}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--tinte);font-weight:600}
+.tab .badge{display:inline-block;min-width:18px;padding:0 5px;margin-left:6px;border-radius:999px;background:var(--bad);color:var(--tinte);font-size:11px;font-weight:700;text-align:center}
 
-main{padding:20px 0 96px;padding-bottom:max(96px,calc(env(safe-area-inset-bottom) + 72px))}
+main{padding:22px 0 110px;padding-bottom:max(110px,calc(env(safe-area-inset-bottom) + 80px))}
 .page[hidden]{display:none}
-.grid{display:grid;gap:14px}
-.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media (max-width:720px){.grid.two{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);min-width:0}
+.grid{display:grid;gap:16px}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.stapel{columns:400px;column-gap:16px}
+.stapel>.card{break-inside:avoid;margin-bottom:16px}
+.grid.cols{grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));align-items:start}
+.grid.cols-wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));align-items:start}
+.span-all{grid-column:1/-1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;min-width:0}
 .card h2{font-size:15px;margin-bottom:12px}
 .card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
 .card-head h2{margin:0}
@@ -48,9 +63,9 @@ main{padding:20px 0 96px;padding-bottom:max(96px,calc(env(safe-area-inset-bottom
 
 /* Ziel */
 .goal{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.goal .big{font-size:44px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.goal .big{font-size:46px;font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--accent)}
 .goal .big small{font-size:15px;font-weight:500;color:var(--soft);letter-spacing:0;margin-left:6px}
-.bar{height:6px;background:#EEEDE8;border-radius:999px;overflow:hidden;margin-top:14px}
+.bar{height:6px;background:var(--line);border-radius:999px;overflow:hidden;margin-top:14px}
 .bar i{display:block;height:100%;background:var(--accent);border-radius:999px}
 
 /* Listen */
@@ -60,40 +75,48 @@ main{padding:20px 0 96px;padding-bottom:max(96px,calc(env(safe-area-inset-bottom
 .row:last-child{padding-bottom:0}
 .row .title{overflow-wrap:anywhere}
 .row.is-done .title{color:var(--faint);text-decoration:line-through}
-.row .meta{font-size:12.5px;color:var(--soft);margin-top:2px;display:flex;gap:8px;flex-wrap:wrap}
+.row .meta,.meta{font-size:12.5px;color:var(--soft);margin-top:3px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row .side{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
 .date{font-size:13px;color:var(--soft);white-space:nowrap;text-align:right}
 .date.today{color:var(--accent);font-weight:600}.date.late{color:var(--bad);font-weight:600}
-.check{appearance:none;width:22px;height:22px;border:1.5px solid #C9C8C1;border-radius:7px;margin:1px 0 0;cursor:pointer;display:grid;place-content:center;background:#fff;flex:none}
-.check:checked{background:var(--ink);border-color:var(--ink)}
-.check:checked::after{content:"";width:10px;height:6px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
-.tag{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:1px 8px;border-radius:999px;background:#F1F0EC;color:var(--soft)}
+.check{appearance:none;-webkit-appearance:none;width:24px;height:24px;border:1.5px solid var(--soft);border-radius:7px;margin:0;cursor:pointer;display:grid;place-content:center;background:transparent;flex:none;touch-action:manipulation}
+.check:hover{border-color:var(--accent)}
+.check:checked{background:var(--accent);border-color:var(--accent)}
+.check:checked::after{content:"";width:11px;height:6px;border:2.5px solid var(--tinte);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--chip);color:var(--soft);text-decoration:none}
 .tag.hard{background:var(--bad-soft);color:var(--bad)}
 .tag.who{background:var(--accent-soft);color:var(--accent)}
-.tag.ms{background:var(--ink);color:#fff}
+.tag.ms{background:var(--accent);color:var(--tinte)}
+.tag.priv{background:transparent;border:1px dashed var(--faint);color:var(--soft)}
 .openbtn{all:unset;cursor:pointer;display:block}
 .openbtn:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
-.month-head{display:flex;align-items:baseline;justify-content:space-between;margin:22px 4px 8px}
-.month-head h3{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}
+#planList{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));align-items:start}
+.month-head{display:flex;align-items:baseline;justify-content:space-between;margin:4px 4px 8px}
+.month-head h3{font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--accent)}
 .empty{color:var(--faint);font-size:14px;padding:6px 0}
 
 /* Steuerung */
-.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;cursor:pointer;font-size:14px;font-weight:550}
-a.btn{color:var(--ink);text-decoration:none;white-space:nowrap}
-@media (max-width:720px){#page-geld > .grid > .grid.two:first-child > .card:last-child{order:-1}}
+.btn{border:1px solid var(--line-strong);background:transparent;border-radius:10px;padding:8px 14px;cursor:pointer;font-size:14px;font-weight:550;color:var(--ink)}
+a.btn{text-decoration:none;white-space:nowrap}
 .steps{margin:0;padding-left:20px;font-size:14px;line-height:1.55}.steps li{margin-bottom:6px}.notes{margin:8px 0 0;padding-left:18px}
-.btn:hover{border-color:#D3D2CB}
-.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn:hover{border-color:var(--soft)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--tinte)}
+.btn.primary:hover{filter:brightness(1.06)}
 .btn.ghost{background:none;border-color:transparent;color:var(--soft)}
+.btn.ghost:hover{color:var(--ink)}
 .btn.danger{color:var(--bad)}
+.btn.small{padding:5px 10px;font-size:13px}
 .btn:disabled{opacity:.5;cursor:default}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;color:var(--soft)}
-.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.chip{border:1px solid var(--line-strong);background:transparent;border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;color:var(--soft)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--tinte)}
+.vis{border:1px dashed var(--faint);background:transparent;border-radius:999px;padding:1px 9px;font-size:12px;cursor:pointer;color:var(--soft)}
+.vis.is-shared{border-style:solid;border-color:var(--line-strong)}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 
 /* Formulare */
 label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--soft)}
-.in{width:100%;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 11px;font-size:15px;color:var(--ink)}
+.in{width:100%;border:1px solid var(--line-strong);background:var(--tinte);border-radius:10px;padding:9px 11px;font-size:15px;color:var(--ink)}
 .in:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 textarea.in{resize:vertical;min-height:84px}
 .num{text-align:right}
@@ -109,7 +132,7 @@ textarea.in{resize:vertical;min-height:84px}
 .kv .sum{border-top:1px solid var(--line);padding-top:8px}
 .state{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;font-size:14px}
 .state b{display:block}
-.state.ok{background:var(--ok-soft);color:#1F5A3E}.state.warn{background:var(--warn-soft);color:#7A4C0C}.state.bad{background:var(--bad-soft);color:#86261E}.state.none{background:#F1F0EC;color:var(--soft)}
+.state.ok{background:var(--ok-soft);color:var(--ok)}.state.warn{background:var(--warn-soft);color:var(--warn)}.state.bad{background:var(--bad-soft);color:var(--bad)}.state.none{background:var(--chip);color:var(--soft)}
 .dot{width:8px;height:8px;border-radius:50%;background:currentColor;margin-top:7px;flex:none}
 .table-wrap{overflow-x:auto;margin:0 -4px}
 table{width:100%;border-collapse:collapse;font-size:14px}
@@ -125,6 +148,7 @@ td.neg{color:var(--bad);font-weight:600}td.low{color:var(--warn);font-weight:600
 .lines .line{display:grid;grid-template-columns:minmax(0,1fr) 120px auto auto;gap:8px;align-items:center;margin-bottom:8px}
 .lines .checks{display:flex;gap:14px;flex-wrap:wrap}
 @media (max-width:520px){.lines .line{grid-template-columns:minmax(0,1fr) 96px auto}.lines .line .checks{grid-column:1/3}}
+@media (max-width:720px){#page-geld .money-top > .card:last-child{order:-1}}
 
 /* Vertrieb */
 .counter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -135,56 +159,87 @@ td.neg{color:var(--bad);font-weight:600}td.low{color:var(--warn);font-weight:600
 .count .ctl .in{text-align:center;padding:6px 4px}
 .count .ctl .btn{padding:6px 12px}
 .weeknav{display:flex;align-items:center;gap:6px}
-.stage{font-size:12px;padding:1px 8px;border-radius:999px;background:#F1F0EC;color:var(--soft);white-space:nowrap}
+.stage{font-size:12px;padding:1px 8px;border-radius:999px;background:var(--chip);color:var(--soft);white-space:nowrap}
 .stage.zusage,.stage.bezahlt{background:var(--ok-soft);color:var(--ok)}
 .stage.angebot{background:var(--accent-soft);color:var(--accent)}
-.stage.abgesagt{background:#F1F0EC;color:var(--faint);text-decoration:line-through}
+.stage.abgesagt{color:var(--faint);text-decoration:line-through}
+#leadList{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));column-gap:28px}
+#leadList .row:nth-child(-n+3){border-top:0}
+
+/* Pakete */
+.stand{font:inherit;font-size:12px;border:0;border-radius:999px;padding:1px 9px;cursor:pointer;background:var(--bad-soft);color:var(--bad)}
+.stand.angefragt{background:var(--warn-soft);color:var(--warn)}
+.stand.da{background:var(--ok-soft);color:var(--ok)}
+.stand.geprueft{background:var(--ok);color:var(--tinte)}
+#paketList{grid-template-columns:repeat(auto-fit,minmax(min(100%,560px),1fr))}
+.paket .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));column-gap:32px}
+.paket .list .row{border-top:0;border-bottom:1px solid var(--line);padding:10px 0}
+.paket .ziel{margin:0 0 8px;font-size:13.5px;color:var(--soft)}
+.file{display:inline-flex;align-items:center;gap:4px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Ablage */
+.drop{display:block;cursor:pointer;margin-top:14px;border:1.5px dashed var(--line-strong);border-radius:var(--radius);padding:22px;text-align:center;color:var(--soft)}
+.drop.is-over{border-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
+.files .row{grid-template-columns:minmax(0,1fr) auto}
 
 /* Entscheidungen */
+#decList{grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));align-items:start}
 .decision .opts{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
 .decision .chosen{font-size:13px;color:var(--ok);font-weight:600}
 
 /* Dialog */
-dialog{border:0;border-radius:18px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-shadow:0 20px 60px rgba(28,34,48,.25)}
-dialog::backdrop{background:rgba(28,34,48,.35)}
+dialog{border:1px solid var(--line-strong);border-radius:18px;padding:0;width:min(600px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--card);color:var(--ink);box-shadow:0 24px 70px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(20,22,23,.6)}
 .dlg-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)}
 .dlg-body{padding:18px}
 .dlg-foot{display:flex;gap:8px;justify-content:flex-end;padding:0 18px 18px;flex-wrap:wrap}
 .dlg-foot .left{margin-right:auto}
 
-/* Login / Zustände */
-.center{min-height:70vh;display:grid;place-items:center;text-align:center;padding:24px}
-.center .card{max-width:460px;text-align:left}
-#signIn{display:flex;justify-content:center;margin-top:12px}
-body.signed-out .app,body.signed-out .top .tabs{display:none}
-body:not(.signed-out) #loginView{display:none}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;box-shadow:0 8px 30px rgba(0,0,0,.2);z-index:50;max-width:calc(100vw - 32px)}
+.center{min-height:60vh;display:grid;place-items:center;text-align:center;padding:24px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--accent);color:var(--tinte);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:550;box-shadow:0 8px 30px rgba(0,0,0,.35);z-index:50;max-width:calc(100vw - 32px)}
 .toast[hidden]{display:none}
 /* iOS vergrößert die Seite bei Eingabefeldern unter 16 px */
-@media (max-width:720px){.in,td .in{font-size:16px}}
-@media print{.top,.toolbar,.btn,.chips{display:none!important}body{background:#fff}.card{box-shadow:none}}
+@media (max-width:1024px){.in,td .in{font-size:16px}}
+@media print{.top,.toolbar,.btn,.chips{display:none!important}body{background:#fff;color:#000}.card{border-color:#ccc}}
+/* kim-betcher.de: Anmeldung, keine Ablage */
+body.signed-out .app,body.signed-out .top .tabs{display:none}
+body:not(.signed-out) #loginView{display:none}
+#loginView{max-width:520px;margin:48px auto;padding:0 16px}
+#signIn{display:flex;justify-content:center;margin-top:12px}
+#userButton{min-width:32px;min-height:32px;display:flex;align-items:center}
+[data-tab="ablage"],#page-ablage,.stapel>.card:has(#logList){display:none!important}
+.uebernahme .wichtig{margin:14px 0}
+.wie{margin-top:6px;font-size:14px;color:var(--soft)}
+.wie summary{cursor:pointer;color:var(--accent);font-weight:600;list-style:none}
+.wie summary::-webkit-details-marker{display:none}
+.wie summary::before{content:"▸ "}.wie[open] summary::before{content:"▾ "}
+.wie ol{margin:8px 0 2px;padding-left:22px;display:grid;gap:4px;color:var(--ink)}
+.uebernahme ul{margin:8px 0 0;padding-left:20px}
 </style>
 </head>
 <body class="signed-out">
 <header class="top">
   <div class="wrap">
-    <div class="brand"><b>Kompass</b><span id="goalLine"></span></div>
+    <div class="brand"><span class="mark">J&amp;B</span><div class="names"><b>Kompass</b><span id="goalLine"></span></div></div>
     <span class="sync" id="sync" aria-live="polite"></span>
+    <span class="me" id="me"></span>
     <div id="userButton"></div>
   </div>
   <div class="wrap">
     <nav class="tabs" role="tablist" aria-label="Bereiche">
       <button class="tab" role="tab" data-tab="heute" aria-selected="true">Übersicht</button>
+      <button class="tab" role="tab" data-tab="pakete" aria-selected="false">Pakete</button>
       <button class="tab" role="tab" data-tab="plan" aria-selected="false">Plan</button>
       <button class="tab" role="tab" data-tab="vertrieb" aria-selected="false">Vertrieb</button>
       <button class="tab" role="tab" data-tab="geld" aria-selected="false">Finanzen</button>
       <button class="tab" role="tab" data-tab="entscheidungen" aria-selected="false">Entscheidungen</button>
       <button class="tab" role="tab" data-tab="notizen" aria-selected="false">Notizen</button>
+      <button class="tab" role="tab" data-tab="ablage" aria-selected="false">Ablage</button>
     </nav>
   </div>
 </header>
 
-<section id="loginView" class="center">
+<section id="loginView">
   <div class="card">
     <h2>Kompass</h2>
     <p class="muted small" id="loginText">Bitte mit deinem SmartADM-Konto anmelden.</p>
@@ -193,17 +248,13 @@ body:not(.signed-out) #loginView{display:none}
 </section>
 
 <main class="app wrap">
-  <!-- Einrichten (noch kein Plan gespeichert) -->
-  <section class="page" id="page-setup" hidden>
-    <div class="card">
-      <h2>Plan einrichten</h2>
-      <p class="muted">Lade einmal die Datei <b>kompass-start.json</b> hoch. Danach liegt dein Plan nur hier in deinem Konto und ist auf jedem Gerät gleich.</p>
-      <div class="chips" style="margin-top:12px">
-        <label class="btn primary" for="importFile">Datei auswählen</label>
-        <button class="btn" type="button" id="startEmpty">Leer starten</button>
-      </div>
-    </div>
-  </section>
+  <section class="page uebernahme" id="page-uebernahme" hidden><div class="card">
+    <h2>Neuer Aufbau</h2>
+    <p class="muted">In deinem Konto liegt noch der alte Kompass. Wähle einmal die Datei <b>kompass-uebernahme.json</b>. Vorher lädt die Seite deinen alten Stand als Sicherung auf dieses Gerät herunter.</p>
+    <div class="wichtig" id="uebText"></div>
+    <label class="btn primary">Datei wählen<input type="file" id="uebDatei" accept=".json,application/json" hidden></label>
+  </div></section>
+  <section class="page center" id="page-fehler" hidden><div class="card"><h2>Kompass</h2><p class="muted" id="fehlerText"></p></div></section>
 
   <section class="page" id="page-heute" hidden>
     <div class="grid">
@@ -218,16 +269,25 @@ body:not(.signed-out) #loginView{display:none}
         <div class="bar"><i id="progressBar" style="width:0"></i></div>
         <div style="margin-top:14px" id="milestoneState"></div>
       </div>
-      <div class="grid two">
+      <div class="stapel">
         <div class="card"><div class="card-head"><h2>Nächste 7 Tage</h2><button class="btn ghost small" data-go="plan">Ganzer Plan</button></div><div class="list" id="nextList"></div></div>
+        <div class="card"><div class="card-head"><h2>Pakete</h2><button class="btn ghost small" data-go="pakete">Alle</button></div><div class="list" id="paketMini"></div></div>
+        <div class="card"><div class="card-head"><h2 id="waitTitle">Wartet auf</h2></div><div class="list" id="waitList"></div></div>
         <div class="card"><div class="card-head"><h2>Danach</h2></div><div class="list" id="hardList"></div></div>
-      </div>
-      <div class="grid two">
-        <div class="card"><div class="card-head"><h2>Geld</h2><button class="btn ghost small" data-go="geld">Details</button></div><div id="moneyMini"></div></div>
         <div class="card"><div class="card-head"><h2>Vertrieb</h2><button class="btn ghost small" data-go="vertrieb">Details</button></div><div id="salesMini"></div></div>
+        <div class="card" id="geldCard"><div class="card-head"><h2>Geld</h2><button class="btn ghost small" data-go="geld">Details</button></div><div id="moneyMini"></div></div>
+        <div class="card"><div class="card-head"><h2>Offene Entscheidungen</h2><button class="btn ghost small" data-go="entscheidungen">Alle</button></div><div class="list" id="decMini"></div></div>
+        <div class="card"><div class="card-head"><h2>Zuletzt geändert</h2></div><div class="list" id="logList"></div></div>
       </div>
-      <div class="card"><div class="card-head"><h2>Offene Entscheidungen</h2><button class="btn ghost small" data-go="entscheidungen">Alle</button></div><div class="list" id="decMini"></div></div>
     </div>
+  </section>
+
+  <section class="page" id="page-pakete" hidden>
+    <div class="toolbar">
+      <div class="chips" id="paketFilter"></div>
+      <button class="btn primary" type="button" id="addPaket">+ Paket</button>
+    </div>
+    <div class="grid cols-wide" id="paketList"></div>
   </section>
 
   <section class="page" id="page-plan" hidden>
@@ -239,36 +299,39 @@ body:not(.signed-out) #loginView{display:none}
   </section>
 
   <section class="page" id="page-vertrieb" hidden>
-    <div class="grid">
+    <div class="grid two">
       <div class="card">
         <div class="card-head"><h2 id="callTitle">Heute anrufen</h2></div>
         <div class="list" id="callList"></div>
       </div>
-      <div class="card">
-        <div class="card-head">
-          <h2 id="weekTitle">Diese Woche</h2>
-          <div class="weeknav"><button class="btn ghost" type="button" id="weekPrev" aria-label="Woche davor">‹</button><button class="btn ghost small" type="button" id="weekNow">Heute</button><button class="btn ghost" type="button" id="weekNext" aria-label="Woche danach">›</button></div>
+      <div class="grid">
+        <div class="card">
+          <div class="card-head">
+            <h2 id="weekTitle">Diese Woche</h2>
+            <div class="weeknav"><button class="btn ghost" type="button" id="weekPrev" aria-label="Woche davor">‹</button><button class="btn ghost small" type="button" id="weekNow">Heute</button><button class="btn ghost" type="button" id="weekNext" aria-label="Woche danach">›</button></div>
+          </div>
+          <div class="counter" id="weekCounter"></div>
+          <div class="chips" style="margin-top:12px" id="weekBlocks"></div>
+          <div style="margin-top:12px" id="weekState"></div>
         </div>
-        <div class="counter" id="weekCounter"></div>
-        <div class="chips" style="margin-top:12px" id="weekBlocks"></div>
-        <div style="margin-top:12px" id="weekState"></div>
+        <div class="card">
+          <div class="card-head"><h2 id="salesGoalTitle">Ziel</h2></div>
+          <div id="salesGoal"></div>
+        </div>
       </div>
-      <div class="card">
-        <div class="card-head"><h2 id="salesGoalTitle">Ziel</h2></div>
-        <div id="salesGoal"></div>
-      </div>
-      <div class="card">
+      <div class="card span-all">
         <div class="card-head"><h2>Kunden und Angebote</h2><button class="btn primary" type="button" id="addLead">+ Eintrag</button></div>
-        <div class="chips" id="leadFilter" style="margin-bottom:12px"></div>
-        <input class="in" type="search" id="leadSearch" placeholder="Suchen: Firma, Ort, Angebot …" aria-label="Kunden durchsuchen" style="margin-bottom:12px">
+        <div class="toolbar" style="margin-bottom:12px"><div class="chips" id="leadFilter"></div>
+        <input class="in" type="search" id="leadSearch" placeholder="Suchen: Firma, Ort, Angebot …" aria-label="Kunden durchsuchen" style="max-width:420px"></div>
         <div class="list" id="leadList"></div>
       </div>
     </div>
   </section>
 
   <section class="page" id="page-geld" hidden>
+    <p class="tiny" style="margin:-6px 0 12px">Dieser Bereich ist nur für dich sichtbar.</p>
     <div class="grid">
-      <div class="grid two">
+      <div class="grid two money-top">
         <div class="card">
           <h2>Heute</h2>
           <div class="form-grid" id="moneyInputs"></div>
@@ -283,15 +346,17 @@ body:not(.signed-out) #loginView{display:none}
         <div class="table-wrap"><table id="monthTable"></table></div>
         <div class="hint" id="monthHint"></div>
       </div>
-      <div class="card">
-        <h2>So rechnet der Kompass</h2>
-        <div id="moneyExplain"></div>
-      </div>
-      <div class="card">
-        <h2 id="companyTitle">Wie lange reicht der Kredit?</h2>
-        <div class="grid two">
-          <div class="form-grid" id="companyInputs"></div>
-          <div id="companyResult"></div>
+      <div class="grid two">
+        <div class="card">
+          <h2>So rechnet der Kompass</h2>
+          <div id="moneyExplain"></div>
+        </div>
+        <div class="card">
+          <h2 id="companyTitle">Wie lange reicht der Kredit?</h2>
+          <div class="grid two">
+            <div class="form-grid" id="companyInputs"></div>
+            <div id="companyResult"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -303,20 +368,31 @@ body:not(.signed-out) #loginView{display:none}
   </section>
 
   <section class="page" id="page-notizen" hidden>
-    <div class="grid">
-      <div class="card"><h2>Wichtige Befunde</h2><div class="list" id="warnList"></div></div>
+    <div class="grid two">
+      <div class="card"><div class="card-head"><h2>Wichtige Befunde</h2><button class="btn ghost small" type="button" id="addWarn">+ Befund</button></div><div class="list" id="warnList"></div></div>
       <div class="card"><div class="card-head"><h2>Wer macht was</h2><button class="btn ghost small" type="button" id="addContact">+ Eintrag</button></div><div class="list" id="contactList"></div></div>
-      <div class="card"><h2>Notizen</h2><textarea class="in" id="notes" rows="8" placeholder="Was du nicht vergessen willst …"></textarea></div>
+      <div class="card"><h2>Gemeinsame Notizen</h2><textarea class="in" id="notes" rows="14" placeholder="Was ihr beide nicht vergessen wollt …"></textarea></div>
+      <div class="card"><h2>Meine Notizen <span class="tag priv">nur ich</span></h2><textarea class="in" id="notesPrivat" rows="14" placeholder="Nur für dich …"></textarea></div>
+    </div>
+  </section>
+
+  <section class="page" id="page-ablage" hidden>
+    <div class="grid two">
       <div class="card">
-        <h2>Sicherung</h2>
-        <p class="muted small">Dein Plan liegt in deinem Konto. Zur Sicherheit kannst du ihn als Datei herunterladen oder eine Sicherung zurückspielen.</p>
-        <div class="chips"><button class="btn" type="button" id="exportBtn">Sicherung herunterladen</button><label class="btn" for="importFile">Sicherung einspielen</label></div>
+        <div class="card-head"><h2>Hochladen</h2></div>
+        <label class="drop" id="drop" for="upAny">Dateien hierher ziehen oder <b>antippen</b>.<br><span class="tiny">Sie landen im Eingang des Repos. Der Agent ordnet sie in den passenden Ordner ein.</span></label>
+        <input type="file" id="upAny" multiple hidden>
+        <div class="list" id="eingangList" style="margin-top:14px"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Ordner</h2><button class="btn ghost small" type="button" id="ablageNeu">Neu laden</button></div>
+        <div class="files" id="ablageList"></div>
       </div>
     </div>
   </section>
 </main>
 
-<input type="file" id="importFile" accept="application/json,.json" hidden>
+<input type="file" id="upPunkt" multiple hidden>
 
 <dialog id="taskDialog" aria-labelledby="taskDialogTitle">
   <form method="dialog" id="taskForm">
@@ -326,14 +402,55 @@ body:not(.signed-out) #loginView{display:none}
       <label class="f">Datum<input class="in" type="date" name="date"></label>
       <label class="f">Wer<select class="in" name="who"></select></label>
       <label class="f">Bereich<select class="in" name="area"></select></label>
-      <div class="f" style="justify-content:end;gap:8px;padding-bottom:6px">
+      <label class="f">Sichtbar<select class="in" name="vis"><option value="g">gemeinsam</option><option value="p">nur ich</option></select></label>
+      <div class="f full" style="flex-direction:row;gap:18px">
         <label class="inline-check"><input type="checkbox" class="check" name="hard"> Harte Frist</label>
         <label class="inline-check"><input type="checkbox" class="check" name="milestone"> Meilenstein</label>
       </div>
-      <label class="f full">Notiz<textarea class="in" name="note" rows="4"></textarea></label>
+      <label class="f full">So gehst du vor <span class="tiny">(ein Schritt pro Zeile)</span><textarea class="in" name="wie" rows="5" placeholder="1. Anrufen …&#10;2. Fragen …"></textarea></label>
+      <label class="f full">Notiz<textarea class="in" name="note" rows="3"></textarea></label>
     </div>
     <div class="dlg-foot">
       <button class="btn danger left" type="button" id="deleteTask">Löschen</button>
+      <button class="btn" value="cancel" formnovalidate>Abbrechen</button>
+      <button class="btn primary" value="save">Speichern</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="paketDialog" aria-labelledby="paketDialogTitle">
+  <form method="dialog" id="paketForm">
+    <div class="dlg-head"><strong id="paketDialogTitle">Paket</strong><button class="btn ghost" value="cancel" formnovalidate aria-label="Schließen">✕</button></div>
+    <div class="dlg-body form-grid">
+      <label class="f full">Name<input class="in" name="titel" required placeholder="z. B. Unterlagen für die Bank"></label>
+      <label class="f full">Wofür<textarea class="in" name="ziel" rows="3"></textarea></label>
+      <label class="f">Fertig bis<input class="in" type="date" name="frist"></label>
+      <label class="f">Redmine-Ticket<input class="in" name="ticket" inputmode="numeric" placeholder="Nummer"></label>
+      <label class="f">Sichtbar<select class="in" name="vis"><option value="g">gemeinsam</option><option value="p">nur ich</option></select></label>
+      <div class="f" style="justify-content:end;padding-bottom:8px"><label class="inline-check"><input type="checkbox" class="check" name="archiviert"> Abgeschlossen</label></div>
+    </div>
+    <div class="dlg-foot">
+      <button class="btn danger left" type="button" id="deletePaket">Löschen</button>
+      <button class="btn" value="cancel" formnovalidate>Abbrechen</button>
+      <button class="btn primary" value="save">Speichern</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="punktDialog" aria-labelledby="punktDialogTitle">
+  <form method="dialog" id="punktForm">
+    <div class="dlg-head"><strong id="punktDialogTitle">Punkt</strong><button class="btn ghost" value="cancel" formnovalidate aria-label="Schließen">✕</button></div>
+    <div class="dlg-body form-grid">
+      <label class="f full">Was fehlt<input class="in" name="titel" required></label>
+      <label class="f">Wer liefert<select class="in" name="wer"></select></label>
+      <label class="f">Bis<input class="in" type="date" name="frist"></label>
+      <label class="f">Stand<select class="in" name="stand"><option value="fehlt">fehlt</option><option value="angefragt">angefragt</option><option value="da">da</option><option value="geprueft">geprüft</option></select></label>
+      <label class="f">Sichtbar<select class="in" name="vis"><option value="g">gemeinsam</option><option value="p">nur ich</option></select></label>
+      <label class="f full">Liegt hier (Pfad im Repo oder Ort)<input class="in" name="ablage" placeholder="z. B. 10_Kim/Selbstauskunft_Kim_KSK_2026-12-03.pdf"></label>
+      <label class="f full">Notiz<textarea class="in" name="notiz" rows="3"></textarea></label>
+    </div>
+    <div class="dlg-foot">
+      <button class="btn danger left" type="button" id="deletePunkt">Löschen</button>
       <button class="btn" value="cancel" formnovalidate>Abbrechen</button>
       <button class="btn primary" value="save">Speichern</button>
     </div>
@@ -390,10 +507,9 @@ body:not(.signed-out) #loginView{display:none}
 <script>
 (() => {
 "use strict";
-/* Kompass: Diese Datei ist öffentlich. Alle Inhalte (Namen, Beträge, Termine, Bezeichnungen)
-   liegen nur im Konto (Worker /admin/kompass) und kommen erst nach der Anmeldung. */
-const API = "https://smartadm-office-api.betcherkimg.workers.dev";
-const APP_URL = "/kompass/";
+/* Kims privater Kompass. Daten liegen nur in seinem Konto (Worker /admin/kompass), nie im Repo.
+   Gleiches Format wie der gemeinsame Kompass: Teil „gemeinsam“ und Teil „privat“. */
+
 const STAGES = [["kontakt", "Kontakt"], ["gespraech", "Gespräch"], ["angebot", "Angebot"], ["zusage", "Zusage"], ["bezahlt", "Bezahlt"], ["abgesagt", "Abgesagt"]];
 const STAGE = Object.fromEntries(STAGES);
 const WON = new Set(["zusage", "bezahlt"]);
@@ -427,50 +543,106 @@ const sum = arr => arr.reduce((a, b) => a + (parseNum(b) || 0), 0);
 const mondayOf = d => { const x = new Date(d + "T12:00:00Z"), wd = (x.getUTCDay() + 6) % 7; x.setUTCDate(x.getUTCDate() - wd); return x.toISOString().slice(0, 10); };
 const shiftDays = (d, n) => { const x = new Date(d + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
 const byDate = (a, b) => (a.date || "9999") < (b.date || "9999") ? -1 : (a.date || "9999") > (b.date || "9999") ? 1 : 0;
-
-let data = null, base = null, version = 0, saveTimer = null, saving = false, dirty = false;
 let filter = "open", editId = null, leadId = null, leadFilter = "aktiv", leadQuery = "", monthId = null, salesWeek = null;
+let data = null, docs = null, saveTimer = null, saving = false, dirty = false;
+let ich = "", personen = {}, hatRepo = false, protokoll = [], ablage = null;
 
 /* ---------- Server ---------- */
-async function api(method, body) {
+const WORKER = "https://smartadm-office-api.betcherkimg.workers.dev";
+const APP_URL = "/kompass/";
+const FORMAT = "kompass-2";
+const PERSONEN = { kim: "Kim", maksim: "Maksim" };
+async function rufen(method, body) {
   const token = await window.Clerk?.session?.getToken();
-  if (!token) throw new Error("Bitte neu anmelden.");
+  if (!token) throw Object.assign(new Error("Bitte neu anmelden."), { status: 401 });
   let res;
-  try { res = await fetch(API + "/admin/kompass", { method, headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` }, body: body ? JSON.stringify(body) : undefined }); }
+  try { res = await fetch(WORKER + "/admin/kompass", { method, headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` }, body: body ? JSON.stringify(body) : undefined, cache: "no-store" }); }
   catch { throw Object.assign(new Error("Keine Verbindung."), { offline: true }); }
   const out = await res.json().catch(() => null);
   if (!res.ok) throw Object.assign(new Error(out?.error || `Fehler ${res.status}`), { status: res.status, payload: out });
   return out;
 }
+/* Ein Datensatz im Konto, zwei Teile. Je Teil merken, bei welcher Version er sich zuletzt geändert hat,
+   damit das Zusammenführen der Oberfläche wie beim gemeinsamen Kompass funktioniert. */
+let srv = null;
+function annehmen(r) {
+  const d = r.data;
+  if (!d || d.format !== FORMAT) throw Object.assign(new Error("Alter Kompass"), { altFormat: true, alt: d || null, version: r.version || 0 });
+  const v = r.version || 0, teil = srv ? { ...srv.teil } : { gemeinsam: v, privat: v };
+  if (srv) for (const k of ["gemeinsam", "privat"]) if (!same(d[k], srv.doc[k])) teil[k] = v;
+  srv = { doc: d, version: v, teil };
+}
+async function api(method, path, body) {
+  if (path === "/api/protokoll") return { eintraege: [] };
+  if (method === "GET" && path === "/api/daten") {
+    annehmen(await rufen("GET"));
+    return { ich: "kim", personen: PERSONEN, repo: false, gemeinsam: { daten: srv.doc.gemeinsam, version: srv.teil.gemeinsam }, privat: { daten: srv.doc.privat, version: srv.teil.privat } };
+  }
+  const m = /^\/api\/dok\/(gemeinsam|privat)$/.exec(path);
+  if (method !== "PUT" || !m) throw new Error("Unbekannte Anfrage.");
+  const k = m[1];
+  for (let i = 0; i < 3; i++) {
+    if (srv.teil[k] > body.version) throw Object.assign(new Error("Anderswo gespeichert."), { status: 409, payload: { daten: srv.doc[k], version: srv.teil[k] } });
+    const doc = { ...srv.doc, format: FORMAT, [k]: body.daten };
+    try {
+      const r = await rufen("PUT", { data: doc, version: srv.version });
+      srv.doc = doc; srv.version = r.version; srv.teil[k] = r.version;
+      return { version: r.version };
+    } catch (e) {
+      if (e.status !== 409 || !e.payload) throw e;
+      annehmen({ data: e.payload.data, version: e.payload.version });
+    }
+  }
+  throw new Error("Speichern klappt gerade nicht.");
+}
 function setSync(text, cls = "") { const el = $("sync"); el.textContent = text; el.className = "sync " + cls; }
-function changed() { dirty = true; setSync("Nicht gespeichert …", "is-busy"); clearTimeout(saveTimer); saveTimer = setTimeout(save, 700); }
+function changed() { dirty = true; setSync("Nicht gespeichert …", "is-busy"); clearTimeout(saveTimer); saveTimer = setTimeout(save, 600); }
+const DOK = { g: "gemeinsam", p: "privat" };
 async function save() {
   if (saving) { clearTimeout(saveTimer); saveTimer = setTimeout(save, 400); return; }
   saving = true; dirty = false; setSync("Speichert …", "is-busy");
-  const sent = clone(data);
   let retry = 0;
   try {
-    const r = await api("PUT", { data: sent, version });
-    version = r.version; base = sent;
-    if (!dirty) setSync("Gespeichert " + new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }));
-  } catch (e) {
-    if (e.status === 409 && e.payload) {
-      /* Ein anderes Gerät hat gespeichert: nichts verwerfen, sondern beide Stände zusammenführen und erneut speichern. */
-      const server = normalize(e.payload.data);
-      data = merge(base || normalize({}), data, server); base = server; version = e.payload.version || 0;
-      render(); toast("Auf einem anderen Gerät wurde gespeichert. Beide Stände sind zusammengeführt.");
-      retry = 50;
-    } else { dirty = true; setSync(e.offline ? "Offline – wird nachgeholt" : "Nicht gespeichert: " + e.message, "is-error"); retry = 5000; }
-  } finally { saving = false; }
+    for (const k of ["g", "p"]) {
+      const teile = split(data);
+      if (same(teile[k], docs[k].base)) continue;
+      const sent = clone(teile[k]);
+      try {
+        const r = await api("PUT", "/api/dok/" + DOK[k], { daten: sent, version: docs[k].version });
+        docs[k].version = r.version; docs[k].base = sent;
+      } catch (e) {
+        if (e.status !== 409 || !e.payload) throw e;
+        /* Die andere Person (oder ein anderes Gerät) hat gespeichert: beide Stände zusammenführen und erneut speichern. */
+        const server = normDoc(k, e.payload.daten);
+        const merged = mergeDoc(k, docs[k].base, teile[k], server);
+        docs[k].base = server; docs[k].version = e.payload.version || 0;
+        data = k === "g" ? combine(merged, teile.p) : combine(teile.g, merged);
+        render(); toast("Gerade wurde auch woanders gespeichert. Beide Stände sind zusammengeführt.");
+        retry = 50;
+      }
+    }
+    if (!dirty && !retry) setSync("Gespeichert " + new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }));
+  } catch (e) { dirty = true; setSync(e.offline ? "Offline – wird nachgeholt" : "Nicht gespeichert: " + e.message, "is-error"); retry = 5000; }
+  finally { saving = false; }
   if (retry) { dirty = true; clearTimeout(saveTimer); saveTimer = setTimeout(save, retry); }
 }
 window.addEventListener("beforeunload", e => { if (dirty || saving) { e.preventDefault(); e.returnValue = ""; } });
-document.addEventListener("visibilitychange", async () => {
-  if (document.visibilityState !== "visible" || !data || dirty || saving) return;
-  try { const r = await api("GET"); if (r.version > version && !dirty && !saving) { data = normalize(r.data); base = clone(data); version = r.version; render(); setSync("Aktualisiert"); } } catch {}
-});
 
-/* ---------- Zusammenführen (drei Stände: zuletzt gespeichert, hier, anderes Gerät) ---------- */
+/* Neue Stände der anderen Person holen, wenn gerade niemand tippt. */
+const beschaeftigt = () => dirty || saving || document.querySelector("dialog[open]") || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || "");
+async function auffrischen(still) {
+  if (!docs || document.visibilityState !== "visible" || beschaeftigt()) return;
+  try {
+    const r = await api("GET", "/api/daten");
+    if (beschaeftigt()) return;
+    if (r.gemeinsam.version !== docs.g.version || r.privat.version !== docs.p.version) { laden(r); render(); if (!still) setSync("Aktualisiert"); }
+    ladeProtokoll();
+  } catch {}
+}
+document.addEventListener("visibilitychange", () => auffrischen());
+setInterval(() => auffrischen(true), 20000);
+
+/* ---------- Zusammenführen (drei Stände: zuletzt gespeichert, hier, Server) ---------- */
 function mergeList(b = [], l = [], s = [], key = "id") {
   const bm = new Map(b.map(x => [x[key], x])), lm = new Map(l.map(x => [x[key], x])), sm = new Map(s.map(x => [x[key], x])), out = [];
   for (const id of new Set([...s.map(x => x[key]), ...l.map(x => x[key])])) {
@@ -484,23 +656,77 @@ function mergeList(b = [], l = [], s = [], key = "id") {
 const mergeVal = (b, l, s) => same(l, b) ? s : l;
 function mergeObj(b = {}, l = {}, s = {}) {
   const out = {};
-  for (const k of new Set([...Object.keys(l), ...Object.keys(s)])) { const v = same(l[k], b[k]) ? s[k] : l[k]; if (v !== undefined) out[k] = v; }
+  for (const k of new Set([...Object.keys(l), ...Object.keys(s)])) { const v = same(l[k], b?.[k]) ? s[k] : l[k]; if (v !== undefined) out[k] = v; }
   return out;
 }
-function merge(b, l, s) {
-  b = normalize(b); l = normalize(l); s = normalize(s);
-  return normalize({
+/* Pakete: Ändern beide Seiten dasselbe Paket, werden die Punkte einzeln zusammengeführt. */
+function mergePakete(b = [], l = [], s = []) {
+  const bm = new Map(b.map(x => [x.id, x])), lm = new Map(l.map(x => [x.id, x])), sm = new Map(s.map(x => [x.id, x])), out = [];
+  for (const id of new Set([...s.map(x => x.id), ...l.map(x => x.id)])) {
+    const bi = bm.get(id), li = lm.get(id), si = sm.get(id);
+    if (li && si) {
+      if (same(li, bi)) out.push(si); else if (same(si, bi)) out.push(li);
+      else { const { punkte: bp = [], ...bo } = bi || {}, { punkte: lp = [], ...lo } = li, { punkte: sp = [], ...so } = si; out.push({ ...mergeObj(bo, lo, so), punkte: mergeList(bp, lp, sp) }); }
+    } else if (li) { if (!bi || !same(li, bi)) out.push(li); }
+    else if (si) { if (!bi || !same(si, bi)) out.push(si); }
+  }
+  return out;
+}
+function mergeDoc(k, b, l, s) {
+  const lists = o => ({ tasks: mergeList(b.tasks, l.tasks, s.tasks), decisions: mergeList(b.decisions, l.decisions, s.decisions), warnings: mergeList(b.warnings, l.warnings, s.warnings),
+    contacts: mergeList(b.contacts, l.contacts, s.contacts), pakete: mergePakete(b.pakete, l.pakete, s.pakete), notes: mergeVal(b.notes, l.notes, s.notes), ...o });
+  if (k === "g") return normDoc("g", lists({
     goal: mergeObj(b.goal, l.goal, s.goal), people: mergeVal(b.people, l.people, s.people), areas: mergeObj(b.areas, l.areas, s.areas),
-    tasks: mergeList(b.tasks, l.tasks, s.tasks), decisions: mergeList(b.decisions, l.decisions, s.decisions),
-    warnings: mergeList(b.warnings, l.warnings, s.warnings), contacts: mergeList(b.contacts, l.contacts, s.contacts),
-    notes: mergeVal(b.notes, l.notes, s.notes),
-    finance: { inputs: mergeObj(b.finance.inputs, l.finance.inputs, s.finance.inputs), company: mergeObj(b.finance.company, l.finance.company, s.finance.company), months: mergeList(b.finance.months, l.finance.months, s.finance.months) },
-    sales: { ...mergeObj(Object.assign({}, b.sales, { items: 0, weeks: 0 }), Object.assign({}, l.sales, { items: 0, weeks: 0 }), Object.assign({}, s.sales, { items: 0, weeks: 0 })),
-      items: mergeList(b.sales.items, l.sales.items, s.sales.items), weeks: mergeObj(b.sales.weeks, l.sales.weeks, s.sales.weeks) }
-  });
+    sales: { ...mergeObj({ ...b.sales, items: 0, weeks: 0 }, { ...l.sales, items: 0, weeks: 0 }, { ...s.sales, items: 0, weeks: 0 }),
+      items: mergeList(b.sales.items, l.sales.items, s.sales.items), weeks: mergeObj(b.sales.weeks, l.sales.weeks, s.sales.weeks) } }));
+  const pp = {}; for (const id of new Set([...Object.keys(l.paketPunkte || {}), ...Object.keys(s.paketPunkte || {})])) pp[id] = mergeList(b.paketPunkte?.[id], l.paketPunkte?.[id], s.paketPunkte?.[id]);
+  return normDoc("p", lists({ finance: { inputs: mergeObj(b.finance.inputs, l.finance.inputs, s.finance.inputs), company: mergeObj(b.finance.company, l.finance.company, s.finance.company),
+    months: mergeList(b.finance.months, l.finance.months, s.finance.months) }, paketPunkte: pp }));
 }
 
-/* ---------- Daten ---------- */
+/* ---------- Daten: gemeinsam und privat ---------- */
+const STAENDE = [["fehlt", "fehlt"], ["angefragt", "angefragt"], ["da", "da"], ["geprueft", "geprüft"]];
+const STAND = Object.fromEntries(STAENDE);
+const fertig = k => k.stand === "da" || k.stand === "geprueft";
+const mark = (list, s) => (Array.isArray(list) ? list : []).filter(x => x && typeof x === "object").map(x => ({ ...x, _s: s }));
+const strip = list => list.map(({ _s, ...x }) => x);
+function combine(g, p) {
+  g = g && typeof g === "object" ? g : {}; p = p && typeof p === "object" ? p : {};
+  const extra = p.paketPunkte && typeof p.paketPunkte === "object" ? p.paketPunkte : {};
+  const both = k => [...mark(g[k], true), ...mark(p[k], false)];
+  return normalize({
+    goal: g.goal, people: g.people, areas: g.areas, sales: g.sales, notes: g.notes, notesPrivat: p.notes, finance: p.finance,
+    tasks: both("tasks"), decisions: both("decisions"), warnings: both("warnings"), contacts: both("contacts"),
+    pakete: [...mark(g.pakete, true).map(pk => ({ ...pk, punkte: [...mark(pk.punkte, true), ...mark(extra[pk.id], false)] })),
+      ...mark(p.pakete, false).map(pk => ({ ...pk, punkte: mark(pk.punkte, false) }))]
+  });
+}
+function split(d) {
+  const S = l => strip(l.filter(x => x._s)), P = l => strip(l.filter(x => !x._s));
+  const shared = d.pakete.filter(pk => pk._s), priv = d.pakete.filter(pk => !pk._s), paketPunkte = {};
+  for (const pk of shared) { const ks = P(pk.punkte); if (ks.length) paketPunkte[pk.id] = ks; }
+  return {
+    g: { goal: d.goal, people: d.people, areas: d.areas, sales: d.sales, notes: d.notes, tasks: S(d.tasks), decisions: S(d.decisions), warnings: S(d.warnings), contacts: S(d.contacts),
+      pakete: shared.map(({ _s, punkte, ...pk }) => ({ ...pk, punkte: S(punkte) })) },
+    p: { notes: d.notesPrivat, finance: d.finance, tasks: P(d.tasks), decisions: P(d.decisions), warnings: P(d.warnings), contacts: P(d.contacts),
+      pakete: priv.map(({ _s, punkte, ...pk }) => ({ ...pk, punkte: strip(punkte) })), paketPunkte }
+  };
+}
+const normPunkte = l => normalize({ pakete: [{ punkte: mark(l, false) }] }).pakete[0].punkte;
+/* Ein Dokument in die gespeicherte Form bringen. Eigene Punkte in gemeinsamen Paketen (paketPunkte) bleiben erhalten. */
+function normDoc(k, raw) {
+  if (k === "g") return split(combine(raw, {})).g;
+  const p = split(combine({}, raw)).p, pp = raw && typeof raw.paketPunkte === "object" ? raw.paketPunkte : {};
+  for (const [id, l] of Object.entries(pp || {})) { const ks = strip(normPunkte(l)); if (ks.length) p.paketPunkte[id] = ks; }
+  return p;
+}
+function laden(r) {
+  ich = r.ich; personen = r.personen || {}; hatRepo = !!r.repo;
+  const g = normDoc("g", r.gemeinsam.daten), p = normDoc("p", r.privat.daten);
+  docs = { g: { base: g, version: r.gemeinsam.version || 0 }, p: { base: p, version: r.privat.version || 0 } };
+  data = combine(g, p);
+}
+
 function normalize(d) {
   d = d && typeof d === "object" ? d : {};
   const fin = d.finance || {}, inputs = { ...(fin.inputs || {}) };
@@ -512,13 +738,13 @@ function normalize(d) {
       : parseNum(m.out) != null ? [{ id: uid(), label: "Ausgaben", amount: parseNum(m.out), reserve: false, tax: false }] : [],
     note: String(m.note || "")
   })).sort((a, b) => a.month < b.month ? -1 : 1);
-  const s = d.sales || {};
+  const s = d.sales || {}, vis = x => x._s !== false;
   return {
     goal: { date: "", label: "", ...(d.goal || {}) },
     people: Array.isArray(d.people) ? d.people.map(String).filter(Boolean) : [],
     areas: d.areas && typeof d.areas === "object" && !Array.isArray(d.areas) ? { ...d.areas } : {},
-    tasks: Array.isArray(d.tasks) ? d.tasks.filter(Boolean).map(t => ({ id: t.id || uid(), title: String(t.title || ""), date: isDay(t.date) ? t.date : "", who: String(t.who ?? ""), area: t.area || "", hard: !!t.hard, milestone: !!t.milestone, done: !!t.done, note: String(t.note || "") })) : [],
-    decisions: Array.isArray(d.decisions) ? d.decisions.filter(Boolean).map(x => ({ id: x.id || uid(), title: String(x.title || ""), deadline: isDay(x.deadline) ? x.deadline : "", options: Array.isArray(x.options) ? x.options.map(String) : [], choice: String(x.choice || ""), note: String(x.note || "") })) : [],
+    tasks: Array.isArray(d.tasks) ? d.tasks.filter(Boolean).map(t => ({ id: t.id || uid(), title: String(t.title || ""), date: isDay(t.date) ? t.date : "", who: String(t.who ?? ""), area: t.area || "", hard: !!t.hard, milestone: !!t.milestone, done: !!t.done, note: String(t.note || ""), wie: String(t.wie || ""), _s: vis(t) })) : [],
+    decisions: Array.isArray(d.decisions) ? d.decisions.filter(Boolean).map(x => ({ id: x.id || uid(), title: String(x.title || ""), deadline: isDay(x.deadline) ? x.deadline : "", options: Array.isArray(x.options) ? x.options.map(String) : [], choice: String(x.choice || ""), note: String(x.note || ""), _s: vis(x) })) : [],
     finance: { inputs, company: { ...(fin.company || {}) }, months },
     sales: {
       goalDate: isDay(s.goalDate) ? s.goalDate : "", goalLabel: String(s.goalLabel || ""),
@@ -529,11 +755,14 @@ function normalize(d) {
         contact: String(x.contact || ""), phone: String(x.phone || ""), email: String(x.email || ""), consent: isDay(x.consent) ? x.consent : "" })) : [],
       weeks: s.weeks && typeof s.weeks === "object" && !Array.isArray(s.weeks) ? Object.fromEntries(Object.entries(s.weeks).filter(([k]) => isDay(k)).map(([k, w]) => [k, { calls: parseNum(w?.calls) || 0, talks: parseNum(w?.talks) || 0, offers: parseNum(w?.offers) || 0, blocks: w?.blocks && typeof w.blocks === "object" ? { ...w.blocks } : {} }])) : {}
     },
-    warnings: Array.isArray(d.warnings) ? d.warnings.filter(Boolean).map(w => ({ id: w.id || uid(), text: String(w.text || ""), done: !!w.done })) : [],
-    contacts: Array.isArray(d.contacts) ? d.contacts.filter(Boolean).map(c => ({ id: c.id || uid(), who: String(c.who || ""), what: String(c.what || "") })) : [],
-    notes: String(d.notes || "")
+    warnings: Array.isArray(d.warnings) ? d.warnings.filter(Boolean).map(w => ({ id: w.id || uid(), text: String(w.text || ""), done: !!w.done, _s: vis(w) })) : [],
+    contacts: Array.isArray(d.contacts) ? d.contacts.filter(Boolean).map(c => ({ id: c.id || uid(), who: String(c.who || ""), what: String(c.what || ""), _s: vis(c) })) : [],
+    pakete: Array.isArray(d.pakete) ? d.pakete.filter(Boolean).map(pk => ({ id: pk.id || uid(), titel: String(pk.titel || ""), ziel: String(pk.ziel || ""), frist: isDay(pk.frist) ? pk.frist : "", ticket: String(pk.ticket || ""), archiviert: !!pk.archiviert, _s: vis(pk),
+      punkte: Array.isArray(pk.punkte) ? pk.punkte.filter(Boolean).map(k => ({ id: k.id || uid(), titel: String(k.titel || ""), wer: String(k.wer || ""), frist: isDay(k.frist) ? k.frist : "", stand: STAND[k.stand] ? k.stand : "fehlt", ablage: String(k.ablage || ""), notiz: String(k.notiz || ""), _s: vis(k) })) : [] })) : [],
+    notes: String(d.notes || ""), notesPrivat: String(d.notesPrivat || "")
   };
 }
+
 const areaName = k => data.areas[k] || k || "Allgemein";
 
 /* ---------- Ansicht ---------- */
@@ -548,12 +777,16 @@ document.addEventListener("click", e => { const g = e.target.closest("[data-go]"
 
 function dateCls(t) { if (!t.date || t.done) return ""; const d = t.date, n = today(); return d < n ? "late" : d === n ? "today" : ""; }
 function dateLabel(t) { if (!t.date) return ""; const n = today(); if (!t.done && t.date < n) return "überfällig · " + fmtDay(t.date); if (t.date === n) return "heute"; return dayDiff(n, t.date) === 1 ? "morgen" : fmtDay(t.date); }
+const wieBox = t => {
+  const schritte = (t.wie || "").split("\n").map(z => z.replace(/^\s*(\d+[.)]|[-•])\s*/, "").trim()).filter(Boolean);
+  return schritte.length && !t.done ? `<details class="wie"><summary>So gehst du vor · ${schritte.length} ${schritte.length === 1 ? "Schritt" : "Schritte"}</summary><ol>${schritte.map(z => `<li>${esc(z)}</li>`).join("")}</ol></details>` : "";
+};
 function taskRow(t, { compact = false } = {}) {
   const first = t.note.split("\n")[0], short = first.length > 110 ? first.slice(0, 108) + " …" : first;
-  const tags = [t.milestone ? '<span class="tag ms">Meilenstein</span>' : "", t.hard ? '<span class="tag hard">Frist</span>' : "", t.who ? `<span class="tag who">${esc(t.who)}</span>` : "", `<span class="tag">${esc(areaName(t.area))}</span>`].join("");
+  const tags = [!t._s ? '<span class="tag priv">nur ich</span>' : "", t.milestone ? '<span class="tag ms">Meilenstein</span>' : "", t.hard ? '<span class="tag hard">Frist</span>' : "", t.who ? `<span class="tag who">${esc(t.who)}</span>` : "", `<span class="tag">${esc(areaName(t.area))}</span>`].join("");
   return `<div class="row ${t.done ? "is-done" : ""}">
     <input type="checkbox" class="check" data-done="${esc(t.id)}" ${t.done ? "checked" : ""} aria-label="Erledigt">
-    <button class="openbtn" data-edit="${esc(t.id)}"><div class="title">${esc(t.title)}</div>${compact ? "" : `<div class="meta">${tags}${short ? `<span>${esc(short)}</span>` : ""}</div>`}</button>
+    <div><button class="openbtn" data-edit="${esc(t.id)}"><div class="title">${esc(t.title)}</div>${compact ? "" : `<div class="meta">${tags}${short ? `<span>${esc(short)}</span>` : ""}</div>`}</button>${wieBox(t)}</div>
     <div class="date ${dateCls(t)}">${esc(dateLabel(t))}</div></div>`;
 }
 const stateBox = s => `<div class="state ${s.cls}"><span class="dot"></span><div><b>${esc(s.head)}</b>${esc(s.text || "")}</div></div>`;
@@ -571,7 +804,7 @@ function milestoneState() {
 
 function renderHeute() {
   const n = today(), g = data.goal, days = isDay(g.date) ? dayDiff(n, g.date) : null, done = data.tasks.filter(t => t.done).length, total = data.tasks.length;
-  $("goalLine").textContent = isDay(g.date) ? "Plan bis " + fmtDate(g.date) : "";
+  $("goalLine").textContent = isDay(g.date) ? "J&B Labs · Plan bis " + fmtDate(g.date) : "J&B Labs";
   $("goalLabel").textContent = [g.label, fmtDate(g.date)].filter(Boolean).join(" · ");
   $("goalDays").innerHTML = days == null ? "–" : days > 0 ? `${days}<small>Tage</small>` : days === 0 ? "Heute" : "Erreicht";
   $("progressText").textContent = `${done} von ${total} Aufgaben erledigt`;
@@ -601,7 +834,7 @@ function renderPlan() {
     : (!t.done && t.who.split(/\s*&\s*|\s*,\s*/).includes(filter.slice(2)))).sort(byDate);
   const groups = new Map();
   for (const t of list) { const k = t.date ? t.date.slice(0, 7) : "ohne"; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(t); }
-  $("planList").innerHTML = [...groups].map(([k, ts]) => `<div class="month-head"><h3>${k === "ohne" ? "Ohne Datum" : esc(monthName(k))}</h3><span class="tiny">${ts.filter(t => !t.done).length} offen</span></div><div class="card"><div class="list">${ts.map(t => taskRow(t)).join("")}</div></div>`).join("")
+  $("planList").innerHTML = [...groups].map(([k, ts]) => `<div class="month"><div class="month-head"><h3>${k === "ohne" ? "Ohne Datum" : esc(monthName(k))}</h3><span class="tiny">${ts.filter(t => !t.done).length} offen</span></div><div class="card"><div class="list">${ts.map(t => taskRow(t)).join("")}</div></div></div>`).join("")
     || '<div class="card"><div class="empty">Keine Aufgaben in dieser Ansicht.</div></div>';
 }
 $("planFilter").addEventListener("click", e => { const c = e.target.closest(".chip"); if (c) { filter = c.dataset.f; renderPlan(); } });
@@ -626,14 +859,14 @@ function openTask(id) {
   const who = [...data.people]; if (data.people.length > 1) who.push(data.people.slice(0, 2).join(" & "));
   fillSelect(form.who, [...who, ["", "—"]], v.who);
   const areas = Object.entries(data.areas); fillSelect(form.area, areas.length ? areas : [["", "Allgemein"]], v.area && !data.areas[v.area] ? v.area : "");
-  form.title.value = v.title; form.date.value = v.date; form.who.value = v.who; form.area.value = v.area; form.hard.checked = v.hard; form.milestone.checked = v.milestone; form.note.value = v.note;
+  form.title.value = v.title; form.date.value = v.date; form.who.value = v.who; form.area.value = v.area; form.hard.checked = v.hard; form.milestone.checked = v.milestone; form.note.value = v.note; form.wie.value = v.wie || ""; form.vis.value = (t ? t._s : true) ? "g" : "p";
   $("deleteTask").hidden = !t; dlg.showModal(); if (!t) form.title.focus();
 }
 $("addTask").addEventListener("click", () => openTask(null));
 form.addEventListener("submit", e => {
   if (e.submitter?.value !== "save") return;
   const title = form.title.value.trim(); if (!title) { e.preventDefault(); form.title.focus(); return; }
-  const v = { title, date: form.date.value, who: form.who.value, area: form.area.value, hard: form.hard.checked, milestone: form.milestone.checked, note: form.note.value.trim() };
+  const v = { title, date: form.date.value, who: form.who.value, area: form.area.value, hard: form.hard.checked, milestone: form.milestone.checked, note: form.note.value.trim(), wie: form.wie.value.trim(), _s: form.vis.value !== "p" };
   const t = editId && data.tasks.find(x => x.id === editId);
   if (t) Object.assign(t, v); else data.tasks.push({ id: uid(), done: false, ...v });
   changed(); render();
@@ -918,6 +1151,15 @@ monForm.addEventListener("submit", e => {
   m.lines = readLines().filter(l => l.label || l.amount != null); m.note = monForm.note.value.trim();
   changed(); renderGeld(); if (!$("page-heute").hidden) renderHeute();
 });
+/* ---------- Sichtbarkeit ---------- */
+const visBtn = (art, x) => `<button class="vis ${x._s ? "is-shared" : ""}" type="button" data-vis="${art}|${esc(x.id)}" title="Antippen zum Umschalten">${x._s ? "gemeinsam" : "nur ich"}</button>`;
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-vis]"); if (!b || !data) return;
+  const [art, id] = b.dataset.vis.split("|"), liste = { dec: data.decisions, warn: data.warnings, con: data.contacts }[art];
+  const x = liste && liste.find(y => y.id === id); if (!x) return;
+  x._s = !x._s; changed(); render();
+  toast(x._s ? "Als gemeinsam markiert. Kommt später in den gemeinsamen Kompass." : "Als „nur ich“ markiert.");
+});
 
 /* ---------- Entscheidungen ---------- */
 function renderDecisions() {
@@ -925,7 +1167,7 @@ function renderDecisions() {
   $("decCount").textContent = `${data.decisions.filter(d => !d.choice).length} offen · ${data.decisions.filter(d => d.choice).length} entschieden`;
   $("decList").innerHTML = list.map(d => `<div class="card decision">
     <div class="card-head"><h2>${esc(d.title)}</h2>${d.deadline ? `<span class="date ${!d.choice && d.deadline < n ? "late" : ""}">bis ${esc(fmtDay(d.deadline))}</span>` : ""}</div>
-    ${d.choice ? `<div class="chosen">Entschieden: ${esc(d.choice)}</div>` : '<div class="tiny">noch offen</div>'}
+    <div class="meta">${d.choice ? `<span class="chosen">Entschieden: ${esc(d.choice)}</span>` : '<span class="tiny">noch offen</span>'}${visBtn("dec", d)}</div>
     <div class="opts">${d.options.map(o => `<button class="chip" data-dec="${esc(d.id)}" data-opt="${esc(o)}" aria-pressed="${d.choice === o}">${esc(o)}</button>`).join("")}
       <button class="chip" data-dec-add="${esc(d.id)}">+ Option</button></div>
     <textarea class="in" rows="3" data-dec-note="${esc(d.id)}" placeholder="Begründung, Zahlen, mit wem besprochen …">${esc(d.note)}</textarea>
@@ -944,61 +1186,238 @@ document.addEventListener("input", e => {
   const t = e.target; if (!data) return;
   if (t.dataset.decNote) { const d = data.decisions.find(x => x.id === t.dataset.decNote); if (d) { d.note = t.value; changed(); } }
   else if (t.id === "notes") { data.notes = t.value; changed(); }
+  else if (t.id === "notesPrivat") { data.notesPrivat = t.value; changed(); }
   else if (t.dataset.cWho || t.dataset.cWhat) { const c = data.contacts.find(x => x.id === (t.dataset.cWho || t.dataset.cWhat)); if (c) { c[t.dataset.cWho ? "who" : "what"] = t.value; changed(); } }
 });
 $("addDecision").addEventListener("click", () => {
   const title = prompt("Was ist zu entscheiden?"); if (!title?.trim()) return;
-  data.decisions.push({ id: uid(), title: title.trim(), deadline: "", options: ["Ja", "Nein"], choice: "", note: "" }); changed(); render();
+  data.decisions.push({ id: uid(), title: title.trim(), deadline: "", options: ["Ja", "Nein"], choice: "", note: "", _s: true }); changed(); render();
 });
 
 /* ---------- Notizen ---------- */
 function renderNotizen() {
-  $("warnList").innerHTML = data.warnings.map(w => `<div class="row ${w.done ? "is-done" : ""}"><input type="checkbox" class="check" data-warn="${esc(w.id)}" ${w.done ? "checked" : ""} aria-label="Erledigt"><div class="title">${esc(w.text)}</div><span></span></div>`).join("") || '<div class="empty">Keine Befunde.</div>';
-  $("contactList").innerHTML = data.contacts.map(c => `<div class="row" style="grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr) auto"><input class="in" data-c-who="${esc(c.id)}" value="${esc(c.who)}" placeholder="Wer"><input class="in" data-c-what="${esc(c.id)}" value="${esc(c.what)}" placeholder="Was"><button class="btn ghost small" data-c-del="${esc(c.id)}" aria-label="Entfernen">✕</button></div>`).join("") || '<div class="empty">Noch keine Einträge.</div>';
+  $("warnList").innerHTML = data.warnings.map(w => `<div class="row ${w.done ? "is-done" : ""}"><input type="checkbox" class="check" data-warn="${esc(w.id)}" ${w.done ? "checked" : ""} aria-label="Erledigt"><div class="title">${esc(w.text)}</div>${visBtn("warn", w)}</div>`).join("") || '<div class="empty">Keine Befunde.</div>';
+  $("contactList").innerHTML = data.contacts.map(c => `<div class="row" style="grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr) auto auto;align-items:center"><input class="in" data-c-who="${esc(c.id)}" value="${esc(c.who)}" placeholder="Wer"><input class="in" data-c-what="${esc(c.id)}" value="${esc(c.what)}" placeholder="Was">${visBtn("con", c)}<button class="btn ghost small" data-c-del="${esc(c.id)}" aria-label="Entfernen">✕</button></div>`).join("") || '<div class="empty">Noch keine Einträge.</div>';
   if (document.activeElement !== $("notes")) $("notes").value = data.notes;
+  if (document.activeElement !== $("notesPrivat")) $("notesPrivat").value = data.notesPrivat;
 }
 document.addEventListener("change", e => { const id = e.target.dataset?.warn; if (!id || !data) return; const w = data.warnings.find(x => x.id === id); if (!w) return; w.done = e.target.checked; changed(); renderNotizen(); });
 document.addEventListener("click", e => { const d = e.target.closest("[data-c-del]"); if (d && data) { data.contacts = data.contacts.filter(c => c.id !== d.dataset.cDel); changed(); renderNotizen(); } });
-$("addContact").addEventListener("click", () => { data.contacts.push({ id: uid(), who: "", what: "" }); changed(); renderNotizen(); });
+$("addContact").addEventListener("click", () => { data.contacts.push({ id: uid(), who: "", what: "", _s: true }); changed(); renderNotizen(); });
+$("addWarn").addEventListener("click", () => { const t = prompt("Was ist wichtig?"); if (!t?.trim()) return; data.warnings.push({ id: uid(), text: t.trim(), done: false, _s: true }); changed(); renderNotizen(); });
 
-/* ---------- Sicherung / Import ---------- */
-$("exportBtn").addEventListener("click", () => {
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-  const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: `kompass-sicherung-${today()}.json` });
-  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+/* ---------- Pakete ---------- */
+let paketFilter = "offen", pkEdit = null, ptEdit = null, upZiel = null;
+const istRepoPfad = p => /^\d\d_[^/]+\/[^/].*/.test(p || "");
+const dateiLink = p => `<span>liegt: ${esc(p)}</span>`;
+const andere = () => Object.entries(personen).filter(([k]) => k !== ich).map(([, v]) => v);
+const meinName = () => personen[ich] || ich;
+const werListe = () => { const l = [...data.people]; if (l.length > 1) l.push(l.slice(0, 2).join(" & ")); const da = data.pakete.flatMap(pk => pk.punkte.map(k => k.wer)).filter(w => w && !w.includes(" & ")); return [...new Set([...l, "Bank", "Steuerberater", "Notar", "IHK", ...da, "Andere"])]; };
+const findePunkt = ref => { const [pid, kid] = ref.split("|"), pk = data.pakete.find(x => x.id === pid); return { pk, k: pk && pk.punkte.find(x => x.id === kid) }; };
+function punktRow(pk, k) {
+  const n = today(), late = k.frist && !fertig(k) && k.frist < n, ref = esc(pk.id + "|" + k.id);
+  const ab = k.ablage ? (istRepoPfad(k.ablage) ? dateiLink(k.ablage) : `<span>liegt: ${esc(k.ablage)}</span>`) : "";
+  const notiz = k.notiz.split("\n")[0];
+  return `<div class="row ${fertig(k) ? "is-done" : ""}">
+    <input type="checkbox" class="check" data-pt-done="${ref}" ${fertig(k) ? "checked" : ""} aria-label="Ist da">
+    <div><button class="openbtn" data-pt-edit="${ref}"><div class="title">${esc(k.titel)}</div></button>
+      <div class="meta"><button class="stand ${k.stand}" type="button" data-pt-stand="${ref}" title="Antippen: fehlt → angefragt → da → geprüft">${STAND[k.stand]}</button>${k.wer ? `<span class="tag who">${esc(k.wer)}</span>` : ""}${!k._s && pk._s ? '<span class="tag priv">nur ich</span>' : ""}${ab}${notiz ? `<span>${esc(notiz.length > 90 ? notiz.slice(0, 88) + " …" : notiz)}</span>` : ""}</div></div>
+    <div class="side"><div class="date ${late ? "late" : ""}">${k.frist ? esc(fmtDay(k.frist)) : ""}</div>${hatRepo ? `<button class="btn ghost small" type="button" data-pt-up="${ref}" title="Datei dazu hochladen">+ Datei</button>` : ""}</div></div>`;
+}
+function paketCard(pk) {
+  const ks = [...pk.punkte].sort((a, b) => (fertig(a) - fertig(b)) || ((a.frist || "9") < (b.frist || "9") ? -1 : (a.frist || "9") > (b.frist || "9") ? 1 : 0));
+  const da = ks.filter(fertig).length, n = today(), late = pk.frist && pk.frist < n && da < ks.length;
+  return `<div class="card paket">
+    <div class="card-head"><button class="openbtn" data-pk-edit="${esc(pk.id)}"><h2>${esc(pk.titel)}</h2></button>${pk.frist ? `<span class="date ${late ? "late" : ""}">bis ${esc(fmtDay(pk.frist))}</span>` : ""}</div>
+    ${pk.ziel ? `<p class="ziel">${esc(pk.ziel)}</p>` : ""}
+    <div class="meta">${pk._s ? '<span class="tag">gemeinsam</span>' : '<span class="tag priv">nur ich</span>'}${pk.ticket ? `<span class="tag">Ticket #${esc(pk.ticket)}</span>` : ""}<span>${da} von ${ks.length} da</span></div>
+    <div class="bar"><i style="width:${ks.length ? Math.round(da / ks.length * 100) : 0}%"></i></div>
+    <div class="list" style="margin-top:14px">${ks.map(k => punktRow(pk, k)).join("") || '<div class="empty">Noch keine Punkte.</div>'}</div>
+    <div style="margin-top:12px"><button class="btn ghost small" type="button" data-pt-add="${esc(pk.id)}">+ Punkt</button></div></div>`;
+}
+function renderPakete() {
+  const f = [["offen", "Offen"], ["fuer-mich", "Liefere ich"], ["fertig", "Abgeschlossen"]];
+  $("paketFilter").innerHTML = f.map(([k, l]) => `<button class="chip" data-pf="${k}" aria-pressed="${k === paketFilter}">${l}</button>`).join("");
+  let list = data.pakete.filter(pk => paketFilter === "fertig" ? pk.archiviert : !pk.archiviert);
+  if (paketFilter === "fuer-mich") list = list.map(pk => ({ ...pk, punkte: pk.punkte.filter(k => !fertig(k) && k.wer.includes(meinName())) })).filter(pk => pk.punkte.length);
+  list.sort((a, b) => (a.frist || "9") < (b.frist || "9") ? -1 : 1);
+  $("paketList").innerHTML = list.map(paketCard).join("") || `<div class="card"><div class="empty">${paketFilter === "fuer-mich" ? "Gerade musst du nichts liefern." : "Keine Pakete in dieser Ansicht."}</div></div>`;
+}
+document.addEventListener("click", e => {
+  if (!data) return;
+  const f = e.target.closest("[data-pf]"); if (f) { paketFilter = f.dataset.pf; renderPakete(); return; }
+  const st = e.target.closest("[data-pt-stand]");
+  if (st) { const { k } = findePunkt(st.dataset.ptStand); if (!k) return; const order = STAENDE.map(s => s[0]); k.stand = order[(order.indexOf(k.stand) + 1) % order.length]; changed(); render(); return; }
+  const ed = e.target.closest("[data-pt-edit]"); if (ed) { openPunkt(ed.dataset.ptEdit); return; }
+  const add = e.target.closest("[data-pt-add]"); if (add) { openPunkt(add.dataset.ptAdd + "|"); return; }
+  const pe = e.target.closest("[data-pk-edit]"); if (pe) { openPaket(pe.dataset.pkEdit); return; }
+  const up = e.target.closest("[data-pt-up]"); if (up) { upZiel = up.dataset.ptUp; $("upPunkt").click(); }
 });
-$("importFile").addEventListener("change", async e => {
-  const file = e.target.files?.[0]; e.target.value = ""; if (!file) return;
-  let parsed; try { parsed = JSON.parse(await file.text()); } catch { toast("Die Datei konnte nicht gelesen werden."); return; }
-  if (!parsed || !Array.isArray(parsed.tasks)) { toast("Das ist keine Kompass-Datei."); return; }
-  if (data && data.tasks.length && !confirm("Den aktuellen Plan durch diese Datei ersetzen?")) return;
-  data = normalize(parsed); render(); changed(); show("heute"); toast("Plan übernommen.");
+document.addEventListener("change", e => {
+  const id = e.target.dataset?.ptDone; if (!id || !data) return;
+  const { k } = findePunkt(id); if (!k) return;
+  k.stand = e.target.checked ? (fertig(k) ? k.stand : "da") : "fehlt"; changed(); render();
 });
-$("startEmpty").addEventListener("click", () => { data = normalize({}); render(); changed(); show("plan"); });
+$("addPaket").addEventListener("click", () => openPaket(null));
+const pkDlg = $("paketDialog"), pkForm = $("paketForm");
+function openPaket(id) {
+  const pk = (id && data.pakete.find(x => x.id === id)) || null; pkEdit = pk ? pk.id : null;
+  const v = pk || { titel: "", ziel: "", frist: "", ticket: "", archiviert: false, _s: true };
+  $("paketDialogTitle").textContent = pk ? "Paket bearbeiten" : "Neues Paket";
+  pkForm.titel.value = v.titel; pkForm.ziel.value = v.ziel; pkForm.frist.value = v.frist; pkForm.ticket.value = v.ticket; pkForm.archiviert.checked = v.archiviert; pkForm.vis.value = v._s ? "g" : "p";
+  $("deletePaket").hidden = !pk; pkDlg.showModal(); if (!pk) pkForm.titel.focus();
+}
+pkForm.addEventListener("submit", e => {
+  if (e.submitter?.value !== "save") return;
+  const titel = pkForm.titel.value.trim(); if (!titel) { e.preventDefault(); pkForm.titel.focus(); return; }
+  const v = { titel, ziel: pkForm.ziel.value.trim(), frist: pkForm.frist.value, ticket: pkForm.ticket.value.replace(/\D/g, ""), archiviert: pkForm.archiviert.checked, _s: pkForm.vis.value !== "p" };
+  const pk = pkEdit && data.pakete.find(x => x.id === pkEdit);
+  if (pk) { if (pk._s !== v._s) pk.punkte.forEach(k => k._s = v._s); Object.assign(pk, v); } else data.pakete.push({ id: uid(), punkte: [], ...v });
+  changed(); render();
+});
+$("deletePaket").addEventListener("click", () => {
+  if (!pkEdit || !confirm("Dieses Paket mit allen Punkten löschen?")) return;
+  data.pakete = data.pakete.filter(x => x.id !== pkEdit); pkDlg.close(); changed(); render();
+});
+const ptDlg = $("punktDialog"), ptForm = $("punktForm");
+function openPunkt(ref) {
+  const { pk, k } = findePunkt(ref); if (!pk) return; ptEdit = { pid: pk.id, kid: k ? k.id : null };
+  const v = k || { titel: "", wer: "", frist: "", stand: "fehlt", ablage: "", notiz: "", _s: pk._s };
+  $("punktDialogTitle").textContent = (k ? "Punkt bearbeiten" : "Neuer Punkt") + " · " + pk.titel;
+  fillSelect(ptForm.wer, [...werListe(), ["", "—"]], v.wer);
+  ptForm.titel.value = v.titel; ptForm.wer.value = v.wer; ptForm.frist.value = v.frist; ptForm.stand.value = v.stand; ptForm.ablage.value = v.ablage; ptForm.notiz.value = v.notiz;
+  ptForm.vis.value = v._s ? "g" : "p"; ptForm.vis.disabled = !pk._s;
+  $("deletePunkt").hidden = !k; ptDlg.showModal(); if (!k) ptForm.titel.focus();
+}
+ptForm.addEventListener("submit", e => {
+  if (e.submitter?.value !== "save") return;
+  const titel = ptForm.titel.value.trim(); if (!titel) { e.preventDefault(); ptForm.titel.focus(); return; }
+  const pk = data.pakete.find(x => x.id === ptEdit.pid); if (!pk) return;
+  const v = { titel, wer: ptForm.wer.value, frist: ptForm.frist.value, stand: ptForm.stand.value, ablage: ptForm.ablage.value.trim(), notiz: ptForm.notiz.value.trim(), _s: pk._s && ptForm.vis.value !== "p" };
+  const k = ptEdit.kid && pk.punkte.find(x => x.id === ptEdit.kid);
+  if (k) Object.assign(k, v); else pk.punkte.push({ id: uid(), ...v });
+  changed(); render();
+});
+$("deletePunkt").addEventListener("click", () => {
+  if (!ptEdit?.kid || !confirm("Diesen Punkt löschen?")) return;
+  const pk = data.pakete.find(x => x.id === ptEdit.pid); if (pk) pk.punkte = pk.punkte.filter(x => x.id !== ptEdit.kid);
+  ptDlg.close(); changed(); render();
+});
+
+/* ---------- Hochladen und Ablage ---------- */
+async function hochladen(files, punktRef) {
+  const { k } = punktRef ? findePunkt(punktRef) : {};
+  for (const f of files) {
+    if (f.size > 40 * 1024 * 1024) { toast(`${f.name} ist größer als 40 MB.`); continue; }
+    setSync(`Lädt ${f.name} hoch …`, "is-busy");
+    try {
+      const r = await api("POST", `/api/hochladen?name=${encodeURIComponent(f.name)}${k ? "&hinweis=" + encodeURIComponent(k.titel) : ""}`, f, true);
+      if (k) { k.ablage = r.pfad; if (!fertig(k)) k.stand = "da"; changed(); render(); }
+      toast(`${f.name} ist im Eingang. Der Agent ordnet sie ein.`);
+    } catch (e) { toast(`${f.name}: ${e.message}`); }
+  }
+  setSync(""); ablage = null; if (!$("page-ablage").hidden) renderAblage(true);
+}
+$("upPunkt").addEventListener("change", e => { const fs = [...e.target.files]; e.target.value = ""; if (fs.length) hochladen(fs, upZiel); });
+$("upAny").addEventListener("change", e => { const fs = [...e.target.files]; e.target.value = ""; if (fs.length) hochladen(fs, null); });
+const drop = $("drop");
+["dragenter", "dragover"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add("is-over"); }));
+["dragleave", "drop"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove("is-over"); }));
+drop.addEventListener("drop", e => { const fs = [...(e.dataTransfer?.files || [])]; if (fs.length) hochladen(fs, null); });
+async function renderAblage(neu) {
+  if (!hatRepo) { $("ablageList").innerHTML = '<div class="empty">Das Dokumenten-Repo ist noch nicht verbunden.</div>'; $("eingangList").innerHTML = ""; return; }
+  if (!ablage || neu) { try { ablage = await api("GET", "/api/ablage" + (neu ? "?neu=1" : "")); } catch (e) { $("ablageList").innerHTML = `<div class="empty">${esc(e.message)}</div>`; return; } }
+  const gruppen = new Map();
+  for (const f of ablage.dateien) { const top = f.pfad.includes("/") ? f.pfad.split("/")[0] : "Hauptordner"; if (!gruppen.has(top)) gruppen.set(top, []); gruppen.get(top).push(f); }
+  const zeile = f => `<div class="row"><div>${dateiLink(f.pfad)}<div class="meta">${esc(f.pfad.split("/").slice(1, -1).join("/"))}</div></div><div class="date">${esc(fmtDate(f.geaendert))} · ${Math.max(1, Math.round(f.groesse / 1024))} KB</div></div>`;
+  const ein = gruppen.get(ablage.eingang) || [];
+  $("eingangList").innerHTML = ein.length ? `<h3 class="tiny" style="margin-bottom:6px">Im Eingang, noch nicht eingeordnet: ${ein.length}</h3>` + ein.map(zeile).join("") : '<div class="empty">Der Eingang ist leer.</div>';
+  const sy = ablage.sync || {};
+  const syncHinweis = sy.gitea === false ? `<div class="state warn" style="margin-bottom:12px"><span class="dot"></span><div><b>Gitea gerade nicht erreichbar</b>Alles ist hier sicher eingecheckt${sy.offen ? ` (${sy.offen} ${sy.offen === 1 ? "Änderung" : "Änderungen"} warten)` : ""}. Der Kompass schiebt es automatisch nach, sobald Gitea wieder erreichbar ist.</div></div>` : "";
+  $("ablageList").innerHTML = syncHinweis + [...gruppen].filter(([k]) => k !== ablage.eingang && k !== "Hauptordner").map(([k, fs]) => `<div class="month-head"><h3>${esc(k.replace(/^\d\d_/, "").replace(/_/g, " "))}</h3><span class="tiny">${fs.length}</span></div><div class="list" style="margin-bottom:10px">${fs.map(zeile).join("")}</div>`).join("") || '<div class="empty">Noch keine Dateien.</div>';
+}
+$("ablageNeu").addEventListener("click", () => renderAblage(true));
+
+/* ---------- Übersicht: Pakete, wer auf wen wartet, zuletzt geändert ---------- */
+function renderHeuteExtra() {
+  const n = today(), aktiv = data.pakete.filter(pk => !pk.archiviert);
+  $("paketMini").innerHTML = aktiv.map(pk => { const da = pk.punkte.filter(fertig).length, all = pk.punkte.length;
+    return `<div class="row" style="grid-template-columns:minmax(0,1fr) auto"><button class="openbtn" data-go="pakete"><div class="title">${esc(pk.titel)}</div><div class="bar" style="margin-top:6px"><i style="width:${all ? Math.round(da / all * 100) : 0}%"></i></div></button><div class="date ${pk.frist && pk.frist < n && da < all ? "late" : ""}">${da}/${all}${pk.frist ? "<br>" + esc(fmtDay(pk.frist)) : ""}</div></div>`; }).join("") || '<div class="empty">Keine offenen Pakete.</div>';
+  const namen = andere(), offenVon = name => aktiv.flatMap(pk => pk.punkte.filter(k => !fertig(k) && k.wer.includes(name)).map(k => ({ pk, k })));
+  const warten = namen.flatMap(offenVon), mein = offenVon(meinName());
+  $("waitTitle").textContent = namen.length ? `Wartet auf ${namen.join(", ")}` : "Wartet auf";
+  const zeile = ({ pk, k }) => `<div class="row" style="grid-template-columns:minmax(0,1fr) auto"><button class="openbtn" data-pt-edit="${esc(pk.id + "|" + k.id)}"><div class="title">${esc(k.titel)}</div><div class="meta"><span class="stand ${k.stand}">${STAND[k.stand]}</span><span>${esc(pk.titel)}</span></div></button><div class="date ${k.frist && k.frist < n ? "late" : ""}">${k.frist ? esc(fmtDay(k.frist)) : ""}</div></div>`;
+  $("waitList").innerHTML = (warten.slice(0, 8).map(zeile).join("") || '<div class="empty">Gerade nichts offen.</div>')
+    + (mein.length ? `<div class="hint">Von dir offen: ${mein.length} ${mein.length === 1 ? "Punkt" : "Punkte"} · <button class="linkbtn" data-pf-go="fuer-mich">ansehen</button></div>` : "");
+  const wer = k => personen[k] || k, zeit = z => new Date(z).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+  $("logList").innerHTML = protokoll.slice(0, 10).map(p => `<div class="row" style="grid-template-columns:minmax(0,1fr) auto"><div><div class="title small">${esc(p.text)}</div><div class="meta"><span>${esc(wer(p.person))}</span>${p.dok !== "gemeinsam" ? '<span class="tag priv">nur ich</span>' : ""}</div></div><div class="date">${esc(zeit(p.zeit))}</div></div>`).join("") || '<div class="empty">Noch nichts.</div>';
+  const badge = document.querySelector('[data-tab="pakete"]'), offen = mein.filter(({ k }) => k.frist && k.frist <= n).length;
+  badge.innerHTML = "Pakete" + (offen ? `<span class="badge" title="Von dir fällig">${offen}</span>` : "");
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-pf-go]"); if (b) { paketFilter = b.dataset.pfGo; renderPakete(); show("pakete"); } });
+async function ladeProtokoll() { try { protokoll = (await api("GET", "/api/protokoll")).eintraege || []; if (data) renderHeuteExtra(); } catch {} }
 
 function toast(text) { const t = $("toast"); t.textContent = text; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 4000); }
 function render() {
   if (!data) return;
-  renderHeute(); renderPlan(); renderVertrieb(); renderGeld(); renderDecisions(); renderNotizen();
+  renderHeute(); renderHeuteExtra(); renderPakete();
+  $("geldCard").hidden = !data.finance.months.length && !Object.keys(data.finance.inputs).length; renderPlan(); renderVertrieb(); renderGeld(); renderDecisions(); renderNotizen();
 }
+document.querySelector('[data-tab="ablage"]').addEventListener("click", () => renderAblage(false));
 
 /* ---------- Start ---------- */
 async function boot() {
-  document.body.classList.remove("signed-out");
   setSync("Lädt …", "is-busy");
   try {
-    const r = await api("GET");
-    version = r.version || 0;
-    if (!r.data) { setSync(""); document.querySelectorAll(".page").forEach(p => p.hidden = p.id !== "page-setup"); return; }
-    data = normalize(r.data); base = clone(data); render();
-    let tab = "heute"; try { tab = localStorage.getItem("kompass.tab") || "heute"; } catch {}
-    show($("page-" + tab) && tab !== "setup" ? tab : "heute");
+    const r = await api("GET", "/api/daten");
+    laden(r);
+    $("me").textContent = meinName();
+    render(); ladeProtokoll();
+    let tab = location.hash.slice(1) || "heute"; if (!location.hash) try { tab = localStorage.getItem("kompass.tab") || "heute"; } catch {}
+    show($("page-" + tab) && !["fehler", "ablage", "uebernahme"].includes(tab) ? tab : "heute");
+    if (tab === "ablage") renderAblage(false);
     setSync("Aktuell");
   } catch (e) {
-    document.body.classList.add("signed-out");
-    $("loginText").textContent = e.status === 403 ? "Mit diesem Konto ist der Kompass nicht freigegeben." : "Der Plan konnte nicht geladen werden: " + e.message;
+    setSync("");
+    if (e.altFormat) { altStand = e; document.querySelectorAll(".page").forEach(p => p.hidden = p.id !== "page-uebernahme"); return; }
+    $("fehlerText").textContent = e.status === 403 ? "Mit diesem Konto ist der Kompass nicht freigegeben." : "Der Kompass konnte nicht geladen werden: " + e.message;
+    document.querySelectorAll(".page").forEach(p => p.hidden = p.id !== "page-fehler");
   }
 }
+/* ---------- Einmalige Übernahme aus dem gemeinsamen Kompass ---------- */
+let altStand = null;
+function herunterladen(name, obj) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 1)], { type: "application/json" }));
+  a.download = name; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+}
+/* Was im alten Kompass nach dem Stand der Übernahme-Datei noch geändert wurde */
+function nachher(alt, basis) {
+  const out = [];
+  for (const art of ["tasks", "decisions", "warnings", "contacts"]) {
+    const b = new Map((basis?.[art] || []).map(x => [x.id, x]));
+    for (const x of alt?.[art] || []) if (!same(x, b.get(x.id))) out.push(x.title || x.text || x.who || x.id);
+  }
+  if ((alt?.notes || "") !== (basis?.notes || "")) out.push("Notizen");
+  if (!same(alt?.finance, basis?.finance)) out.push("Finanzen");
+  if (!same(alt?.sales, basis?.sales)) out.push("Vertrieb");
+  return out;
+}
+$("uebDatei").addEventListener("change", async e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  let neu;
+  try { neu = JSON.parse(await f.text()); } catch { $("uebText").textContent = "Die Datei ist kein gültiger Kompass-Stand."; return; }
+  if (neu?.format !== "kompass-2-uebernahme" || !neu.gemeinsam || !neu.privat) { $("uebText").textContent = "Das ist nicht die Datei kompass-uebernahme.json."; return; }
+  const geaendert = altStand?.alt ? nachher(altStand.alt, neu.basis) : [];
+  if (altStand?.alt) herunterladen(`kompass-alt-${new Date().toISOString().slice(0, 10)}.json`, altStand.alt);
+  try {
+    await rufen("PUT", { data: { format: FORMAT, gemeinsam: neu.gemeinsam, privat: neu.privat }, version: altStand?.version || 0 });
+  } catch (err) { $("uebText").textContent = "Übernahme hat nicht geklappt: " + err.message; return; }
+  await boot();
+  if (geaendert.length) toast(`Übernommen. Im alten Kompass war danach noch geändert: ${geaendert.slice(0, 6).join(", ")}${geaendert.length > 6 ? " …" : ""}. Der alte Stand liegt als Datei auf diesem Gerät.`);
+  else toast("Übernommen. Der alte Stand liegt als Datei auf diesem Gerät.");
+});
+
 window.addEventListener("load", async () => {
   let mounted = false, started = false;
   try {
@@ -1006,10 +1425,11 @@ window.addEventListener("load", async () => {
     const update = () => {
       if (Clerk.session && Clerk.user) {
         if (mounted) { try { Clerk.unmountSignIn($("signIn")); } catch {} mounted = false; }
+        document.body.classList.remove("signed-out");
         if (!started) { started = true; Clerk.mountUserButton($("userButton"), { afterSignOutUrl: APP_URL }); boot(); }
       } else if (!mounted) {
-        started = false; data = null; base = null; document.body.classList.add("signed-out");
-        Clerk.mountSignIn($("signIn"), { routing: "hash", withSignUp: false, forceRedirectUrl: APP_URL, fallbackRedirectUrl: APP_URL, appearance: { variables: { colorPrimary: "#1C2230", borderRadius: "10px" } } });
+        started = false; data = null; docs = null; srv = null; document.body.classList.add("signed-out");
+        Clerk.mountSignIn($("signIn"), { routing: "hash", withSignUp: false, forceRedirectUrl: APP_URL, fallbackRedirectUrl: APP_URL, appearance: { variables: { colorPrimary: "#D8C48E", borderRadius: "10px" } } });
         mounted = true;
       }
     };

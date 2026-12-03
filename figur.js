@@ -118,6 +118,8 @@ if (webglAvailable()) {
     console.warn("3D-Figur konnte nicht geladen werden:", error);
     stage?.classList.remove("is-loading", "is-loading-figure", "is-3d");
     lab?.classList.remove("is-live");
+    // Ohne Figur zurück zum bildschirmfüllenden Werkstattbild
+    if (labImage) { labImage.style.transform = ""; labImage.style.filter = ""; }
     const status = stage?.querySelector(".stage-status");
     if (status) status.textContent = "";
   });
@@ -210,7 +212,8 @@ async function start() {
   function loadFigure(id) {
     if (loading[id]) return loading[id];
     loading[id] = loader.loadAsync(`${ROOT}assets/figuren/${CHARACTERS[id].file}?v=${FIGURE_VERSION}`, (event) => {
-      if (status && event.total && id === wanted) status.textContent = `${CHARACTERS[id].name} wird geladen: ${Math.round((event.loaded / event.total) * 100)} %`;
+      // Der Server liefert die Datei gepackt aus; „total“ ist dann die gepackte Größe und kleiner als das Geladene
+      if (status && event.total && id === wanted) status.textContent = `${CHARACTERS[id].name} wird geladen: ${Math.min(99, Math.round((event.loaded / event.total) * 100))} %`;
     }).then((gltf) => {
       const model = gltf.scene;
       const materials = {};
@@ -1518,7 +1521,8 @@ async function start() {
     pivot.scale.setScalar(mode === "hero" ? LAB.scale : 1);
     renderer.setScissorTest(false);
     renderer.clear();
-    if (mode === "hero" && lab) drawLab(rectOf(lab));
+    // Erst wenn die Figur steht, übernimmt das Skript das Werkstattbild. Vorher füllt es per CSS den Bildschirm.
+    if (mode === "hero" && lab) { if (lab.classList.contains("is-live")) drawLab(rectOf(lab)); }
     else if (mode === "companion") drawCompanion(rectOf(companion));
   }
   function wake() {
