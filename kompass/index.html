@@ -20,7 +20,7 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums}
 button,input,select,textarea{font:inherit;color:inherit}
 h1,h2,h3{margin:0;font-weight:650;letter-spacing:-.01em}
-.wrap{max-width:920px;margin:0 auto;padding:0 16px}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
 
 /* Kopf */
 .top{position:sticky;top:0;z-index:5;background:rgba(246,246,243,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -35,7 +35,7 @@ h1,h2,h3{margin:0;font-weight:650;letter-spacing:-.01em}
 .tab{border:0;background:none;padding:7px 12px;border-radius:999px;color:var(--soft);cursor:pointer;white-space:nowrap;font-size:14px}
 .tab[aria-selected="true"]{background:var(--ink);color:#fff}
 
-main{padding:20px 0 96px}
+main{padding:20px 0 96px;padding-bottom:max(96px,calc(env(safe-area-inset-bottom) + 72px))}
 .page[hidden]{display:none}
 .grid{display:grid;gap:14px}
 .grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -69,6 +69,7 @@ main{padding:20px 0 96px}
 .tag{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:1px 8px;border-radius:999px;background:#F1F0EC;color:var(--soft)}
 .tag.hard{background:var(--bad-soft);color:var(--bad)}
 .tag.who{background:var(--accent-soft);color:var(--accent)}
+.tag.ms{background:var(--ink);color:#fff}
 .openbtn{all:unset;cursor:pointer;display:block}
 .openbtn:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 .month-head{display:flex;align-items:baseline;justify-content:space-between;margin:22px 4px 8px}
@@ -97,6 +98,7 @@ textarea.in{resize:vertical;min-height:84px}
 @media (max-width:520px){.form-grid{grid-template-columns:minmax(0,1fr)}}
 .form-grid .full{grid-column:1/-1}
 .inline-check{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink)}
+.hint{font-size:12.5px;color:var(--soft);margin-top:10px}
 
 /* Finanzen */
 .kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;font-size:14px}
@@ -112,15 +114,34 @@ th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white
 th:first-child,td:first-child{text-align:left}
 th{font-size:12px;font-weight:600;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
 td .in{padding:6px 8px;font-size:14px;width:100%;max-width:130px;min-width:72px}
-@media (max-width:520px){th,td{padding:7px 3px}td:first-child{white-space:normal}}
-td.neg{color:var(--bad);font-weight:600}td.pos{font-weight:600}
+.mshort{display:none}
+@media (max-width:520px){th,td{padding:7px 3px}td:first-child{white-space:normal}#monthTable th:nth-child(5),#monthTable td:nth-child(5){display:none}#monthTable td .in{width:78px;min-width:78px;max-width:78px;padding:6px 5px}#monthTable th{font-size:10.5px;letter-spacing:.02em;white-space:normal}.mlong{display:none}.mshort{display:inline}#monthTable td:first-child{white-space:nowrap}}
+td.neg{color:var(--bad);font-weight:600}td.low{color:var(--warn);font-weight:600}td.pos{font-weight:600}
+.linkbtn{all:unset;cursor:pointer;border-bottom:1px dashed var(--faint)}
+.linkbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lines .line{display:grid;grid-template-columns:minmax(0,1fr) 120px auto auto;gap:8px;align-items:center;margin-bottom:8px}
+@media (max-width:520px){.lines .line{grid-template-columns:minmax(0,1fr) 96px auto}.lines .line .inline-check{grid-column:1/-1}}
+
+/* Vertrieb */
+.counter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:520px){.counter{grid-template-columns:minmax(0,1fr)}}
+.count{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.count .lab{font-size:12.5px;color:var(--soft)}
+.count .ctl{display:flex;align-items:center;gap:6px;margin-top:4px}
+.count .ctl .in{text-align:center;padding:6px 4px}
+.count .ctl .btn{padding:6px 12px}
+.weeknav{display:flex;align-items:center;gap:6px}
+.stage{font-size:12px;padding:1px 8px;border-radius:999px;background:#F1F0EC;color:var(--soft);white-space:nowrap}
+.stage.zusage,.stage.bezahlt{background:var(--ok-soft);color:var(--ok)}
+.stage.angebot{background:var(--accent-soft);color:var(--accent)}
+.stage.abgesagt{background:#F1F0EC;color:var(--faint);text-decoration:line-through}
 
 /* Entscheidungen */
 .decision .opts{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
 .decision .chosen{font-size:13px;color:var(--ok);font-weight:600}
 
 /* Dialog */
-dialog{border:0;border-radius:18px;padding:0;width:min(560px,calc(100vw - 24px));box-shadow:0 20px 60px rgba(28,34,48,.25)}
+dialog{border:0;border-radius:18px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-shadow:0 20px 60px rgba(28,34,48,.25)}
 dialog::backdrop{background:rgba(28,34,48,.35)}
 .dlg-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)}
 .dlg-body{padding:18px}
@@ -135,13 +156,15 @@ body.signed-out .app,body.signed-out .top .tabs{display:none}
 body:not(.signed-out) #loginView{display:none}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;box-shadow:0 8px 30px rgba(0,0,0,.2);z-index:50;max-width:calc(100vw - 32px)}
 .toast[hidden]{display:none}
+/* iOS vergrößert die Seite bei Eingabefeldern unter 16 px */
+@media (max-width:720px){.in,td .in{font-size:16px}}
 @media print{.top,.toolbar,.btn,.chips{display:none!important}body{background:#fff}.card{box-shadow:none}}
 </style>
 </head>
 <body class="signed-out">
 <header class="top">
   <div class="wrap">
-    <div class="brand"><b>Kompass</b><span id="goalLine">Plan bis 1. März 2027</span></div>
+    <div class="brand"><b>Kompass</b><span id="goalLine"></span></div>
     <span class="sync" id="sync" aria-live="polite"></span>
     <div id="userButton"></div>
   </div>
@@ -149,6 +172,7 @@ body:not(.signed-out) #loginView{display:none}
     <nav class="tabs" role="tablist" aria-label="Bereiche">
       <button class="tab" role="tab" data-tab="heute" aria-selected="true">Übersicht</button>
       <button class="tab" role="tab" data-tab="plan" aria-selected="false">Plan</button>
+      <button class="tab" role="tab" data-tab="vertrieb" aria-selected="false">Vertrieb</button>
       <button class="tab" role="tab" data-tab="geld" aria-selected="false">Finanzen</button>
       <button class="tab" role="tab" data-tab="entscheidungen" aria-selected="false">Entscheidungen</button>
       <button class="tab" role="tab" data-tab="notizen" aria-selected="false">Notizen</button>
@@ -188,38 +212,56 @@ body:not(.signed-out) #loginView{display:none}
           <div class="muted small" id="progressText"></div>
         </div>
         <div class="bar"><i id="progressBar" style="width:0"></i></div>
+        <div style="margin-top:14px" id="milestoneState"></div>
       </div>
       <div class="grid two">
-        <div class="card"><div class="card-head"><h2>Diese Woche</h2><button class="btn ghost small" data-go="plan">Ganzer Plan</button></div><div class="list" id="nextList"></div></div>
+        <div class="card"><div class="card-head"><h2>Nächste 7 Tage</h2><button class="btn ghost small" data-go="plan">Ganzer Plan</button></div><div class="list" id="nextList"></div></div>
         <div class="card"><div class="card-head"><h2>Danach</h2></div><div class="list" id="hardList"></div></div>
       </div>
       <div class="grid two">
         <div class="card"><div class="card-head"><h2>Geld</h2><button class="btn ghost small" data-go="geld">Details</button></div><div id="moneyMini"></div></div>
-        <div class="card"><div class="card-head"><h2>Offene Entscheidungen</h2><button class="btn ghost small" data-go="entscheidungen">Alle</button></div><div class="list" id="decMini"></div></div>
+        <div class="card"><div class="card-head"><h2>Vertrieb</h2><button class="btn ghost small" data-go="vertrieb">Details</button></div><div id="salesMini"></div></div>
       </div>
+      <div class="card"><div class="card-head"><h2>Offene Entscheidungen</h2><button class="btn ghost small" data-go="entscheidungen">Alle</button></div><div class="list" id="decMini"></div></div>
     </div>
   </section>
 
   <section class="page" id="page-plan" hidden>
     <div class="toolbar">
-      <div class="chips" id="planFilter">
-        <button class="chip" data-f="open" aria-pressed="true">Offen</button>
-        <button class="chip" data-f="all" aria-pressed="false">Alle</button>
-        <button class="chip" data-f="Kim" aria-pressed="false">Kim</button>
-        <button class="chip" data-f="Maksim" aria-pressed="false">Maksim</button>
-        <button class="chip" data-f="vertrieb" aria-pressed="false">Vertrieb</button>
-        <button class="chip" data-f="hard" aria-pressed="false">Fristen</button>
-      </div>
+      <div class="chips" id="planFilter"></div>
       <button class="btn primary" type="button" id="addTask">+ Aufgabe</button>
     </div>
     <div id="planList"></div>
+  </section>
+
+  <section class="page" id="page-vertrieb" hidden>
+    <div class="grid">
+      <div class="card">
+        <div class="card-head">
+          <h2 id="weekTitle">Diese Woche</h2>
+          <div class="weeknav"><button class="btn ghost" type="button" id="weekPrev" aria-label="Woche davor">‹</button><button class="btn ghost small" type="button" id="weekNow">Heute</button><button class="btn ghost" type="button" id="weekNext" aria-label="Woche danach">›</button></div>
+        </div>
+        <div class="counter" id="weekCounter"></div>
+        <div class="chips" style="margin-top:12px" id="weekBlocks"></div>
+        <div style="margin-top:12px" id="weekState"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2 id="salesGoalTitle">Ziel</h2></div>
+        <div id="salesGoal"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Kunden und Angebote</h2><button class="btn primary" type="button" id="addLead">+ Eintrag</button></div>
+        <div class="chips" id="leadFilter" style="margin-bottom:12px"></div>
+        <div class="list" id="leadList"></div>
+      </div>
+    </div>
   </section>
 
   <section class="page" id="page-geld" hidden>
     <div class="grid">
       <div class="grid two">
         <div class="card">
-          <h2>Deine Zahlen</h2>
+          <h2>Heute</h2>
           <div class="form-grid" id="moneyInputs"></div>
         </div>
         <div class="card">
@@ -228,12 +270,16 @@ body:not(.signed-out) #loginView{display:none}
         </div>
       </div>
       <div class="card">
-        <div class="card-head"><h2>Monatsplan</h2><span class="tiny">Start: frei verfügbar · Raus: dein Haushaltsanteil + Gewerbe</span></div>
+        <div class="card-head"><h2>Monatsrechnung</h2><span class="tiny">Ausgaben antippen, um sie zu ändern</span></div>
         <div class="table-wrap"><table id="monthTable"></table></div>
+        <p class="hint" id="monthHint"></p>
       </div>
       <div class="card">
-        <h2>Annahmen</h2>
-        <div class="form-grid" id="assumptions"></div>
+        <h2 id="companyTitle">Wie lange reicht der Kredit?</h2>
+        <div class="grid two">
+          <div class="form-grid" id="companyInputs"></div>
+          <div id="companyResult"></div>
+        </div>
       </div>
     </div>
   </section>
@@ -261,19 +307,60 @@ body:not(.signed-out) #loginView{display:none}
 
 <dialog id="taskDialog" aria-labelledby="taskDialogTitle">
   <form method="dialog" id="taskForm">
-    <div class="dlg-head"><strong id="taskDialogTitle">Aufgabe</strong><button class="btn ghost" value="cancel" aria-label="Schließen">✕</button></div>
+    <div class="dlg-head"><strong id="taskDialogTitle">Aufgabe</strong><button class="btn ghost" value="cancel" formnovalidate aria-label="Schließen">✕</button></div>
     <div class="dlg-body form-grid">
       <label class="f full">Aufgabe<textarea class="in" name="title" rows="2" required></textarea></label>
       <label class="f">Datum<input class="in" type="date" name="date"></label>
-      <label class="f">Wer<select class="in" name="who"><option>Kim</option><option>Maksim</option><option>Kim &amp; Maksim</option><option>Franzi</option><option value="">—</option></select></label>
+      <label class="f">Wer<select class="in" name="who"></select></label>
       <label class="f">Bereich<select class="in" name="area"></select></label>
-      <label class="inline-check" style="align-self:end;padding-bottom:10px"><input type="checkbox" class="check" name="hard"> Harte Frist</label>
-      <label class="f full">Notiz<textarea class="in" name="note" rows="3"></textarea></label>
+      <div class="f" style="justify-content:end;gap:8px;padding-bottom:6px">
+        <label class="inline-check"><input type="checkbox" class="check" name="hard"> Harte Frist</label>
+        <label class="inline-check"><input type="checkbox" class="check" name="milestone"> Meilenstein</label>
+      </div>
+      <label class="f full">Notiz<textarea class="in" name="note" rows="4"></textarea></label>
     </div>
     <div class="dlg-foot">
       <button class="btn danger left" type="button" id="deleteTask">Löschen</button>
-      <button class="btn" value="cancel">Abbrechen</button>
-      <button class="btn primary" value="save" id="saveTask">Speichern</button>
+      <button class="btn" value="cancel" formnovalidate>Abbrechen</button>
+      <button class="btn primary" value="save">Speichern</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="leadDialog" aria-labelledby="leadDialogTitle">
+  <form method="dialog" id="leadForm">
+    <div class="dlg-head"><strong id="leadDialogTitle">Eintrag</strong><button class="btn ghost" value="cancel" formnovalidate aria-label="Schließen">✕</button></div>
+    <div class="dlg-body form-grid">
+      <label class="f full">Kunde oder Firma<input class="in" name="customer" required></label>
+      <label class="f">Angebot<select class="in" name="product"></select></label>
+      <label class="f">Wert netto (€)<input class="in num" name="amount" inputmode="decimal" placeholder="0,00"></label>
+      <label class="f">Stand<select class="in" name="stage"></select></label>
+      <label class="f">Vertrag mit<select class="in" name="entity"></select></label>
+      <label class="f">Nächster Schritt<input class="in" name="next"></label>
+      <label class="f">Bis<input class="in" type="date" name="nextDate"></label>
+      <label class="f full">Beleg für die Bank (z. B. „Mail vom …“, „Angebot unterschrieben“)<input class="in" name="proof"></label>
+      <label class="f full">Notiz<textarea class="in" name="note" rows="3"></textarea></label>
+    </div>
+    <div class="dlg-foot">
+      <button class="btn danger left" type="button" id="deleteLead">Löschen</button>
+      <button class="btn" value="cancel" formnovalidate>Abbrechen</button>
+      <button class="btn primary" value="save">Speichern</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="monthDialog" aria-labelledby="monthDialogTitle">
+  <form method="dialog" id="monthForm">
+    <div class="dlg-head"><strong id="monthDialogTitle">Ausgaben</strong><button class="btn ghost" value="cancel" formnovalidate aria-label="Schließen">✕</button></div>
+    <div class="dlg-body">
+      <div class="lines" id="monthLines"></div>
+      <button class="btn ghost small" type="button" id="addLine">+ Posten</button>
+      <label class="f" style="margin-top:12px">Notiz zum Monat<textarea class="in" name="note" rows="2"></textarea></label>
+      <p class="hint">„Rücklage“ heißt: Das Geld geht vom freien Geld auf das Rücklagenkonto.</p>
+    </div>
+    <div class="dlg-foot">
+      <button class="btn" value="cancel" formnovalidate>Abbrechen</button>
+      <button class="btn primary" value="save">Übernehmen</button>
     </div>
   </form>
 </dialog>
@@ -285,23 +372,46 @@ body:not(.signed-out) #loginView{display:none}
 <script>
 (() => {
 "use strict";
-/* Kompass: Inhalte liegen nur im Konto (Worker /admin/kompass), nie in dieser Datei. */
+/* Kompass: Diese Datei ist öffentlich. Alle Inhalte (Namen, Beträge, Termine, Bezeichnungen)
+   liegen nur im Konto (Worker /admin/kompass) und kommen erst nach der Anmeldung. */
 const API = "https://smartadm-office-api.betcherkimg.workers.dev";
 const APP_URL = "/kompass/";
-const AREAS = { bsh: "BSH", ug: "UG & Bank", team: "Team", bank: "Bank", geld: "Finanzen", vertrieb: "Vertrieb", sonst: "Sonstiges" };
+const STAGES = [["kontakt", "Kontakt"], ["gespraech", "Gespräch"], ["angebot", "Angebot"], ["zusage", "Zusage"], ["bezahlt", "Bezahlt"], ["abgesagt", "Abgesagt"]];
+const STAGE = Object.fromEntries(STAGES);
+const WON = new Set(["zusage", "bezahlt"]);
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const uid = () => Math.random().toString(36).slice(2, 10);
+const clone = x => x === undefined ? undefined : JSON.parse(JSON.stringify(x));
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const isDay = d => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d);
+const isMonth = m => typeof m === "string" && /^\d{4}-(0[1-9]|1[0-2])$/.test(m);
 const today = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date());
 const dayDiff = (a, b) => Math.round((Date.parse(b + "T12:00:00Z") - Date.parse(a + "T12:00:00Z")) / 864e5);
-const fmtDay = d => d ? new Intl.DateTimeFormat("de-DE", { weekday: "short", day: "2-digit", month: "2-digit", timeZone: "UTC" }).format(new Date(d + "T12:00:00Z")) : "ohne Datum";
-const fmtDate = d => d ? new Intl.DateTimeFormat("de-DE", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" }).format(new Date(d + "T12:00:00Z")) : "";
-const monthName = m => new Intl.DateTimeFormat("de-DE", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(m + "-15T12:00:00Z"));
+const fmtDay = d => isDay(d) ? new Intl.DateTimeFormat("de-DE", { weekday: "short", day: "2-digit", month: "2-digit", timeZone: "UTC" }).format(new Date(d + "T12:00:00Z")) : "ohne Datum";
+const fmtDate = d => isDay(d) ? new Intl.DateTimeFormat("de-DE", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" }).format(new Date(d + "T12:00:00Z")) : "";
+const monthName = m => isMonth(m) ? new Intl.DateTimeFormat("de-DE", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(m + "-15T12:00:00Z")) : "–";
+const monthShort = m => monthName(m).replace(/ 20(\d\d)$/, " ’$1");
+const monthTiny = m => isMonth(m) ? new Intl.DateTimeFormat("de-DE", { month: "short", timeZone: "UTC" }).format(new Date(m + "-15T12:00:00Z")).replace(".", "") + " ’" + m.slice(2, 4) : "–";
+const addMonths = (m, n) => { const [y, mo] = m.split("-").map(Number), t = y * 12 + mo - 1 + n; return `${Math.floor(t / 12)}-${String(t % 12 + 1).padStart(2, "0")}`; };
 const eur = n => n == null || Number.isNaN(n) ? "–" : new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" }).format(n);
-const parseNum = v => { const s = String(v ?? "").trim().replace(/\s|€/g, ""); if (!s) return null; const n = Number(s.includes(",") ? s.replace(/\./g, "").replace(",", ".") : s); return Number.isFinite(n) ? n : null; };
+const eur0 = n => n == null || Number.isNaN(n) ? "–" : new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n);
+/* Deutsche Schreibweise: „1.234“ = 1234, „1.234,50“ = 1234,5, „1,5“ = 1,5. Ein Punkt ohne Dreiergruppe dahinter gilt als Komma. */
+const parseNum = v => {
+  if (typeof v === "number") return Number.isFinite(v) ? v : null;
+  let s = String(v ?? "").trim().replace(/[\s€]/g, ""); if (!s) return null;
+  if (s.includes(",")) s = s.replace(/\./g, "").replace(",", ".");
+  else if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, "");
+  const n = Number(s); return Number.isFinite(n) ? n : null;
+};
 const numText = n => n == null ? "" : new Intl.NumberFormat("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
+const sum = arr => arr.reduce((a, b) => a + (parseNum(b) || 0), 0);
+const mondayOf = d => { const x = new Date(d + "T12:00:00Z"), wd = (x.getUTCDay() + 6) % 7; x.setUTCDate(x.getUTCDate() - wd); return x.toISOString().slice(0, 10); };
+const shiftDays = (d, n) => { const x = new Date(d + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+const byDate = (a, b) => (a.date || "9999") < (b.date || "9999") ? -1 : (a.date || "9999") > (b.date || "9999") ? 1 : 0;
 
-let data = null, version = 0, saveTimer = null, saving = false, dirty = false, filter = "open", editId = null;
+let data = null, base = null, version = 0, saveTimer = null, saving = false, dirty = false;
+let filter = "open", editId = null, leadId = null, leadFilter = "aktiv", monthId = null, salesWeek = null;
 
 /* ---------- Server ---------- */
 async function api(method, body) {
@@ -319,37 +429,93 @@ function changed() { dirty = true; setSync("Nicht gespeichert …", "is-busy"); 
 async function save() {
   if (saving) { clearTimeout(saveTimer); saveTimer = setTimeout(save, 400); return; }
   saving = true; dirty = false; setSync("Speichert …", "is-busy");
+  const sent = clone(data);
+  let retry = 0;
   try {
-    const r = await api("PUT", { data, version });
-    version = r.version;
-    setSync("Gespeichert " + new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }));
+    const r = await api("PUT", { data: sent, version });
+    version = r.version; base = sent;
+    if (!dirty) setSync("Gespeichert " + new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }));
   } catch (e) {
     if (e.status === 409 && e.payload) {
-      data = normalize(e.payload.data); version = e.payload.version || 0; render();
-      toast("Auf einem anderen Gerät wurde gespeichert – der neue Stand ist geladen.");
-      setSync("Neu geladen");
-    } else { dirty = true; setSync(e.offline ? "Offline – wird nachgeholt" : "Nicht gespeichert", "is-error"); clearTimeout(saveTimer); saveTimer = setTimeout(save, 5000); }
+      /* Ein anderes Gerät hat gespeichert: nichts verwerfen, sondern beide Stände zusammenführen und erneut speichern. */
+      const server = normalize(e.payload.data);
+      data = merge(base || normalize({}), data, server); base = server; version = e.payload.version || 0;
+      render(); toast("Auf einem anderen Gerät wurde gespeichert. Beide Stände sind zusammengeführt.");
+      retry = 50;
+    } else { dirty = true; setSync(e.offline ? "Offline – wird nachgeholt" : "Nicht gespeichert: " + e.message, "is-error"); retry = 5000; }
   } finally { saving = false; }
+  if (retry) { dirty = true; clearTimeout(saveTimer); saveTimer = setTimeout(save, retry); }
 }
 window.addEventListener("beforeunload", e => { if (dirty || saving) { e.preventDefault(); e.returnValue = ""; } });
 document.addEventListener("visibilitychange", async () => {
   if (document.visibilityState !== "visible" || !data || dirty || saving) return;
-  try { const r = await api("GET"); if (r.version > version) { data = normalize(r.data); version = r.version; render(); setSync("Aktualisiert"); } } catch {}
+  try { const r = await api("GET"); if (r.version > version && !dirty && !saving) { data = normalize(r.data); base = clone(data); version = r.version; render(); setSync("Aktualisiert"); } } catch {}
 });
+
+/* ---------- Zusammenführen (drei Stände: zuletzt gespeichert, hier, anderes Gerät) ---------- */
+function mergeList(b = [], l = [], s = [], key = "id") {
+  const bm = new Map(b.map(x => [x[key], x])), lm = new Map(l.map(x => [x[key], x])), sm = new Map(s.map(x => [x[key], x])), out = [];
+  for (const id of new Set([...s.map(x => x[key]), ...l.map(x => x[key])])) {
+    const bi = bm.get(id), li = lm.get(id), si = sm.get(id);
+    if (li && si) out.push(same(li, bi) ? si : li);
+    else if (li) { if (!bi || !same(li, bi)) out.push(li); }
+    else if (si) { if (!bi || !same(si, bi)) out.push(si); }
+  }
+  return out;
+}
+const mergeVal = (b, l, s) => same(l, b) ? s : l;
+function mergeObj(b = {}, l = {}, s = {}) {
+  const out = {};
+  for (const k of new Set([...Object.keys(l), ...Object.keys(s)])) { const v = same(l[k], b[k]) ? s[k] : l[k]; if (v !== undefined) out[k] = v; }
+  return out;
+}
+function merge(b, l, s) {
+  b = normalize(b); l = normalize(l); s = normalize(s);
+  return normalize({
+    goal: mergeObj(b.goal, l.goal, s.goal), people: mergeVal(b.people, l.people, s.people), areas: mergeObj(b.areas, l.areas, s.areas),
+    tasks: mergeList(b.tasks, l.tasks, s.tasks), decisions: mergeList(b.decisions, l.decisions, s.decisions),
+    warnings: mergeList(b.warnings, l.warnings, s.warnings), contacts: mergeList(b.contacts, l.contacts, s.contacts),
+    notes: mergeVal(b.notes, l.notes, s.notes),
+    finance: { inputs: mergeObj(b.finance.inputs, l.finance.inputs, s.finance.inputs), company: mergeObj(b.finance.company, l.finance.company, s.finance.company), months: mergeList(b.finance.months, l.finance.months, s.finance.months) },
+    sales: { ...mergeObj(Object.assign({}, b.sales, { items: 0, weeks: 0 }), Object.assign({}, l.sales, { items: 0, weeks: 0 }), Object.assign({}, s.sales, { items: 0, weeks: 0 })),
+      items: mergeList(b.sales.items, l.sales.items, s.sales.items), weeks: mergeObj(b.sales.weeks, l.sales.weeks, s.sales.weeks) }
+  });
+}
 
 /* ---------- Daten ---------- */
 function normalize(d) {
   d = d && typeof d === "object" ? d : {};
+  const fin = d.finance || {}, inputs = { ...(fin.inputs || {}) };
+  if (inputs.frei == null && parseNum(inputs.konto) != null && parseNum(inputs.ruecklage) != null) inputs.frei = parseNum(inputs.konto) - parseNum(inputs.ruecklage);
+  const months = (Array.isArray(fin.months) ? fin.months : []).filter(m => m && isMonth(m.month)).map(m => ({
+    id: m.id || m.month, month: m.month,
+    income: parseNum(m.income ?? m.in), salary: parseNum(m.salary),
+    lines: Array.isArray(m.lines) ? m.lines.map(x => ({ id: x.id || uid(), label: String(x.label || ""), amount: parseNum(x.amount), reserve: !!x.reserve }))
+      : parseNum(m.out) != null ? [{ id: uid(), label: "Ausgaben", amount: parseNum(m.out), reserve: false }] : [],
+    note: String(m.note || "")
+  })).sort((a, b) => a.month < b.month ? -1 : 1);
+  const s = d.sales || {};
   return {
-    goal: { date: "2027-03-01", label: "Erstes Gehalt aus der UG", ...(d.goal || {}) },
-    tasks: Array.isArray(d.tasks) ? d.tasks.map(t => ({ id: t.id || uid(), title: String(t.title || ""), date: t.date || "", who: t.who ?? "Kim", area: t.area || "sonst", hard: !!t.hard, done: !!t.done, note: t.note || "" })) : [],
-    decisions: Array.isArray(d.decisions) ? d.decisions.map(x => ({ id: x.id || uid(), title: String(x.title || ""), deadline: x.deadline || "", options: Array.isArray(x.options) ? x.options.map(String) : [], choice: x.choice || "", note: x.note || "" })) : [],
-    finance: { inputs: { ...(d.finance?.inputs || {}) }, assumptions: { ...(d.finance?.assumptions || {}) }, months: Array.isArray(d.finance?.months) ? d.finance.months : [] },
-    warnings: Array.isArray(d.warnings) ? d.warnings.map(w => ({ id: w.id || uid(), text: String(w.text || ""), done: !!w.done })) : [],
-    contacts: Array.isArray(d.contacts) ? d.contacts.map(c => ({ id: c.id || uid(), who: c.who || "", what: c.what || "" })) : [],
+    goal: { date: "", label: "", ...(d.goal || {}) },
+    people: Array.isArray(d.people) ? d.people.map(String).filter(Boolean) : [],
+    areas: d.areas && typeof d.areas === "object" && !Array.isArray(d.areas) ? { ...d.areas } : {},
+    tasks: Array.isArray(d.tasks) ? d.tasks.filter(Boolean).map(t => ({ id: t.id || uid(), title: String(t.title || ""), date: isDay(t.date) ? t.date : "", who: String(t.who ?? ""), area: t.area || "", hard: !!t.hard, milestone: !!t.milestone, done: !!t.done, note: String(t.note || "") })) : [],
+    decisions: Array.isArray(d.decisions) ? d.decisions.filter(Boolean).map(x => ({ id: x.id || uid(), title: String(x.title || ""), deadline: isDay(x.deadline) ? x.deadline : "", options: Array.isArray(x.options) ? x.options.map(String) : [], choice: String(x.choice || ""), note: String(x.note || "") })) : [],
+    finance: { inputs, company: { ...(fin.company || {}) }, months },
+    sales: {
+      goalDate: isDay(s.goalDate) ? s.goalDate : "", goalLabel: String(s.goalLabel || ""),
+      targetCalls: parseNum(s.targetCalls), targetDeals: parseNum(s.targetDeals),
+      blocks: Array.isArray(s.blocks) ? s.blocks.map(String) : [],
+      products: Array.isArray(s.products) ? s.products.map(String) : [], entities: Array.isArray(s.entities) ? s.entities.map(String) : [],
+      items: Array.isArray(s.items) ? s.items.filter(Boolean).map(x => ({ id: x.id || uid(), name: String(x.name || ""), product: String(x.product || ""), value: parseNum(x.value), stage: STAGE[x.stage] ? x.stage : "kontakt", entity: String(x.entity || ""), next: String(x.next || ""), nextDate: isDay(x.nextDate) ? x.nextDate : "", proof: String(x.proof || ""), note: String(x.note || "") })) : [],
+      weeks: s.weeks && typeof s.weeks === "object" && !Array.isArray(s.weeks) ? Object.fromEntries(Object.entries(s.weeks).filter(([k]) => isDay(k)).map(([k, w]) => [k, { calls: parseNum(w?.calls) || 0, talks: parseNum(w?.talks) || 0, offers: parseNum(w?.offers) || 0, blocks: w?.blocks && typeof w.blocks === "object" ? { ...w.blocks } : {} }])) : {}
+    },
+    warnings: Array.isArray(d.warnings) ? d.warnings.filter(Boolean).map(w => ({ id: w.id || uid(), text: String(w.text || ""), done: !!w.done })) : [],
+    contacts: Array.isArray(d.contacts) ? d.contacts.filter(Boolean).map(c => ({ id: c.id || uid(), who: String(c.who || ""), what: String(c.what || "") })) : [],
     notes: String(d.notes || "")
   };
 }
+const areaName = k => data.areas[k] || k || "Allgemein";
 
 /* ---------- Ansicht ---------- */
 function show(tab) {
@@ -362,39 +528,58 @@ document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () =>
 document.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if (g) show(g.dataset.go); });
 
 function dateCls(t) { if (!t.date || t.done) return ""; const d = t.date, n = today(); return d < n ? "late" : d === n ? "today" : ""; }
-function dateLabel(t) { if (!t.date) return ""; const n = today(); if (!t.done && t.date < n) return "überfällig · " + fmtDay(t.date); if (t.date === n) return "heute"; const diff = dayDiff(n, t.date); return diff === 1 ? "morgen" : fmtDay(t.date); }
+function dateLabel(t) { if (!t.date) return ""; const n = today(); if (!t.done && t.date < n) return "überfällig · " + fmtDay(t.date); if (t.date === n) return "heute"; return dayDiff(n, t.date) === 1 ? "morgen" : fmtDay(t.date); }
 function taskRow(t, { compact = false } = {}) {
-  const tags = [t.hard ? '<span class="tag hard">Frist</span>' : "", t.who ? `<span class="tag who">${esc(t.who)}</span>` : "", `<span class="tag">${esc(AREAS[t.area] || "Sonstiges")}</span>`].join("");
+  const first = t.note.split("\n")[0], short = first.length > 110 ? first.slice(0, 108) + " …" : first;
+  const tags = [t.milestone ? '<span class="tag ms">Meilenstein</span>' : "", t.hard ? '<span class="tag hard">Frist</span>' : "", t.who ? `<span class="tag who">${esc(t.who)}</span>` : "", `<span class="tag">${esc(areaName(t.area))}</span>`].join("");
   return `<div class="row ${t.done ? "is-done" : ""}">
-    <input type="checkbox" class="check" data-done="${t.id}" ${t.done ? "checked" : ""} aria-label="Erledigt">
-    <button class="openbtn" data-edit="${t.id}"><div class="title">${esc(t.title)}</div>${compact ? "" : `<div class="meta">${tags}${t.note ? `<span>${esc(t.note.split("\n")[0]).slice(0, 90)}</span>` : ""}</div>`}</button>
+    <input type="checkbox" class="check" data-done="${esc(t.id)}" ${t.done ? "checked" : ""} aria-label="Erledigt">
+    <button class="openbtn" data-edit="${esc(t.id)}"><div class="title">${esc(t.title)}</div>${compact ? "" : `<div class="meta">${tags}${short ? `<span>${esc(short)}</span>` : ""}</div>`}</button>
     <div class="date ${dateCls(t)}">${esc(dateLabel(t))}</div></div>`;
 }
-const shiftDays = (d, n) => { const x = new Date(d + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
-const byDate = (a, b) => (a.date || "9999") < (b.date || "9999") ? -1 : (a.date || "9999") > (b.date || "9999") ? 1 : 0;
+const stateBox = s => `<div class="state ${s.cls}"><span class="dot"></span><div><b>${esc(s.head)}</b>${esc(s.text || "")}</div></div>`;
 
-function renderHeute() {
-  const n = today(), g = data.goal, days = dayDiff(n, g.date), done = data.tasks.filter(t => t.done).length, total = data.tasks.length;
-  $("goalLine").textContent = "Plan bis " + fmtDate(g.date);
-  $("goalLabel").textContent = `${g.label} · ${fmtDate(g.date)}`;
-  $("goalDays").innerHTML = days > 0 ? `${days}<small>Tage</small>` : days === 0 ? "Heute" : "Erreicht";
-  $("progressText").textContent = `${done} von ${total} Aufgaben erledigt`;
-  $("progressBar").style.width = total ? Math.round(done / total * 100) + "%" : "0";
-  // Diese Woche: überfällig + die nächsten 7 Tage. Danach: nur die nächsten 3 harten Fristen.
-  const open = data.tasks.filter(t => !t.done && t.date).sort(byDate), week = shiftDays(n, 7);
-  const soon = open.filter(t => t.date <= week), later = open.filter(t => t.date > week && t.hard).slice(0, 3);
-  $("nextList").innerHTML = (soon.slice(0, 6).map(t => taskRow(t, { compact: true })).join("") || '<div class="empty">Diese Woche ist nichts fällig.</div>')
-    + (soon.length > 6 ? `<div class="row"><span></span><button class="openbtn tiny" data-go="plan">+ ${soon.length - 6} weitere diese Woche</button><span></span></div>` : "");
-  $("hardList").innerHTML = later.map(t => taskRow(t, { compact: true })).join("") || '<div class="empty">Keine weiteren Fristen.</div>';
-  const m = money();
-  $("moneyMini").innerHTML = `<dl class="kv"><dt>Frei verfügbar</dt><dd>${eur(m.free)}</dd><dt>Nach Dezember</dt><dd>${m.decBuffer == null ? '<span class="muted">BSH-Dezember eintragen</span>' : eur(m.decBuffer)}</dd></dl><div style="margin-top:12px">${stateBox(m.go)}</div>`;
-  const openDec = data.decisions.filter(d => !d.choice).sort((a, b) => (a.deadline || "9") < (b.deadline || "9") ? -1 : 1);
-  $("decMini").innerHTML = openDec.slice(0, 3).map(d => `<div class="row"><span></span><button class="openbtn" data-go="entscheidungen"><div class="title">${esc(d.title)}</div></button><div class="date ${d.deadline && d.deadline < n ? "late" : ""}">${d.deadline ? esc(fmtDay(d.deadline)) : ""}</div></div>`).join("") || '<div class="empty">Alles entschieden.</div>';
+function milestoneState() {
+  const n = today(), ms = data.tasks.filter(t => t.milestone).sort(byDate), open = ms.filter(t => !t.done);
+  if (!ms.length) return null;
+  if (!open.length) return { cls: "ok", head: "Alle Meilensteine erledigt", text: "" };
+  const late = open.filter(t => t.date && t.date < n);
+  if (late.length) return { cls: "bad", head: `Verzug: ${late[0].title}`, text: `Fällig war ${fmtDay(late[0].date)}. Jeder Tag Verzug schiebt das Ziel nach hinten.${late.length > 1 ? ` Dazu ${late.length - 1} weitere überfällig.` : ""}` };
+  const next = open[0], diff = next.date ? dayDiff(n, next.date) : null;
+  return diff != null && diff <= 7 ? { cls: "warn", head: `Als Nächstes: ${next.title}`, text: `bis ${fmtDay(next.date)} · noch ${diff} ${diff === 1 ? "Tag" : "Tage"}` }
+    : { cls: "ok", head: "Im Plan", text: `Nächster Meilenstein: ${next.title}${next.date ? " · " + fmtDay(next.date) : ""}` };
 }
 
+function renderHeute() {
+  const n = today(), g = data.goal, days = isDay(g.date) ? dayDiff(n, g.date) : null, done = data.tasks.filter(t => t.done).length, total = data.tasks.length;
+  $("goalLine").textContent = isDay(g.date) ? "Plan bis " + fmtDate(g.date) : "";
+  $("goalLabel").textContent = [g.label, fmtDate(g.date)].filter(Boolean).join(" · ");
+  $("goalDays").innerHTML = days == null ? "–" : days > 0 ? `${days}<small>Tage</small>` : days === 0 ? "Heute" : "Erreicht";
+  $("progressText").textContent = `${done} von ${total} Aufgaben erledigt`;
+  $("progressBar").style.width = total ? Math.round(done / total * 100) + "%" : "0";
+  const ms = milestoneState(); $("milestoneState").innerHTML = ms ? stateBox(ms) : "";
+  const open = data.tasks.filter(t => !t.done && t.date).sort(byDate), week = shiftDays(n, 7);
+  const soon = open.filter(t => t.date <= week), later = open.filter(t => t.date > week && (t.hard || t.milestone)).slice(0, 4);
+  $("nextList").innerHTML = (soon.slice(0, 7).map(t => taskRow(t, { compact: true })).join("") || '<div class="empty">In den nächsten 7 Tagen ist nichts fällig.</div>')
+    + (soon.length > 7 ? `<div class="row"><span></span><button class="openbtn tiny" data-go="plan">+ ${soon.length - 7} weitere</button><span></span></div>` : "");
+  $("hardList").innerHTML = later.map(t => taskRow(t, { compact: true })).join("") || '<div class="empty">Keine weiteren Fristen.</div>';
+  const c = calc();
+  $("moneyMini").innerHTML = `<dl class="kv"><dt>Frei verfügbar heute</dt><dd>${eur(c.start)}</dd>${c.low && !c.rows.some(r => r.assumed) ? `<dt>Tiefster Stand (${esc(monthShort(c.low.month))})</dt><dd>${eur(c.low.end)}</dd>` : ""}</dl><div style="margin-top:12px">${stateBox(c.state)}</div>`;
+  const sg = salesGoal(), wk = data.sales.weeks[mondayOf(n)] || { calls: 0 };
+  $("salesMini").innerHTML = `<dl class="kv"><dt>Anrufe diese Woche</dt><dd>${wk.calls || 0}${data.sales.targetCalls ? " / " + data.sales.targetCalls : ""}</dd>
+    <dt>Zusagen${data.sales.goalDate ? " bis " + esc(fmtDay(data.sales.goalDate)) : ""}</dt><dd>${sg.won.length}${data.sales.targetDeals ? " / " + data.sales.targetDeals : ""}</dd>
+    <dt>Wert der Zusagen</dt><dd>${eur0(sg.wonValue)}</dd></dl>`;
+  const openDec = data.decisions.filter(d => !d.choice).sort((a, b) => (a.deadline || "9") < (b.deadline || "9") ? -1 : 1);
+  $("decMini").innerHTML = openDec.slice(0, 4).map(d => `<div class="row"><span></span><button class="openbtn" data-go="entscheidungen"><div class="title">${esc(d.title)}</div></button><div class="date ${d.deadline && d.deadline < n ? "late" : ""}">${d.deadline ? esc(fmtDay(d.deadline)) : ""}</div></div>`).join("") || '<div class="empty">Alles entschieden.</div>';
+}
+
+/* ---------- Plan ---------- */
 function renderPlan() {
-  document.querySelectorAll("#planFilter .chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.f === filter)));
-  const list = data.tasks.filter(t => filter === "all" ? true : filter === "open" ? !t.done : filter === "hard" ? t.hard : filter === "vertrieb" ? (!t.done && t.area === "vertrieb") : (!t.done && (t.who || "").includes(filter))).sort(byDate);
+  const chips = [["open", "Offen"], ["all", "Alle"], ...data.people.map(p => ["p:" + p, p]), ["ms", "Meilensteine"], ["hard", "Fristen"]];
+  if (!chips.some(([k]) => k === filter)) filter = "open";
+  $("planFilter").innerHTML = chips.map(([k, l]) => `<button class="chip" data-f="${esc(k)}" aria-pressed="${k === filter}">${esc(l)}</button>`).join("");
+  const list = data.tasks.filter(t => filter === "all" ? true : filter === "open" ? !t.done : filter === "hard" ? (t.hard && !t.done) : filter === "ms" ? t.milestone
+    : (!t.done && t.who.split(/\s*&\s*|\s*,\s*/).includes(filter.slice(2)))).sort(byDate);
   const groups = new Map();
   for (const t of list) { const k = t.date ? t.date.slice(0, 7) : "ohne"; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(t); }
   $("planList").innerHTML = [...groups].map(([k, ts]) => `<div class="month-head"><h3>${k === "ohne" ? "Ohne Datum" : esc(monthName(k))}</h3><span class="tiny">${ts.filter(t => !t.done).length} offen</span></div><div class="card"><div class="list">${ts.map(t => taskRow(t)).join("")}</div></div>`).join("")
@@ -403,26 +588,35 @@ function renderPlan() {
 $("planFilter").addEventListener("click", e => { const c = e.target.closest(".chip"); if (c) { filter = c.dataset.f; renderPlan(); } });
 
 document.addEventListener("change", e => {
-  const id = e.target.dataset?.done; if (!id) return;
+  const id = e.target.dataset?.done; if (!id || !data) return;
   const t = data.tasks.find(x => x.id === id); if (!t) return;
   t.done = e.target.checked; changed(); render();
 });
 document.addEventListener("click", e => { const b = e.target.closest("[data-edit]"); if (b) openTask(b.dataset.edit); });
 
 const dlg = $("taskDialog"), form = $("taskForm");
-form.area.innerHTML = Object.entries(AREAS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+function fillSelect(sel, values, current) {
+  const list = [...values]; if (current && !list.includes(current)) list.push(current);
+  sel.innerHTML = list.map(v => Array.isArray(v) ? `<option value="${esc(v[0])}">${esc(v[1])}</option>` : `<option>${esc(v)}</option>`).join("");
+}
 function openTask(id) {
-  editId = id; const t = data.tasks.find(x => x.id === id) || { title: "", date: "", who: "Kim", area: "sonst", hard: false, note: "" };
-  $("taskDialogTitle").textContent = id ? "Aufgabe bearbeiten" : "Neue Aufgabe";
-  form.title.value = t.title; form.date.value = t.date; form.who.value = t.who; form.area.value = t.area; form.hard.checked = t.hard; form.note.value = t.note;
-  $("deleteTask").hidden = !id; dlg.showModal(); if (!id) form.title.focus();
+  const t = (id && data.tasks.find(x => x.id === id)) || null;
+  editId = t ? t.id : null;
+  const v = t || { title: "", date: "", who: data.people[0] || "", area: Object.keys(data.areas)[0] || "", hard: false, milestone: false, note: "" };
+  $("taskDialogTitle").textContent = t ? "Aufgabe bearbeiten" : "Neue Aufgabe";
+  const who = [...data.people]; if (data.people.length > 1) who.push(data.people.slice(0, 2).join(" & "));
+  fillSelect(form.who, [...who, ["", "—"]], v.who);
+  const areas = Object.entries(data.areas); fillSelect(form.area, areas.length ? areas : [["", "Allgemein"]], v.area && !data.areas[v.area] ? v.area : "");
+  form.title.value = v.title; form.date.value = v.date; form.who.value = v.who; form.area.value = v.area; form.hard.checked = v.hard; form.milestone.checked = v.milestone; form.note.value = v.note;
+  $("deleteTask").hidden = !t; dlg.showModal(); if (!t) form.title.focus();
 }
 $("addTask").addEventListener("click", () => openTask(null));
 form.addEventListener("submit", e => {
   if (e.submitter?.value !== "save") return;
   const title = form.title.value.trim(); if (!title) { e.preventDefault(); form.title.focus(); return; }
-  const v = { title, date: form.date.value, who: form.who.value, area: form.area.value, hard: form.hard.checked, note: form.note.value.trim() };
-  if (editId) Object.assign(data.tasks.find(x => x.id === editId), v); else data.tasks.push({ id: uid(), done: false, ...v });
+  const v = { title, date: form.date.value, who: form.who.value, area: form.area.value, hard: form.hard.checked, milestone: form.milestone.checked, note: form.note.value.trim() };
+  const t = editId && data.tasks.find(x => x.id === editId);
+  if (t) Object.assign(t, v); else data.tasks.push({ id: uid(), done: false, ...v });
   changed(); render();
 });
 $("deleteTask").addEventListener("click", () => {
@@ -430,58 +624,189 @@ $("deleteTask").addEventListener("click", () => {
   data.tasks = data.tasks.filter(x => x.id !== editId); dlg.close(); changed(); render();
 });
 
-/* ---------- Finanzen ---------- */
-const INPUTS = [
-  ["konto", "Kontostand heute"], ["ruecklage", "Rücklage Steuer & AOK (tabu)"],
-  ["decOut", "Abgänge im Dezember"], ["bshDec", "BSH Dezember (netto)"], ["bshJan", "BSH Januar (netto)"]
-];
-const ASSUME = [
-  ["goWith", "Bedarf Austritt 31.01. (mit Raten-Zusage)"], ["goWithout", "Bedarf Austritt 31.01. (ohne Raten-Zusage)"],
-  ["janShare", "Januar zählt zu (%)"]
-];
-function money() {
-  const i = data.finance.inputs, a = data.finance.assumptions, v = k => parseNum(i[k]);
-  const free = v("konto") != null && v("ruecklage") != null ? v("konto") - v("ruecklage") : null;
-  const decBuffer = free != null && v("bshDec") != null ? free + v("bshDec") - (v("decOut") || 0) : null;
-  const need = i.ratenZusage ? parseNum(a.goWith) : parseNum(a.goWithout);
-  let go;
-  if (v("bshDec") == null || v("bshJan") == null || need == null) go = { cls: "none", head: "Austritt 31.01.: noch offen", text: "Trag die BSH-Auszahlungen für Dezember und Januar ein." };
-  else { const share = (parseNum(a.janShare) ?? 100) / 100, sum = v("bshDec") + share * v("bshJan"), gap = need - sum, label = share === 1 ? "Dezember + Januar" : `Dezember + ${Math.round(share * 100)} % Januar`;
-    go = gap <= 0 ? { cls: "ok", head: "Austritt 31.01. ist gedeckt", text: `${label}: ${eur(sum)} (Bedarf ${eur(need)}).` }
-      : { cls: gap < need * .15 ? "warn" : "bad", head: `Austritt 31.01.: es fehlen ${eur(gap)}`, text: `${label}: ${eur(sum)} von ${eur(need)}. Austritt später prüfen (Kündigung für 31.03. bis 27.01.).` }; }
-  return { free, decBuffer, go, need };
+/* ---------- Vertrieb ---------- */
+function salesGoal() {
+  const s = data.sales, active = s.items.filter(x => x.stage !== "abgesagt"), won = active.filter(x => WON.has(x.stage));
+  return { won, wonValue: sum(won.map(x => x.value)), proof: won.filter(x => x.proof.trim()).length, offers: active.filter(x => x.stage === "angebot"), offerValue: sum(active.filter(x => x.stage === "angebot").map(x => x.value)) };
 }
-const stateBox = s => `<div class="state ${s.cls}"><span class="dot"></span><div><b>${esc(s.head)}</b>${esc(s.text)}</div></div>`;
+function week() { if (!salesWeek) salesWeek = mondayOf(today()); const w = data.sales.weeks[salesWeek]; return w || { calls: 0, talks: 0, offers: 0, blocks: {} }; }
+function setWeek(patch) { const w = { ...week(), ...patch }; data.sales.weeks[salesWeek] = w; changed(); renderVertrieb(); if (!$("page-heute").hidden) renderHeute(); }
+function renderVertrieb() {
+  const s = data.sales, w = week(), n = today(), thisWeek = mondayOf(n);
+  $("weekTitle").textContent = salesWeek === thisWeek ? "Diese Woche" : `Woche ab ${fmtDay(salesWeek)}`;
+  const counter = (k, l, target) => `<div class="count"><div class="lab">${l}${target ? ` · Ziel ${target}` : ""}</div><div class="ctl"><button class="btn" type="button" data-wk="${k}" data-step="-1" aria-label="weniger">−</button><input class="in" inputmode="numeric" data-wk-in="${k}" value="${w[k] || 0}" aria-label="${l}"><button class="btn" type="button" data-wk="${k}" data-step="1" aria-label="mehr">+</button></div></div>`;
+  $("weekCounter").innerHTML = counter("calls", "Anrufe", s.targetCalls) + counter("talks", "Gespräche") + counter("offers", "Angebote raus");
+  $("weekBlocks").innerHTML = s.blocks.map(b => `<label class="chip" style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" class="check" data-block="${esc(b)}" ${w.blocks?.[b] ? "checked" : ""} style="width:18px;height:18px"> ${esc(b)}</label>`).join("");
+  const blocksDone = s.blocks.filter(b => w.blocks?.[b]).length;
+  $("weekState").innerHTML = s.targetCalls ? stateBox((w.calls || 0) >= s.targetCalls ? { cls: "ok", head: "Wochenziel erreicht", text: `${w.calls} Anrufe` }
+    : { cls: salesWeek < thisWeek ? "bad" : "none", head: `Noch ${s.targetCalls - (w.calls || 0)} Anrufe bis zum Wochenziel`, text: s.blocks.length ? ` Telefonblöcke: ${blocksDone} von ${s.blocks.length}` : "" }) : "";
+  const sg = salesGoal();
+  $("salesGoalTitle").textContent = s.goalLabel || (s.goalDate ? "Ziel bis " + fmtDay(s.goalDate) : "Ziel");
+  const days = s.goalDate ? dayDiff(n, s.goalDate) : null;
+  $("salesGoal").innerHTML = `<dl class="kv"><dt>Zusagen</dt><dd>${sg.won.length}${s.targetDeals ? " / " + s.targetDeals : ""}</dd><dt>davon mit Beleg</dt><dd>${sg.proof}</dd>
+    <dt>Wert der Zusagen (netto)</dt><dd>${eur0(sg.wonValue)}</dd><dt>Offene Angebote</dt><dd>${sg.offers.length} · ${eur0(sg.offerValue)}</dd></dl>
+    ${s.targetDeals ? `<div style="margin-top:12px">${stateBox(sg.won.length >= s.targetDeals ? { cls: "ok", head: "Ziel erreicht", text: sg.proof < sg.won.length ? " Belege noch vervollständigen." : "" }
+      : { cls: days != null && days < 0 ? "bad" : days != null && days <= 14 ? "warn" : "none", head: `Es fehlen ${s.targetDeals - sg.won.length} Zusagen`, text: days != null ? (days >= 0 ? ` Noch ${days} Tage.` : " Termin ist vorbei.") : "" })}</div>` : ""}`;
+  const filters = [["aktiv", "Offen"], ["won", "Zusagen"], ["alle", "Alle"]];
+  $("leadFilter").innerHTML = filters.map(([k, l]) => `<button class="chip" data-lf="${k}" aria-pressed="${k === leadFilter}">${l}</button>`).join("");
+  const order = Object.fromEntries(STAGES.map(([k], i) => [k, i]));
+  const list = s.items.filter(x => leadFilter === "alle" ? true : leadFilter === "won" ? WON.has(x.stage) : !WON.has(x.stage) && x.stage !== "abgesagt")
+    .sort((a, b) => (order[b.stage] - order[a.stage]) || ((a.nextDate || "9") < (b.nextDate || "9") ? -1 : 1));
+  $("leadList").innerHTML = list.map(x => `<div class="row" style="grid-template-columns:minmax(0,1fr) auto">
+    <button class="openbtn" data-lead="${esc(x.id)}"><div class="title">${esc(x.name)}${x.value ? ` · ${eur0(x.value)}` : ""}</div>
+      <div class="meta"><span class="stage ${x.stage}">${STAGE[x.stage]}</span>${x.product ? `<span class="tag">${esc(x.product)}</span>` : ""}${x.entity ? `<span class="tag">${esc(x.entity)}</span>` : ""}${x.proof ? `<span>Beleg: ${esc(x.proof)}</span>` : WON.has(x.stage) ? '<span style="color:var(--bad)">Beleg fehlt</span>' : ""}${x.next ? `<span>Nächster Schritt: ${esc(x.next)}</span>` : ""}</div></button>
+    <div class="date ${x.nextDate && x.nextDate < n && !WON.has(x.stage) ? "late" : ""}">${x.nextDate ? esc(fmtDay(x.nextDate)) : ""}</div></div>`).join("") || '<div class="empty">Noch keine Einträge in dieser Ansicht.</div>';
+}
+$("weekPrev").addEventListener("click", () => { salesWeek = shiftDays(salesWeek || mondayOf(today()), -7); renderVertrieb(); });
+$("weekNext").addEventListener("click", () => { salesWeek = shiftDays(salesWeek || mondayOf(today()), 7); renderVertrieb(); });
+$("weekNow").addEventListener("click", () => { salesWeek = mondayOf(today()); renderVertrieb(); });
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-wk]"); if (b && data) { const k = b.dataset.wk; setWeek({ [k]: Math.max(0, (week()[k] || 0) + Number(b.dataset.step)) }); return; }
+  const f = e.target.closest("[data-lf]"); if (f) { leadFilter = f.dataset.lf; renderVertrieb(); return; }
+  const l = e.target.closest("[data-lead]"); if (l) openLead(l.dataset.lead);
+});
+document.addEventListener("change", e => {
+  const t = e.target; if (!data) return;
+  if (t.dataset.wkIn) setWeek({ [t.dataset.wkIn]: Math.max(0, Math.round(parseNum(t.value) || 0)) });
+  else if (t.dataset.block) setWeek({ blocks: { ...(week().blocks || {}), [t.dataset.block]: t.checked } });
+});
+const leadDlg = $("leadDialog"), leadForm = $("leadForm"), lf = k => leadForm.elements.namedItem(k);
+function openLead(id) {
+  const x = (id && data.sales.items.find(i => i.id === id)) || null;
+  leadId = x ? x.id : null;
+  const v = x || { name: "", product: data.sales.products[0] || "", value: null, stage: "kontakt", entity: data.sales.entities[0] || "", next: "", nextDate: "", proof: "", note: "" };
+  $("leadDialogTitle").textContent = x ? "Eintrag bearbeiten" : "Neuer Eintrag";
+  fillSelect(lf("product"), [...data.sales.products, ["", "—"]], v.product);
+  fillSelect(lf("entity"), [...data.sales.entities, ["", "—"]], v.entity);
+  fillSelect(lf("stage"), STAGES, "");
+  lf("customer").value = v.name;
+  for (const k of ["product", "stage", "entity", "next", "nextDate", "proof", "note"]) lf(k).value = v[k];
+  lf("amount").value = numText(v.value);
+  $("deleteLead").hidden = !x; leadDlg.showModal(); if (!x) lf("customer").focus();
+}
+$("addLead").addEventListener("click", () => openLead(null));
+leadForm.addEventListener("submit", e => {
+  if (e.submitter?.value !== "save") return;
+  const name = lf("customer").value.trim(); if (!name) { e.preventDefault(); lf("customer").focus(); return; }
+  const v = { name, product: lf("product").value, value: parseNum(lf("amount").value), stage: lf("stage").value, entity: lf("entity").value, next: lf("next").value.trim(), nextDate: lf("nextDate").value, proof: lf("proof").value.trim(), note: lf("note").value.trim() };
+  const x = leadId && data.sales.items.find(i => i.id === leadId);
+  if (x) Object.assign(x, v); else data.sales.items.push({ id: uid(), ...v });
+  changed(); render();
+});
+$("deleteLead").addEventListener("click", () => {
+  if (!leadId || !confirm("Diesen Eintrag löschen?")) return;
+  data.sales.items = data.sales.items.filter(x => x.id !== leadId); leadDlg.close(); changed(); render();
+});
+
+/* ---------- Finanzen ---------- */
+const INPUTS = [["frei", "Freies Geld heute (Konto ohne Rücklage)"], ["ruecklage", "Rücklage (tabu)"], ["puffer", "Mindestpuffer"], ["steuer", "Steueranteil auf Einnahmen (%)"]];
+const COMPANY = [["kredit", "Kredit"], ["abfluss", "Ausgaben pro Monat"], ["umsatz", "Sicherer Umsatz pro Monat"], ["zins", "Zins pro Jahr (%)"]];
+function calc() {
+  const i = data.finance.inputs, pct = Math.min(Math.max((parseNum(i.steuer) || 0) / 100, 0), .9), from = isMonth(i.steuerAb) ? i.steuerAb : "", puffer = parseNum(i.puffer) || 0;
+  const start = parseNum(i.frei); let run = start ?? 0, res = parseNum(i.ruecklage) ?? 0;
+  const rows = data.finance.months.map(m => {
+    const out = sum(m.lines.map(l => l.amount)), toRes = sum(m.lines.filter(l => l.reserve).map(l => l.amount));
+    const p = from && m.month >= from ? pct : 0, before = run, sal = m.salary || 0, inc = m.income;
+    const tax = inc != null ? inc * p : 0;
+    run = before + (inc || 0) - tax + sal - out;
+    const need = Math.max(0, (puffer - (before + sal - out)) / (1 - p));
+    /* Noch nicht eingetragene Einnahme: Für die Folgemonate wird angenommen, dass genau das Nötige kommt. */
+    const assumed = inc == null && need > 0;
+    if (assumed) run = puffer;
+    res += toRes + (assumed ? need * p : tax);
+    return { month: m.month, m, out, inc, sal, tax, end: run, need, res, assumed };
+  });
+  const low = rows.length ? rows.reduce((a, b) => b.end < a.end ? b : a) : null;
+  let state;
+  if (start == null) state = { cls: "none", head: "Freies Geld fehlt", text: "Trag ein, wie viel heute ohne Rücklage auf dem Konto ist." };
+  else {
+    const bad = rows.find(r => !r.assumed && r.end < puffer), open = rows.filter(r => r.assumed);
+    if (bad && (!open.length || bad.month < open[0].month)) state = bad.end < 0
+      ? { cls: "bad", head: `${monthName(bad.month)}: es fehlen ${eur0(-bad.end)}`, text: " Das ginge an die Rücklage. Plan B nötig." }
+      : { cls: "warn", head: `${monthName(bad.month)}: unter dem Puffer`, text: ` Stand ${eur0(bad.end)}, Puffer ${eur0(puffer)}.` };
+    else if (open.length) state = { cls: "warn", head: `${monthName(open[0].month)}: mindestens ${eur0(open[0].need)} Einnahme nötig`,
+      text: (open.length > 1 ? " Danach mindestens: " + open.slice(1).map(r => `${monthShort(r.month)} ${eur0(r.need)}`).join(" · ") + "." : "") + ` Gerechnet mit ${eur0(puffer)} Puffer.` };
+    else state = rows.length ? { cls: "ok", head: `Bis Ende ${monthName(rows[rows.length - 1].month)} gedeckt`, text: low ? ` Tiefster Stand ${eur0(low.end)} im ${monthName(low.month)}.` : "" } : { cls: "none", head: "Keine Monate angelegt", text: "" };
+  }
+  return { start, rows, low, state, res, pct, from };
+}
 function renderGeld() {
-  const i = data.finance.inputs, a = data.finance.assumptions;
+  const i = data.finance.inputs;
   $("moneyInputs").innerHTML = INPUTS.map(([k, l]) => `<label class="f">${l}<input class="in num" inputmode="decimal" data-fin="${k}" value="${esc(numText(parseNum(i[k])))}" placeholder="0,00"></label>`).join("")
-    + `<label class="inline-check full" style="margin-top:4px"><input type="checkbox" class="check" data-fin-check="ratenZusage" ${i.ratenZusage ? "checked" : ""}> BSH hat Ratenzahlung für die 4.500 € zugesagt</label>`;
-  $("assumptions").innerHTML = ASSUME.map(([k, l]) => `<label class="f">${l}<input class="in num" inputmode="decimal" data-ass="${k}" value="${esc(numText(parseNum(a[k])))}" placeholder="0,00"></label>`).join("");
-  renderMoneyResult(); renderMonths();
+    + `<label class="f">Steueranteil ab Monat<input class="in" type="month" data-fin-month="steuerAb" value="${esc(isMonth(i.steuerAb) ? i.steuerAb : "")}"></label>`
+    + (i.hinweis ? `<p class="hint full" style="margin:0">${esc(i.hinweis)}</p>` : "");
+  renderMoneyResult(); renderMonths(); renderCompany();
 }
 function renderMoneyResult() {
-  const m = money(), i = data.finance.inputs;
-  $("moneyResult").innerHTML = `<dl class="kv"><dt>Kontostand</dt><dd>${eur(parseNum(i.konto))}</dd><dt>− Rücklage (tabu)</dt><dd>${eur(parseNum(i.ruecklage))}</dd>
-    <dt class="sum">Frei verfügbar</dt><dd class="sum">${eur(m.free)}</dd>
-    <dt>+ BSH Dezember − Abgänge</dt><dd>${m.decBuffer == null ? "–" : eur(m.decBuffer - (m.free || 0))}</dd>
-    <dt class="sum">Nach Dezember</dt><dd class="sum">${eur(m.decBuffer)}</dd></dl>
-    ${m.decBuffer != null && m.decBuffer < 0 ? `<div style="margin-top:12px">${stateBox({ cls: "bad", head: "Dezember greift in die Rücklage", text: `Es fehlen ${eur(-m.decBuffer)}.` })}</div>` : ""}
-    <div style="margin-top:12px">${stateBox(m.go)}</div>`;
+  const c = calc(), i = data.finance.inputs;
+  $("moneyResult").innerHTML = `<dl class="kv"><dt>Frei verfügbar heute</dt><dd>${eur(c.start)}</dd><dt>Rücklage heute</dt><dd>${eur(parseNum(i.ruecklage))}</dd>
+    ${c.rows.length ? `<dt class="sum">Rücklage Ende ${esc(monthShort(c.rows[c.rows.length - 1].month))}</dt><dd class="sum">${eur(c.res)}</dd>` : ""}
+    ${c.low && !c.rows.some(r => r.assumed) ? `<dt>Tiefster Stand</dt><dd>${eur(c.low.end)} · ${esc(monthShort(c.low.month))}</dd>` : ""}</dl>
+    <div style="margin-top:12px">${stateBox(c.state)}</div>`;
   if (!$("page-heute").hidden) renderHeute();
 }
 function renderMonths() {
-  const months = data.finance.months; let run = money().free ?? 0;
-  const rows = months.map((r, idx) => { const inn = parseNum(r.in) || 0, out = parseNum(r.out) || 0; run += inn - out;
-    return `<tr><td>${esc(monthName(r.month).replace(/ 20(\d\d)$/, " ’$1"))}</td><td><input class="in num" inputmode="decimal" data-mon="${idx}" data-k="in" value="${esc(numText(parseNum(r.in)))}" placeholder="0"></td><td><input class="in num" inputmode="decimal" data-mon="${idx}" data-k="out" value="${esc(numText(parseNum(r.out)))}" placeholder="0"></td><td class="${run < 0 ? "neg" : "pos"}">${eur(run)}</td></tr>`; }).join("");
-  $("monthTable").innerHTML = `<thead><tr><th>Monat</th><th>Rein</th><th>Raus</th><th>Stand</th></tr></thead><tbody>${rows}</tbody>`;
+  const c = calc(), i = data.finance.inputs, puffer = parseNum(i.puffer) || 0;
+  const incL = i.incomeLabel || "Einnahme", salL = i.salaryLabel || "Gehalt";
+  const rows = c.rows.map((r, idx) => `<tr>
+    <td><span class="mlong">${esc(monthShort(r.month))}</span><span class="mshort">${esc(monthTiny(r.month))}</span></td>
+    <td><input class="in num" inputmode="decimal" data-mon="${idx}" data-k="income" value="${esc(numText(r.inc))}" placeholder="offen"></td>
+    <td><input class="in num" inputmode="decimal" data-mon="${idx}" data-k="salary" value="${esc(numText(r.m.salary))}" placeholder="0"></td>
+    <td><button class="linkbtn" type="button" data-mon-edit="${esc(r.m.id)}">${eur0(r.out)}</button></td>
+    <td>${r.tax ? eur0(r.tax) : "–"}</td>
+    <td class="${r.assumed ? "tiny" : r.end < 0 ? "neg" : r.end < puffer ? "low" : "pos"}">${r.assumed ? "offen" : eur0(r.end)}</td>
+    <td>${r.need > 0 ? eur0(r.need) : "–"}</td></tr>`).join("");
+  $("monthTable").innerHTML = `<thead><tr><th>Monat</th><th>${esc(incL)}</th><th>${esc(salL)}</th><th>Ausgaben</th><th>Steuer</th><th>Stand</th><th>Nötig</th></tr></thead><tbody>${rows || '<tr><td colspan="7" class="empty" style="text-align:left">Keine Monate angelegt.</td></tr>'}</tbody>`;
+  const notes = c.rows.filter(r => r.m.note).map(r => `${monthShort(r.month)}: ${r.m.note}`);
+  $("monthHint").innerHTML = esc(`„${incL}“ = was am 1. des Monats ankommt. „Nötig“ = so viel muss mindestens ankommen, damit ${eur0(puffer)} Puffer bleiben. Solange eine Einnahme offen ist, rechnen die Folgemonate damit, dass genau das Nötige kommt.`)
+    + (c.pct && c.from ? esc(` Ab ${monthName(c.from)} gehen ${Math.round(c.pct * 100)} % jeder Einnahme in die Rücklage.`) : "")
+    + notes.map(t => `<br>${esc(t)}`).join("");
+}
+function renderCompany() {
+  const k = data.finance.company;
+  $("companyTitle").textContent = k.title || "Wie lange reicht der Kredit?";
+  $("companyInputs").innerHTML = COMPANY.map(([key, l]) => `<label class="f">${l}<input class="in num" inputmode="decimal" data-co="${key}" value="${esc(numText(parseNum(k[key])))}" placeholder="0,00"></label>`).join("")
+    + `<label class="f">Erster Monat mit Ausgaben<input class="in" type="month" data-co-month="start" value="${esc(isMonth(k.start) ? k.start : "")}"></label>`;
+  const kredit = parseNum(k.kredit), abfluss = parseNum(k.abfluss) || 0, umsatz = parseNum(k.umsatz) || 0, zins = parseNum(k.zins) || 0;
+  if (!kredit || !abfluss) { $("companyResult").innerHTML = stateBox({ cls: "none", head: "Kredit und Ausgaben eintragen", text: "" }); return; }
+  const zinsMon = kredit * (zins + 1) / 100 / 12, burn = abfluss + zinsMon - umsatz, months = burn > 0 ? Math.floor(kredit / burn) : Infinity;
+  const until = isMonth(k.start) && Number.isFinite(months) && months > 0 ? addMonths(k.start, months - 1) : "";
+  $("companyResult").innerHTML = `<dl class="kv"><dt>Zins und Bürgschaft pro Monat (ca.)</dt><dd>${eur0(zinsMon)}</dd><dt>Verbrauch pro Monat</dt><dd>${eur0(Math.max(burn, 0))}</dd>
+    <dt class="sum">Reicht für</dt><dd class="sum">${Number.isFinite(months) ? months + " Monate" : "unbegrenzt"}</dd>${until ? `<dt>bis einschließlich</dt><dd>${esc(monthName(until))}</dd>` : ""}
+    <dt>Umsatz nötig, damit es dauerhaft trägt</dt><dd>${eur0(abfluss + zinsMon)}</dd></dl>
+    <p class="hint">Bürgschaftsprovision als Annahme 1 % pro Jahr. Tilgung beginnt erst nach den tilgungsfreien Jahren und ist hier nicht enthalten.</p>`;
 }
 document.addEventListener("change", e => {
-  const t = e.target, fin = data && data.finance;
-  if (!fin) return;
+  const t = e.target, fin = data && data.finance; if (!fin) return;
   if (t.dataset.fin) { fin.inputs[t.dataset.fin] = parseNum(t.value); t.value = numText(fin.inputs[t.dataset.fin]); changed(); renderMoneyResult(); renderMonths(); }
-  else if (t.dataset.finCheck) { fin.inputs[t.dataset.finCheck] = t.checked; changed(); renderMoneyResult(); }
-  else if (t.dataset.ass) { fin.assumptions[t.dataset.ass] = parseNum(t.value); t.value = numText(fin.assumptions[t.dataset.ass]); changed(); renderMoneyResult(); }
-  else if (t.dataset.mon != null && t.dataset.k) { fin.months[+t.dataset.mon][t.dataset.k] = parseNum(t.value); changed(); renderMonths(); }
+  else if (t.dataset.finMonth) { fin.inputs[t.dataset.finMonth] = t.value; changed(); renderMoneyResult(); renderMonths(); }
+  else if (t.dataset.mon != null && t.dataset.k) { const m = fin.months[+t.dataset.mon]; if (!m) return; m[t.dataset.k] = parseNum(t.value); changed(); renderMoneyResult(); renderMonths(); }
+  else if (t.dataset.co) { fin.company[t.dataset.co] = parseNum(t.value); t.value = numText(fin.company[t.dataset.co]); changed(); renderCompany(); }
+  else if (t.dataset.coMonth) { fin.company[t.dataset.coMonth] = t.value; changed(); renderCompany(); }
+});
+const monDlg = $("monthDialog"), monForm = $("monthForm");
+let draftLines = [];
+function lineHtml(l) {
+  return `<div class="line" data-line="${esc(l.id)}"><input class="in" data-l="label" value="${esc(l.label)}" placeholder="Posten" aria-label="Posten"><input class="in num" inputmode="decimal" data-l="amount" value="${esc(numText(l.amount))}" placeholder="0,00" aria-label="Betrag">
+    <label class="inline-check small"><input type="checkbox" class="check" data-l="reserve" ${l.reserve ? "checked" : ""}> Rücklage</label><button class="btn ghost" type="button" data-l-del aria-label="Posten entfernen">✕</button></div>`;
+}
+function readLines() {
+  return [...$("monthLines").querySelectorAll("[data-line]")].map(row => ({ id: row.dataset.line, label: row.querySelector('[data-l="label"]').value.trim(), amount: parseNum(row.querySelector('[data-l="amount"]').value), reserve: row.querySelector('[data-l="reserve"]').checked }));
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-mon-edit]"); if (!b || !data) return;
+  const m = data.finance.months.find(x => x.id === b.dataset.monEdit); if (!m) return;
+  monthId = m.id; draftLines = clone(m.lines);
+  $("monthDialogTitle").textContent = "Ausgaben " + monthName(m.month);
+  $("monthLines").innerHTML = draftLines.map(lineHtml).join(""); monForm.note.value = m.note; monDlg.showModal();
+});
+$("addLine").addEventListener("click", () => { $("monthLines").insertAdjacentHTML("beforeend", lineHtml({ id: uid(), label: "", amount: null, reserve: false })); $("monthLines").lastElementChild.querySelector("input").focus(); });
+$("monthLines").addEventListener("click", e => { const d = e.target.closest("[data-l-del]"); if (d) d.closest("[data-line]").remove(); });
+monForm.addEventListener("submit", e => {
+  if (e.submitter?.value !== "save") return;
+  const m = data.finance.months.find(x => x.id === monthId); if (!m) return;
+  m.lines = readLines().filter(l => l.label || l.amount != null); m.note = monForm.note.value.trim();
+  changed(); renderGeld(); if (!$("page-heute").hidden) renderHeute();
 });
 
 /* ---------- Entscheidungen ---------- */
@@ -491,24 +816,25 @@ function renderDecisions() {
   $("decList").innerHTML = list.map(d => `<div class="card decision">
     <div class="card-head"><h2>${esc(d.title)}</h2>${d.deadline ? `<span class="date ${!d.choice && d.deadline < n ? "late" : ""}">bis ${esc(fmtDay(d.deadline))}</span>` : ""}</div>
     ${d.choice ? `<div class="chosen">Entschieden: ${esc(d.choice)}</div>` : '<div class="tiny">noch offen</div>'}
-    <div class="opts">${d.options.map(o => `<button class="chip" data-dec="${d.id}" data-opt="${esc(o)}" aria-pressed="${d.choice === o}">${esc(o)}</button>`).join("")}
-      <button class="chip" data-dec-add="${d.id}">+ Option</button></div>
-    <textarea class="in" rows="2" data-dec-note="${d.id}" placeholder="Begründung, Zahlen, mit wem besprochen …">${esc(d.note)}</textarea>
-    <div style="text-align:right;margin-top:6px"><button class="btn ghost small" data-dec-del="${d.id}">Entfernen</button></div></div>`).join("") || '<div class="card"><div class="empty">Keine Entscheidungen.</div></div>';
+    <div class="opts">${d.options.map(o => `<button class="chip" data-dec="${esc(d.id)}" data-opt="${esc(o)}" aria-pressed="${d.choice === o}">${esc(o)}</button>`).join("")}
+      <button class="chip" data-dec-add="${esc(d.id)}">+ Option</button></div>
+    <textarea class="in" rows="3" data-dec-note="${esc(d.id)}" placeholder="Begründung, Zahlen, mit wem besprochen …">${esc(d.note)}</textarea>
+    <div style="text-align:right;margin-top:6px"><button class="btn ghost small" data-dec-del="${esc(d.id)}">Entfernen</button></div></div>`).join("") || '<div class="card"><div class="empty">Keine Entscheidungen.</div></div>';
 }
 document.addEventListener("click", e => {
+  if (!data) return;
   const o = e.target.closest("[data-opt]");
-  if (o) { const d = data.decisions.find(x => x.id === o.dataset.dec); d.choice = d.choice === o.dataset.opt ? "" : o.dataset.opt; changed(); render(); return; }
+  if (o) { const d = data.decisions.find(x => x.id === o.dataset.dec); if (!d) return; d.choice = d.choice === o.dataset.opt ? "" : o.dataset.opt; changed(); render(); return; }
   const a = e.target.closest("[data-dec-add]");
-  if (a) { const v = prompt("Neue Option:"); if (v?.trim()) { data.decisions.find(x => x.id === a.dataset.decAdd).options.push(v.trim()); changed(); render(); } return; }
+  if (a) { const d = data.decisions.find(x => x.id === a.dataset.decAdd); const v = d && prompt("Neue Option:"); if (v?.trim()) { d.options.push(v.trim()); changed(); render(); } return; }
   const del = e.target.closest("[data-dec-del]");
   if (del && confirm("Diese Entscheidung entfernen?")) { data.decisions = data.decisions.filter(x => x.id !== del.dataset.decDel); changed(); render(); }
 });
 document.addEventListener("input", e => {
   const t = e.target; if (!data) return;
-  if (t.dataset.decNote) { data.decisions.find(x => x.id === t.dataset.decNote).note = t.value; changed(); }
+  if (t.dataset.decNote) { const d = data.decisions.find(x => x.id === t.dataset.decNote); if (d) { d.note = t.value; changed(); } }
   else if (t.id === "notes") { data.notes = t.value; changed(); }
-  else if (t.dataset.cWho || t.dataset.cWhat) { const c = data.contacts.find(x => x.id === (t.dataset.cWho || t.dataset.cWhat)); c[t.dataset.cWho ? "who" : "what"] = t.value; changed(); }
+  else if (t.dataset.cWho || t.dataset.cWhat) { const c = data.contacts.find(x => x.id === (t.dataset.cWho || t.dataset.cWhat)); if (c) { c[t.dataset.cWho ? "who" : "what"] = t.value; changed(); } }
 });
 $("addDecision").addEventListener("click", () => {
   const title = prompt("Was ist zu entscheiden?"); if (!title?.trim()) return;
@@ -517,12 +843,12 @@ $("addDecision").addEventListener("click", () => {
 
 /* ---------- Notizen ---------- */
 function renderNotizen() {
-  $("warnList").innerHTML = data.warnings.map(w => `<div class="row ${w.done ? "is-done" : ""}"><input type="checkbox" class="check" data-warn="${w.id}" ${w.done ? "checked" : ""} aria-label="Erledigt"><div class="title">${esc(w.text)}</div><span></span></div>`).join("") || '<div class="empty">Keine Befunde.</div>';
-  $("contactList").innerHTML = data.contacts.map(c => `<div class="row" style="grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr) auto"><input class="in" data-c-who="${c.id}" value="${esc(c.who)}" placeholder="Wer"><input class="in" data-c-what="${c.id}" value="${esc(c.what)}" placeholder="Was"><button class="btn ghost small" data-c-del="${c.id}" aria-label="Entfernen">✕</button></div>`).join("") || '<div class="empty">Noch keine Einträge.</div>';
+  $("warnList").innerHTML = data.warnings.map(w => `<div class="row ${w.done ? "is-done" : ""}"><input type="checkbox" class="check" data-warn="${esc(w.id)}" ${w.done ? "checked" : ""} aria-label="Erledigt"><div class="title">${esc(w.text)}</div><span></span></div>`).join("") || '<div class="empty">Keine Befunde.</div>';
+  $("contactList").innerHTML = data.contacts.map(c => `<div class="row" style="grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr) auto"><input class="in" data-c-who="${esc(c.id)}" value="${esc(c.who)}" placeholder="Wer"><input class="in" data-c-what="${esc(c.id)}" value="${esc(c.what)}" placeholder="Was"><button class="btn ghost small" data-c-del="${esc(c.id)}" aria-label="Entfernen">✕</button></div>`).join("") || '<div class="empty">Noch keine Einträge.</div>';
   if (document.activeElement !== $("notes")) $("notes").value = data.notes;
 }
-document.addEventListener("change", e => { const id = e.target.dataset?.warn; if (!id) return; data.warnings.find(w => w.id === id).done = e.target.checked; changed(); renderNotizen(); });
-document.addEventListener("click", e => { const d = e.target.closest("[data-c-del]"); if (d) { data.contacts = data.contacts.filter(c => c.id !== d.dataset.cDel); changed(); renderNotizen(); } });
+document.addEventListener("change", e => { const id = e.target.dataset?.warn; if (!id || !data) return; const w = data.warnings.find(x => x.id === id); if (!w) return; w.done = e.target.checked; changed(); renderNotizen(); });
+document.addEventListener("click", e => { const d = e.target.closest("[data-c-del]"); if (d && data) { data.contacts = data.contacts.filter(c => c.id !== d.dataset.cDel); changed(); renderNotizen(); } });
 $("addContact").addEventListener("click", () => { data.contacts.push({ id: uid(), who: "", what: "" }); changed(); renderNotizen(); });
 
 /* ---------- Sicherung / Import ---------- */
@@ -540,10 +866,10 @@ $("importFile").addEventListener("change", async e => {
 });
 $("startEmpty").addEventListener("click", () => { data = normalize({}); render(); changed(); show("plan"); });
 
-function toast(text) { const t = $("toast"); t.textContent = text; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 3500); }
+function toast(text) { const t = $("toast"); t.textContent = text; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 4000); }
 function render() {
   if (!data) return;
-  renderHeute(); renderPlan(); renderGeld(); renderDecisions(); renderNotizen();
+  renderHeute(); renderPlan(); renderVertrieb(); renderGeld(); renderDecisions(); renderNotizen();
 }
 
 /* ---------- Start ---------- */
@@ -554,9 +880,9 @@ async function boot() {
     const r = await api("GET");
     version = r.version || 0;
     if (!r.data) { setSync(""); document.querySelectorAll(".page").forEach(p => p.hidden = p.id !== "page-setup"); return; }
-    data = normalize(r.data); render();
+    data = normalize(r.data); base = clone(data); render();
     let tab = "heute"; try { tab = localStorage.getItem("kompass.tab") || "heute"; } catch {}
-    show($("page-" + tab) ? tab : "heute");
+    show($("page-" + tab) && tab !== "setup" ? tab : "heute");
     setSync("Aktuell");
   } catch (e) {
     document.body.classList.add("signed-out");
@@ -572,7 +898,7 @@ window.addEventListener("load", async () => {
         if (mounted) { try { Clerk.unmountSignIn($("signIn")); } catch {} mounted = false; }
         if (!started) { started = true; Clerk.mountUserButton($("userButton"), { afterSignOutUrl: APP_URL }); boot(); }
       } else if (!mounted) {
-        started = false; data = null; document.body.classList.add("signed-out");
+        started = false; data = null; base = null; document.body.classList.add("signed-out");
         Clerk.mountSignIn($("signIn"), { routing: "hash", withSignUp: false, forceRedirectUrl: APP_URL, fallbackRedirectUrl: APP_URL, appearance: { variables: { colorPrimary: "#1C2230", borderRadius: "10px" } } });
         mounted = true;
       }

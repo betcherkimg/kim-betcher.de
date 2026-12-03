@@ -5581,30 +5581,38 @@ const route = (method, path, handler, opts = {}) => ({
  * Liegt unter /admin/ → nur Boss-Konten. Inhalt steht ausschließlich hier in D1, nie im Repo.
  * version schützt vor Überschreiben, wenn auf zwei Geräten gleichzeitig gearbeitet wird. */
 const KOMPASS_MAX_BYTES = 400000;
+let kompassReady = false;
 async function ensureKompass(env) {
+  if (kompassReady) return;
   await run(env, `CREATE TABLE IF NOT EXISTS kompass_state (clerk_user_id TEXT PRIMARY KEY, data_json TEXT NOT NULL,
     version INTEGER NOT NULL DEFAULT 1, updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)`);
+  kompassReady = true;
 }
+const kompassRow = (env, userId) => first(env, "SELECT data_json, version, updated_at FROM kompass_state WHERE clerk_user_id = ?", userId);
+const kompassConflict = row => json({ error: "Auf einem anderen Gerät wurde inzwischen gespeichert.", data: row ? safeParse(row.data_json) : null, version: row?.version || 0, updated_at: row?.updated_at }, 409);
 async function getKompass({ env, userId }) {
   await ensureKompass(env);
-  const row = await first(env, "SELECT data_json, version, updated_at FROM kompass_state WHERE clerk_user_id = ?", userId);
+  const row = await kompassRow(env, userId);
   return json(row ? { data: safeParse(row.data_json), version: row.version, updated_at: row.updated_at } : { data: null, version: 0 });
 }
 async function saveKompass({ request, env, userId }) {
   await ensureKompass(env);
+  // Größe in Bytes prüfen, bevor der Body geparst wird (Puffer für version und Hülle).
+  if (Number(request.headers.get("Content-Length") || 0) > KOMPASS_MAX_BYTES + 1000) return err("Der Plan ist zu groß zum Speichern.", 413);
   const body = await readJson(request);
   if (!body || typeof body.data !== "object" || body.data === null || Array.isArray(body.data)) return err("Ungültige Daten.");
   const text = JSON.stringify(body.data);
-  if (text.length > KOMPASS_MAX_BYTES) return err("Der Plan ist zu groß zum Speichern.", 413);
+  if (new TextEncoder().encode(text).length > KOMPASS_MAX_BYTES) return err("Der Plan ist zu groß zum Speichern.", 413);
   const version = Number(body.version || 0);
-  const row = await first(env, "SELECT data_json, version, updated_at FROM kompass_state WHERE clerk_user_id = ?", userId);
-  if ((row?.version || 0) !== version) return json({ error: "Auf einem anderen Gerät wurde inzwischen gespeichert.", data: row ? safeParse(row.data_json) : null, version: row?.version || 0, updated_at: row?.updated_at }, 409);
+  if (!Number.isInteger(version) || version < 0) return err("Ungültige Version.");
   const next = version + 1;
-  if (row) await run(env, "UPDATE kompass_state SET data_json = ?, version = ?, updated_at = CURRENT_TIMESTAMP WHERE clerk_user_id = ? AND version = ?", text, next, userId, version);
-  else await run(env, "INSERT INTO kompass_state (clerk_user_id, data_json, version) VALUES (?, ?, ?)", userId, text, next);
+  // Nur schreiben, wenn der Stand noch der erwartete ist. changes = 0 heißt: ein anderes Gerät war schneller.
+  const result = version === 0
+    ? await run(env, "INSERT INTO kompass_state (clerk_user_id, data_json, version) VALUES (?, ?, ?) ON CONFLICT(clerk_user_id) DO NOTHING", userId, text, next)
+    : await run(env, "UPDATE kompass_state SET data_json = ?, version = ?, updated_at = CURRENT_TIMESTAMP WHERE clerk_user_id = ? AND version = ?", text, next, userId, version);
+  if (!result?.meta?.changes) return kompassConflict(await kompassRow(env, userId));
   const saved = await first(env, "SELECT version, updated_at FROM kompass_state WHERE clerk_user_id = ?", userId);
-  if (saved?.version !== next) return err("Auf einem anderen Gerät wurde inzwischen gespeichert.", 409);
-  return json({ version: next, updated_at: saved.updated_at });
+  return json({ version: next, updated_at: saved?.updated_at });
 }
 
 // target: true → Admin-Route, die ?user_id= benötigt (wird zu ctx.owner)
