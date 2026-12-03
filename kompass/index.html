@@ -78,6 +78,7 @@ main{padding:20px 0 96px;padding-bottom:max(96px,calc(env(safe-area-inset-bottom
 
 /* Steuerung */
 .btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;cursor:pointer;font-size:14px;font-weight:550}
+a.btn{color:var(--ink);text-decoration:none;white-space:nowrap}
 .btn:hover{border-color:#D3D2CB}
 .btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
 .btn.ghost{background:none;border-color:transparent;color:var(--soft)}
@@ -120,7 +121,8 @@ td.neg{color:var(--bad);font-weight:600}td.low{color:var(--warn);font-weight:600
 .linkbtn{all:unset;cursor:pointer;border-bottom:1px dashed var(--faint)}
 .linkbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .lines .line{display:grid;grid-template-columns:minmax(0,1fr) 120px auto auto;gap:8px;align-items:center;margin-bottom:8px}
-@media (max-width:520px){.lines .line{grid-template-columns:minmax(0,1fr) 96px auto}.lines .line .inline-check{grid-column:1/-1}}
+.lines .checks{display:flex;gap:14px;flex-wrap:wrap}
+@media (max-width:520px){.lines .line{grid-template-columns:minmax(0,1fr) 96px auto}.lines .line .checks{grid-column:1/3}}
 
 /* Vertrieb */
 .counter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -237,6 +239,10 @@ body:not(.signed-out) #loginView{display:none}
   <section class="page" id="page-vertrieb" hidden>
     <div class="grid">
       <div class="card">
+        <div class="card-head"><h2 id="callTitle">Heute anrufen</h2></div>
+        <div class="list" id="callList"></div>
+      </div>
+      <div class="card">
         <div class="card-head">
           <h2 id="weekTitle">Diese Woche</h2>
           <div class="weeknav"><button class="btn ghost" type="button" id="weekPrev" aria-label="Woche davor">‹</button><button class="btn ghost small" type="button" id="weekNow">Heute</button><button class="btn ghost" type="button" id="weekNext" aria-label="Woche danach">›</button></div>
@@ -252,6 +258,7 @@ body:not(.signed-out) #loginView{display:none}
       <div class="card">
         <div class="card-head"><h2>Kunden und Angebote</h2><button class="btn primary" type="button" id="addLead">+ Eintrag</button></div>
         <div class="chips" id="leadFilter" style="margin-bottom:12px"></div>
+        <input class="in" type="search" id="leadSearch" placeholder="Suchen: Firma, Ort, Angebot …" aria-label="Kunden durchsuchen" style="margin-bottom:12px">
         <div class="list" id="leadList"></div>
       </div>
     </div>
@@ -332,6 +339,11 @@ body:not(.signed-out) #loginView{display:none}
     <div class="dlg-head"><strong id="leadDialogTitle">Eintrag</strong><button class="btn ghost" value="cancel" formnovalidate aria-label="Schließen">✕</button></div>
     <div class="dlg-body form-grid">
       <label class="f full">Kunde oder Firma<input class="in" name="customer" required></label>
+      <label class="f">Ansprechpartner<input class="in" name="contact" autocomplete="off"></label>
+      <label class="f">Telefon<input class="in" type="tel" name="phone" autocomplete="off"></label>
+      <label class="f">E-Mail<input class="in" name="email" inputmode="email" autocomplete="off"></label>
+      <label class="f">E-Mail erlaubt am<input class="in" type="date" name="consent"></label>
+      <p class="hint full" style="margin:0">Schreib erst eine E-Mail, wenn am Telefon ein Ja kam. Dann das Datum eintragen, das ist dein Nachweis.</p>
       <label class="f">Angebot<select class="in" name="product"></select></label>
       <label class="f">Wert netto (€)<input class="in num" name="amount" inputmode="decimal" placeholder="0,00"></label>
       <label class="f">Stand<select class="in" name="stage"></select></label>
@@ -356,7 +368,7 @@ body:not(.signed-out) #loginView{display:none}
       <div class="lines" id="monthLines"></div>
       <button class="btn ghost small" type="button" id="addLine">+ Posten</button>
       <label class="f" style="margin-top:12px">Notiz zum Monat<textarea class="in" name="note" rows="2"></textarea></label>
-      <p class="hint">„Rücklage“ heißt: Das Geld geht vom freien Geld auf das Rücklagenkonto.</p>
+      <p class="hint">„Absetzbar“ heißt: Der Posten wird vor der Steuer von der Einnahme abgezogen. „Rücklage“ heißt: Das Geld geht vom freien Geld auf das Rücklagenkonto.</p>
     </div>
     <div class="dlg-foot">
       <button class="btn" value="cancel" formnovalidate>Abbrechen</button>
@@ -411,7 +423,7 @@ const shiftDays = (d, n) => { const x = new Date(d + "T12:00:00Z"); x.setUTCDate
 const byDate = (a, b) => (a.date || "9999") < (b.date || "9999") ? -1 : (a.date || "9999") > (b.date || "9999") ? 1 : 0;
 
 let data = null, base = null, version = 0, saveTimer = null, saving = false, dirty = false;
-let filter = "open", editId = null, leadId = null, leadFilter = "aktiv", monthId = null, salesWeek = null;
+let filter = "open", editId = null, leadId = null, leadFilter = "aktiv", leadQuery = "", monthId = null, salesWeek = null;
 
 /* ---------- Server ---------- */
 async function api(method, body) {
@@ -490,8 +502,8 @@ function normalize(d) {
   const months = (Array.isArray(fin.months) ? fin.months : []).filter(m => m && isMonth(m.month)).map(m => ({
     id: m.id || m.month, month: m.month,
     income: parseNum(m.income ?? m.in), salary: parseNum(m.salary),
-    lines: Array.isArray(m.lines) ? m.lines.map(x => ({ id: x.id || uid(), label: String(x.label || ""), amount: parseNum(x.amount), reserve: !!x.reserve }))
-      : parseNum(m.out) != null ? [{ id: uid(), label: "Ausgaben", amount: parseNum(m.out), reserve: false }] : [],
+    lines: Array.isArray(m.lines) ? m.lines.map(x => ({ id: x.id || uid(), label: String(x.label || ""), amount: parseNum(x.amount), reserve: !!x.reserve, tax: !!x.tax }))
+      : parseNum(m.out) != null ? [{ id: uid(), label: "Ausgaben", amount: parseNum(m.out), reserve: false, tax: false }] : [],
     note: String(m.note || "")
   })).sort((a, b) => a.month < b.month ? -1 : 1);
   const s = d.sales || {};
@@ -507,7 +519,8 @@ function normalize(d) {
       targetCalls: parseNum(s.targetCalls), targetDeals: parseNum(s.targetDeals),
       blocks: Array.isArray(s.blocks) ? s.blocks.map(String) : [],
       products: Array.isArray(s.products) ? s.products.map(String) : [], entities: Array.isArray(s.entities) ? s.entities.map(String) : [],
-      items: Array.isArray(s.items) ? s.items.filter(Boolean).map(x => ({ id: x.id || uid(), name: String(x.name || ""), product: String(x.product || ""), value: parseNum(x.value), stage: STAGE[x.stage] ? x.stage : "kontakt", entity: String(x.entity || ""), next: String(x.next || ""), nextDate: isDay(x.nextDate) ? x.nextDate : "", proof: String(x.proof || ""), note: String(x.note || "") })) : [],
+      items: Array.isArray(s.items) ? s.items.filter(Boolean).map(x => ({ id: x.id || uid(), name: String(x.name || ""), product: String(x.product || ""), value: parseNum(x.value), stage: STAGE[x.stage] ? x.stage : "kontakt", entity: String(x.entity || ""), next: String(x.next || ""), nextDate: isDay(x.nextDate) ? x.nextDate : "", proof: String(x.proof || ""), note: String(x.note || ""),
+        contact: String(x.contact || ""), phone: String(x.phone || ""), email: String(x.email || ""), consent: isDay(x.consent) ? x.consent : "" })) : [],
       weeks: s.weeks && typeof s.weeks === "object" && !Array.isArray(s.weeks) ? Object.fromEntries(Object.entries(s.weeks).filter(([k]) => isDay(k)).map(([k, w]) => [k, { calls: parseNum(w?.calls) || 0, talks: parseNum(w?.talks) || 0, offers: parseNum(w?.offers) || 0, blocks: w?.blocks && typeof w.blocks === "object" ? { ...w.blocks } : {} }])) : {}
     },
     warnings: Array.isArray(d.warnings) ? d.warnings.filter(Boolean).map(w => ({ id: w.id || uid(), text: String(w.text || ""), done: !!w.done })) : [],
@@ -650,13 +663,29 @@ function renderVertrieb() {
   const filters = [["aktiv", "Offen"], ["won", "Zusagen"], ["alle", "Alle"]];
   $("leadFilter").innerHTML = filters.map(([k, l]) => `<button class="chip" data-lf="${k}" aria-pressed="${k === leadFilter}">${l}</button>`).join("");
   const order = Object.fromEntries(STAGES.map(([k], i) => [k, i]));
+  const q = leadQuery.trim().toLowerCase();
   const list = s.items.filter(x => leadFilter === "alle" ? true : leadFilter === "won" ? WON.has(x.stage) : !WON.has(x.stage) && x.stage !== "abgesagt")
+    .filter(x => !q || [x.name, x.product, x.contact, x.note, x.next].join(" ").toLowerCase().includes(q))
     .sort((a, b) => (order[b.stage] - order[a.stage]) || ((a.nextDate || "9") < (b.nextDate || "9") ? -1 : 1));
-  $("leadList").innerHTML = list.map(x => `<div class="row" style="grid-template-columns:minmax(0,1fr) auto">
-    <button class="openbtn" data-lead="${esc(x.id)}"><div class="title">${esc(x.name)}${x.value ? ` · ${eur0(x.value)}` : ""}</div>
-      <div class="meta"><span class="stage ${x.stage}">${STAGE[x.stage]}</span>${x.product ? `<span class="tag">${esc(x.product)}</span>` : ""}${x.entity ? `<span class="tag">${esc(x.entity)}</span>` : ""}${x.proof ? `<span>Beleg: ${esc(x.proof)}</span>` : WON.has(x.stage) ? '<span style="color:var(--bad)">Beleg fehlt</span>' : ""}${x.next ? `<span>Nächster Schritt: ${esc(x.next)}</span>` : ""}</div></button>
-    <div class="date ${x.nextDate && x.nextDate < n && !WON.has(x.stage) ? "late" : ""}">${x.nextDate ? esc(fmtDay(x.nextDate)) : ""}</div></div>`).join("") || '<div class="empty">Noch keine Einträge in dieser Ansicht.</div>';
+  $("leadList").innerHTML = list.map(x => leadRow(x, n, false)).join("") || `<div class="empty">${q ? "Nichts gefunden." : "Noch keine Einträge in dieser Ansicht."}</div>`;
+  const due = s.items.filter(x => x.nextDate && x.nextDate <= n && !WON.has(x.stage) && x.stage !== "abgesagt")
+    .sort((a, b) => a.nextDate < b.nextDate ? -1 : a.nextDate > b.nextDate ? 1 : 0);
+  $("callTitle").textContent = due.length ? `Heute anrufen · ${due.length}` : "Heute anrufen";
+  $("callList").innerHTML = due.slice(0, 30).map(x => leadRow(x, n, true)).join("")
+    + (due.length > 30 ? `<div class="empty">und ${due.length - 30} weitere, siehe unten</div>` : "")
+    || '<div class="empty">Heute stehen keine Anrufe an.</div>';
 }
+const telHref = p => "tel:" + p.replace(/\(0\)/g, "").replace(/[^\d+]/g, "");
+function leadRow(x, n, call) {
+  const late = x.nextDate && x.nextDate < n && !WON.has(x.stage);
+  const right = call && x.phone ? `<a class="btn small" href="${esc(telHref(x.phone))}">${esc(x.phone)}</a>`
+    : `<div class="date ${late ? "late" : ""}">${x.nextDate ? esc(fmtDay(x.nextDate)) : ""}</div>`;
+  return `<div class="row" style="grid-template-columns:minmax(0,1fr) auto">
+    <button class="openbtn" data-lead="${esc(x.id)}"><div class="title">${esc(x.name)}${x.value ? ` · ${eur0(x.value)}` : ""}</div>
+      <div class="meta"><span class="stage ${x.stage}">${STAGE[x.stage]}</span>${x.product ? `<span class="tag">${esc(x.product)}</span>` : ""}${x.entity ? `<span class="tag">${esc(x.entity)}</span>` : ""}${x.consent ? '<span class="tag">E-Mail erlaubt</span>' : ""}${call && late ? `<span style="color:var(--bad)">seit ${esc(fmtDay(x.nextDate))}</span>` : ""}${x.contact ? `<span>${esc(x.contact)}</span>` : ""}${x.proof ? `<span>Beleg: ${esc(x.proof)}</span>` : WON.has(x.stage) ? '<span style="color:var(--bad)">Beleg fehlt</span>' : ""}${x.next ? `<span>Nächster Schritt: ${esc(x.next)}</span>` : ""}</div></button>
+    ${right}</div>`;
+}
+$("leadSearch").addEventListener("input", e => { leadQuery = e.target.value; if (data) renderVertrieb(); });
 $("weekPrev").addEventListener("click", () => { salesWeek = shiftDays(salesWeek || mondayOf(today()), -7); renderVertrieb(); });
 $("weekNext").addEventListener("click", () => { salesWeek = shiftDays(salesWeek || mondayOf(today()), 7); renderVertrieb(); });
 $("weekNow").addEventListener("click", () => { salesWeek = mondayOf(today()); renderVertrieb(); });
@@ -674,13 +703,13 @@ const leadDlg = $("leadDialog"), leadForm = $("leadForm"), lf = k => leadForm.el
 function openLead(id) {
   const x = (id && data.sales.items.find(i => i.id === id)) || null;
   leadId = x ? x.id : null;
-  const v = x || { name: "", product: data.sales.products[0] || "", value: null, stage: "kontakt", entity: data.sales.entities[0] || "", next: "", nextDate: "", proof: "", note: "" };
+  const v = x || { name: "", product: data.sales.products[0] || "", value: null, stage: "kontakt", entity: data.sales.entities[0] || "", next: "", nextDate: "", proof: "", note: "", contact: "", phone: "", email: "", consent: "" };
   $("leadDialogTitle").textContent = x ? "Eintrag bearbeiten" : "Neuer Eintrag";
   fillSelect(lf("product"), [...data.sales.products, ["", "—"]], v.product);
   fillSelect(lf("entity"), [...data.sales.entities, ["", "—"]], v.entity);
   fillSelect(lf("stage"), STAGES, "");
   lf("customer").value = v.name;
-  for (const k of ["product", "stage", "entity", "next", "nextDate", "proof", "note"]) lf(k).value = v[k];
+  for (const k of ["product", "stage", "entity", "next", "nextDate", "proof", "note", "contact", "phone", "email", "consent"]) lf(k).value = v[k] || "";
   lf("amount").value = numText(v.value);
   $("deleteLead").hidden = !x; leadDlg.showModal(); if (!x) lf("customer").focus();
 }
@@ -688,7 +717,8 @@ $("addLead").addEventListener("click", () => openLead(null));
 leadForm.addEventListener("submit", e => {
   if (e.submitter?.value !== "save") return;
   const name = lf("customer").value.trim(); if (!name) { e.preventDefault(); lf("customer").focus(); return; }
-  const v = { name, product: lf("product").value, value: parseNum(lf("amount").value), stage: lf("stage").value, entity: lf("entity").value, next: lf("next").value.trim(), nextDate: lf("nextDate").value, proof: lf("proof").value.trim(), note: lf("note").value.trim() };
+  const v = { name, product: lf("product").value, value: parseNum(lf("amount").value), stage: lf("stage").value, entity: lf("entity").value, next: lf("next").value.trim(), nextDate: lf("nextDate").value, proof: lf("proof").value.trim(), note: lf("note").value.trim(),
+    contact: lf("contact").value.trim(), phone: lf("phone").value.trim(), email: lf("email").value.trim(), consent: lf("consent").value };
   const x = leadId && data.sales.items.find(i => i.id === leadId);
   if (x) Object.assign(x, v); else data.sales.items.push({ id: uid(), ...v });
   changed(); render();
@@ -699,22 +729,29 @@ $("deleteLead").addEventListener("click", () => {
 });
 
 /* ---------- Finanzen ---------- */
-const INPUTS = [["frei", "Freies Geld heute (Konto ohne Rücklage)"], ["ruecklage", "Rücklage (tabu)"], ["puffer", "Mindestpuffer"], ["steuer", "Steueranteil auf Einnahmen (%)"]];
+const INPUTS = [["frei", "Freies Geld heute (Konto ohne Rücklage)"], ["ruecklage", "Rücklage (tabu)"], ["puffer", "Mindestpuffer"], ["steuer", "Steuersatz (%)"]];
+const pctText = p => String(+(p * 100).toFixed(3)).replace(".", ",");
+/* Steuersatz mit bis zu drei Nachkommastellen zeigen, Beträge mit zwei. */
+const finText = (k, v) => k === "steuer" ? (v == null ? "" : pctText(v / 100)) : numText(v);
 const COMPANY = [["kredit", "Kredit"], ["abfluss", "Ausgaben pro Monat"], ["umsatz", "Sicherer Umsatz pro Monat"], ["zins", "Zins pro Jahr (%)"]];
 function calc() {
   const i = data.finance.inputs, pct = Math.min(Math.max((parseNum(i.steuer) || 0) / 100, 0), .9), from = isMonth(i.steuerAb) ? i.steuerAb : "", puffer = parseNum(i.puffer) || 0;
   const start = parseNum(i.frei); let run = start ?? 0, res = parseNum(i.ruecklage) ?? 0;
   const rows = data.finance.months.map(m => {
     const out = sum(m.lines.map(l => l.amount)), toRes = sum(m.lines.filter(l => l.reserve).map(l => l.amount));
+    const ded = sum(m.lines.filter(l => l.tax).map(l => l.amount));
     const p = from && m.month >= from ? pct : 0, before = run, sal = m.salary || 0, inc = m.income;
-    const tax = inc != null ? inc * p : 0;
+    /* Steuer auf Einnahme minus absetzbare Ausgaben, nie negativ. */
+    const taxOf = x => Math.max(0, x - ded) * p;
+    const tax = inc != null ? taxOf(inc) : 0;
     run = before + (inc || 0) - tax + sal - out;
-    const need = Math.max(0, (puffer - (before + sal - out)) / (1 - p));
+    const gap = puffer - (before + sal - out);
+    const need = gap <= 0 ? 0 : gap <= ded ? gap : (gap - ded * p) / (1 - p);
     /* Noch nicht eingetragene Einnahme: Für die Folgemonate wird angenommen, dass genau das Nötige kommt. */
     const assumed = inc == null && need > 0;
     if (assumed) run = puffer;
-    res += toRes + (assumed ? need * p : tax);
-    return { month: m.month, m, out, inc, sal, tax, end: run, need, res, assumed };
+    res += toRes + (assumed ? taxOf(need) : tax);
+    return { month: m.month, m, out, ded, inc, sal, tax, end: run, need, res, assumed };
   });
   const low = rows.length ? rows.reduce((a, b) => b.end < a.end ? b : a) : null;
   let state;
@@ -732,8 +769,8 @@ function calc() {
 }
 function renderGeld() {
   const i = data.finance.inputs;
-  $("moneyInputs").innerHTML = INPUTS.map(([k, l]) => `<label class="f">${l}<input class="in num" inputmode="decimal" data-fin="${k}" value="${esc(numText(parseNum(i[k])))}" placeholder="0,00"></label>`).join("")
-    + `<label class="f">Steueranteil ab Monat<input class="in" type="month" data-fin-month="steuerAb" value="${esc(isMonth(i.steuerAb) ? i.steuerAb : "")}"></label>`
+  $("moneyInputs").innerHTML = INPUTS.map(([k, l]) => `<label class="f">${l}<input class="in num" inputmode="decimal" data-fin="${k}" value="${esc(finText(k, parseNum(i[k])))}" placeholder="0,00"></label>`).join("")
+    + `<label class="f">Steuer ab Monat<input class="in" type="month" data-fin-month="steuerAb" value="${esc(isMonth(i.steuerAb) ? i.steuerAb : "")}"></label>`
     + (i.hinweis ? `<p class="hint full" style="margin:0">${esc(i.hinweis)}</p>` : "");
   renderMoneyResult(); renderMonths(); renderCompany();
 }
@@ -759,7 +796,7 @@ function renderMonths() {
   $("monthTable").innerHTML = `<thead><tr><th>Monat</th><th>${esc(incL)}</th><th>${esc(salL)}</th><th>Ausgaben</th><th>Steuer</th><th>Stand</th><th>Nötig</th></tr></thead><tbody>${rows || '<tr><td colspan="7" class="empty" style="text-align:left">Keine Monate angelegt.</td></tr>'}</tbody>`;
   const notes = c.rows.filter(r => r.m.note).map(r => `${monthShort(r.month)}: ${r.m.note}`);
   $("monthHint").innerHTML = esc(`„${incL}“ = was am 1. des Monats ankommt. „Nötig“ = so viel muss mindestens ankommen, damit ${eur0(puffer)} Puffer bleiben. Solange eine Einnahme offen ist, rechnen die Folgemonate damit, dass genau das Nötige kommt.`)
-    + (c.pct && c.from ? esc(` Ab ${monthName(c.from)} gehen ${Math.round(c.pct * 100)} % jeder Einnahme in die Rücklage.`) : "")
+    + (c.pct && c.from ? esc(` Ab ${monthName(c.from)} gehen ${pctText(c.pct)} % von Einnahme minus absetzbaren Ausgaben in die Rücklage.`) : "")
     + notes.map(t => `<br>${esc(t)}`).join("");
 }
 function renderCompany() {
@@ -778,7 +815,7 @@ function renderCompany() {
 }
 document.addEventListener("change", e => {
   const t = e.target, fin = data && data.finance; if (!fin) return;
-  if (t.dataset.fin) { fin.inputs[t.dataset.fin] = parseNum(t.value); t.value = numText(fin.inputs[t.dataset.fin]); changed(); renderMoneyResult(); renderMonths(); }
+  if (t.dataset.fin) { fin.inputs[t.dataset.fin] = parseNum(t.value); t.value = finText(t.dataset.fin, fin.inputs[t.dataset.fin]); changed(); renderMoneyResult(); renderMonths(); }
   else if (t.dataset.finMonth) { fin.inputs[t.dataset.finMonth] = t.value; changed(); renderMoneyResult(); renderMonths(); }
   else if (t.dataset.mon != null && t.dataset.k) { const m = fin.months[+t.dataset.mon]; if (!m) return; m[t.dataset.k] = parseNum(t.value); changed(); renderMoneyResult(); renderMonths(); }
   else if (t.dataset.co) { fin.company[t.dataset.co] = parseNum(t.value); t.value = numText(fin.company[t.dataset.co]); changed(); renderCompany(); }
@@ -788,10 +825,10 @@ const monDlg = $("monthDialog"), monForm = $("monthForm");
 let draftLines = [];
 function lineHtml(l) {
   return `<div class="line" data-line="${esc(l.id)}"><input class="in" data-l="label" value="${esc(l.label)}" placeholder="Posten" aria-label="Posten"><input class="in num" inputmode="decimal" data-l="amount" value="${esc(numText(l.amount))}" placeholder="0,00" aria-label="Betrag">
-    <label class="inline-check small"><input type="checkbox" class="check" data-l="reserve" ${l.reserve ? "checked" : ""}> Rücklage</label><button class="btn ghost" type="button" data-l-del aria-label="Posten entfernen">✕</button></div>`;
+    <div class="checks"><label class="inline-check small"><input type="checkbox" class="check" data-l="tax" ${l.tax ? "checked" : ""}> absetzbar</label><label class="inline-check small"><input type="checkbox" class="check" data-l="reserve" ${l.reserve ? "checked" : ""}> Rücklage</label></div><button class="btn ghost" type="button" data-l-del aria-label="Posten entfernen">✕</button></div>`;
 }
 function readLines() {
-  return [...$("monthLines").querySelectorAll("[data-line]")].map(row => ({ id: row.dataset.line, label: row.querySelector('[data-l="label"]').value.trim(), amount: parseNum(row.querySelector('[data-l="amount"]').value), reserve: row.querySelector('[data-l="reserve"]').checked }));
+  return [...$("monthLines").querySelectorAll("[data-line]")].map(row => ({ id: row.dataset.line, label: row.querySelector('[data-l="label"]').value.trim(), amount: parseNum(row.querySelector('[data-l="amount"]').value), reserve: row.querySelector('[data-l="reserve"]').checked, tax: row.querySelector('[data-l="tax"]').checked }));
 }
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-mon-edit]"); if (!b || !data) return;
@@ -800,7 +837,7 @@ document.addEventListener("click", e => {
   $("monthDialogTitle").textContent = "Ausgaben " + monthName(m.month);
   $("monthLines").innerHTML = draftLines.map(lineHtml).join(""); monForm.note.value = m.note; monDlg.showModal();
 });
-$("addLine").addEventListener("click", () => { $("monthLines").insertAdjacentHTML("beforeend", lineHtml({ id: uid(), label: "", amount: null, reserve: false })); $("monthLines").lastElementChild.querySelector("input").focus(); });
+$("addLine").addEventListener("click", () => { $("monthLines").insertAdjacentHTML("beforeend", lineHtml({ id: uid(), label: "", amount: null, reserve: false, tax: false })); $("monthLines").lastElementChild.querySelector("input").focus(); });
 $("monthLines").addEventListener("click", e => { const d = e.target.closest("[data-l-del]"); if (d) d.closest("[data-line]").remove(); });
 monForm.addEventListener("submit", e => {
   if (e.submitter?.value !== "save") return;
