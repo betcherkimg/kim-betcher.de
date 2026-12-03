@@ -79,6 +79,8 @@ main{padding:20px 0 96px;padding-bottom:max(96px,calc(env(safe-area-inset-bottom
 /* Steuerung */
 .btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;cursor:pointer;font-size:14px;font-weight:550}
 a.btn{color:var(--ink);text-decoration:none;white-space:nowrap}
+@media (max-width:720px){#page-geld > .grid > .grid.two:first-child > .card:last-child{order:-1}}
+.steps{margin:0;padding-left:20px;font-size:14px;line-height:1.55}.steps li{margin-bottom:6px}.notes{margin:8px 0 0;padding-left:18px}
 .btn:hover{border-color:#D3D2CB}
 .btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
 .btn.ghost{background:none;border-color:transparent;color:var(--soft)}
@@ -116,7 +118,7 @@ th:first-child,td:first-child{text-align:left}
 th{font-size:12px;font-weight:600;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
 td .in{padding:6px 8px;font-size:14px;width:100%;max-width:130px;min-width:72px}
 .mshort{display:none}
-@media (max-width:520px){th,td{padding:7px 3px}td:first-child{white-space:normal}#monthTable th:nth-child(5),#monthTable td:nth-child(5){display:none}#monthTable td .in{width:78px;min-width:78px;max-width:78px;padding:6px 5px}#monthTable th{font-size:10.5px;letter-spacing:.02em;white-space:normal}.mlong{display:none}.mshort{display:inline}#monthTable td:first-child{white-space:nowrap}}
+@media (max-width:520px){th,td{padding:7px 3px}td:first-child{white-space:normal}#monthTable th:nth-child(3),#monthTable td:nth-child(3),#monthTable th:nth-child(5),#monthTable td:nth-child(5){display:none}#monthTable td .in{width:78px;min-width:78px;max-width:78px;padding:6px 5px}#monthTable th{font-size:10.5px;letter-spacing:.02em;white-space:normal}.mlong{display:none}.mshort{display:inline}#monthTable td:first-child{white-space:nowrap}}
 td.neg{color:var(--bad);font-weight:600}td.low{color:var(--warn);font-weight:600}td.pos{font-weight:600}
 .linkbtn{all:unset;cursor:pointer;border-bottom:1px dashed var(--faint)}
 .linkbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -272,14 +274,18 @@ body:not(.signed-out) #loginView{display:none}
           <div class="form-grid" id="moneyInputs"></div>
         </div>
         <div class="card">
-          <h2>Ergebnis</h2>
+          <h2>Das Wichtigste</h2>
           <div id="moneyResult"></div>
         </div>
       </div>
       <div class="card">
         <div class="card-head"><h2>Monatsrechnung</h2><span class="tiny">Ausgaben antippen, um sie zu ändern</span></div>
         <div class="table-wrap"><table id="monthTable"></table></div>
-        <p class="hint" id="monthHint"></p>
+        <div class="hint" id="monthHint"></div>
+      </div>
+      <div class="card">
+        <h2>So rechnet der Kompass</h2>
+        <div id="moneyExplain"></div>
       </div>
       <div class="card">
         <h2 id="companyTitle">Wie lange reicht der Kredit?</h2>
@@ -729,75 +735,142 @@ $("deleteLead").addEventListener("click", () => {
 });
 
 /* ---------- Finanzen ---------- */
-const INPUTS = [["frei", "Freies Geld heute (Konto ohne Rücklage)"], ["ruecklage", "Rücklage (tabu)"], ["puffer", "Mindestpuffer"], ["steuer", "Steuersatz (%)"]];
+const INPUTS = [["frei", "Freies Geld heute (Konto ohne Rücklage)"], ["ruecklage", "Rücklage (tabu)"], ["puffer", "Puffer, der immer bleiben soll"], ["erwartet", "Erwartete Auszahlung im Monat"], ["steuer", "Steuersatz (%)"], ["kv", "Krankenkasse auf Gewinn (%)"]];
 const pctText = p => String(+(p * 100).toFixed(3)).replace(".", ",");
 /* Steuersatz mit bis zu drei Nachkommastellen zeigen, Beträge mit zwei. */
-const finText = (k, v) => k === "steuer" ? (v == null ? "" : pctText(v / 100)) : numText(v);
+const finText = (k, v) => k === "steuer" || k === "kv" ?(v == null ? "" : pctText(v / 100)) : numText(v);
 const COMPANY = [["kredit", "Kredit"], ["abfluss", "Ausgaben pro Monat"], ["umsatz", "Sicherer Umsatz pro Monat"], ["zins", "Zins pro Jahr (%)"]];
+/* Woher die Einnahme kommt, steht in den Daten, nicht im Code. */
+const src = () => { const i = data.finance.inputs; return { name: String(i.quelle || ""), von: String(i.quelleVon || "als Einnahme") }; };
 function calc() {
-  const i = data.finance.inputs, pct = Math.min(Math.max((parseNum(i.steuer) || 0) / 100, 0), .9), from = isMonth(i.steuerAb) ? i.steuerAb : "", puffer = parseNum(i.puffer) || 0;
-  const start = parseNum(i.frei); let run = start ?? 0, res = parseNum(i.ruecklage) ?? 0;
-  const rows = data.finance.months.map(m => {
-    const out = sum(m.lines.map(l => l.amount)), toRes = sum(m.lines.filter(l => l.reserve).map(l => l.amount));
-    const ded = sum(m.lines.filter(l => l.tax).map(l => l.amount));
-    const p = from && m.month >= from ? pct : 0, before = run, sal = m.salary || 0, inc = m.income;
-    /* Steuer auf Einnahme minus absetzbare Ausgaben, nie negativ. */
-    const taxOf = x => Math.max(0, x - ded) * p;
-    const tax = inc != null ? taxOf(inc) : 0;
-    run = before + (inc || 0) - tax + sal - out;
-    const gap = puffer - (before + sal - out);
-    const need = gap <= 0 ? 0 : gap <= ded ? gap : (gap - ded * p) / (1 - p);
-    /* Noch nicht eingetragene Einnahme: Für die Folgemonate wird angenommen, dass genau das Nötige kommt. */
-    const assumed = inc == null && need > 0;
-    if (assumed) run = puffer;
-    res += toRes + (assumed ? taxOf(need) : tax);
-    return { month: m.month, m, out, ded, inc, sal, tax, end: run, need, res, assumed };
-  });
+  const i = data.finance.inputs, from = isMonth(i.steuerAb) ? i.steuerAb : "", puffer = parseNum(i.puffer) || 0;
+  /* Rücklage aus Steuer und Krankenkasse. Der Kassenbeitrag senkt die Steuer, deshalb pT + pK × (1 − pT). */
+  const rate = k => Math.min(Math.max((parseNum(i[k]) || 0) / 100, 0), .9), pT = rate("steuer"), pK = rate("kv");
+  const pct = Math.min(pT + pK * (1 - pT), .9);
+  const months = data.finance.months, exp = parseNum(i.erwartet);
+  const parts = m => ({ out: sum(m.lines.map(l => l.amount)), toRes: sum(m.lines.filter(l => l.reserve).map(l => l.amount)), ded: sum(m.lines.filter(l => l.tax).map(l => l.amount)) });
+  const pOf = m => from && m.month >= from ? pct : 0;
+  /* Nach dem letzten Monat mit Auszahlung wird keine Einnahme mehr angenommen. */
+  const bshEnd = isMonth(i.bshBis) ? i.bshBis : "";
+  const lastBsh = bshEnd ? months.map(m => m.month).filter(x => x <= bshEnd).sort().pop() || "" : "";
+  const isAfter = m => !!lastBsh && m.month > lastBsh;
+  /* Einnahme: eingetragen, sonst die Erwartung (nur bis zur letzten Auszahlung), sonst offen. */
+  const incOf = (m, useExp) => m.income != null ? { inc: m.income, est: false } : isAfter(m) ? { inc: 0, est: false }
+    : useExp && exp != null ? { inc: exp, est: true } : { inc: null, est: false };
+  const netOf = (m, inc) => { const { out, ded } = parts(m); return inc - Math.max(0, inc - ded) * pOf(m) + (m.salary || 0) - out; };
+  const core = useExp => {
+    /* Was nach einem offenen Monat bis zum nächsten offenen Monat fehlt, muss in diesem Monat schon da sein. */
+    const extra = months.map(() => 0); let M = 0;
+    for (let k = months.length - 1; k >= 0; k--) {
+      extra[k] = -M;
+      const { inc } = incOf(months[k], useExp);
+      M = inc == null ? 0 : Math.min(0, netOf(months[k], inc) + M);
+    }
+    const start = parseNum(i.frei); let run = start ?? 0, res = parseNum(i.ruecklage) ?? 0, resCum = 0;
+    const rows = months.map((m, k) => {
+      const { out, toRes, ded } = parts(m), p = pOf(m), before = run, sal = m.salary || 0, after = isAfter(m);
+      const { inc, est } = incOf(m, useExp), target = puffer + extra[k];
+      const taxOf = x => Math.max(0, x - ded) * p;
+      const tax = inc != null ? taxOf(inc) : 0;
+      run = before + (inc || 0) - tax + sal - out;
+      const gap = target - (before + sal - out);
+      const need = after || gap <= 0 ? 0 : gap <= ded ? gap : (gap - ded * p) / (1 - p);
+      const assumed = inc == null && need > 0;
+      if (assumed) run = target;
+      const toReserve = assumed ? taxOf(need) : tax;
+      res += toRes + toReserve; resCum += toReserve;
+      return { month: m.month, m, out, ded, inc, est, sal, tax, toReserve, before, end: run, endNoRes: run + resCum, need, res, assumed, after, target, p };
+    });
+    return { rows, res, start };
+  };
+  const A = core(true), N = core(false), rows = A.rows, start = A.start;
+  rows.forEach((r, k) => { r.needPlain = N.rows[k].need; });
+  const gaps = [];
+  let cum = 0, worst = 0;
+  if (lastBsh) for (const m of months) if (isAfter(m)) {
+    const net = netOf(m, m.income || 0);
+    if (net < 0) gaps.push({ month: m.month, gap: -net });
+    cum += net; worst = Math.min(worst, cum);
+  }
+  const later = -worst, last = rows.length ? rows[rows.length - 1].month : "";
   const low = rows.length ? rows.reduce((a, b) => b.end < a.end ? b : a) : null;
+  const lowNoRes = rows.length ? rows.reduce((a, b) => b.endNoRes < a.endNoRes ? b : a) : null;
+  const open = N.rows.filter(r => r.assumed), needSum = sum(open.map(r => r.need)), needReserve = sum(open.map(r => r.toReserve));
+  const estMode = rows.some(r => r.est), coming = rows.filter(r => !r.after && (r.est || r.inc != null) && r.month >= (open[0]?.month || rows[0].month));
+  const expSum = sum(coming.map(r => r.inc)), expReserve = sum(coming.map(r => r.toReserve)), short = low ? Math.max(0, puffer - low.end) : 0;
   let state;
   if (start == null) state = { cls: "none", head: "Freies Geld fehlt", text: "Trag ein, wie viel heute ohne Rücklage auf dem Konto ist." };
+  else if (estMode) state = short > .5
+    ? { cls: low.end < 0 ? "bad" : "warn", head: `Mit ${eur0(exp)} im Monat fehlen bis ${monthName(last)} ${eur0(short)}`,
+        text: ` Am knappsten wird es im ${monthName(low.month)}: Stand ${eur0(low.end)}, gewünscht sind ${eur0(puffer)}.` }
+    : { cls: "ok", head: `Mit ${eur0(exp)} im Monat reicht es bis ${monthName(last)}`, text: ` Tiefster Stand ${eur0(low.end)} im ${monthName(low.month)}.` };
   else {
-    const bad = rows.find(r => !r.assumed && r.end < puffer), open = rows.filter(r => r.assumed);
-    if (bad && (!open.length || bad.month < open[0].month)) state = bad.end < 0
+    const assumedA = rows.filter(r => r.assumed), bad = rows.find(r => !r.assumed && r.end < puffer - .5);
+    if (bad && (!assumedA.length || bad.month < assumedA[0].month)) state = bad.end < 0
       ? { cls: "bad", head: `${monthName(bad.month)}: es fehlen ${eur0(-bad.end)}`, text: " Das ginge an die Rücklage. Plan B nötig." }
       : { cls: "warn", head: `${monthName(bad.month)}: unter dem Puffer`, text: ` Stand ${eur0(bad.end)}, Puffer ${eur0(puffer)}.` };
-    else if (open.length) state = { cls: "warn", head: `${monthName(open[0].month)}: mindestens ${eur0(open[0].need)} Einnahme nötig`,
-      text: (open.length > 1 ? " Danach mindestens: " + open.slice(1).map(r => `${monthShort(r.month)} ${eur0(r.need)}`).join(" · ") + "." : "") + ` Gerechnet mit ${eur0(puffer)} Puffer.` };
-    else state = rows.length ? { cls: "ok", head: `Bis Ende ${monthName(rows[rows.length - 1].month)} gedeckt`, text: low ? ` Tiefster Stand ${eur0(low.end)} im ${monthName(low.month)}.` : "" } : { cls: "none", head: "Keine Monate angelegt", text: "" };
+    else if (open.length) state = { cls: "warn", head: `Bis ${monthName(open[open.length - 1].month)} müssen ${src().von} mindestens ${eur0(needSum)} kommen`,
+      text: " " + open.map(r => `${monthShort(r.month)} ${eur0(r.need)}`).join(" · ") + "." + (later > .5 && gaps.length ? ` Darin stecken ${eur0(later)}, die ab ${monthName(gaps[0].month)} fehlen.` : "") };
+    else state = rows.length ? { cls: "ok", head: `Bis Ende ${monthName(last)} gedeckt`, text: low ? ` Tiefster Stand ${eur0(low.end)} im ${monthName(low.month)}.` : "" } : { cls: "none", head: "Keine Monate angelegt", text: "" };
   }
-  return { start, rows, low, state, res, pct, from };
+  return { start, rows, low, lowNoRes, state, res: A.res, pct, pT, pK, from, puffer, lastBsh, later, gaps, open, needSum, needReserve, estMode, exp, expSum, expReserve, short, last };
 }
 function renderGeld() {
   const i = data.finance.inputs;
-  $("moneyInputs").innerHTML = INPUTS.map(([k, l]) => `<label class="f">${l}<input class="in num" inputmode="decimal" data-fin="${k}" value="${esc(finText(k, parseNum(i[k])))}" placeholder="0,00"></label>`).join("")
-    + `<label class="f">Steuer ab Monat<input class="in" type="month" data-fin-month="steuerAb" value="${esc(isMonth(i.steuerAb) ? i.steuerAb : "")}"></label>`
+  $("moneyInputs").innerHTML = INPUTS.map(([k, l]) => `<label class="f">${k === "erwartet" && src().name ? `${l} (${esc(src().name)})` : l}<input class="in num" inputmode="decimal" data-fin="${k}" value="${esc(finText(k, parseNum(i[k])))}" placeholder="0,00"></label>`).join("")
+    + `<label class="f">Rücklage ab Monat<input class="in" type="month" data-fin-month="steuerAb" value="${esc(isMonth(i.steuerAb) ? i.steuerAb : "")}"></label>`
+    + `<label class="f">Letzte Auszahlung${src().name ? ` (${esc(src().name)})` : ""}<input class="in" type="month" data-fin-month="bshBis" value="${esc(isMonth(i.bshBis) ? i.bshBis : "")}"></label>`
     + (i.hinweis ? `<p class="hint full" style="margin:0">${esc(i.hinweis)}</p>` : "");
   renderMoneyResult(); renderMonths(); renderCompany();
 }
 function renderMoneyResult() {
-  const c = calc(), i = data.finance.inputs;
-  $("moneyResult").innerHTML = `<dl class="kv"><dt>Frei verfügbar heute</dt><dd>${eur(c.start)}</dd><dt>Rücklage heute</dt><dd>${eur(parseNum(i.ruecklage))}</dd>
-    ${c.rows.length ? `<dt class="sum">Rücklage Ende ${esc(monthShort(c.rows[c.rows.length - 1].month))}</dt><dd class="sum">${eur(c.res)}</dd>` : ""}
-    ${c.low && !c.rows.some(r => r.assumed) ? `<dt>Tiefster Stand</dt><dd>${eur(c.low.end)} · ${esc(monthShort(c.low.month))}</dd>` : ""}</dl>
-    <div style="margin-top:12px">${stateBox(c.state)}</div>`;
+  const c = calc(), i = data.finance.inputs, lastBshShort = c.lastBsh ? monthShort(c.lastBsh) : "";
+  const est = c.estMode ? `<dt>Erwartet ${esc(src().von)}${lastBshShort ? ` bis ${esc(lastBshShort)}` : ""}</dt><dd>${eur0(c.expSum)}</dd><dt>davon in die Rücklage</dt><dd>${eur0(c.expReserve)}</dd>
+      ${c.needSum ? `<dt>Nötig wären</dt><dd>${eur0(c.needSum)}</dd>` : ""}${c.short > .5 ? `<dt class="sum">Es fehlen bis ${esc(monthShort(c.last))}</dt><dd class="sum">${eur0(c.short)}</dd>` : ""}`
+    : c.open.length ? `<dt>Nötig ${esc(src().von)} bis ${esc(monthShort(c.open[c.open.length - 1].month))}</dt><dd>${eur0(c.needSum)}</dd><dt>davon in die Rücklage</dt><dd>${eur0(c.needReserve)}</dd>
+      ${c.later > .5 && c.gaps.length ? `<dt>Ab ${esc(monthShort(c.gaps[0].month))} fehlt nach dem Gehalt</dt><dd>${eur0(c.later)}</dd>` : ""}` : "";
+  $("moneyResult").innerHTML = `${stateBox(c.state)}<dl class="kv" style="margin-top:12px"><dt>Frei verfügbar heute</dt><dd>${eur(c.start)}</dd>${est}
+    <dt>Rücklage heute</dt><dd>${eur(parseNum(i.ruecklage))}</dd>
+    ${c.last ? `<dt>Rücklage Ende ${esc(monthShort(c.last))}</dt><dd>${eur0(c.res)}</dd>` : ""}</dl>`;
+  renderExplain(c);
   if (!$("page-heute").hidden) renderHeute();
 }
 function renderMonths() {
-  const c = calc(), i = data.finance.inputs, puffer = parseNum(i.puffer) || 0;
+  const c = calc(), i = data.finance.inputs, puffer = c.puffer;
   const incL = i.incomeLabel || "Einnahme", salL = i.salaryLabel || "Gehalt";
   const rows = c.rows.map((r, idx) => `<tr>
     <td><span class="mlong">${esc(monthShort(r.month))}</span><span class="mshort">${esc(monthTiny(r.month))}</span></td>
-    <td><input class="in num" inputmode="decimal" data-mon="${idx}" data-k="income" value="${esc(numText(r.inc))}" placeholder="offen"></td>
+    <td><input class="in num" inputmode="decimal" data-mon="${idx}" data-k="income" value="${esc(numText(r.m.income))}" placeholder="${r.after ? "–" : r.est ? "≈ " + esc(numText(r.inc)) : "offen"}"></td>
     <td><input class="in num" inputmode="decimal" data-mon="${idx}" data-k="salary" value="${esc(numText(r.m.salary))}" placeholder="0"></td>
     <td><button class="linkbtn" type="button" data-mon-edit="${esc(r.m.id)}">${eur0(r.out)}</button></td>
-    <td>${r.tax ? eur0(r.tax) : "–"}</td>
-    <td class="${r.assumed ? "tiny" : r.end < 0 ? "neg" : r.end < puffer ? "low" : "pos"}">${r.assumed ? "offen" : eur0(r.end)}</td>
-    <td>${r.need > 0 ? eur0(r.need) : "–"}</td></tr>`).join("");
-  $("monthTable").innerHTML = `<thead><tr><th>Monat</th><th>${esc(incL)}</th><th>${esc(salL)}</th><th>Ausgaben</th><th>Steuer</th><th>Stand</th><th>Nötig</th></tr></thead><tbody>${rows || '<tr><td colspan="7" class="empty" style="text-align:left">Keine Monate angelegt.</td></tr>'}</tbody>`;
-  const notes = c.rows.filter(r => r.m.note).map(r => `${monthShort(r.month)}: ${r.m.note}`);
-  $("monthHint").innerHTML = esc(`„${incL}“ = was am 1. des Monats ankommt. „Nötig“ = so viel muss mindestens ankommen, damit ${eur0(puffer)} Puffer bleiben. Solange eine Einnahme offen ist, rechnen die Folgemonate damit, dass genau das Nötige kommt.`)
-    + (c.pct && c.from ? esc(` Ab ${monthName(c.from)} gehen ${pctText(c.pct)} % von Einnahme minus absetzbaren Ausgaben in die Rücklage.`) : "")
-    + notes.map(t => `<br>${esc(t)}`).join("");
+    <td class="${r.assumed || r.est ? "tiny" : ""}">${r.toReserve ? eur0(r.toReserve) : "–"}</td>
+    <td class="${r.assumed ? "tiny" : r.end < 0 ? "neg" : r.end < puffer - .5 ? "low" : "pos"}">${eur0(r.end)}</td>
+    <td>${r.needPlain > 0 ? eur0(r.needPlain) : "–"}</td></tr>`).join("");
+  $("monthTable").innerHTML = `<thead><tr><th>Monat</th><th>${esc(incL)}</th><th>${esc(salL)}</th><th>Ausgaben</th><th>In Rücklage</th><th>Stand</th><th>Nötig</th></tr></thead><tbody>${rows || '<tr><td colspan="7" class="empty" style="text-align:left">Keine Monate angelegt.</td></tr>'}</tbody>`;
+  const notes = c.rows.filter(r => r.m.note).map(r => `<li>${esc(monthShort(r.month))}: ${esc(r.m.note)}</li>`).join("");
+  $("monthHint").innerHTML = esc(`„${incL}“: was am 1. ankommt. Leer heißt: noch nicht da${c.estMode ? `, gerechnet wird mit der Erwartung (≈)` : ""}. „Nötig“: so viel müsste mindestens kommen, damit immer ${eur0(puffer)} frei bleiben. Graue Zahlen sind noch nicht echt.`)
+    + (c.lastBsh ? esc(` Nach ${monthName(c.lastBsh)} rechnet der Kompass ohne ${src().name ? src().name + "-Geld" : "weitere Einnahmen"}, außer du trägst etwas ein.`) : "")
+    + (notes ? `<ul class="notes">${notes}</ul>` : "");
+}
+function renderExplain(c) {
+  const r = c.rows.find(x => x.est || x.assumed) || c.rows.find(x => x.inc != null) || null;
+  if (!r) { $("moneyExplain").innerHTML = ""; return; }
+  const inc = r.assumed ? r.need : r.inc || 0, profit = Math.max(0, inc - r.ded), toRes = r.toReserve;
+  const pctTxt = pctText(+c.pct.toFixed(4)), sumTxt = pctText(+(c.pT + c.pK).toFixed(4));
+  const diff = r.end - c.puffer;
+  const steps = [
+    `Kommen ${eur0(inc)} ${src().von}, ziehst du davon die absetzbaren Ausgaben ab: ${eur0(inc)} − ${eur0(r.ded)} = ${eur0(profit)} Gewinn.`,
+    r.p ? `Vom Gewinn gehen ${pctTxt} % in die Rücklage, das sind ${eur0(toRes)}. ${c.pK ? `Darin stecken ${pctText(c.pT)} % Steuer und ${pctText(c.pK)} % Krankenkasse. Weil der Kassenbeitrag die Steuer senkt, sind es zusammen ${pctTxt} % und nicht ${sumTxt} %.` : ""}` : "In diesem Monat geht noch nichts in die Rücklage.",
+    `Vom Konto gehen alle Ausgaben des Monats ab: ${eur0(r.out)}.${r.sal ? ` Dazu kommt das Gehalt: ${eur0(r.sal)}.` : ""}`,
+    `Am Monatsende bleiben ${eur0(r.before)} + ${eur0(inc)} − ${eur0(toRes)} − ${eur0(r.out)}${r.sal ? ` + ${eur0(r.sal)}` : ""} = ${eur0(r.end)}.`
+      + (Math.abs(diff) < 1 ? " Das ist genau dein Puffer." : diff < 0 ? ` Das sind ${eur0(-diff)} weniger als dein Puffer von ${eur0(c.puffer)}.` : r.assumed ? ` Das ist dein Puffer von ${eur0(c.puffer)} plus das Geld für die Monate danach.` : "")
+  ];
+  let after = "";
+  if (c.estMode && c.short > .5) after = `<p class="hint" style="margin-top:10px">Mit ${esc(eur0(c.exp))} im Monat fehlen bis ${esc(monthName(c.last))} ${esc(eur0(c.short))}. In die Rücklage gehen dabei ${esc(eur0(c.expReserve))} für Steuer und Krankenkasse.`
+    + (c.lowNoRes ? ` Legst du nichts zurück, wäre der tiefste Stand ${esc(eur0(c.lowNoRes.endNoRes))} im ${esc(monthName(c.lowNoRes.month))}. Das Geld für Steuer und Krankenkasse fehlt dann aber, wenn die Bescheide kommen.` : "") + `</p>`;
+  else if (!c.estMode && c.later > .5 && c.gaps.length) after = `<p class="hint" style="margin-top:10px">Ab ${esc(monthName(c.gaps[0].month))} kommt nach dem Plan nichts mehr ${esc(src().von)}. Dann fehlen nach dem Gehalt: ${esc(c.gaps.map(g => `${monthShort(g.month)} ${eur0(g.gap)}`).join(" · "))}. Zusammen ${esc(eur0(c.later))}. Dieses Geld muss Ende ${esc(monthName(c.lastBsh))} zusätzlich auf dem Konto sein.</p>`;
+  $("moneyExplain").innerHTML = `<p class="hint" style="margin:0 0 8px">Beispiel ${esc(monthName(r.month))}${r.est ? ", mit der Erwartung" : r.assumed ? ", wenn genau der nötige Betrag kommt" : ""}:</p><ol class="steps">${steps.map(t => `<li>${esc(t)}</li>`).join("")}</ol>${after}
+    <p class="hint" style="margin-top:10px">Die Rücklage rührst du nicht an. Aus ihr zahlst du die Nachzahlungen an Finanzamt und Krankenkasse, wenn die Bescheide kommen.</p>`;
 }
 function renderCompany() {
   const k = data.finance.company;
