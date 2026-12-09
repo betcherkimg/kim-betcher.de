@@ -15,58 +15,84 @@
   h1{font-size:clamp(26px,4vw,38px);letter-spacing:-.03em;margin-bottom:8px}
   .sub{color:#94a3b8;font-size:15px;margin-bottom:30px}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
-  .card{background:#121620;border:1px solid rgba(255,255,255,.1);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .18s,border-color .18s}
-  .card:hover{transform:translateY(-4px);border-color:#38bdf8}
+  .card{background:#121620;border:1px solid rgba(255,255,255,.1);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,border-color .18s}
+  .card:hover{transform:translateY(-3px);border-color:rgba(56,189,248,.45)}
+  .thumb-link{display:block}
   .thumb{aspect-ratio:16/9.5;width:100%;object-fit:cover;display:block}
   .body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
   .meta{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#38bdf8}
   h2{font-size:19px;letter-spacing:-.02em}
   p{font-size:13.5px;color:#94a3b8;line-height:1.5}
-  .foot{margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;font-size:12.5px;color:#cbd5e1;font-weight:600}
+  .addr{font-size:12px;color:#64748b;margin-top:2px}
+  .actions{margin-top:auto;padding-top:14px;border-top:1px solid rgba(255,255,255,.08);display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 12px;border-radius:10px;font-size:13px;font-weight:700;text-decoration:none;transition:background .15s,border-color .15s}
+  .btn-old{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);color:#cbd5e1}
+  .btn-old:hover{background:rgba(255,255,255,.12);color:#fff}
+  .btn-new{background:#38bdf8;color:#0a0c10}
+  .btn-new:hover{background:#7dd3fc}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="kicker">Juschkin Labs · Kim Betcher (Heidenheim)</div>
   <h1>4 Website-Entwürfe für Handwerksbetriebe</h1>
-  <p class="sub">Jeweils eigenes Design, eigene Bildwelt, eigenes Logo &amp; echte Betriebsdaten – einfach antippen.</p>
+  <p class="sub">Direkter Vorher-/Nachher-Vergleich fürs Gespräch vor Ort – alte Seite öffnet im neuen Tab.</p>
   <div class="grid">
-    <a class="card" href="01_nusser_haustechnik.html">
-      <img class="thumb" src="img/hero_nusser.jpg" alt="Nusser Haustechnik">
+    <div class="card">
+      <a class="thumb-link" href="01_nusser_haustechnik.html"><img class="thumb" src="img/hero_nusser.jpg" alt="Nusser Haustechnik"></a>
       <div class="body">
         <div class="meta">5 km · Herbrechtingen</div>
         <h2>1. Nusser Haustechnik</h2>
-        <p>Helles Wellness- &amp; SHK-Design für Achim Nusser. Aktuelle Seite zeigt nur Server-Login.</p>
-        <div class="foot"><span>Herbrechtinger Str. 69</span><span style="color:#38bdf8">Öffnen →</span></div>
+        <p>Helles Wellness- &amp; SHK-Design für Achim Nusser. Aktuelle Seite zeigt nur den Plesk-Server-Login.</p>
+        <div class="addr">Herbrechtinger Str. 69 · 07324 4100796</div>
+        <div class="actions">
+          <a class="btn btn-old" href="https://nusser-haustechnik.de/" target="_blank" rel="noopener">Alte Seite ↗</a>
+          <a class="btn btn-new" href="01_nusser_haustechnik.html">Neue Demo →</a>
+        </div>
       </div>
-    </a>
-    <a class="card" href="02_mholz_metallverarbeitung.html">
-      <img class="thumb" src="img/hero_mholz.jpg" alt="M. Holz Metallverarbeitung">
+    </div>
+
+    <div class="card">
+      <a class="thumb-link" href="02_mholz_metallverarbeitung.html"><img class="thumb" src="img/hero_mholz.jpg" alt="M. Holz Metallverarbeitung"></a>
       <div class="body">
         <div class="meta">6 km · Herbrechtingen</div>
         <h2>2. M. Holz Metallverarbeitung</h2>
-        <p>Dunkles Industrial-Präzisionsdesign mit Original-Slogan für Mathias Holz.</p>
-        <div class="foot"><span>Grundweg 23</span><span style="color:#38bdf8">Öffnen →</span></div>
+        <p>Dunkles Industrial-Design mit Original-Slogan &amp; Glasperlenstrahl-Regler für Mathias Holz.</p>
+        <div class="addr">Grundweg 23 · 07324 41190</div>
+        <div class="actions">
+          <a class="btn btn-old" href="http://mholz-metallverarbeitung.de/" target="_blank" rel="noopener">Alte Seite ↗</a>
+          <a class="btn btn-new" href="02_mholz_metallverarbeitung.html">Neue Demo →</a>
+        </div>
       </div>
-    </a>
-    <a class="card" href="03_dorfer_natursteine.html">
-      <img class="thumb" src="img/hero_dorfer.jpg" alt="Dorfer Natursteine">
+    </div>
+
+    <div class="card">
+      <a class="thumb-link" href="03_dorfer_natursteine.html"><img class="thumb" src="img/hero_dorfer.jpg" alt="Dorfer Natursteine"></a>
       <div class="body">
         <div class="meta">6 km · Steinheim</div>
         <h2>3. Dorfer Natursteine</h2>
         <p>Edles Architektur-Editorial (Serifen &amp; Travertin) – ersetzt den Stand von © 2008.</p>
-        <div class="foot"><span>Königsbronner Str. 29</span><span style="color:#38bdf8">Öffnen →</span></div>
+        <div class="addr">Königsbronner Str. 29 · 07329 242</div>
+        <div class="actions">
+          <a class="btn btn-old" href="http://dorfer.de/" target="_blank" rel="noopener">Alte Seite ↗</a>
+          <a class="btn btn-new" href="03_dorfer_natursteine.html">Neue Demo →</a>
+        </div>
       </div>
-    </a>
-    <a class="card" href="04_klempnerei_keck.html">
-      <img class="thumb" src="img/hero_keck.jpg" alt="Klempnerei Keck">
+    </div>
+
+    <div class="card">
+      <a class="thumb-link" href="04_klempnerei_keck.html"><img class="thumb" src="img/hero_keck.jpg" alt="Klempnerei Keck"></a>
       <div class="body">
         <div class="meta">11 km · Hermaringen</div>
         <h2>4. Klempnerei Keck</h2>
         <p>Markantes Zink- &amp; Kupfer-Split-Design für Dieter Keck (aktuell kaputtes Frameset).</p>
-        <div class="foot"><span>Unter dem Benzenberg 1</span><span style="color:#38bdf8">Öffnen →</span></div>
+        <div class="addr">Unter dem Benzenberg 1 · 07322 5914</div>
+        <div class="actions">
+          <a class="btn btn-old" href="http://keck-klempnerei.de/" target="_blank" rel="noopener">Alte Seite ↗</a>
+          <a class="btn btn-new" href="04_klempnerei_keck.html">Neue Demo →</a>
+        </div>
       </div>
-    </a>
+    </div>
   </div>
 </div>
 </body></html>
