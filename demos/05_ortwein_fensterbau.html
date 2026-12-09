@@ -136,8 +136,8 @@
   .thermo{margin-top:30px;padding:18px 20px;border-left:2px solid var(--eiche);background:var(--anthrazit-2);font-size:14.5px;color:rgba(255,255,255,.8)}
   .thermo b{color:#fff;display:block;font-family:'Fraunces',serif;font-weight:500;font-size:18px;margin-bottom:4px}
   .check{background:var(--anthrazit-2);border:1px solid var(--anthrazit-3);padding:28px;border-radius:2px}
-  .frage{border:0;padding:0 0 18px;margin:0 0 18px;border-bottom:1px solid var(--anthrazit-3);display:flex;align-items:center;justify-content:space-between;gap:14px 20px;flex-wrap:wrap;min-width:0}
-  .frage legend{float:left;font-size:15.5px;font-weight:500;padding:0;flex:1 1 220px}
+  .frage{padding:0 0 18px;margin:0 0 18px;border-bottom:1px solid var(--anthrazit-3);display:flex;align-items:center;justify-content:space-between;gap:14px 20px;flex-wrap:wrap}
+  .frage .q{font-size:15.5px;font-weight:500;flex:1 1 220px}
   .seg{display:flex;border:1px solid #535b62;border-radius:2px;overflow:hidden}
   .seg label{position:relative;cursor:pointer}
   .seg input{position:absolute;opacity:0;inset:0;cursor:pointer}
@@ -171,14 +171,14 @@
   .k-daten a{border-bottom:1px solid var(--eiche);transition:color .2s}
   .k-daten a:hover{color:var(--eiche-dunkel)}
   .k-daten .gross{font-family:'Fraunces',serif;font-size:24px;line-height:1.2;border:0}
-  form{background:var(--papier);padding:30px;border:1px solid var(--linie);border-radius:2px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .anfrage{background:var(--papier);padding:30px;border:1px solid var(--linie);border-radius:2px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .feld{display:flex;flex-direction:column;gap:6px}
   .feld.voll{grid-column:1/-1}
   .feld label{font-size:13px;font-weight:600}
   .feld input,.feld select,.feld textarea{width:100%;min-height:48px;padding:11px 13px;background:#fff;border:1px solid #cdc4b3;border-radius:2px;font-size:16px;transition:border-color .2s,box-shadow .2s}
   .feld textarea{min-height:96px;resize:vertical}
   .feld input:focus,.feld select:focus,.feld textarea:focus{outline:0;border-color:var(--eiche);box-shadow:0 0 0 3px rgba(168,116,58,.18)}
-  form .btn{grid-column:1/-1;width:100%}
+  .anfrage .btn{grid-column:1/-1;width:100%}
   .klein{grid-column:1/-1;font-size:12.5px;color:var(--text-2);line-height:1.5}
   .f-hinweis{grid-column:1/-1;padding:14px 16px;background:#f3e9d8;border-left:2px solid var(--eiche);font-size:14.5px;line-height:1.5}
   .f-hinweis[hidden]{display:none}
@@ -201,7 +201,7 @@
   .js .rv.da{opacity:1;transform:none}
 
   @media(max-width:900px){
-    section{padding:54px 0}
+    section{padding:44px 0}
     .burger{display:block}
     .nav{position:absolute;top:66px;left:0;right:0;background:var(--grund);border-bottom:1px solid var(--linie);flex-direction:column;align-items:stretch;gap:0;padding:6px var(--pad) 20px;box-shadow:0 18px 30px -18px rgba(35,39,43,.35);visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .22s var(--ease),transform .22s var(--ease),visibility .22s}
     .nav.offen{visibility:visible;opacity:1;transform:none}
@@ -210,7 +210,7 @@
     .nav .btn{margin-top:16px;min-height:50px}
 
     .hero{background:var(--anthrazit)}
-    .hero-bild{position:relative;height:250px;z-index:0}
+    .hero-bild{position:relative;height:220px;z-index:0}
     .hero-bild img{object-position:66% 50%}
     .hero-bild::after{background:linear-gradient(180deg,rgba(35,39,43,0) 55%,var(--anthrazit) 100%)}
     .hero .wrap{min-height:0;padding-top:6px;padding-bottom:36px}
@@ -227,14 +227,14 @@
     .lst-grid,.check-grid,.k-grid{grid-template-columns:1fr;gap:28px}
     .lst-kopf{position:static}
     .lst-kopf .btn{display:none}
-    .lst li{grid-template-columns:34px 1fr;padding:14px 0}
+    .lst li{grid-template-columns:34px 1fr;padding:12px 0}
     .lst h3{font-size:19.5px}
     .lst p{font-size:14px;line-height:1.45;margin-top:2px}
 
     .tabs{margin-top:24px}
     .tabs button{font-size:17px;padding:12px 2px;max-width:none}
     .panel{grid-template-columns:1fr;gap:20px;padding-top:22px}
-    .profil{padding:10px 60px}
+    .profil{padding:8px 92px}
     .panel h3{font-size:23px}
     .panel>div>p{font-size:15px}
     .eig{grid-template-columns:1fr;gap:0;margin-top:16px}
@@ -243,13 +243,13 @@
     .eig dt{padding-top:3px}
 
     .check{padding:20px 18px}
-    .frage{padding-bottom:14px;margin-bottom:14px;gap:10px}
-    .frage legend{flex:1 1 100%;width:100%;font-size:15px}
+    .frage{padding-bottom:12px;margin-bottom:12px;gap:8px}
+    .frage .q{flex:1 1 100%;font-size:15px}
     .seg{width:100%}
     .seg label{flex:1}
     .seg span{text-align:center;padding:10px 6px;font-size:13.5px}
     .thermo{margin-top:22px;padding:14px 16px}
-    .ergebnis{min-height:150px}
+    .ergebnis{min-height:136px}
 
     .schritte{grid-template-columns:1fr;margin-top:28px}
     .schritte li,.schritte li+li{padding:16px 0;border-left:0;border-bottom:1px solid var(--linie);display:grid;grid-template-columns:34px 1fr;column-gap:6px}
@@ -259,7 +259,9 @@
 
     .k-daten{margin-top:22px}
     .k-daten div{grid-template-columns:84px 1fr;padding:12px 0}
-    form{padding:20px 18px;grid-template-columns:1fr;gap:13px}
+    .anfrage{padding:20px 18px;grid-template-columns:1fr;gap:12px}
+    .feld textarea{min-height:80px}
+    .lead.opt,.leiste{display:none}
 
     footer{padding:34px 0 96px}
     .ruf{display:grid;grid-template-columns:1.5fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:rgba(245,241,233,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--linie);transform:translateY(110%);transition:transform .35s var(--ease)}
@@ -312,7 +314,7 @@
       <div class="hero-text">
         <span class="kicker">Fensterbau &amp; Glaserei in Königsbronn</span>
         <h1>Mehr Licht. <em>Weniger Zug.</em></h1>
-        <p>Ortwein + Sohn baut und montiert Fenster aus Holz, Holz-Alu und Kunststoff – dazu Haustüren, Sonnenschutz und alles, was aus Glas ist. Aufmaß und Einbau übernehmen wir selbst.</p>
+        <p>Fenster aus Holz, Holz-Alu und Kunststoff, dazu Haustüren, Sonnenschutz und Glas. Aufmaß und Einbau übernehmen wir selbst.</p>
         <div class="hero-btns">
           <a class="btn btn-eiche" href="#kontakt">Aufmaß-Termin anfragen</a>
           <a class="btn btn-linie" href="#check">Fenster-Check starten</a>
@@ -335,7 +337,7 @@
       <div class="lst-kopf rv">
         <span class="kicker">Leistungen</span>
         <h2>Vom Kellerfenster bis zum Wintergarten.</h2>
-        <p class="lead">Sieben Arbeitsfelder, ein Ansprechpartner im Betrieb. Sie sagen uns, was Sie stört – wir schauen es uns vor Ort an.</p>
+        <p class="lead opt">Sieben Arbeitsfelder, ein Ansprechpartner im Betrieb. Sie sagen uns, was Sie stört – wir schauen es uns vor Ort an.</p>
         <a class="btn btn-dunkel" href="#kontakt">Anfrage stellen</a>
       </div>
       <ul class="lst rv">
@@ -344,7 +346,7 @@
         <li><span class="nr">03</span><div><h3>Rollläden, Jalousien &amp; Markisen</h3><p>Sonnen- und Sichtschutz, auf Wunsch mit Motor – auch zum Nachrüsten.</p></div></li>
         <li><span class="nr">04</span><div><h3>Insektenschutz</h3><p>Spannrahmen, Drehtüren und Rollos nach Maß für Fenster und Terrassentüren.</p></div></li>
         <li><span class="nr">05</span><div><h3>Überdachungen &amp; Wintergärten</h3><p>Terrassendächer und Glasanbauten, geplant und montiert vom Fensterbauer.</p></div></li>
-        <li><span class="nr">06</span><div><h3>Glaserei</h3><p>Spiegel nach Maß und Glasreparaturen – vom Sprung in der Scheibe bis zum blinden Isolierglas.</p></div></li>
+        <li><span class="nr">06</span><div><h3>Glaserei</h3><p>Spiegel nach Maß und Glasreparaturen, vom Sprung bis zum blinden Isolierglas.</p></div></li>
         <li><span class="nr">07</span><div><h3>Energieberatung &amp; Thermografie</h3><p>Wärmebilder zeigen, wo Ihr Haus Heizenergie verliert – bevor Sie investieren.</p></div></li>
       </ul>
     </div>
@@ -355,7 +357,7 @@
       <div class="rv">
         <span class="kicker">Werkstoffe</span>
         <h2>Drei Rahmen, drei Charaktere.</h2>
-        <p class="lead">Welches Material passt, hängt von Haus, Wetterseite und Budget ab. Ein erster Überblick:</p>
+        <p class="lead opt">Welches Material passt, hängt von Haus, Wetterseite und Budget ab. Ein erster Überblick:</p>
       </div>
       <div class="tabs rv" role="tablist" aria-label="Rahmenwerkstoffe">
         <button type="button" role="tab" id="t-holz" aria-controls="p-holz" aria-selected="true">Holz</button>
@@ -437,36 +439,36 @@
           Wärmebilder brauchen einen deutlichen Temperaturunterschied zwischen innen und außen. Die kalten Monate sind dafür die richtige Zeit.
         </div>
       </div>
-      <form class="check rv" id="fcheck" style="display:block;background:var(--anthrazit-2);border-color:var(--anthrazit-3)" onsubmit="return false">
-        <fieldset class="frage">
-          <legend>Wann wurden die Fenster eingebaut?</legend>
+      <form class="check rv" id="fcheck" onsubmit="return false">
+        <div class="frage" role="radiogroup" aria-labelledby="q1">
+          <p class="q" id="q1">Wann wurden die Fenster eingebaut?</p>
           <div class="seg">
             <label><input type="radio" name="alter" value="2"><span>vor 1995</span></label>
             <label><input type="radio" name="alter" value="1"><span>1995–2010</span></label>
             <label><input type="radio" name="alter" value="0"><span>nach 2010</span></label>
           </div>
-        </fieldset>
-        <fieldset class="frage">
-          <legend>Zieht es bei geschlossenem Fenster?</legend>
+        </div>
+        <div class="frage" role="radiogroup" aria-labelledby="q2">
+          <p class="q" id="q2">Zieht es bei geschlossenem Fenster?</p>
           <div class="seg">
             <label><input type="radio" name="zug" value="2"><span>Ja</span></label>
             <label><input type="radio" name="zug" value="0"><span>Nein</span></label>
           </div>
-        </fieldset>
-        <fieldset class="frage">
-          <legend>Beschlägt das Glas zwischen den Scheiben?</legend>
+        </div>
+        <div class="frage" role="radiogroup" aria-labelledby="q3">
+          <p class="q" id="q3">Beschlägt das Glas zwischen den Scheiben?</p>
           <div class="seg">
             <label><input type="radio" name="blind" value="2"><span>Ja</span></label>
             <label><input type="radio" name="blind" value="0"><span>Nein</span></label>
           </div>
-        </fieldset>
-        <fieldset class="frage">
-          <legend>Klemmen Griffe oder Flügel?</legend>
+        </div>
+        <div class="frage" role="radiogroup" aria-labelledby="q4">
+          <p class="q" id="q4">Klemmen Griffe oder Flügel?</p>
           <div class="seg">
             <label><input type="radio" name="griff" value="1"><span>Ja</span></label>
             <label><input type="radio" name="griff" value="0"><span>Nein</span></label>
           </div>
-        </fieldset>
+        </div>
         <div class="ergebnis" id="ergebnis" aria-live="polite">
           <div class="stufe" aria-hidden="true"><i></i><i></i><i></i></div>
           <h3>Noch 4 Antworten</h3>
@@ -483,12 +485,12 @@
           <span class="kicker">Ablauf</span>
           <h2>In drei Schritten zum neuen Fenster.</h2>
         </div>
-        <p class="lead" style="max-width:40ch">Familienbetrieb heißt bei uns: Wer das Aufmaß nimmt, kennt auch die Baustelle.</p>
+        <p class="lead opt" style="max-width:40ch">Familienbetrieb heißt bei uns: Wer das Aufmaß nimmt, kennt auch die Baustelle.</p>
       </div>
       <ol class="schritte rv">
-        <li><span class="nr">1.</span><h3>Aufmaß vor Ort</h3><p>Wir sehen uns Fenster, Laibung und Anschlüsse an und besprechen Material, Glas und Sonnenschutz.</p></li>
-        <li><span class="nr">2.</span><h3>Klares Angebot</h3><p>Sie erhalten ein Angebot mit allen Positionen – von der Demontage bis zur Entsorgung der alten Fenster.</p></li>
-        <li><span class="nr">3.</span><h3>Saubere Montage</h3><p>Einbau durch unsere eigenen Monteure, mit abgedeckten Böden und besenreiner Übergabe.</p></li>
+        <li><span class="nr">1.</span><h3>Aufmaß vor Ort</h3><p>Wir sehen uns Fenster und Anschlüsse an und besprechen Material und Glas.</p></li>
+        <li><span class="nr">2.</span><h3>Klares Angebot</h3><p>Alle Positionen aufgeführt – von der Demontage bis zur Entsorgung.</p></li>
+        <li><span class="nr">3.</span><h3>Saubere Montage</h3><p>Einbau durch eigene Monteure, mit abgedeckten Böden.</p></li>
       </ol>
     </div>
   </section>
@@ -498,14 +500,14 @@
       <div class="rv">
         <span class="kicker">Kontakt</span>
         <h2>Rufen Sie an oder schreiben Sie uns.</h2>
-        <p class="lead">Ein paar Stichworte genügen. Wir melden uns für einen Termin zum Aufmaß.</p>
+        <p class="lead opt">Ein paar Stichworte genügen. Wir melden uns für einen Termin zum Aufmaß.</p>
         <dl class="k-daten">
           <div><dt>Telefon</dt><dd><a class="gross" href="tel:+497328919166">07328 919166</a></dd></div>
           <div><dt>E-Mail</dt><dd><a href="mailto:info@ortwein-fensterbau.de">info@ortwein-fensterbau.de</a></dd></div>
           <div><dt>Werkstatt</dt><dd>Schwarzer Weg 20<br>89551 Königsbronn<br><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Schwarzer+Weg+20%2C+89551+K%C3%B6nigsbronn" target="_blank" rel="noopener noreferrer">Route planen</a></dd></div>
         </dl>
       </div>
-      <form class="rv" id="anfrage" novalidate>
+      <form class="anfrage rv" id="anfrage" novalidate>
         <div class="feld"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
         <div class="feld"><label for="f-tel">Telefon</label><input id="f-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required></div>
         <div class="feld voll"><label for="f-thema">Worum geht es?</label>
