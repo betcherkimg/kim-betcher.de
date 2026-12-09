@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Elektro Esswein – Elektroinstallation &amp; Hausgerätekundendienst in Königsbronn</title>
+<meta name="description" content="Elektro Esswein, Alexander Esswein: Elektroinstallation, Wallboxen, Datennetzwerke sowie Verkauf und Kundendienst für Hausgeräte in Königsbronn. Telefon 07328 6407.">
+<meta name="theme-color" content="#0e1a33">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+  :root{
+    --paper:#f7f3ec;
+    --paper-2:#efe9de;
+    --card:#fffdf9;
+    --night:#0e1a33;
+    --night-2:#16264a;
+    --ink:#101a2e;
+    --muted:#566074;
+    --line:rgba(16,26,46,.13);
+    --line-soft:rgba(16,26,46,.07);
+    --amber:#f0ab3f;
+    --amber-l:#f8cf8c;
+    --amber-d:#8f5a0c;
+    --on-night:#f1ece2;
+    --on-night-2:rgba(241,236,226,.74);
+    --line-night:rgba(241,236,226,.15);
+    --header:68px;
+    --wrap:1160px;
+    --gut:clamp(20px,4vw,40px);
+    --sec:clamp(56px,8vw,112px);
+    --display:'Manrope','Inter',-apple-system,'Segoe UI',sans-serif;
+    --body:'Inter',-apple-system,'Segoe UI',Roboto,sans-serif;
+    --ease:cubic-bezier(.2,.7,.2,1);
+    --r:14px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header) + 12px);-webkit-text-size-adjust:100%}
+  body{margin:0;font-family:var(--body);font-size:16px;line-height:1.6;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+  img,svg{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3,p,ul,ol{margin:0}
+  ul,ol{padding:0;list-style:none}
+  button,input,select,textarea{font:inherit;color:inherit}
+  :focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:4px}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+  .tnum{font-variant-numeric:tabular-nums}
+  .skip{position:absolute;left:-999px;top:8px;background:var(--night);color:#fff;padding:10px 14px;border-radius:8px;z-index:100}
+  .skip:focus{left:8px}
+
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--amber-d)}
+  .eyebrow::before{content:"";width:22px;height:2px;background:currentColor;border-radius:2px}
+  h2{font-family:var(--display);font-weight:700;font-size:clamp(27px,3.6vw,42px);line-height:1.12;letter-spacing:-.025em}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15.5px;border:1px solid transparent;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .2s var(--ease)}
+  .btn svg{width:18px;height:18px;flex:none}
+  .btn:active{transform:scale(.98)}
+  .btn-amber{background:var(--amber);color:var(--night)}
+  .btn-amber:hover{background:var(--amber-l)}
+  .btn-ghost{border-color:var(--line-night);color:var(--on-night)}
+  .btn-ghost:hover{border-color:var(--amber);color:var(--amber-l)}
+  .btn-night{background:var(--night);color:var(--on-night)}
+  .btn-night:hover{background:var(--night-2)}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:60;background:rgba(247,243,236,.92);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line-soft)}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:var(--header);gap:20px}
+  .logo{display:flex;align-items:center;gap:11px}
+  .logo svg{width:40px;height:40px;flex:none}
+  .logo .lever{transform-origin:15px 24px;transform:rotate(-26deg);transition:transform .35s var(--ease)}
+  .logo:hover .lever,.logo:focus-visible .lever{transform:rotate(0deg)}
+  .logo .lamp{opacity:.35;transition:opacity .35s}
+  .logo:hover .lamp,.logo:focus-visible .lamp{opacity:1}
+  .logo b{display:block;font-family:var(--display);font-weight:700;font-size:18px;line-height:1.1;letter-spacing:-.02em}
+  .logo small{display:block;font-size:11.5px;color:var(--muted);letter-spacing:.02em;line-height:1.3}
+  nav.main{display:flex;align-items:center;gap:30px;font-size:15px;font-weight:500}
+  nav.main a:not(.btn){position:relative;padding:6px 0}
+  nav.main a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--amber);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
+  nav.main a:not(.btn):hover::after{transform:scaleX(1)}
+  nav.main .btn{min-height:42px;padding:0 18px;font-size:14.5px}
+  .burger{display:none;width:46px;height:46px;border:1px solid var(--line);border-radius:12px;background:transparent;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+  .burger span{width:18px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s var(--ease),opacity .2s}
+  .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .mnav{display:none}
+
+  /* Hero */
+  .hero{position:relative;background:var(--night);color:var(--on-night);overflow:hidden}
+  .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,26,51,.96) 0%,rgba(14,26,51,.86) 34%,rgba(14,26,51,.28) 62%,rgba(14,26,51,0) 80%)}
+  .hero-in{position:relative;z-index:2;padding:clamp(64px,9vw,120px) 0 clamp(96px,11vw,150px)}
+  .hero .eyebrow{color:var(--amber-l)}
+  .hero h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,5.4vw,66px);line-height:1.04;letter-spacing:-.035em;max-width:13.5em;margin:18px 0 20px}
+  .hero h1 em{font-style:normal;color:var(--amber)}
+  .hero p.lead{max-width:33em;font-size:clamp(16px,1.5vw,18.5px);color:var(--on-night-2)}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+
+  /* Weiche: zwei Einstiege */
+  .weiche{position:relative;z-index:3;margin-top:-56px}
+  .weiche-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .w-card{display:flex;align-items:center;gap:16px;padding:20px 22px;border-radius:var(--r);background:var(--card);border:1px solid var(--line-soft);box-shadow:0 18px 40px -24px rgba(14,26,51,.45);transition:transform .25s var(--ease),border-color .25s}
+  .w-card:hover{transform:translateY(-3px);border-color:var(--amber)}
+  .w-ico{width:46px;height:46px;flex:none;border-radius:12px;background:var(--paper-2);display:grid;place-items:center;color:var(--night)}
+  .w-ico svg{width:24px;height:24px}
+  .w-card b{display:block;font-family:var(--display);font-size:17px;letter-spacing:-.015em;line-height:1.25}
+  .w-card span.s{display:block;font-size:14px;color:var(--muted);line-height:1.4;margin-top:2px}
+  .w-card .arr{margin-left:auto;width:20px;height:20px;flex:none;color:var(--amber-d);transition:transform .25s var(--ease)}
+  .w-card:hover .arr{transform:translateX(4px)}
+
+  section{padding:var(--sec) 0}
+  .sec-head{max-width:40em;margin-bottom:clamp(26px,4vw,44px)}
+  .sec-head h2{margin-top:12px}
+  .sec-head p{margin-top:14px;color:var(--muted);font-size:17px}
+
+  /* Zwei Standbeine */
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+  .pillar{position:relative;border-radius:20px;padding:clamp(24px,3.4vw,42px);display:flex;flex-direction:column;scroll-margin-top:calc(var(--header) + 16px)}
+  .pillar.light{background:var(--card);border:1px solid var(--line)}
+  .pillar.dark{background:var(--night);color:var(--on-night);overflow:hidden}
+  .pillar.dark::before{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(240,171,63,.26),rgba(240,171,63,0) 68%);pointer-events:none}
+  .p-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+  .p-tag{font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--amber-d)}
+  .dark .p-tag{color:var(--amber-l)}
+  .p-ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--paper-2);color:var(--night)}
+  .dark .p-ico{background:rgba(241,236,226,.09);color:var(--amber)}
+  .p-ico svg{width:28px;height:28px}
+  .pillar h3{font-family:var(--display);font-weight:700;font-size:clamp(23px,2.6vw,30px);line-height:1.15;letter-spacing:-.025em}
+  .pillar > p{margin-top:12px;color:var(--muted);max-width:32em}
+  .dark > p{color:var(--on-night-2)}
+  .p-list{margin:22px 0 26px;border-top:1px solid var(--line)}
+  .dark .p-list{border-color:var(--line-night)}
+  .p-list li{display:grid;grid-template-columns:22px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+  .dark .p-list li{border-color:var(--line-night)}
+  .p-list svg{width:18px;height:18px;margin-top:3px;color:var(--amber-d)}
+  .dark .p-list svg{color:var(--amber)}
+  .p-list b{display:block;font-weight:600;font-size:15.5px;line-height:1.35}
+  .p-list span{display:block;font-size:14.5px;color:var(--muted);line-height:1.45;margin-top:1px}
+  .dark .p-list span{color:var(--on-night-2)}
+  .pillar .btn{margin-top:auto;align-self:flex-start}
+
+  /* Marken */
+  .brands{padding:0 0 var(--sec)}
+  .brands-in{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,56px);align-items:center;padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .brands p{font-size:14px;color:var(--muted);max-width:15em;line-height:1.45}
+  .brands ul{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px clamp(20px,3vw,44px)}
+  .brands li{font-family:var(--display);font-weight:700;font-size:clamp(19px,2.2vw,26px);letter-spacing:.01em;color:var(--ink);opacity:.62;transition:opacity .2s}
+  .brands li:hover{opacity:1}
+  .brands li.up{text-transform:uppercase;letter-spacing:.09em;font-size:clamp(17px,2vw,23px)}
+
+  /* Ablauf */
+  .flow{background:var(--paper-2)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative;counter-reset:s}
+  .steps::before{content:"";position:absolute;left:21px;right:33%;top:21px;height:2px;background:repeating-linear-gradient(90deg,var(--amber) 0 10px,transparent 10px 18px)}
+  .step{position:relative;padding-right:28px;counter-increment:s}
+  .step i{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--night);color:var(--amber);font-style:normal;font-family:var(--display);font-weight:700;font-size:16px;box-shadow:0 0 0 7px var(--paper-2)}
+  .step i::before{content:counter(s)}
+  .step h3{font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:-.015em;margin:18px 0 6px}
+  .step p{color:var(--muted);font-size:15.5px;max-width:24em}
+
+  /* Kontakt */
+  .contact{background:var(--night);color:var(--on-night)}
+  .contact .eyebrow{color:var(--amber-l)}
+  .c-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,72px);align-items:start}
+  .contact h2{margin-top:12px}
+  .c-lead{margin-top:14px;color:var(--on-night-2);font-size:17px;max-width:27em}
+  .c-phone{display:inline-block;font-family:var(--display);font-weight:700;font-size:clamp(34px,4.6vw,50px);letter-spacing:-.03em;line-height:1.1;margin-top:26px;color:var(--amber);transition:color .2s}
+  .c-phone:hover{color:var(--amber-l)}
+  .c-data{margin-top:26px;border-top:1px solid var(--line-night)}
+  .c-data div{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line-night);font-size:15.5px}
+  .c-data dt{color:var(--on-night-2);font-size:13.5px;padding-top:2px}
+  .c-data dd{margin:0}
+  .c-data a{border-bottom:1px solid var(--line-night);transition:border-color .2s,color .2s;overflow-wrap:anywhere}
+  .c-data a:hover{color:var(--amber-l);border-color:var(--amber)}
+  form{background:var(--card);color:var(--ink);border-radius:20px;padding:clamp(22px,3vw,34px)}
+  form h3{font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-.02em}
+  form .hint{font-size:14px;color:var(--muted);margin-top:4px}
+  .f-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .field{margin-top:16px}
+  label{display:block;font-size:13.5px;font-weight:600;margin-bottom:6px}
+  input,select,textarea{width:100%;min-height:50px;padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:#fff;font-size:16px;transition:border-color .2s,box-shadow .2s}
+  select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23101a2e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:18px;padding-right:42px}
+  textarea{min-height:104px;resize:vertical;line-height:1.5}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--amber-d);box-shadow:0 0 0 3px rgba(240,171,63,.3)}
+  .invalid{border-color:#b3372b}
+  .err{display:none;font-size:13px;color:#b3372b;margin-top:5px}
+  .invalid + .err{display:block}
+  form .btn{width:100%;margin-top:20px}
+  .f-ok{display:none;margin-top:14px;padding:13px 15px;border-radius:11px;background:#fbf1dc;border:1px solid rgba(143,90,12,.3);color:#5f3c07;font-size:14.5px;line-height:1.45}
+  .f-ok.show{display:block}
+
+  /* Footer */
+  footer{background:var(--night);color:var(--on-night-2);border-top:1px solid var(--line-night);padding:26px 0;font-size:14px}
+  .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px}
+  .foot strong{color:var(--on-night);font-weight:600}
+  .f-links{display:flex;flex-wrap:wrap;gap:8px 22px}
+  .f-links a:hover{color:var(--amber-l)}
+
+  /* Sticky Call (mobil) */
+  .callbar{display:none}
+
+  /* Reveal */
+  .js .rv{opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+  .js .rv.in{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    nav.main{display:none}
+    .burger{display:flex}
+    .mnav{display:block;position:absolute;left:0;right:0;top:100%;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 24px 40px -24px rgba(14,26,51,.35);padding:6px var(--gut) 20px;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .22s,transform .22s var(--ease),visibility 0s .22s}
+    .mnav.open{visibility:visible;opacity:1;transform:none;transition:opacity .22s,transform .22s var(--ease)}
+    .mnav a:not(.btn){display:flex;align-items:center;justify-content:space-between;min-height:54px;font-family:var(--display);font-weight:600;font-size:18px;border-bottom:1px solid var(--line-soft)}
+    .mnav a:not(.btn)::after{content:"";width:8px;height:8px;border-right:2px solid var(--amber-d);border-top:2px solid var(--amber-d);transform:rotate(45deg)}
+    .mnav .btn{width:100%;margin-top:16px}
+    .duo,.c-grid{grid-template-columns:1fr}
+    .brands-in{grid-template-columns:1fr;gap:16px}
+    .brands p{max-width:none}
+    .brands ul{justify-content:flex-start}
+  }
+  @media (max-width:700px){
+    :root{--header:62px}
+    body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+    .logo svg{width:36px;height:36px}
+    .logo b{font-size:17px}
+    .logo{min-width:0}
+    .logo span{min-width:0}
+    .logo small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .burger{flex:none}
+    .hero{display:flex;flex-direction:column}
+    .hero-img{position:relative;inset:auto;height:210px;object-position:84% 50%}
+    .hero::after{inset:0 0 auto 0;height:210px;background:linear-gradient(180deg,rgba(14,26,51,.1) 40%,var(--night) 100%)}
+    .hero-in{padding:6px 0 84px}
+    .hero h1{margin:14px 0 14px}
+    .hero-cta{margin-top:22px}
+    .hero-cta .btn{flex:1 1 100%}
+    .weiche-grid{grid-template-columns:1fr;gap:10px}
+    .w-card{padding:15px 16px;gap:13px}
+    .w-ico{width:42px;height:42px}
+    .w-card b{font-size:16px}
+    .sec-head p{font-size:16px}
+    .duo{gap:14px}
+    .p-top{margin-bottom:14px}
+    .p-ico{width:46px;height:46px}
+    .p-list{margin:16px 0 20px}
+    .p-list li{padding:11px 0}
+    .pillar .btn{align-self:stretch}
+    .brands ul{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px 16px}
+    .steps{grid-template-columns:1fr;gap:22px}
+    .steps::before{left:21px;right:auto;top:8px;bottom:60px;width:2px;height:auto;background:repeating-linear-gradient(180deg,var(--amber) 0 10px,transparent 10px 18px)}
+    .step{display:grid;grid-template-columns:44px 1fr;gap:4px 16px;padding-right:0}
+    .step i{grid-row:1 / span 2}
+    .step h3{margin:8px 0 0;font-size:18px}
+    .step p{grid-column:2}
+    .f-row{grid-template-columns:1fr;gap:0}
+    .c-data div{grid-template-columns:78px 1fr}
+    .foot{flex-direction:column;align-items:flex-start}
+    .callbar{display:grid;grid-template-columns:1.25fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:70;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(14,26,51,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line-night);transform:translateY(110%);transition:transform .35s var(--ease)}
+    .callbar.show{transform:none}
+    .callbar .btn{min-height:48px;padding:0 12px;font-size:15px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+    .js .rv{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Elektro Esswein – Startseite">
+      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <rect width="48" height="48" rx="12" fill="#0e1a33"/>
+        <path d="M6 24h9" stroke="#f1ece2" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M32 24h4" stroke="#f1ece2" stroke-width="2.6" stroke-linecap="round"/>
+        <path class="lever" d="M15 24h16" stroke="#f0ab3f" stroke-width="2.8" stroke-linecap="round"/>
+        <circle cx="15" cy="24" r="3" fill="#0e1a33" stroke="#f1ece2" stroke-width="2.2"/>
+        <circle cx="32" cy="24" r="2.2" fill="#f1ece2"/>
+        <circle class="lamp" cx="39.5" cy="24" r="3.6" fill="#f0ab3f"/>
+      </svg>
+      <span><b>Elektro Esswein</b><small>Installation &amp; Hausgeräte · Königsbronn</small></span>
+    </a>
+    <nav class="main" aria-label="Hauptnavigation">
+      <a href="#hausgeraete">Hausgeräte</a>
+      <a href="#elektro">Elektro &amp; Wallbox</a>
+      <a href="#ablauf">Ablauf</a>
+      <a href="#kontakt">Kontakt</a>
+      <a class="btn btn-night tnum" href="tel:+4973286407">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+        07328 6407
+      </a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Mobile Navigation">
+    <a href="#hausgeraete">Hausgeräte-Service</a>
+    <a href="#elektro">Elektro &amp; Wallbox</a>
+    <a href="#ablauf">Ablauf</a>
+    <a href="#kontakt">Kontakt</a>
+    <a class="btn btn-night tnum" href="tel:+4973286407">Anrufen: 07328 6407</a>
+  </nav>
+</header>
+
+<main id="inhalt">
+<div class="hero" id="top">
+  <img class="hero-img" src="img/hero_esswein.jpg" alt="Wohnraum am Abend mit warmem Licht und Schalterfeld an der Wand" width="1344" height="756" fetchpriority="high">
+  <div class="wrap hero-in">
+    <span class="eyebrow">Alexander Esswein · Königsbronn</span>
+    <h1>Strom im Haus. Geräte, die <em>laufen.</em></h1>
+    <p class="lead">Elektroinstallation und Hausgerätekundendienst aus einer Hand: von der neuen Steckdose über die Wallbox bis zur Waschmaschine, die wieder schleudert.</p>
+    <div class="hero-cta">
+      <a class="btn btn-amber tnum" href="tel:+4973286407">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+        07328 6407 anrufen
+      </a>
+      <a class="btn btn-ghost" href="#kontakt">Anfrage schreiben</a>
+    </div>
+  </div>
+</div>
+
+<div class="weiche">
+  <div class="wrap weiche-grid">
+    <a class="w-card" href="#hausgeraete">
+      <span class="w-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><circle cx="12" cy="13.5" r="4.2"/><path d="M7.5 6h2M16.5 6h.01"/></svg></span>
+      <span><b>Hausgerät defekt oder neu?</b><span class="s">Reparatur, Verkauf, Lieferung, Einbau</span></span>
+      <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <a class="w-card" href="#elektro">
+      <span class="w-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 5 13.5h6L10 22l8.5-12H12.5z"/></svg></span>
+      <span><b>Elektroarbeiten geplant?</b><span class="s">Installation, Wallbox, WLAN &amp; Netzwerk</span></span>
+      <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+</div>
+
+<section id="leistungen" aria-labelledby="h-leistungen">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Zwei Standbeine</span>
+      <h2 id="h-leistungen">Ein Betrieb, zwei klare Aufgaben.</h2>
+      <p>Für beides gilt dieselbe Nummer und derselbe Ansprechpartner.</p>
+    </div>
+    <div class="duo">
+      <article class="pillar light rv" id="hausgeraete">
+        <div class="p-top">
+          <span class="p-tag">01 · Hausgeräte-Service</span>
+          <span class="p-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><circle cx="12" cy="13.5" r="4.2"/><path d="M7.5 6h2M16.5 6h.01"/></svg></span>
+        </div>
+        <h3>Verkauf und Kundendienst für Ihre Hausgeräte</h3>
+        <p>Wenn die Spülmaschine das Wasser stehen lässt oder der Herd kalt bleibt, schauen wir uns das Gerät an. Lohnt die Reparatur nicht mehr, gibt es Ersatz samt Einbau.</p>
+        <ul class="p-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><div><b>Reparatur</b><span>Waschmaschinen, Trockner, Spülmaschinen, Herde, Kühlschränke</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><div><b>Verkauf mit Beratung</b><span>Neugeräte, die zu Haushalt und Einbausituation passen</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><div><b>Lieferung und Einbau</b><span>Angeliefert, angeschlossen und betriebsbereit übergeben</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><div><b>Altgeräteservice</b><span>Das alte Gerät nehmen wir gleich wieder mit</span></div></li>
+        </ul>
+        <a class="btn btn-night" href="#kontakt" data-topic="Hausgerät reparieren">Gerät melden</a>
+      </article>
+
+      <article class="pillar dark rv" id="elektro">
+        <div class="p-top">
+          <span class="p-tag">02 · Elektro &amp; Wallbox</span>
+          <span class="p-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 5 13.5h6L10 22l8.5-12H12.5z"/></svg></span>
+        </div>
+        <h3>Elektroinstallation und Gebäudetechnik</h3>
+        <p>Saubere Leitungswege, ordentlich beschriftete Verteilung, Anschlüsse dort, wo Sie sie brauchen. Im Neubau genauso wie beim Umbau im Bestand.</p>
+        <ul class="p-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><div><b>Elektroinstallation</b><span>Steckdosen, Schalter, Licht und Verteilung</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><div><b>Wallboxen</b><span>Ladepunkt fürs E-Auto in Garage oder Carport</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><div><b>WLAN und Datennetzwerke</b><span>Stabiles Netz in jedem Raum, auch im Homeoffice</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><div><b>Gebäudetechnik</b><span>Elektrik, die zum Haus und zu Ihren Plänen passt</span></div></li>
+        </ul>
+        <a class="btn btn-amber" href="#kontakt" data-topic="Elektroinstallation">Vorhaben besprechen</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="brands" aria-label="Marken">
+  <div class="wrap">
+    <div class="brands-in rv">
+      <p>Verkauf und Kundendienst unter anderem für diese Marken:</p>
+      <ul>
+        <li>Miele</li>
+        <li class="up">Siemens</li>
+        <li class="up">Bosch</li>
+        <li class="up">Neff</li>
+        <li>Constructa</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<section class="flow" id="ablauf" aria-labelledby="h-ablauf">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Ablauf</span>
+      <h2 id="h-ablauf">Vom Anruf bis zum Gerät, das wieder läuft.</h2>
+    </div>
+    <ol class="steps rv">
+      <li class="step"><i aria-hidden="true"></i><h3>Melden</h3><p>Anrufen oder schreiben. Bei Geräten helfen Marke, Modell und eine kurze Beschreibung des Fehlers.</p></li>
+      <li class="step"><i aria-hidden="true"></i><h3>Termin vor Ort</h3><p>Wir sehen uns Gerät oder Baustelle an und sagen offen, was sinnvoll ist.</p></li>
+      <li class="step"><i aria-hidden="true"></i><h3>Erledigt</h3><p>Repariert, installiert oder neu geliefert und eingebaut. Das Altgerät geht mit.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="contact" id="kontakt" aria-labelledby="h-kontakt">
+  <div class="wrap c-grid">
+    <div class="rv">
+      <span class="eyebrow">Kontakt</span>
+      <h2 id="h-kontakt">Am schnellsten geht es per Telefon.</h2>
+      <p class="c-lead">Oder Sie schreiben kurz, worum es geht. Wir melden uns zurück.</p>
+      <a class="c-phone tnum" href="tel:+4973286407">07328 6407</a>
+      <dl class="c-data">
+        <div><dt>Betrieb</dt><dd>Elektro Esswein<br>Alexander Esswein</dd></div>
+        <div><dt>Adresse</dt><dd>Kantstraße 4<br>89551 Königsbronn</dd></div>
+        <div><dt>E-Mail</dt><dd><a href="mailto:elektro-esswein@t-online.de">elektro-esswein@t-online.de</a></dd></div>
+      </dl>
+    </div>
+
+    <form id="anfrage" class="rv" novalidate>
+      <h3>Anfrage senden</h3>
+      <p class="hint">Drei Angaben genügen für den Rückruf.</p>
+      <div class="f-row">
+        <div class="field">
+          <label for="f-name">Name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required>
+          <p class="err">Bitte Ihren Namen eintragen.</p>
+        </div>
+        <div class="field">
+          <label for="f-tel">Telefon</label>
+          <input id="f-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required>
+          <p class="err">Bitte eine Rückrufnummer eintragen.</p>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-thema">Worum geht es?</label>
+        <select id="f-thema" name="thema">
+          <option>Hausgerät reparieren</option>
+          <option>Neues Hausgerät mit Lieferung und Einbau</option>
+          <option>Elektroinstallation</option>
+          <option>Wallbox</option>
+          <option>WLAN oder Datennetzwerk</option>
+          <option>Etwas anderes</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-msg">Nachricht</label>
+        <textarea id="f-msg" name="nachricht" placeholder="z. B. Marke und Modell des Geräts, Fehlerbild oder geplantes Vorhaben" required></textarea>
+        <p class="err">Bitte kurz beschreiben, worum es geht.</p>
+      </div>
+      <button class="btn btn-night" type="submit">Anfrage absenden</button>
+      <p class="f-ok" id="f-ok" role="status" tabindex="-1">Demo-Vorschau: Es wurde nichts versendet. In der fertigen Website geht diese Anfrage direkt an Elektro Esswein.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p><strong>Elektro Esswein</strong> · Kantstraße 4 · 89551 Königsbronn</p>
+    <div class="f-links"><span>© 2026</span><a class="tnum" href="tel:+4973286407">07328 6407</a><a href="#">Impressum</a><a href="#">Datenschutz</a></div>
+  </div>
+</footer>
+
+<div class="callbar" id="callbar">
+  <a class="btn btn-amber tnum" href="tel:+4973286407">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+    07328 6407
+  </a>
+  <a class="btn btn-ghost" href="#kontakt">Anfrage</a>
+</div>
+
+<script>
+(function(){
+  var burger=document.getElementById('burger'),mnav=document.getElementById('mnav');
+  function setNav(open){
+    mnav.classList.toggle('open',open);
+    burger.setAttribute('aria-expanded',open?'true':'false');
+    burger.setAttribute('aria-label',open?'Menü schließen':'Menü öffnen');
+  }
+  burger.addEventListener('click',function(){setNav(!mnav.classList.contains('open'))});
+  mnav.addEventListener('click',function(e){if(e.target.closest('a'))setNav(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setNav(false)});
+  document.addEventListener('click',function(e){if(!e.target.closest('header'))setNav(false)});
+
+  var thema=document.getElementById('f-thema');
+  document.querySelectorAll('[data-topic]').forEach(function(a){
+    a.addEventListener('click',function(){thema.value=a.getAttribute('data-topic')});
+  });
+
+  var bar=document.getElementById('callbar'),kontakt=document.getElementById('kontakt'),tick=false;
+  function onScroll(){
+    tick=false;
+    var r=kontakt.getBoundingClientRect();
+    var inContact=r.top<window.innerHeight*0.6;
+    bar.classList.toggle('show',window.scrollY>360&&!inContact);
+  }
+  window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+  onScroll();
+
+  var rv=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}});
+    },{rootMargin:'0px 0px -8% 0px'});
+    rv.forEach(function(el){io.observe(el)});
+  }else{rv.forEach(function(el){el.classList.add('in')})}
+
+  var form=document.getElementById('anfrage'),ok=document.getElementById('f-ok');
+  form.addEventListener('input',function(e){if(e.target.classList)e.target.classList.remove('invalid')});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var first=null;
+    form.querySelectorAll('[required]').forEach(function(f){
+      var bad=!f.value.trim();
+      f.classList.toggle('invalid',bad);
+      f.setAttribute('aria-invalid',bad?'true':'false');
+      if(bad&&!first)first=f;
+    });
+    if(first){ok.classList.remove('show');first.focus();return}
+    ok.classList.add('show');
+    ok.focus({preventScroll:true});
+    ok.scrollIntoView({block:'nearest',behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>

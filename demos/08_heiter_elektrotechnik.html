@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>HEITER Elektrotechnik GmbH – Elektroinstallation, Photovoltaik &amp; KNX in Neresheim</title>
+<meta name="description" content="HEITER Elektrotechnik GmbH in Neresheim-Elchingen: Elektroinstallation und Kundendienst, Photovoltaik, Schaltschrankbau, KNX-Gebäudesteuerung, Beleuchtung, Alarm- und Brandmeldeanlagen, EDV-Vernetzung, E-Check und Elektro-Notdienst auf dem Härtsfeld.">
+<meta name="theme-color" content="#17332b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%2317332b'/%3E%3Cpath d='M10 9h4v22h-4zM26 9h4v22h-4z' fill='%23fff'/%3E%3Cpath d='M14 17.5h8.5L21 20.5h5v3h-8.5l1.5-3h-5z' fill='%23e3a92b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Red+Hat+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --tanne:#17332b;
+    --tanne-tief:#0f251f;
+    --schiefer:#2b4a41;
+    --gold:#e3a92b;
+    --gold-hell:#f2c865;
+    --gold-text:#8a6208;
+    --grau:#f2f4f2;
+    --weiss:#fff;
+    --linie:#dbe1dd;
+    --text:#16211d;
+    --text-2:#55635d;
+    --auf-dunkel:rgba(255,255,255,.74);
+    --linie-dunkel:rgba(255,255,255,.14);
+    --w:1160px;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+  body{font-family:'Figtree',-apple-system,'Segoe UI',sans-serif;font-size:16px;line-height:1.55;color:var(--text);background:var(--grau);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:'Red Hat Display','Figtree',sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1.1;text-wrap:balance}
+  a{color:inherit;text-decoration:none}
+  img,svg{display:block}
+  ul{list-style:none}
+  button,input,select,textarea{font:inherit;color:inherit}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .wrap{max-width:var(--w);margin:0 auto;padding:0 28px}
+  .tnum{font-variant-numeric:tabular-nums}
+  .kicker{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text)}
+  .kicker::before{content:"";width:22px;height:2px;background:var(--gold)}
+  .dunkel .kicker,.hero .kicker{color:var(--gold-hell)}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;font-weight:600;font-size:15px;line-height:1.2;border:1px solid transparent;border-radius:3px;white-space:nowrap;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+  .btn svg{width:17px;height:17px;flex:none}
+  .btn-gold{background:var(--gold);color:var(--tanne-tief)}
+  .btn-gold:hover{background:var(--gold-hell)}
+  .btn-linie{border-color:rgba(255,255,255,.36);color:#fff}
+  .btn-linie:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+  .btn-tanne{background:var(--tanne);color:#fff}
+  .btn-tanne:hover{background:var(--schiefer)}
+
+  /* Kopf */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--linie)}
+  .kopf{display:flex;align-items:center;justify-content:space-between;gap:20px;height:68px}
+  .marke{display:flex;align-items:center;gap:12px}
+  .marke svg{width:40px;height:40px;flex:none}
+  .marke strong{display:block;font-family:'Red Hat Display',sans-serif;font-weight:800;font-size:19px;letter-spacing:.06em;line-height:1.1;color:var(--tanne)}
+  .marke span{display:block;font-size:10.5px;font-weight:600;letter-spacing:.17em;text-transform:uppercase;color:var(--text-2);margin-top:2px}
+  .nav{display:flex;align-items:center;gap:30px;font-size:14.5px;font-weight:500;color:var(--text-2)}
+  .nav a:hover{color:var(--tanne)}
+  .kopf .btn{min-height:42px;padding:9px 16px;font-size:14.5px}
+  .burger{display:none;width:44px;height:44px;margin-right:-10px;background:none;border:0;cursor:pointer;align-items:center;justify-content:center}
+  .burger i{position:relative;display:block;width:22px;height:2px;background:var(--tanne);transition:background .2s}
+  .burger i::before,.burger i::after{content:"";position:absolute;left:0;width:22px;height:2px;background:var(--tanne);transition:transform .2s}
+  .burger i::before{top:-7px}
+  .burger i::after{top:7px}
+  .burger[aria-expanded="true"] i{background:transparent}
+  .burger[aria-expanded="true"] i::before{transform:translateY(7px) rotate(45deg)}
+  .burger[aria-expanded="true"] i::after{transform:translateY(-7px) rotate(-45deg)}
+  .mnav{display:none;background:#fff;border-bottom:1px solid var(--linie)}
+  .mnav a{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;font-weight:600;font-size:16px;border-top:1px solid var(--linie)}
+  .mnav a::after{content:"";width:7px;height:7px;border-right:2px solid var(--gold);border-top:2px solid var(--gold);transform:rotate(45deg)}
+
+  /* Hero */
+  .hero{position:relative;background:var(--tanne-tief);color:#fff;overflow:hidden}
+  .hero-bild{position:absolute;inset:0}
+  .hero-bild img{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+  .hero-bild::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,37,31,.96) 0%,rgba(15,37,31,.88) 34%,rgba(15,37,31,.35) 62%,rgba(15,37,31,0) 82%)}
+  .hero-in{position:relative;padding-top:92px;padding-bottom:96px}
+  .hero-txt{max-width:540px}
+  .hero h1{font-size:clamp(34px,4.7vw,60px);margin:18px 0 20px;line-height:1.04}
+  .hero h1 em{font-style:normal;color:var(--gold-hell)}
+  .hero p{font-size:17.5px;line-height:1.6;color:var(--auf-dunkel);max-width:470px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .eck{display:flex;gap:0;margin-top:44px;border-top:1px solid var(--linie-dunkel);max-width:520px}
+  .eck div{flex:1;padding:16px 16px 0 0}
+  .eck div+div{padding-left:16px;border-left:1px solid var(--linie-dunkel)}
+  .eck strong{display:block;font-family:'Red Hat Display',sans-serif;font-weight:700;font-size:15.5px;line-height:1.25}
+  .eck span{display:block;font-size:13px;color:rgba(255,255,255,.62);line-height:1.35;margin-top:2px}
+
+  /* Sektionen */
+  section{padding:88px 0}
+  .sek-kopf{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:44px}
+  .sek-kopf h2{font-size:clamp(27px,3.3vw,42px);margin-top:14px}
+  .sek-kopf p{color:var(--text-2);font-size:16.5px;max-width:470px;justify-self:end}
+
+  /* Leistungen */
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--linie);border:1px solid var(--linie)}
+  .karte{background:#fff;padding:26px 24px 24px;display:flex;flex-direction:column;transition:background .2s}
+  .karte:hover{background:#fbfcfb}
+  .karte svg{width:34px;height:34px;color:var(--tanne);margin-bottom:22px}
+  .karte svg .g{stroke:var(--gold)}
+  .karte h3{font-size:18px;font-weight:700;letter-spacing:-.015em;line-height:1.2;margin-bottom:7px}
+  .karte p{font-size:14.5px;line-height:1.5;color:var(--text-2)}
+  .karte.gross{grid-column:span 2;background:var(--tanne);color:#fff}
+  .karte.gross svg{color:#fff}
+  .karte.gross p{color:var(--auf-dunkel);max-width:400px}
+  .karte.gross h3{font-size:22px}
+  .karte.cta{grid-column:1/-1;background:var(--grau);flex-direction:row;align-items:center;justify-content:space-between;gap:16px;padding-top:20px;padding-bottom:20px}
+  .karte.cta h3{font-size:17px;margin:0}
+  .karte.cta a{display:inline-flex;align-items:center;gap:8px;flex:none;font-weight:600;font-size:15px;color:var(--tanne)}
+  .karte.cta a::after{content:"";width:18px;height:2px;background:var(--gold);transition:width .2s}
+  .karte.cta a:hover::after{width:28px}
+
+  /* E-Check / Notdienst */
+  .dunkel{background:var(--tanne);color:#fff}
+  .duo{display:grid;grid-template-columns:1.15fr .85fr;gap:0;border:1px solid var(--linie-dunkel)}
+  .duo>div{padding:44px 44px 46px}
+  .duo h2{font-size:clamp(25px,2.8vw,36px);margin:14px 0 14px}
+  .duo p{color:var(--auf-dunkel);max-width:480px}
+  .pruef{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+  .pruef li{position:relative;padding:11px 0 11px 24px;border-top:1px solid var(--linie-dunkel);font-size:14.5px;line-height:1.4}
+  .pruef li::before{content:"";position:absolute;left:2px;top:15px;width:10px;height:6px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg)}
+  .not{background:var(--tanne-tief);border-left:1px solid var(--linie-dunkel);display:flex;flex-direction:column}
+  .not .puls{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-hell)}
+  .not .puls::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px rgba(227,169,43,.2)}
+  .not .nr{display:block;font-family:'Red Hat Display',sans-serif;font-weight:800;font-size:clamp(32px,3.4vw,42px);letter-spacing:-.02em;line-height:1;margin:auto 0 18px;padding-top:26px;color:#fff}
+  .not .btn{align-self:flex-start}
+
+  /* Einsatzgebiet */
+  .gebiet{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+  .gebiet h2{font-size:clamp(27px,3.3vw,42px);margin:14px 0 16px}
+  .gebiet p{color:var(--text-2);font-size:16.5px;max-width:470px}
+  .orte{display:flex;flex-wrap:wrap;gap:7px;margin-top:26px}
+  .orte li{font-size:13.5px;font-weight:500;line-height:1.3;padding:7px 12px;background:#fff;border:1px solid var(--linie);border-radius:2px}
+  .orte li.sitz{background:var(--tanne);border-color:var(--tanne);color:#fff}
+  .karte-svg{background:#fff;border:1px solid var(--linie);padding:10px}
+  .karte-svg svg{width:100%;height:auto}
+  .karte-svg text{font-family:'Figtree',sans-serif;font-size:12.5px;font-weight:500;fill:var(--text-2)}
+  .karte-svg text.haupt{font-family:'Red Hat Display',sans-serif;font-size:14px;font-weight:700;fill:var(--tanne)}
+  .karte-svg text.zone{font-size:10.5px;font-weight:600;letter-spacing:.16em;fill:#9aa7a1}
+
+  /* Kontakt */
+  .kontakt{background:#fff;border-top:1px solid var(--linie)}
+  .k-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px}
+  .k-grid h2{font-size:clamp(27px,3.3vw,42px);margin:14px 0 14px}
+  .k-grid>div>p{color:var(--text-2);font-size:16.5px;max-width:420px}
+  .daten{margin-top:30px;border-bottom:1px solid var(--linie)}
+  .daten div{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:13px 0;border-top:1px solid var(--linie);font-size:15.5px;line-height:1.45}
+  .daten dt{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text-2);padding-top:3px}
+  .daten dd a{font-weight:600;color:var(--tanne);border-bottom:1px solid var(--gold)}
+  form{background:var(--grau);border:1px solid var(--linie);padding:32px}
+  .demo{display:flex;gap:11px;align-items:flex-start;padding:11px 13px;margin-bottom:22px;background:#fff;border:1px solid var(--linie);border-left:3px solid var(--gold);font-size:13.5px;line-height:1.45;color:var(--text-2)}
+  .demo svg{width:17px;height:17px;flex:none;margin-top:1px;color:var(--gold-text)}
+  .demo strong{color:var(--text);font-weight:600}
+  .zeile{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .feld{margin-bottom:14px}
+  label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+  input,select,textarea{width:100%;min-height:48px;padding:11px 13px;background:#fff;border:1px solid #c6cfca;border-radius:3px;font-size:16px;line-height:1.4;transition:border-color .2s,box-shadow .2s}
+  select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2317332b' stroke-width='1.8'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:12px 8px;padding-right:38px}
+  textarea{min-height:96px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:0;border-color:var(--tanne);box-shadow:0 0 0 3px rgba(23,51,43,.12)}
+  .fehler{border-color:#b3402e}
+  form .btn{width:100%;margin-top:4px}
+  .status{display:none;margin-top:14px;padding:12px 14px;font-size:14.5px;line-height:1.45;background:#fff;border:1px solid var(--linie);border-left:3px solid var(--tanne)}
+  .status.an{display:block}
+  .status.warn{border-left-color:#b3402e}
+
+  /* Fuss */
+  footer{background:var(--tanne-tief);color:rgba(255,255,255,.68);font-size:14.5px;padding:48px 0 34px}
+  .f-grid{display:flex;justify-content:space-between;gap:36px;flex-wrap:wrap;padding-bottom:30px;border-bottom:1px solid var(--linie-dunkel)}
+  .f-grid .marke strong{color:#fff}
+  .f-grid .marke span{color:rgba(255,255,255,.55)}
+  .f-grid address{font-style:normal;line-height:1.6}
+  .f-grid a:hover,.f-unten a:hover{color:#fff}
+  .f-unten{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:20px;font-size:13.5px}
+  .f-unten nav{display:flex;gap:22px}
+
+  /* Sticky-Call */
+  .ruf{display:none}
+
+  @media (max-width:1000px){
+    .nav{display:none}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .sek-kopf{grid-template-columns:1fr;gap:14px}
+    .sek-kopf p{justify-self:start}
+    .duo{grid-template-columns:1fr}
+    .not{border-left:0;border-top:1px solid var(--linie-dunkel)}
+    .gebiet,.k-grid{grid-template-columns:1fr;gap:36px}
+  }
+  @media (max-width:720px){
+    html{scroll-padding-top:66px}
+    body{padding-bottom:64px}
+    .wrap{padding:0 20px}
+    section{padding:44px 0}
+    .kopf{height:60px}
+    .kopf>.btn{display:none}
+    .burger{display:flex}
+    .mnav.offen{display:block}
+    .marke svg{width:36px;height:36px}
+    .marke strong{font-size:17px}
+
+    .hero-bild{position:relative;inset:auto;aspect-ratio:16/10}
+    .hero-bild::after{background:linear-gradient(180deg,rgba(15,37,31,0) 55%,rgba(15,37,31,1) 100%)}
+    .hero-in{padding-top:6px;padding-bottom:40px}
+    .hero h1{margin:14px 0 14px}
+    .hero p{font-size:16px;line-height:1.55}
+    .hero-cta{margin-top:22px;gap:10px}
+    .hero-cta .btn{flex:1 1 100%}
+    .eck{margin-top:28px}
+    .eck div{padding:12px 10px 0 0}
+    .eck div+div{padding-left:10px}
+    .eck strong{font-size:14px}
+    .eck span{font-size:12px}
+
+    .sek-kopf{margin-bottom:26px}
+    .sek-kopf p{font-size:15.5px}
+    .grid{grid-template-columns:1fr}
+    .karte{display:grid;grid-template-columns:30px 1fr;column-gap:16px;padding:16px 18px}
+    .karte svg{width:30px;height:30px;margin:2px 0 0;grid-row:span 2}
+    .karte h3{font-size:16.5px;margin-bottom:3px}
+    .karte p{font-size:14px;line-height:1.45}
+    .karte.gross{grid-column:auto}
+    .karte.gross h3{font-size:16.5px}
+    .karte.cta{display:flex;padding:14px 18px}
+    .karte.cta h3{font-size:15.5px}
+
+    .duo>div{padding:28px 22px 30px}
+    .duo p{font-size:15.5px}
+    .pruef{grid-template-columns:1fr;margin-top:18px}
+    .pruef li{padding:9px 0 9px 24px}
+    .pruef li::before{top:13px}
+    .not .nr{padding-top:20px;margin-bottom:16px}
+    .not .btn{align-self:stretch}
+
+    .gebiet{gap:26px}
+    .gebiet p,.k-grid>div>p{font-size:15.5px}
+    .orte{margin-top:20px}
+    .karte-svg{padding:4px}
+    .karte-svg text{font-size:15px}
+    .karte-svg text.haupt{font-size:16.5px}
+    .karte-svg text.zone{font-size:12.5px}
+
+    .k-grid{gap:28px}
+    .daten{margin-top:22px}
+    .daten div{grid-template-columns:88px 1fr;padding:11px 0;font-size:15px}
+    form{padding:20px 18px 22px}
+    .zeile{grid-template-columns:1fr;gap:0}
+    textarea{min-height:84px}
+
+    footer{padding:36px 0 26px}
+    .f-grid{gap:22px;padding-bottom:22px}
+    .f-unten{padding-top:16px}
+
+    .ruf{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1.5fr 1fr;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(15,37,31,.97);border-top:1px solid var(--linie-dunkel)}
+    .ruf .btn{min-height:48px;padding:10px 12px;font-size:15px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap kopf">
+    <a class="marke" href="#top" aria-label="HEITER Elektrotechnik – Startseite">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" fill="#17332b"/>
+        <path d="M10 9h4v22h-4zM26 9h4v22h-4z" fill="#fff"/>
+        <path d="M14 17.5h8.500L21 20.500h5v3h-8.500l1.500-3h-5z" fill="#e3a92b"/>
+      </svg>
+      <div><strong>HEITER</strong><span>Elektrotechnik GmbH</span></div>
+    </a>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="#leistungen">Leistungen</a>
+      <a href="#echeck">E-Check &amp; Notdienst</a>
+      <a href="#gebiet">Einsatzgebiet</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="btn btn-tanne tnum" href="tel:+4973675262">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>
+      07367 5262
+    </a>
+    <button class="burger" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mnav"><i></i></button>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Mobile Navigation">
+    <a href="#leistungen">Leistungen</a>
+    <a href="#echeck">E-Check &amp; Notdienst</a>
+    <a href="#gebiet">Einsatzgebiet</a>
+    <a href="#kontakt">Kontakt &amp; Anfrage</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<div class="hero">
+  <div class="hero-bild"><img src="img/hero_heiter.jpg" alt="Modernes Wohnhaus mit Photovoltaikanlage auf dem Dach in der Abendsonne" width="1344" height="756" fetchpriority="high"></div>
+  <div class="wrap hero-in">
+    <div class="hero-txt">
+      <span class="kicker">Elektrofachbetrieb in Neresheim-Elchingen</span>
+      <h1>Strom, der sitzt. <em>Vom Zählerschrank bis zum Solardach.</em></h1>
+      <p>HEITER Elektrotechnik plant, installiert und wartet elektrische Anlagen auf dem Härtsfeld – für Wohnhäuser, Betriebe und öffentliche Gebäude.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold tnum" href="tel:+4973675262">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>
+          07367 5262 anrufen
+        </a>
+        <a class="btn btn-linie" href="#kontakt">Anfrage senden</a>
+      </div>
+      <div class="eck">
+        <div><strong>Installation</strong><span>Neubau, Umbau, Kundendienst</span></div>
+        <div><strong>Photovoltaik</strong><span>Planung bis Anschluss</span></div>
+        <div><strong>Notdienst</strong><span>Hilfe bei Störungen</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="leistungen">
+  <div class="wrap">
+    <div class="sek-kopf">
+      <div>
+        <span class="kicker">Leistungen</span>
+        <h2>Elektrotechnik aus einer Hand.</h2>
+      </div>
+      <p>Ein Ansprechpartner für die gesamte Anlage: von der ersten Leitung über die Steuerung bis zur regelmäßigen Prüfung.</p>
+    </div>
+
+    <div class="grid">
+      <article class="karte gross">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.700" aria-hidden="true"><rect x="5" y="4" width="22" height="24"/><path d="M10 4v24M5 12h5M5 20h5"/><path class="g" d="M19.500 10l-3.500 6h5l-3.500 6" stroke-width="2"/></svg>
+        <h3>Elektroinstallation &amp; Kundendienst</h3>
+        <p>Neuinstallation, Sanierung und Erweiterung bestehender Anlagen. Reparaturen und Störungssuche übernimmt unser Kundendienst.</p>
+      </article>
+      <article class="karte">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.700" aria-hidden="true"><path d="M7 15h18l3 12H4z"/><path d="M16 15v12M5.500 21h21M11.500 15l-1.500 12M20.500 15l1.500 12"/><circle class="g" cx="16" cy="7" r="2.600" stroke-width="2"/><path class="g" d="M16 1.500v1.200M10.500 7h1.200M20.300 7h1.200M12.100 3.100l.9.900M19.900 3.100l-.9.900" stroke-width="2"/></svg>
+        <h3>Photovoltaik- &amp; Solaranlagen</h3>
+        <p>Auslegung, Montage und Netzanschluss – abgestimmt auf Dach und Verbrauch.</p>
+      </article>
+      <article class="karte">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.700" aria-hidden="true"><rect x="4" y="5" width="24" height="22"/><path d="M4 12h24M10 16v7M16 16v7M22 16v7"/><path class="g" d="M8.500 8.500h3M14.500 8.500h3" stroke-width="2"/></svg>
+        <h3>Schaltschrankbau &amp; EIB/KNX</h3>
+        <p>Verteilungen und Steuerungen nach Maß, Gebäudesteuerung mit KNX programmiert.</p>
+      </article>
+      <article class="karte">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.700" aria-hidden="true"><path d="M12 22a8 8 0 1 1 8 0v3h-8z"/><path d="M13 28.500h6"/><path class="g" d="M16 2v2M4 14h2M26 14h2M7.500 5.500l1.400 1.400M24.500 5.500l-1.400 1.400" stroke-width="2"/></svg>
+        <h3>Beleuchtungstechnik</h3>
+        <p>Lichtplanung und LED-Umrüstung für Wohnräume, Hallen und Außenbereiche.</p>
+      </article>
+      <article class="karte">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.700" aria-hidden="true"><path d="M16 3l10 4v8c0 6.500-4.300 11.200-10 14-5.700-2.800-10-7.500-10-14V7z"/><path class="g" d="M16 10.500v6.500M16 20.500v1.500" stroke-width="2.200"/></svg>
+        <h3>Alarm- &amp; Brandmeldeanlagen</h3>
+        <p>Einbruch- und Brandmeldetechnik: geplant, installiert und gewartet.</p>
+      </article>
+      <article class="karte">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.700" aria-hidden="true"><rect x="12" y="4" width="8" height="7"/><rect x="3" y="21" width="8" height="7"/><rect x="21" y="21" width="8" height="7"/><path class="g" d="M16 11v5M7 21v-5h18v5" stroke-width="2"/></svg>
+        <h3>EDV-Vernetzung</h3>
+        <p>Strukturierte Netzwerkverkabelung und Datenschränke für Büro und Betrieb.</p>
+      </article>
+      <article class="karte">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.700" aria-hidden="true"><path d="M9 4h14v24H9z"/><path d="M13 9h6M13 13h6"/><path class="g" d="M12.500 21l2.500 2.500 4.500-5" stroke-width="2.200"/></svg>
+        <h3>E-Check &amp; Elektro-Notdienst</h3>
+        <p>Geprüfte Sicherheit für Ihre Anlage – und schnelle Hilfe, wenn der Strom ausfällt.</p>
+      </article>
+      <div class="karte cta">
+        <h3>Ihr Vorhaben ist nicht dabei?</h3>
+        <a href="#kontakt">Kurz anfragen</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dunkel" id="echeck">
+  <div class="wrap">
+    <div class="duo">
+      <div>
+        <span class="kicker">E-Check</span>
+        <h2>Geprüft, dokumentiert, sicher.</h2>
+        <p>Beim E-Check prüfen wir Ihre elektrische Anlage und Geräte nach den geltenden VDE-Bestimmungen. Sie erhalten ein Prüfprotokoll – als Nachweis gegenüber Versicherung, Vermieter oder Berufsgenossenschaft.</p>
+        <ul class="pruef">
+          <li>Wohnhäuser und Mietobjekte</li>
+          <li>Gewerbe und Landwirtschaft</li>
+          <li>Prüfung ortsveränderlicher Geräte</li>
+          <li>Mängelbericht mit Empfehlung</li>
+        </ul>
+      </div>
+      <div class="not">
+        <span class="puls">Elektro-Notdienst</span>
+        <h2>Stromausfall oder Störung?</h2>
+        <p>Sicherung fliegt, Anlage steht, es riecht verschmort: Rufen Sie an, wir kümmern uns darum.</p>
+        <a class="nr tnum" href="tel:+4973675262">07367 5262</a>
+        <a class="btn btn-gold" href="tel:+4973675262">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>
+          Notdienst anrufen
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gebiet">
+  <div class="wrap gebiet">
+    <div>
+      <span class="kicker">Einsatzgebiet</span>
+      <h2>Zuhause auf dem Härtsfeld, unterwegs auf der Ostalb.</h2>
+      <p>Unser Betrieb sitzt in Elchingen bei Neresheim. Kurze Wege bedeuten: Wir kennen die Gebäude der Region und sind schnell vor Ort.</p>
+      <ul class="orte">
+        <li class="sitz">Neresheim-Elchingen</li>
+        <li>Neresheim</li>
+        <li>Dorfmerkingen</li>
+        <li>Ohmenheim</li>
+        <li>Ebnat</li>
+        <li>Nattheim</li>
+        <li>Dischingen</li>
+        <li>Bopfingen</li>
+        <li>Aalen</li>
+        <li>Heidenheim</li>
+      </ul>
+    </div>
+    <div class="karte-svg">
+      <svg viewBox="0 0 520 400" role="img" aria-label="Schematische Karte des Einsatzgebiets rund um Elchingen auf dem Härtsfeld">
+        <defs>
+          <pattern id="raster" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0v20" fill="none" stroke="#eef1ef" stroke-width="1"/></pattern>
+        </defs>
+        <rect width="520" height="400" fill="url(#raster)"/>
+        <g fill="none" stroke="#17332b">
+          <circle cx="262" cy="196" r="62" stroke-opacity=".32" fill="#e3a92b" fill-opacity=".13"/>
+          <circle cx="262" cy="196" r="124" stroke-opacity=".2" stroke-dasharray="3 5"/>
+          <circle cx="262" cy="196" r="186" stroke-opacity=".13" stroke-dasharray="3 5"/>
+        </g>
+        <text class="zone" x="262" y="124" text-anchor="middle">HÄRTSFELD</text>
+        <text class="zone" x="436" y="382" text-anchor="middle">OSTALB</text>
+        <g fill="#2b4a41">
+          <circle cx="322" cy="216" r="4"/><circle cx="268" cy="160" r="3"/><circle cx="330" cy="172" r="3"/>
+          <circle cx="204" cy="200" r="3"/><circle cx="118" cy="148" r="4"/><circle cx="306" cy="78" r="4"/>
+          <circle cx="250" cy="306" r="3"/><circle cx="386" cy="302" r="3"/><circle cx="166" cy="356" r="4"/>
+        </g>
+        <text x="332" y="221">Neresheim</text>
+        <text x="277" y="156">Dorfmerkingen</text>
+        <text x="340" y="177">Ohmenheim</text>
+        <text x="196" y="205" text-anchor="end">Ebnat</text>
+        <text x="108" y="153" text-anchor="end">Aalen</text>
+        <text x="316" y="83">Bopfingen</text>
+        <text x="260" y="311">Nattheim</text>
+        <text x="396" y="307">Dischingen</text>
+        <text x="176" y="361">Heidenheim</text>
+        <rect x="253" y="187" width="18" height="18" fill="#17332b"/>
+        <path d="M257.500 191h2v10h-2zM264.500 191h2v10h-2z" fill="#fff"/>
+        <path d="M259.500 195h3.500l-.700 1.300h2.200v1.400h-3.500l.700-1.400h-2.200z" fill="#e3a92b"/>
+        <text class="haupt" x="262" y="226" text-anchor="middle">Elchingen</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="kontakt" id="kontakt">
+  <div class="wrap k-grid">
+    <div>
+      <span class="kicker">Kontakt</span>
+      <h2>Sagen Sie uns, worum es geht.</h2>
+      <p>Am schnellsten erreichen Sie uns telefonisch. Oder Sie schildern Ihr Anliegen kurz im Formular – wir melden uns bei Ihnen.</p>
+      <dl class="daten">
+        <div><dt>Telefon</dt><dd><a class="tnum" href="tel:+4973675262">07367 5262</a></dd></div>
+        <div><dt>E-Mail</dt><dd><a href="mailto:info@heiter-elektrotechnik.de">info@heiter-elektrotechnik.de</a></dd></div>
+        <div><dt>Anschrift</dt><dd>HEITER Elektrotechnik GmbH<br>Hindenburgstraße 13<br>73450 Neresheim (Elchingen)</dd></div>
+        <div><dt>Kontakt</dt><dd>Alfred Breitweg</dd></div>
+      </dl>
+    </div>
+
+    <form id="anfrage" novalidate>
+      <div class="demo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg>
+        <span><strong>Demo-Formular:</strong> Eingaben werden nicht versendet oder gespeichert. Für echte Anfragen bitte anrufen oder eine E-Mail schreiben.</span>
+      </div>
+      <div class="zeile">
+        <div class="feld"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+        <div class="feld"><label for="f-tel">Telefon</label><input id="f-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required></div>
+      </div>
+      <div class="feld">
+        <label for="f-thema">Worum geht es?</label>
+        <select id="f-thema" name="thema">
+          <option>Elektroinstallation / Kundendienst</option>
+          <option>Photovoltaik / Solaranlage</option>
+          <option>Schaltschrank / KNX-Gebäudesteuerung</option>
+          <option>Beleuchtung</option>
+          <option>Alarm- / Brandmeldeanlage</option>
+          <option>EDV-Vernetzung</option>
+          <option>E-Check</option>
+          <option>Sonstiges</option>
+        </select>
+      </div>
+      <div class="feld"><label for="f-text">Ihre Nachricht</label><textarea id="f-text" name="nachricht" rows="3" placeholder="Kurze Beschreibung, Ort, gewünschter Zeitraum"></textarea></div>
+      <button class="btn btn-tanne" type="submit">Anfrage absenden</button>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <a class="marke" href="#top" aria-label="Nach oben">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" fill="#2b4a41"/>
+          <path d="M10 9h4v22h-4zM26 9h4v22h-4z" fill="#fff"/>
+          <path d="M14 17.500h8.500L21 20.500h5v3h-8.500l1.500-3h-5z" fill="#e3a92b"/>
+        </svg>
+        <div><strong>HEITER</strong><span>Elektrotechnik GmbH</span></div>
+      </a>
+      <address>Hindenburgstraße 13<br>73450 Neresheim (Elchingen)</address>
+      <address><a class="tnum" href="tel:+4973675262">Tel. 07367 5262</a><br><a href="mailto:info@heiter-elektrotechnik.de">info@heiter-elektrotechnik.de</a></address>
+    </div>
+    <div class="f-unten">
+      <span>© 2026 HEITER Elektrotechnik GmbH</span>
+      <nav aria-label="Rechtliches"><a href="#">Impressum</a><a href="#">Datenschutz</a></nav>
+    </div>
+  </div>
+</footer>
+
+<div class="ruf">
+  <a class="btn btn-gold tnum" href="tel:+4973675262">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>
+    07367 5262
+  </a>
+  <a class="btn btn-linie" href="#kontakt">Anfrage</a>
+</div>
+
+<script>
+(function(){
+  var burger=document.querySelector('.burger'),mnav=document.getElementById('mnav');
+  function zu(){mnav.classList.remove('offen');burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-label','Menü öffnen')}
+  burger.addEventListener('click',function(){
+    var offen=mnav.classList.toggle('offen');
+    burger.setAttribute('aria-expanded',offen?'true':'false');
+    burger.setAttribute('aria-label',offen?'Menü schließen':'Menü öffnen');
+  });
+  mnav.addEventListener('click',function(e){if(e.target.closest('a'))zu()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')zu()});
+
+  var form=document.getElementById('anfrage'),status=document.getElementById('status');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var ok=true,erstes=null;
+    ['f-name','f-tel'].forEach(function(id){
+      var f=document.getElementById(id),leer=!f.value.trim();
+      f.classList.toggle('fehler',leer);
+      f.setAttribute('aria-invalid',leer?'true':'false');
+      if(leer){ok=false;erstes=erstes||f}
+    });
+    status.classList.add('an');
+    status.classList.toggle('warn',!ok);
+    if(!ok){status.textContent='Bitte Name und Telefonnummer angeben.';erstes.focus();return}
+    status.textContent='Danke. Dies ist eine Demo – es wurde nichts versendet. Für Ihr Anliegen erreichen Sie uns unter 07367 5262.';
+    form.reset();
+  });
+})();
+</script>
+</body>
+</html>

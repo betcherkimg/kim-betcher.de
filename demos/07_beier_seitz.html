@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>BEIER + SEITZ Elektrotechnik GmbH – Schaltschrankbau &amp; Steuerungstechnik, Oberkochen</title>
+<meta name="description" content="BEIER + SEITZ Elektrotechnik GmbH in Oberkochen: Schaltschränke und Steuerungen nach Kundenvorgabe, Anlagenprojektierung, Inbetriebnahme, Montage und Anlagenservice für Industrie und Maschinenbau.">
+<meta name="theme-color" content="#0a121c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a121c;
+  --bg-2:#0e1826;
+  --panel:#121f30;
+  --line:#22344b;
+  --line-2:#2f455f;
+  --text:#e9eef4;
+  --mute:#93a4b8;
+  --cu:#cf8a5e;
+  --cu-hi:#e7a97f;
+  --ice:#a6dcf2;
+  --ok:#8fd6b4;
+  --err:#f0907f;
+  --sans:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --w:1180px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 20px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;background:var(--cu);color:#10161f;padding:10px 14px;font-weight:600;z-index:100}
+.skip:focus{left:8px;top:8px}
+
+/* Kopf */
+header{position:sticky;top:0;z-index:50;background:rgba(10,18,28,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.head{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand svg{width:58px;height:34px;flex:none}
+.brand-t{display:flex;flex-direction:column;line-height:1.1;min-width:0}
+.brand-t b{font-weight:700;font-size:15px;letter-spacing:.06em;white-space:nowrap}
+.brand-t b i{font-style:normal;color:var(--cu)}
+.brand-t span{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+nav{display:none;gap:30px;font-size:14px;font-weight:500;color:var(--mute)}
+nav a{padding:6px 0;border-bottom:1px solid transparent;transition:color .15s,border-color .15s}
+nav a:hover{color:var(--text);border-color:var(--cu)}
+.head-tel{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 13px;border:1px solid var(--line-2);font-family:var(--mono);font-size:13px;font-weight:500;white-space:nowrap;transition:border-color .15s,color .15s}
+.head-tel:hover{border-color:var(--cu);color:var(--cu-hi)}
+.head-tel svg{width:14px;height:14px;color:var(--cu)}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);
+  background:
+    linear-gradient(180deg,rgba(10,18,28,.72) 0%,rgba(10,18,28,.86) 55%,var(--bg) 100%),
+    url("img/hero_beier_seitz.jpg") center/cover no-repeat,
+    radial-gradient(900px 480px at 85% 0%,#1b3350 0%,transparent 70%),
+    var(--bg-2)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(166,220,242,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(166,220,242,.055) 1px,transparent 1px);
+  background-size:32px 32px;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 92%);mask-image:linear-gradient(180deg,#000 0%,transparent 92%)}
+.hero-in{position:relative;padding:46px 20px 40px;display:grid;gap:34px}
+.tag{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ice)}
+.tag::before{content:"";width:26px;height:2px;background:var(--cu)}
+h1{font-size:clamp(35px,9.4vw,68px);line-height:1.02;letter-spacing:-.025em;font-weight:700;margin-top:18px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--cu-hi)}
+.lead{margin-top:18px;color:#c3cfdc;font-size:17px;max-width:35em}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 22px;font:600 15px var(--sans);letter-spacing:.01em;border:1px solid transparent;cursor:pointer;transition:background .15s,border-color .15s,color .15s,transform .15s}
+.btn-cu{background:var(--cu);color:#12100e}
+.btn-cu:hover{background:var(--cu-hi)}
+.btn-line{border-color:var(--line-2);color:var(--text);font-family:var(--mono);font-weight:500;font-size:14px}
+.btn-line:hover{border-color:var(--ice);color:var(--ice)}
+.btn svg{width:16px;height:16px}
+.btn:active{transform:translateY(1px)}
+
+.spec{border:1px solid var(--line-2);background:rgba(14,24,38,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);position:relative}
+.spec::before{content:"";position:absolute;left:-1px;top:-1px;bottom:-1px;width:3px;background:linear-gradient(180deg,var(--cu-hi),var(--cu) 60%,#8a5536)}
+.spec-h{display:flex;justify-content:space-between;padding:10px 16px 10px 19px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.spec-h span:last-child{color:var(--ice)}
+.spec dl{margin:0;padding:4px 16px 6px 19px}
+.spec dl div{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.spec dl div:last-child{border-bottom:0}
+.spec dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding-top:3px}
+.spec dd{margin:0;font-size:14.5px;font-weight:500;line-height:1.35}
+
+/* Sektionen */
+section{padding:60px 0}
+.sec-h{display:grid;gap:12px;margin-bottom:28px}
+.sec-n{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--cu)}
+.sec-n b{color:var(--mute);font-weight:400}
+h2{font-size:clamp(27px,6.6vw,42px);line-height:1.08;letter-spacing:-.02em;font-weight:700;text-wrap:balance}
+.sec-p{color:var(--mute);max-width:40em;font-size:15.5px}
+
+/* Leistungs-Matrix */
+.matrix{border:1px solid var(--line);background:var(--bg-2)}
+.m-row{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,34px);align-items:center;border-bottom:1px solid var(--line)}
+.m-row:last-child{border-bottom:0}
+.m-head{background:var(--panel);font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);height:86px;align-items:end}
+.m-head>span:first-child{padding:0 0 12px 14px;letter-spacing:.14em}
+.m-head .col{writing-mode:vertical-rl;transform:rotate(180deg);justify-self:center;padding-top:12px;white-space:nowrap}
+.m-name{padding:14px 10px 14px 14px;min-width:0}
+.m-name .idx{font-family:var(--mono);font-size:10.5px;color:var(--cu);letter-spacing:.1em}
+.m-name h3{font-size:16px;font-weight:600;line-height:1.25;margin:2px 0 3px;letter-spacing:-.005em}
+.m-name p{font-size:13px;color:var(--mute);line-height:1.4}
+.dot{justify-self:center;width:11px;height:11px;border:1px solid var(--line-2);border-radius:50%}
+.dot.on{background:var(--cu);border-color:var(--cu);box-shadow:0 0 0 3px rgba(207,138,94,.16)}
+.m-row:not(.m-head){transition:background .15s}
+.m-row:not(.m-head):hover{background:#122033}
+.m-note{margin-top:12px;font-family:var(--mono);font-size:11px;color:var(--mute);display:flex;gap:16px;flex-wrap:wrap}
+.m-note span{display:inline-flex;align-items:center;gap:7px}
+.m-note .dot{width:9px;height:9px;box-shadow:none}
+
+/* Ablauf */
+.flow-sec{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.flow{list-style:none;margin:0;padding:0;position:relative;display:grid;gap:0}
+.flow::before{content:"";position:absolute;left:15px;top:16px;bottom:16px;width:4px;background:linear-gradient(180deg,var(--cu-hi),var(--cu) 50%,#8a5536);border-radius:1px}
+.flow li{position:relative;padding:0 0 26px 52px}
+.flow li:last-child{padding-bottom:0}
+.flow li::before{content:"";position:absolute;left:6px;top:5px;width:22px;height:22px;border-radius:50%;background:var(--bg-2);border:2px solid var(--ice)}
+.flow li::after{content:"";position:absolute;left:14px;top:13px;width:6px;height:6px;border-radius:50%;background:var(--ice)}
+.flow .st{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--cu)}
+.flow h3{font-size:19px;font-weight:600;letter-spacing:-.01em;margin:2px 0 4px}
+.flow p{font-size:14.5px;color:var(--mute);line-height:1.5}
+.flow .out{display:inline-block;margin-top:8px;font-family:var(--mono);font-size:11px;color:var(--ice);border:1px solid var(--line-2);padding:3px 8px}
+
+/* Arbeitsweise */
+.why{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+.why div{background:var(--bg);padding:20px 18px}
+.why .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ice)}
+.why h3{font-size:18px;font-weight:600;margin:6px 0 5px;letter-spacing:-.01em}
+.why p{font-size:14.5px;color:var(--mute)}
+
+/* Anfrage */
+.req{display:grid;gap:28px}
+.req-side .sec-h{margin-bottom:20px}
+.direct{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+.direct a,.direct div{background:var(--bg-2);padding:14px 16px;display:grid;gap:2px}
+.direct .k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.direct .v{font-size:16px;font-weight:600}
+.direct a .v{font-family:var(--mono);font-weight:500;font-size:15.5px;color:var(--cu-hi)}
+.direct a:hover{background:var(--panel)}
+form{border:1px solid var(--line-2);background:var(--panel);padding:20px 18px 22px;display:grid;gap:14px;position:relative}
+form::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:3px;background:linear-gradient(90deg,var(--cu-hi),var(--cu) 60%,#8a5536)}
+.f-title{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding-bottom:10px;border-bottom:1px solid var(--line)}
+.f-title b{color:var(--text);font-weight:500}
+.f-grid{display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:13px;font-weight:500;color:#c3cfdc}
+label i{font-style:normal;color:var(--cu)}
+input,select,textarea{width:100%;font:400 16px var(--sans);color:var(--text);background:var(--bg);border:1px solid var(--line-2);border-radius:0;padding:12px 12px;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none;appearance:none}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23cf8a5e' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+textarea{min-height:108px;resize:vertical;line-height:1.45}
+input::placeholder,textarea::placeholder{color:#5d7088}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--ice);box-shadow:0 0 0 3px rgba(166,220,242,.14)}
+.bad{border-color:var(--err)!important}
+.f-foot{display:grid;gap:10px}
+.f-foot .btn{width:100%}
+.f-hint{font-family:var(--mono);font-size:11px;color:var(--mute);line-height:1.5}
+.f-msg{display:none;font-size:14px;line-height:1.45;padding:12px 14px;border:1px solid}
+.f-msg.ok{display:block;color:var(--ok);border-color:rgba(143,214,180,.4);background:rgba(143,214,180,.07)}
+.f-msg.err{display:block;color:var(--err);border-color:rgba(240,144,127,.4);background:rgba(240,144,127,.07)}
+
+/* Fuss */
+footer{border-top:1px solid var(--line);background:#070d15;padding:34px 0 30px;font-size:14px;color:var(--mute)}
+.foot{display:grid;gap:22px}
+.foot .brand svg{width:52px;height:30px}
+.foot address{font-style:normal;line-height:1.6}
+.foot address a{color:var(--text)}
+.foot address a:hover{color:var(--cu-hi)}
+.f-links{display:flex;flex-wrap:wrap;gap:8px 20px;font-family:var(--mono);font-size:12px;padding-top:18px;border-top:1px solid var(--line)}
+.f-links a:hover{color:var(--text)}
+
+.rv{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (min-width:560px){
+  .f-grid.two{grid-template-columns:1fr 1fr}
+  .m-row{grid-template-columns:minmax(0,1fr) repeat(4,56px)}
+  .why{grid-template-columns:1fr 1fr 1fr}
+  .direct{grid-template-columns:1fr 1fr}
+  .direct .full{grid-column:1/-1}
+}
+@media (min-width:900px){
+  .wrap{padding:0 32px}
+  .head{height:72px}
+  nav{display:flex}
+  .brand svg{width:68px;height:40px}
+  .brand-t b{font-size:17px}
+  .brand-t span{font-size:10.5px}
+  .hero-in{grid-template-columns:1.25fr .75fr;align-items:end;gap:56px;padding:104px 32px 84px}
+  .lead{font-size:19px}
+  section{padding:96px 0}
+  .sec-h{grid-template-columns:200px 1fr;gap:12px 32px;margin-bottom:44px}
+  .sec-h .sec-p{grid-column:2}
+  .m-row{grid-template-columns:minmax(0,1fr) repeat(4,112px)}
+  .m-head{height:48px;align-items:center;font-size:10.5px}
+  .m-head>span:first-child{padding:0 0 0 24px}
+  .m-head .col{writing-mode:horizontal-tb;transform:none;padding:0}
+  .m-name{padding:18px 20px 18px 24px;display:grid;grid-template-columns:44px 1fr;column-gap:8px}
+  .m-name .idx{grid-row:1/3;padding-top:4px}
+  .m-name h3{font-size:19px;margin:0 0 2px}
+  .m-name p{font-size:14.5px}
+  .flow{grid-template-columns:repeat(4,1fr);gap:28px}
+  .flow::before{left:0;right:0;top:15px;bottom:auto;width:auto;height:4px;background:linear-gradient(90deg,var(--cu-hi),var(--cu) 50%,#8a5536)}
+  .flow li{padding:48px 0 0}
+  .flow li::before{left:0;top:6px}
+  .flow li::after{left:8px;top:14px}
+  .why div{padding:30px 28px}
+  .req{grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+  .req-side .sec-h{grid-template-columns:1fr}
+  .req-side .sec-h .sec-p{grid-column:1}
+  form{padding:28px 30px 30px}
+  .foot{grid-template-columns:1fr 1fr 1fr;align-items:start}
+  .f-links{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#leistungen">Zum Inhalt springen</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 68 40">
+    <rect x=".75" y=".75" width="66.5" height="38.5" fill="none" stroke="#2f455f" stroke-width="1.5"/>
+    <path d="M9 8H19L23 12V16.5L20 20H9M20 20L24 23.5V28L20 32H9V8" fill="none" stroke="#e9eef4" stroke-width="2.4" stroke-linejoin="miter" stroke-linecap="square"/>
+    <path d="M59 8H48L44 12V16.5L47 20H56L59 23.5V28L55 32H44" fill="none" stroke="#e9eef4" stroke-width="2.4" stroke-linejoin="miter" stroke-linecap="square"/>
+    <path d="M27 20H41M34 13V27" stroke="#cf8a5e" stroke-width="2.4" stroke-linecap="square"/>
+    <circle cx="34" cy="20" r="2.6" fill="#0a121c" stroke="#e7a97f" stroke-width="1.4"/>
+    <circle cx="59" cy="8" r="1.9" fill="#a6dcf2"/>
+    <circle cx="44" cy="32" r="1.9" fill="#a6dcf2"/>
+    <path d="M1.5 20H6M62 20H66.5" stroke="#a6dcf2" stroke-width="1.2"/>
+  </symbol>
+  <symbol id="i-tel" viewBox="0 0 16 16"><path d="M3 1.5h3l1.2 3.2-1.7 1.2a8 8 0 0 0 4.6 4.6l1.2-1.7 3.2 1.2v3A1.5 1.5 0 0 1 13 14.5C6.6 14.5 1.5 9.4 1.5 3A1.5 1.5 0 0 1 3 1.5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arr" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap head">
+    <a class="brand" href="#top" aria-label="BEIER + SEITZ Elektrotechnik GmbH – Startseite">
+      <svg aria-hidden="true"><use href="#logo"/></svg>
+      <span class="brand-t"><b>BEIER <i>+</i> SEITZ</b><span>Elektrotechnik GmbH</span></span>
+    </a>
+    <nav aria-label="Hauptnavigation">
+      <a href="#leistungen">Leistungen</a>
+      <a href="#ablauf">Projektablauf</a>
+      <a href="#arbeitsweise">Arbeitsweise</a>
+      <a href="#anfrage">Anfrage</a>
+    </nav>
+    <a class="head-tel" href="tel:+49736496220" aria-label="Anrufen: 07364 96220">
+      <svg aria-hidden="true"><use href="#i-tel"/></svg>07364 96220
+    </a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <span class="tag">Schaltschrankbau · Steuerungstechnik</span>
+        <h1>Steuerungen, die Ihre Anlage <em>in Betrieb bringen.</em></h1>
+        <p class="lead">Wir entwickeln und bauen Schaltschränke nach Ihrer Vorgabe, projektieren die Anlage und nehmen sie bei Ihnen in Betrieb. Für Industrie und Maschinenbau, aus Oberkochen.</p>
+        <div class="cta">
+          <a class="btn btn-cu" href="#anfrage">Projekt anfragen <svg aria-hidden="true"><use href="#i-arr"/></svg></a>
+          <a class="btn btn-line" href="tel:+49736496220"><svg aria-hidden="true"><use href="#i-tel"/></svg>07364 96220</a>
+        </div>
+      </div>
+      <div class="spec" aria-label="Leistungsprofil">
+        <div class="spec-h"><span>Leistungsprofil</span><span>B+S / 01</span></div>
+        <dl>
+          <div><dt>Fertigung</dt><dd>Schaltschränke und Steuerungen nach Kundenvorgabe</dd></div>
+          <div><dt>Engineering</dt><dd>Anlagenprojektierung und Schaltplanerstellung</dd></div>
+          <div><dt>Vor Ort</dt><dd>Montage, Installation und Inbetriebnahme</dd></div>
+          <div><dt>Betrieb</dt><dd>Anlagenwartung und Service</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <section id="leistungen">
+    <div class="wrap">
+      <div class="sec-h rv">
+        <span class="sec-n">01 <b>/ Leistungen</b></span>
+        <h2>Fünf Leistungen, ein Ansprechpartner.</h2>
+        <p class="sec-p">Einzeln beauftragbar oder als durchgängiges Projekt. Die Matrix zeigt, welche Gewerke jeweils enthalten sind.</p>
+      </div>
+      <div class="matrix rv" role="table" aria-label="Leistungs-Matrix">
+        <div class="m-row m-head" role="row">
+          <span role="columnheader">Leistung</span>
+          <span class="col" role="columnheader">Engineering</span>
+          <span class="col" role="columnheader">Fertigung</span>
+          <span class="col" role="columnheader">Vor Ort</span>
+          <span class="col" role="columnheader">Service</span>
+        </div>
+        <div class="m-row" role="row">
+          <div class="m-name" role="cell"><span class="idx">L1</span><h3>Schaltschränke &amp; Steuerungen</h3><p>Entwicklung und Bau nach Kundenvorgabe, vom Einzelschrank bis zur Serie.</p></div>
+          <span class="dot on" role="cell" aria-label="Engineering: ja"></span><span class="dot on" role="cell" aria-label="Fertigung: ja"></span><span class="dot" role="cell" aria-label="Vor Ort: nein"></span><span class="dot" role="cell" aria-label="Service: nein"></span>
+        </div>
+        <div class="m-row" role="row">
+          <div class="m-name" role="cell"><span class="idx">L2</span><h3>Anlagenprojektierung</h3><p>Engineering, Schaltpläne und Stücklisten als Grundlage für Bau und Betrieb.</p></div>
+          <span class="dot on" role="cell" aria-label="Engineering: ja"></span><span class="dot" role="cell" aria-label="Fertigung: nein"></span><span class="dot" role="cell" aria-label="Vor Ort: nein"></span><span class="dot" role="cell" aria-label="Service: nein"></span>
+        </div>
+        <div class="m-row" role="row">
+          <div class="m-name" role="cell"><span class="idx">L3</span><h3>Inbetriebnahme</h3><p>Funktionsprüfung an der Anlage und Übergabe an Ihr Bedienpersonal.</p></div>
+          <span class="dot on" role="cell" aria-label="Engineering: ja"></span><span class="dot" role="cell" aria-label="Fertigung: nein"></span><span class="dot on" role="cell" aria-label="Vor Ort: ja"></span><span class="dot" role="cell" aria-label="Service: nein"></span>
+        </div>
+        <div class="m-row" role="row">
+          <div class="m-name" role="cell"><span class="idx">L4</span><h3>Montage &amp; Installation</h3><p>Elektrische Installation von Maschinen und technischen Anlagen bei Ihnen im Werk.</p></div>
+          <span class="dot" role="cell" aria-label="Engineering: nein"></span><span class="dot" role="cell" aria-label="Fertigung: nein"></span><span class="dot on" role="cell" aria-label="Vor Ort: ja"></span><span class="dot" role="cell" aria-label="Service: nein"></span>
+        </div>
+        <div class="m-row" role="row">
+          <div class="m-name" role="cell"><span class="idx">L5</span><h3>Anlagenwartung &amp; Service</h3><p>Wartung, Fehlersuche und Instandsetzung, damit die Anlage verfügbar bleibt.</p></div>
+          <span class="dot" role="cell" aria-label="Engineering: nein"></span><span class="dot" role="cell" aria-label="Fertigung: nein"></span><span class="dot on" role="cell" aria-label="Vor Ort: ja"></span><span class="dot on" role="cell" aria-label="Service: ja"></span>
+        </div>
+      </div>
+      <div class="m-note" aria-hidden="true"><span><i class="dot on"></i>enthalten</span><span><i class="dot"></i>nach Absprache</span></div>
+    </div>
+  </section>
+
+  <section id="ablauf" class="flow-sec">
+    <div class="wrap">
+      <div class="sec-h rv">
+        <span class="sec-n">02 <b>/ Projektablauf</b></span>
+        <h2>Vom Lastenheft bis zur laufenden Anlage.</h2>
+        <p class="sec-p">Vier Stationen an einer Schiene. Jede endet mit einem greifbaren Ergebnis.</p>
+      </div>
+      <ol class="flow rv">
+        <li><span class="st">Station 1</span><h3>Projektierung</h3><p>Wir klären Ihre Vorgaben und setzen sie in Schaltpläne und Stücklisten um.</p><span class="out">→ Schaltplan</span></li>
+        <li><span class="st">Station 2</span><h3>Schaltschrankbau</h3><p>Aufbau, Verdrahtung und Beschriftung in unserer Werkstatt in Oberkochen.</p><span class="out">→ Schaltschrank</span></li>
+        <li><span class="st">Station 3</span><h3>Prüfung</h3><p>Jeder Schrank wird vor der Auslieferung geprüft und dokumentiert.</p><span class="out">→ Prüfprotokoll</span></li>
+        <li><span class="st">Station 4</span><h3>Inbetriebnahme</h3><p>Montage und Anschluss bei Ihnen, Funktionstest an der Anlage, Übergabe.</p><span class="out">→ Anlage läuft</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="arbeitsweise">
+    <div class="wrap">
+      <div class="sec-h rv">
+        <span class="sec-n">03 <b>/ Arbeitsweise</b></span>
+        <h2>Gebaut nach Ihrer Vorgabe, nicht nach unserem Katalog.</h2>
+      </div>
+      <div class="why rv">
+        <div><span class="k">Vorgabe</span><h3>Ihr Standard gilt</h3><p>Fabrikate, Kennzeichnung und Dokumentation richten sich nach Ihrem Pflichtenheft.</p></div>
+        <div><span class="k">Schnittstelle</span><h3>Alles aus einer Hand</h3><p>Planung, Bau und Inbetriebnahme liegen bei einem Team. Das spart Abstimmung.</p></div>
+        <div><span class="k">Betrieb</span><h3>Auch nach der Übergabe</h3><p>Wir warten die Anlage und sind da, wenn im Betrieb etwas steht.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="anfrage" class="flow-sec">
+    <div class="wrap req">
+      <div class="req-side rv">
+        <div class="sec-h">
+          <span class="sec-n">04 <b>/ Anfrage</b></span>
+          <h2>Schicken Sie uns Ihr Projekt.</h2>
+          <p class="sec-p">Ein paar Eckdaten genügen. Wir melden uns mit Rückfragen oder einem Angebot.</p>
+        </div>
+        <div class="direct">
+          <a href="tel:+49736496220"><span class="k">Telefon</span><span class="v">07364 96220</span></a>
+          <a href="mailto:info@beier-seitz.de"><span class="k">E-Mail</span><span class="v">info@beier-seitz.de</span></a>
+          <div class="full"><span class="k">Anschrift</span><span class="v">Kapellenweg 29, 73447 Oberkochen</span></div>
+        </div>
+      </div>
+
+      <form id="f" class="rv" novalidate>
+        <div class="f-title"><b>Projektanfrage</b><span>B2B</span></div>
+        <div class="f-grid two">
+          <label><span>Firma <i>*</i></span><input name="firma" autocomplete="organization" required></label>
+          <label><span>Ansprechpartner <i>*</i></span><input name="name" autocomplete="name" required></label>
+        </div>
+        <div class="f-grid two">
+          <label><span>E-Mail <i>*</i></span><input name="email" type="email" autocomplete="email" inputmode="email" required></label>
+          <label><span>Telefon</span><input name="tel" type="tel" autocomplete="tel" inputmode="tel"></label>
+        </div>
+        <label><span>Leistung</span>
+          <select name="leistung">
+            <option>Schaltschrank / Steuerung nach Vorgabe</option>
+            <option>Anlagenprojektierung / Engineering</option>
+            <option>Inbetriebnahme</option>
+            <option>Montage / Installation</option>
+            <option>Wartung / Service</option>
+            <option>Komplettprojekt</option>
+          </select>
+        </label>
+        <label><span>Projektbeschreibung <i>*</i></span><textarea name="text" required placeholder="Anlage, Umfang, gewünschter Termin, vorhandene Unterlagen"></textarea></label>
+        <div class="f-foot">
+          <button class="btn btn-cu" type="submit">Anfrage senden <svg aria-hidden="true"><use href="#i-arr"/></svg></button>
+          <p class="f-msg" id="msg" role="status" aria-live="polite"></p>
+          <p class="f-hint">Demo-Formular: Es werden keine Daten übertragen.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#top" aria-label="Nach oben">
+      <svg aria-hidden="true"><use href="#logo"/></svg>
+      <span class="brand-t"><b>BEIER <i>+</i> SEITZ</b><span>Elektrotechnik GmbH</span></span>
+    </a>
+    <address>BEIER + SEITZ Elektrotechnik GmbH<br>Kapellenweg 29<br>73447 Oberkochen</address>
+    <address class="mono"><a href="tel:+49736496220">07364 96220</a><br><a href="mailto:info@beier-seitz.de">info@beier-seitz.de</a></address>
+    <div class="f-links"><span>© 2026 BEIER + SEITZ</span><a href="#">Impressum</a><a href="#">Datenschutz</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(el){io.observe(el);});
+  }else{els.forEach(function(el){el.classList.add('in');});}
+
+  var f=document.getElementById('f'),msg=document.getElementById('msg');
+  f.addEventListener('input',function(e){e.target.classList.remove('bad');});
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var first=null;
+    f.querySelectorAll('[required],[type=email]').forEach(function(el){
+      var ok=el.checkValidity();
+      el.classList.toggle('bad',!ok);
+      if(!ok&&!first)first=el;
+    });
+    if(first){
+      msg.className='f-msg err';
+      msg.textContent='Bitte füllen Sie die markierten Felder vollständig aus.';
+      first.focus();
+      return;
+    }
+    msg.className='f-msg ok';
+    msg.textContent='Demo-Vorschau: In der fertigen Website geht diese Anfrage direkt an BEIER + SEITZ in Oberkochen.';
+    f.reset();
+  });
+})();
+</script>
+</body>
+</html>

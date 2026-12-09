@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Manfred Jaros Stuckateurmeisterbetrieb · Putz, Stuck, Fassade &amp; Gerüstbau in Aalen</title>
+<meta name="description" content="Stuckateurmeisterbetrieb Manfred Jaros in Aalen: Stuck, Innen- und Außenputz, Kalkputz, Fassade, Malerarbeiten, Sanierung – mit eigenem Gerüstbau und Gerüstverleih.">
+<meta name="theme-color" content="#f4efe6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --kalk:#f4efe6; --papier:#fbf8f2; --sand:#e6dac5; --stein:#cdb893;
+  --terra:#a9562b; --ocker:#c28a3c; --graphit:#262523; --schiefer:#3a3835;
+  --text:#2b2a27; --leise:#6c655a; --linie:rgba(38,37,35,.16);
+  --serif:"Fraunces","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:"Instrument Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --rand:clamp(20px,5vw,56px); --max:1180px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--kalk);color:var(--text);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;margin:0;letter-spacing:-.015em;color:var(--graphit)}
+p{margin:0}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--rand)}
+.marke{font:600 11.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--terra);display:flex;align-items:center;gap:12px}
+.marke::before{content:"";width:28px;height:1px;background:currentColor}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:12px;top:12px;z-index:99;background:var(--graphit);color:#fff;padding:10px 14px}
+:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+
+/* Kopf */
+.kopf{position:sticky;top:0;z-index:40;background:rgba(244,239,230,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--linie)}
+.kopf .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none}
+.logo svg{width:36px;height:36px;flex:none}
+.logo b{display:block;font:500 19px/1 var(--serif);letter-spacing:-.01em;color:var(--graphit)}
+.logo small{display:block;margin-top:5px;font:600 9.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--leise)}
+.nav{display:none;align-items:center;gap:30px;font-size:14.5px;font-weight:500}
+.nav a{text-decoration:none;padding:6px 0;border-bottom:1px solid transparent;transition:border-color .2s,color .2s}
+.nav a:hover{color:var(--terra);border-color:var(--terra)}
+.nav .ruf{border:1px solid var(--graphit);padding:9px 16px;font-variant-numeric:tabular-nums}
+.nav .ruf:hover{background:var(--graphit);color:var(--kalk);border-color:var(--graphit)}
+.burger{width:44px;height:44px;margin-right:-10px;background:none;border:0;padding:0;cursor:pointer;display:grid;place-items:center}
+.burger i{position:relative;display:block;width:22px;height:1.5px;background:var(--graphit);box-shadow:0 7px 0 var(--graphit);transform:translateY(-3.5px);transition:.25s}
+.burger[aria-expanded=true] i{box-shadow:none;transform:rotate(45deg)}
+.burger[aria-expanded=true] i::after{content:"";position:absolute;inset:0;background:var(--graphit);transform:rotate(90deg)}
+.lade{display:none;position:fixed;inset:64px 0 0;z-index:39;background:var(--kalk);padding:18px var(--rand) 120px;overflow:auto}
+.lade.auf{display:block}
+.lade a{display:flex;justify-content:space-between;align-items:baseline;padding:17px 0;border-bottom:1px solid var(--linie);font:500 25px/1.1 var(--serif);text-decoration:none;color:var(--graphit)}
+.lade a span{font:500 11px/1 var(--sans);letter-spacing:.16em;color:var(--leise)}
+.lade p{margin-top:24px;color:var(--leise);font-size:14.5px}
+
+/* Hero */
+.hero{padding:34px 0 0}
+.hero h1{font-size:clamp(39px,10.4vw,78px);margin:16px 0 16px;font-weight:400}
+.hero h1 em{font-style:italic;color:var(--terra)}
+.hero .lead{font-size:17px;color:var(--schiefer);max-width:33em}
+.knoepfe{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;font:600 15px/1 var(--sans);text-decoration:none;border:1px solid var(--graphit);background:transparent;color:var(--graphit);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn svg{width:17px;height:17px}
+.btn.voll{background:var(--terra);border-color:var(--terra);color:#fff}
+.btn.voll:hover{background:var(--graphit);border-color:var(--graphit)}
+.btn:hover{background:var(--graphit);color:var(--kalk)}
+.bild{position:relative;margin:30px calc(var(--rand) * -1) 0}
+.bild img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:62% 60%}
+.bild figcaption{position:absolute;left:0;bottom:0;background:var(--kalk);padding:11px 16px 9px var(--rand);font:500 11.5px/1.35 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--leise)}
+.fakten{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--linie);margin:0;padding:0;list-style:none}
+.fakten li{padding:17px 12px 16px 0;font-size:13px;line-height:1.35;color:var(--leise)}
+.fakten li+li{padding-left:14px;border-left:1px solid var(--linie)}
+.fakten b{display:block;font:500 18px/1.15 var(--serif);color:var(--graphit);margin-bottom:4px}
+
+/* Abschnitte */
+section{padding:48px 0}
+.kopfzeile h2{font-size:clamp(30px,7.6vw,50px);margin-top:14px;font-weight:400}
+.kopfzeile p{margin-top:12px;color:var(--leise);max-width:36em}
+
+/* Leistungen */
+.tafeln{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--graphit)}
+.tafeln li{display:grid;grid-template-columns:38px 1fr;gap:2px 8px;padding:17px 0 16px;border-bottom:1px solid var(--linie);transition:background .25s}
+.tafeln .nr{font:400 italic 15px/1.7 var(--serif);color:var(--terra)}
+.tafeln h3{font-size:22px}
+.tafeln p{grid-column:2;font-size:14.5px;line-height:1.5;color:var(--leise);margin-top:4px}
+.tafeln .eigen{grid-column:2;justify-self:start;margin-top:9px;font:600 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--graphit);background:var(--sand);padding:6px 9px}
+
+/* Material */
+.material{background:var(--papier);border-top:1px solid var(--linie);border-bottom:1px solid var(--linie)}
+.aufbau{margin:26px 0 0;border:1px solid var(--graphit);background:var(--kalk)}
+.aufbau .schicht{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 14px;font-size:13.5px;border-bottom:1px solid rgba(38,37,35,.22)}
+.aufbau .schicht:last-of-type{border-bottom:0}
+.aufbau .schicht b{font:500 16px/1 var(--serif)}
+.aufbau .schicht span{font-size:12px;letter-spacing:.06em;opacity:.8;text-align:right}
+.s1{height:40px;background:#fbf8f2}
+.s2{height:46px;background:#ead9bb}
+.s3{height:34px;background:repeating-linear-gradient(90deg,#d9c39c 0 9px,#cdb48a 9px 10px)}
+.s4{height:58px;background:#b9a27c;color:#201f1d}
+.s5{height:50px;background:var(--schiefer);color:var(--kalk);background-image:linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:44px 100%,100% 25px}
+.aufbau figcaption{padding:9px 14px;border-top:1px solid var(--graphit);font-size:12px;color:var(--leise);letter-spacing:.04em}
+.stoffe{display:grid;gap:0;margin-top:8px}
+.stoff{padding:22px 0 20px;border-bottom:1px solid var(--linie)}
+.stoff:last-child{border-bottom:0;padding-bottom:0}
+.stoff h3{font-size:23px;display:flex;align-items:baseline;gap:10px}
+.stoff h3 i{flex:none;width:11px;height:11px;border-radius:50%;transform:translateY(-1px)}
+.stoff p{margin-top:7px;font-size:15px;color:var(--schiefer)}
+.stoff ul{list-style:none;margin:11px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.stoff li{font-size:12.5px;font-weight:500;border:1px solid var(--linie);padding:4px 10px;color:var(--leise)}
+
+/* Gerüst */
+.geruest{background:var(--graphit);color:#e9e2d5;position:relative;overflow:hidden;padding:48px 0 50px}
+.geruest::before{content:"";position:absolute;inset:0;opacity:.5;
+  background-image:linear-gradient(90deg,rgba(194,138,60,.2) 1px,transparent 1px),linear-gradient(rgba(194,138,60,.2) 1px,transparent 1px),linear-gradient(135deg,transparent calc(50% - .5px),rgba(194,138,60,.13) 50%,transparent calc(50% + .5px));
+  background-size:92px 100%,100% 74px,92px 74px;
+  -webkit-mask-image:linear-gradient(105deg,transparent 30%,#000 95%);mask-image:linear-gradient(105deg,transparent 30%,#000 95%)}
+.geruest .wrap{position:relative}
+.geruest .marke{color:var(--ocker)}
+.geruest h2{color:var(--kalk);font-size:clamp(32px,8.4vw,56px);margin:14px 0 14px;font-weight:400}
+.geruest h2 em{font-style:italic;color:#dba657}
+.geruest .lead{max-width:34em;color:#cfc7b8}
+.plus{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid rgba(233,226,213,.25)}
+.plus li{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:14px 0;border-bottom:1px solid rgba(233,226,213,.16);font-size:15px;color:#cfc7b8}
+.plus b{font:500 18px/1.3 var(--serif);color:var(--kalk);display:block}
+.plus svg{width:20px;height:20px;margin-top:4px;color:#dba657}
+.geruest .btn{margin-top:26px;border-color:#dba657;color:var(--kalk)}
+.geruest .btn:hover{background:#dba657;color:var(--graphit)}
+
+/* Ablauf */
+.schritte{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:0;counter-reset:s}
+.schritte li{counter-increment:s;position:relative;padding:0 0 22px 52px}
+.schritte li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border:1px solid var(--graphit);border-radius:50%;display:grid;place-items:center;font:500 16px/1 var(--serif);background:var(--kalk)}
+.schritte li::after{content:"";position:absolute;left:17px;top:34px;bottom:0;width:1px;background:var(--linie)}
+.schritte li:last-child{padding-bottom:0}
+.schritte li:last-child::after{display:none}
+.schritte h3{font-size:21px;padding-top:5px}
+.schritte p{font-size:14.5px;color:var(--leise);margin-top:4px}
+
+/* Kontakt */
+.kontakt{background:var(--sand);border-top:1px solid var(--linie)}
+.daten{margin:22px 0 0;padding:0;list-style:none;border-top:1px solid rgba(38,37,35,.3)}
+.daten li{display:grid;grid-template-columns:82px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid rgba(38,37,35,.16);font-size:15.5px}
+.daten span{font:600 10.5px/2.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--leise)}
+.daten a{text-decoration:none;border-bottom:1px solid rgba(38,37,35,.35)}
+.daten a:hover{color:var(--terra);border-color:var(--terra)}
+.daten .gross{font:500 24px/1.2 var(--serif);border:0}
+form{margin-top:26px;background:var(--papier);border:1px solid rgba(38,37,35,.3);padding:22px 18px 20px}
+form h3{font-size:23px}
+.feld{margin-top:14px}
+.paar{display:grid;gap:0 12px}
+label{display:block;font:600 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--leise);margin-bottom:7px}
+input,select,textarea{width:100%;font:400 16px/1.4 var(--sans);color:var(--text);background:var(--kalk);border:1px solid rgba(38,37,35,.28);border-radius:0;padding:12px 12px;appearance:none;-webkit-appearance:none}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23262523' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+textarea{min-height:92px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--terra);box-shadow:0 0 0 3px rgba(169,86,43,.16)}
+form .btn{width:100%;margin-top:16px}
+.demo{margin-top:12px;padding:10px 12px;border-left:2px solid var(--ocker);background:rgba(194,138,60,.12);font-size:13px;line-height:1.45;color:var(--schiefer)}
+.demo b{font-weight:600}
+.ok{display:none;margin-top:12px;font-size:14px;font-weight:600;color:var(--terra)}
+.ok.da{display:block}
+
+/* Fuß */
+.fuss{background:var(--graphit);color:#b9b1a3;padding:38px 0 104px;font-size:14px}
+.fuss .logo b{color:var(--kalk)} .fuss .logo small{color:#9a9285}
+.fuss address{font-style:normal;margin-top:18px;line-height:1.7}
+.fuss a{text-decoration:none} .fuss a:hover{color:var(--kalk)}
+.fuss .unten{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;padding-top:16px;border-top:1px solid rgba(233,226,213,.16);font-size:13px}
+
+/* Sticky-Call */
+.leiste{position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:1.5fr 1fr;background:var(--graphit);box-shadow:0 -8px 24px rgba(38,37,35,.18);padding-bottom:env(safe-area-inset-bottom)}
+.leiste a{display:flex;align-items:center;justify-content:center;gap:9px;height:56px;font:600 15px/1 var(--sans);text-decoration:none;color:var(--kalk);font-variant-numeric:tabular-nums}
+.leiste a:first-child{background:var(--terra);color:#fff}
+.leiste svg{width:17px;height:17px}
+
+@media (prefers-reduced-motion:no-preference){
+  .hero .marke,.hero h1,.hero .lead,.knoepfe,.bild{animation:auf .8s cubic-bezier(.2,.7,.2,1) both}
+  .hero h1{animation-delay:.07s}.hero .lead{animation-delay:.14s}.knoepfe{animation-delay:.2s}.bild{animation-delay:.26s}
+  @keyframes auf{from{opacity:0;transform:translateY(14px)}}
+}
+
+@media (min-width:720px){
+  .paar{grid-template-columns:1fr 1fr}
+  .fakten b{font-size:21px}.fakten li{font-size:14px;padding:22px 18px 20px 0}.fakten li+li{padding-left:22px}
+  .tafeln li{grid-template-columns:64px 250px 1fr auto;align-items:baseline;gap:0 20px;padding:22px 0}
+  .tafeln li:hover{background:rgba(230,218,197,.5)}
+  .tafeln p,.tafeln .eigen{grid-column:auto;margin-top:0}
+  .tafeln h3{font-size:25px}.tafeln p{font-size:15.5px}
+  .schritte{grid-template-columns:repeat(3,1fr);gap:34px}
+  .schritte li{padding:50px 0 0}
+  .schritte li::after{left:34px;right:-34px;top:17px;bottom:auto;width:auto;height:1px}
+  .plus{display:grid;grid-template-columns:repeat(3,1fr);gap:0 34px;border-top:0}
+  .plus li{border-top:1px solid rgba(233,226,213,.25);border-bottom:0;grid-template-columns:1fr;gap:8px;padding:18px 0 0}
+}
+@media (min-width:980px){
+  .kopf .wrap{height:76px}
+  .nav{display:flex}.burger,.lade,.leiste{display:none!important}
+  .hero{padding:0}
+  .hero .oben{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:56px;align-items:center}
+  .hero .text{padding:72px 0}
+  .bild{margin:0 calc((100vw - min(100vw, var(--max))) / -2 - var(--rand)) 0 0;align-self:stretch}
+  .bild img{height:100%;min-height:620px;aspect-ratio:auto}
+  .bild figcaption{padding-left:18px}
+  section{padding:104px 0}
+  .geruest{padding:104px 0}
+  .kopfzeile.quer{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end}
+  .kopfzeile.quer p{margin:0 0 8px}
+  .tafeln,.schritte{margin-top:44px}
+  .zwei{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:72px;align-items:start;margin-top:44px}
+  .aufbau{margin-top:0;position:sticky;top:110px}
+  .aufbau .schicht{padding:0 20px}
+  .s1{height:56px}.s2{height:66px}.s3{height:48px}.s4{height:84px}.s5{height:72px}
+  .stoffe{margin-top:0}.stoff:first-child{padding-top:0}
+  .kontakt .wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+  form{margin-top:0;padding:34px 32px 30px}
+  .fuss{padding-bottom:44px}
+  .fuss .wrap{display:grid;grid-template-columns:1fr auto;gap:0 40px;align-items:end}
+  .fuss .unten{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Manfred Jaros Stuckateurmeisterbetrieb – Startseite">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <rect x=".75" y=".75" width="38.5" height="38.5" fill="none" stroke="#262523" stroke-width="1.5"/>
+        <path d="M8 9.5h24l-3.2 6H8z" fill="#a9562b"/>
+        <path d="M24.5 15.5V24a7 7 0 0 1-14 0" fill="none" stroke="#262523" stroke-width="3.4" stroke-linecap="square"/>
+      </svg>
+      <span><b>Manfred Jaros</b><small>Stuckateurmeister · Aalen</small></span>
+    </a>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="#leistungen">Leistungen</a>
+      <a href="#material">Putz &amp; Material</a>
+      <a href="#geruest">Gerüstbau</a>
+      <a href="#kontakt">Kontakt</a>
+      <a class="ruf" href="tel:+497361680975">07361 680975</a>
+    </nav>
+    <button class="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="lade"><i></i></button>
+  </div>
+</header>
+
+<nav class="lade" id="lade" aria-label="Mobile Navigation">
+  <a href="#leistungen">Leistungen <span>01</span></a>
+  <a href="#material">Putz &amp; Material <span>02</span></a>
+  <a href="#geruest">Eigener Gerüstbau <span>03</span></a>
+  <a href="#ablauf">Ablauf <span>04</span></a>
+  <a href="#kontakt">Kontakt <span>05</span></a>
+  <p>Gartenstraße 51 · 73430 Aalen<br>info@stuckateur-jaros.de</p>
+</nav>
+
+<main id="inhalt">
+<div class="hero" id="top">
+  <div class="wrap">
+    <div class="oben">
+      <div class="text">
+        <p class="marke">Stuckateurmeisterbetrieb in Aalen</p>
+        <h1>Putz und Stuck mit <em>Substanz.</em></h1>
+        <p class="lead">Vom Kalkputz im Wohnraum bis zur kompletten Fassade – verputzt, saniert und gestrichen vom Meisterbetrieb. Das Gerüst stellen wir selbst.</p>
+        <div class="knoepfe">
+          <a class="btn voll" href="tel:+497361680975">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+            07361 680975</a>
+          <a class="btn" href="#kontakt">Angebot anfragen</a>
+        </div>
+      </div>
+      <figure class="bild">
+        <img src="img/hero_jaros.jpg" width="1344" height="756" alt="Fein geglättete, kalkweiße Putzwand im Streiflicht, davor eine Glättkelle auf einer Eichenbank" fetchpriority="high">
+        <figcaption>Kalkglätte, Innenraum</figcaption>
+      </figure>
+    </div>
+    <ul class="fakten">
+      <li><b>Meisterbetrieb</b>Stuckateur­handwerk</li>
+      <li><b>Eigenes Gerüst</b>Bau &amp; Verleih</li>
+      <li><b>Aalen</b>und Ostalb</li>
+    </ul>
+  </div>
+</div>
+
+<section id="leistungen">
+  <div class="wrap">
+    <div class="kopfzeile quer">
+      <div>
+        <p class="marke">Leistungen</p>
+        <h2>Fünf Gewerke, ein Ansprechpartner.</h2>
+      </div>
+      <p>Putz, Farbe und Gerüst aus einer Hand – das spart Abstimmung und Wartezeit.</p>
+    </div>
+    <ul class="tafeln">
+      <li><span class="nr">01</span><h3>Stuck &amp; Stuckateurarbeiten</h3><p>Gesimse, Profile und Rosetten – neu gezogen oder originalgetreu ergänzt.</p></li>
+      <li><span class="nr">02</span><h3>Innen- &amp; Außenputz</h3><p>Mineral- und Kalkputz innen, Fassadenputz in Struktur und Körnung nach Wahl.</p></li>
+      <li><span class="nr">03</span><h3>Malerarbeiten</h3><p>Anstriche innen und außen, abgestimmt auf den Putz darunter.</p></li>
+      <li><span class="nr">04</span><h3>Gerüstbau &amp; Verleih</h3><p>Eigenes Fassadengerüst für unsere Baustellen und zur Miete für Ihr Vorhaben.</p><span class="eigen">Eigener Bestand</span></li>
+      <li><span class="nr">05</span><h3>Umbau &amp; Sanierung</h3><p>Risse, Feuchteschäden, alte Putze: Bestand Schicht für Schicht instand gesetzt.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="material" id="material">
+  <div class="wrap">
+    <div class="kopfzeile">
+      <p class="marke">Putz &amp; Material</p>
+      <h2>Guter Putz ist ein Aufbau, kein Anstrich.</h2>
+      <p>Jede Schicht hat ihre Aufgabe – abgestimmt auf Mauerwerk, Wetterseite und Nutzung.</p>
+    </div>
+    <div class="zwei">
+      <figure class="aufbau" aria-label="Schematischer Putzaufbau von der Oberfläche bis zum Mauerwerk">
+        <div class="schicht s1"><b>Anstrich</b><span>Silikat- oder Kalkfarbe</span></div>
+        <div class="schicht s2"><b>Oberputz</b><span>Struktur &amp; Körnung</span></div>
+        <div class="schicht s3"><b>Armierung</b><span>Gewebe gegen Risse</span></div>
+        <div class="schicht s4"><b>Grundputz</b><span>Kalk / Kalkzement</span></div>
+        <div class="schicht s5"><b>Mauerwerk</b><span>geprüft &amp; vorbereitet</span></div>
+        <figcaption>Schema: Aufbau einer verputzten Wand, von außen nach innen</figcaption>
+      </figure>
+      <div class="stoffe">
+        <article class="stoff">
+          <h3><i style="background:#efe6d3;border:1px solid #b9a27c"></i>Kalkputz</h3>
+          <p>Diffusionsoffen und von Natur aus alkalisch: Kalk reguliert die Raumfeuchte und macht es Schimmel schwer. Ideal für Wohnräume und Altbau.</p>
+          <ul><li>feuchteregulierend</li><li>frei gefilzt oder geglättet</li><li>Altbau-tauglich</li></ul>
+        </article>
+        <article class="stoff">
+          <h3><i style="background:#c8a46a"></i>Mineralputz &amp; Fassade</h3>
+          <p>Robust, nicht brennbar und würdevoll alternd. Wir erneuern Fassaden vom Riss bis zum fertigen Anstrich – auf eigenem Gerüst.</p>
+          <ul><li>Scheiben- &amp; Kratzputz</li><li>Sockel &amp; Laibungen</li><li>Fassadenanstrich</li></ul>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="geruest" id="geruest">
+  <div class="wrap">
+    <p class="marke">Ihr Vorteil</p>
+    <h2>Das Gerüst steht, <em>wenn wir kommen.</em></h2>
+    <p class="lead">Viele Fassaden warten auf den Gerüstbauer. Unsere nicht: Wir bauen mit eigenem Material und eigenen Leuten auf – und wieder ab, sobald alles fertig ist.</p>
+    <ul class="plus">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><div><b>Ein Termin statt zwei</b>Gerüst und Putz aus einem Zeitplan.</div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><div><b>Ein Angebot, eine Rechnung</b>Gerüstkosten von Anfang an klar beziffert.</div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><div><b>Auch zur Miete</b>Gerüstverleih für Dach, Fenster oder Eigenleistung.</div></li>
+    </ul>
+    <a class="btn" href="#kontakt">Gerüst anfragen</a>
+  </div>
+</section>
+
+<section id="ablauf">
+  <div class="wrap">
+    <div class="kopfzeile">
+      <p class="marke">Ablauf</p>
+      <h2>In drei Schritten zur fertigen Fläche.</h2>
+    </div>
+    <ol class="schritte">
+      <li><h3>Besichtigung vor Ort</h3><p>Wir sehen uns Untergrund und Zustand an und beraten zu Material und Aufbau.</p></li>
+      <li><h3>Angebot mit Festpreis</h3><p>Nachvollziehbar nach Flächen und Positionen, Gerüst inklusive.</p></li>
+      <li><h3>Saubere Ausführung</h3><p>Abgedeckt, termintreu und mit einer Abnahme, bei der Sie jede Wand ansehen.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="kontakt" id="kontakt">
+  <div class="wrap">
+    <div>
+      <div class="kopfzeile">
+        <p class="marke">Kontakt</p>
+        <h2>Sprechen wir über Ihre Wände.</h2>
+        <p style="color:var(--schiefer)">Am schnellsten telefonisch – oder Sie schildern kurz Ihr Vorhaben und wir melden uns.</p>
+      </div>
+      <ul class="daten">
+        <li><span>Telefon</span><a class="gross" href="tel:+497361680975">07361 680975</a></li>
+        <li><span>E-Mail</span><div><a href="mailto:info@stuckateur-jaros.de">info@stuckateur-jaros.de</a></div></li>
+        <li><span>Betrieb</span><div>Manfred Jaros Stuckateurmeisterbetrieb<br>Gartenstraße 51, 73430 Aalen</div></li>
+      </ul>
+    </div>
+    <form id="anfrage" novalidate>
+      <h3>Unverbindliche Anfrage</h3>
+      <div class="paar">
+        <div class="feld"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="feld"><label for="f-tel">Telefon</label><input id="f-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required></div>
+      </div>
+      <div class="feld"><label for="f-art">Worum geht es?</label>
+        <select id="f-art" name="leistung">
+          <option>Fassade / Außenputz</option>
+          <option>Innenputz / Kalkputz</option>
+          <option>Stuckarbeiten</option>
+          <option>Malerarbeiten</option>
+          <option>Gerüstbau / Gerüstverleih</option>
+          <option>Umbau / Sanierung</option>
+        </select>
+      </div>
+      <div class="feld"><label for="f-text">Ihr Vorhaben</label><textarea id="f-text" name="nachricht" placeholder="z. B. Einfamilienhaus, Fassade ca. 180 m², Risse an der Wetterseite"></textarea></div>
+      <button class="btn voll" type="submit">Anfrage senden</button>
+      <p class="demo"><b>Hinweis zur Demo:</b> Dieses Formular ist ein Gestaltungsmuster und überträgt keine Daten. Bitte rufen Sie für echte Anfragen an.</p>
+      <p class="ok" id="ok" role="status">Demo-Ansicht: Ihre Eingaben wurden nicht versendet.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#top">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <rect x=".75" y=".75" width="38.5" height="38.5" fill="none" stroke="#f4efe6" stroke-width="1.5"/>
+          <path d="M8 9.5h24l-3.2 6H8z" fill="#c28a3c"/>
+          <path d="M24.5 15.5V24a7 7 0 0 1-14 0" fill="none" stroke="#f4efe6" stroke-width="3.4" stroke-linecap="square"/>
+        </svg>
+        <span><b>Manfred Jaros</b><small>Stuckateurmeisterbetrieb</small></span>
+      </a>
+      <address>Gartenstraße 51 · 73430 Aalen<br><a href="tel:+497361680975">07361 680975</a> · <a href="mailto:info@stuckateur-jaros.de">info@stuckateur-jaros.de</a></address>
+    </div>
+    <p>Stuck · Putz · Fassade · Maler · Gerüstbau</p>
+    <div class="unten"><span>© 2026 Manfred Jaros</span><a href="#">Impressum</a><a href="#">Datenschutz</a></div>
+  </div>
+</footer>
+
+<div class="leiste">
+  <a href="tel:+497361680975"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>07361 680975</a>
+  <a href="#kontakt">Anfrage</a>
+</div>
+
+<script>
+(function(){
+  var b=document.querySelector('.burger'),l=document.getElementById('lade');
+  function zu(){l.classList.remove('auf');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Menü öffnen');document.body.style.overflow=''}
+  b.addEventListener('click',function(){
+    if(l.classList.contains('auf')){zu();return}
+    l.classList.add('auf');b.setAttribute('aria-expanded','true');b.setAttribute('aria-label','Menü schließen');document.body.style.overflow='hidden';
+  });
+  l.addEventListener('click',function(e){if(e.target.closest('a'))zu()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')zu()});
+  document.getElementById('anfrage').addEventListener('submit',function(e){
+    e.preventDefault();document.getElementById('ok').classList.add('da');
+  });
+})();
+</script>
+</body>
+</html>

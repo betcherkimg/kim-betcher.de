@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ortwein + Sohn Fensterbau – Fenster, Haustüren &amp; Glaserei in Königsbronn</title>
+<meta name="description" content="Ortwein + Sohn Fensterbau – Glaserei in Königsbronn: Fenster aus Holz, Holz-Alu und Kunststoff, Haustüren, Rollläden, Insektenschutz, Wintergärten, Glasreparaturen und Thermografie. Telefon 07328 919166.">
+<meta name="theme-color" content="#23272b">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --grund:#f5f1e9;
+    --papier:#fbf9f4;
+    --sand:#ece5d8;
+    --linie:#ddd5c6;
+    --eiche:#a8743a;
+    --eiche-hell:#d8b684;
+    --eiche-dunkel:#80531f;
+    --anthrazit:#23272b;
+    --anthrazit-2:#2e3439;
+    --anthrazit-3:#3b4248;
+    --text:#23272b;
+    --text-2:#565d63;
+    --glas:#b9cdd3;
+    --wrap:1160px;
+    --pad:22px;
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+  body{font-family:'Plus Jakarta Sans',-apple-system,'Segoe UI',sans-serif;background:var(--grund);color:var(--text);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:500;letter-spacing:-.015em;line-height:1.1;text-wrap:balance}
+  p{text-wrap:pretty}
+  a{color:inherit;text-decoration:none}
+  img,svg{display:block;max-width:100%}
+  button,input,select,textarea{font:inherit;color:inherit}
+  ul{list-style:none}
+  :focus-visible{outline:2px solid var(--eiche);outline-offset:3px;border-radius:2px}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+  .skip{position:absolute;left:-999px;top:8px;background:var(--anthrazit);color:#fff;padding:10px 14px;z-index:100}
+  .skip:focus{left:8px}
+
+  .kicker{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--eiche-dunkel)}
+  .kicker::before{content:"";width:22px;height:1px;background:currentColor}
+  .dunkel .kicker{color:var(--eiche-hell)}
+  h2{font-size:clamp(30px,4.4vw,46px);margin-top:14px}
+  .lead{color:var(--text-2);margin-top:14px;max-width:54ch}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;font-weight:600;font-size:15px;border:1px solid transparent;border-radius:2px;cursor:pointer;transition:background .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease)}
+  .btn:active{transform:translateY(1px)}
+  .btn-eiche{background:var(--eiche);color:#fff}
+  .btn-eiche:hover{background:var(--eiche-dunkel)}
+  .btn-dunkel{background:var(--anthrazit);color:#fff}
+  .btn-dunkel:hover{background:#000}
+  .btn-linie{border-color:rgba(255,255,255,.45);color:#fff}
+  .btn-linie:hover{background:#fff;color:var(--anthrazit);border-color:#fff}
+  .btn svg{width:17px;height:17px;flex:none}
+
+  /* Header */
+  .kopf{position:sticky;top:0;z-index:50;background:rgba(245,241,233,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linie)}
+  .kopf .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+  .logo{display:flex;align-items:center;gap:11px}
+  .logo svg{width:36px;height:36px;flex:none}
+  .logo b{display:block;font-family:'Fraunces',serif;font-weight:600;font-size:19px;letter-spacing:-.01em;line-height:1.05;white-space:nowrap}
+  .logo span{display:block;font-size:10.5px;font-weight:600;letter-spacing:.17em;text-transform:uppercase;color:var(--text-2);margin-top:3px;white-space:nowrap}
+  .nav{display:flex;align-items:center;gap:30px}
+  .nav a{font-size:14.5px;font-weight:500;position:relative;padding:6px 0}
+  .nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--eiche);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
+  .nav a:not(.btn):hover::after{transform:scaleX(1)}
+  .nav .btn{min-height:42px;padding:0 16px;font-size:14.5px}
+  .burger{display:none;width:44px;height:44px;margin-right:-8px;background:none;border:0;cursor:pointer;position:relative}
+  .burger i{position:absolute;left:11px;right:11px;height:2px;background:var(--anthrazit);transition:transform .25s var(--ease),opacity .2s}
+  .burger i:nth-child(1){top:15px}.burger i:nth-child(2){top:21px}.burger i:nth-child(3){top:27px}
+  .burger[aria-expanded="true"] i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .burger[aria-expanded="true"] i:nth-child(2){opacity:0}
+  .burger[aria-expanded="true"] i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+  /* Hero */
+  .hero{position:relative;background:var(--anthrazit);color:#fff;isolation:isolate}
+  .hero-bild{position:absolute;inset:0;z-index:-1}
+  .hero-bild img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+  .hero-bild::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,24,19,.9) 0%,rgba(28,24,19,.72) 34%,rgba(28,24,19,.1) 62%,rgba(28,24,19,0) 100%)}
+  .hero .wrap{min-height:min(700px,calc(100vh - 66px));display:flex;flex-direction:column;justify-content:center;padding-top:72px;padding-bottom:72px}
+  .hero-text{max-width:520px}
+  .hero .kicker{color:var(--eiche-hell)}
+  h1{font-size:clamp(44px,6.6vw,80px);font-weight:400;margin-top:18px;letter-spacing:-.025em;line-height:1.02}
+  h1 em{font-style:italic;color:var(--eiche-hell)}
+  .hero p{margin-top:20px;font-size:17.5px;color:rgba(255,255,255,.84);max-width:46ch}
+  .hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .leiste{background:var(--anthrazit);color:rgba(255,255,255,.8);border-top:1px solid rgba(255,255,255,.1)}
+  .leiste ul{display:grid;grid-template-columns:repeat(3,1fr)}
+  .leiste li{padding:18px 0 18px 24px;font-size:14px;border-left:1px solid rgba(255,255,255,.12)}
+  .leiste li:first-child{padding-left:0;border-left:0}
+  .leiste b{display:block;color:#fff;font-family:'Fraunces',serif;font-weight:500;font-size:18px}
+
+  section{padding:92px 0}
+
+  /* Leistungen */
+  .lst-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:70px;align-items:start}
+  .lst-kopf{position:sticky;top:100px}
+  .lst-kopf .btn{margin-top:26px}
+  .lst li{display:grid;grid-template-columns:44px 1fr;gap:6px;padding:20px 0;border-top:1px solid var(--linie);transition:padding .25s var(--ease)}
+  .lst li:last-child{border-bottom:1px solid var(--linie)}
+  .lst .nr{font-family:'Fraunces',serif;font-size:15px;color:var(--eiche-dunkel);padding-top:4px}
+  .lst h3{font-size:22px}
+  .lst p{color:var(--text-2);font-size:15px;margin-top:4px}
+  @media(hover:hover){.lst li:hover{padding-left:10px}}
+
+  /* Werkstoffe */
+  .werk{background:var(--papier);border-top:1px solid var(--linie);border-bottom:1px solid var(--linie)}
+  .tabs{display:flex;gap:0;margin-top:34px;border-bottom:1px solid var(--linie)}
+  .tabs button{flex:1;max-width:210px;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:14px 6px;font-family:'Fraunces',serif;font-size:20px;color:var(--text-2);cursor:pointer;transition:color .2s,border-color .2s}
+  .tabs button[aria-selected="true"]{color:var(--text);border-bottom-color:var(--eiche)}
+  .panel{display:grid;grid-template-columns:300px 1fr;gap:56px;align-items:center;padding-top:38px}
+  .panel[hidden]{display:none}
+  .js .panel{animation:rein .45s var(--ease)}
+  @keyframes rein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .profil{background:var(--sand);padding:22px;border-radius:2px}
+  .profil svg{width:100%;height:auto}
+  .profil text{font-family:'Plus Jakarta Sans',sans-serif;font-size:9px;font-weight:600;letter-spacing:.12em;fill:#6b655b;text-transform:uppercase}
+  .panel h3{font-size:28px}
+  .panel>div>p{color:var(--text-2);margin-top:10px;max-width:56ch}
+  .eig{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px}
+  .eig div{border-top:1px solid var(--linie);padding-top:12px}
+  .eig dt{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--eiche-dunkel)}
+  .eig dd{font-size:15px;margin-top:5px;line-height:1.45}
+
+  /* Check */
+  .dunkel{background:var(--anthrazit);color:#fff}
+  .dunkel .lead{color:rgba(255,255,255,.72)}
+  .check-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:70px;align-items:start}
+  .thermo{margin-top:30px;padding:18px 20px;border-left:2px solid var(--eiche);background:var(--anthrazit-2);font-size:14.5px;color:rgba(255,255,255,.8)}
+  .thermo b{color:#fff;display:block;font-family:'Fraunces',serif;font-weight:500;font-size:18px;margin-bottom:4px}
+  .check{background:var(--anthrazit-2);border:1px solid var(--anthrazit-3);padding:28px;border-radius:2px}
+  .frage{border:0;padding:0 0 18px;margin:0 0 18px;border-bottom:1px solid var(--anthrazit-3);display:flex;align-items:center;justify-content:space-between;gap:14px 20px;flex-wrap:wrap;min-width:0}
+  .frage legend{float:left;font-size:15.5px;font-weight:500;padding:0;flex:1 1 220px}
+  .seg{display:flex;border:1px solid #535b62;border-radius:2px;overflow:hidden}
+  .seg label{position:relative;cursor:pointer}
+  .seg input{position:absolute;opacity:0;inset:0;cursor:pointer}
+  .seg span{display:block;padding:9px 15px;font-size:14px;font-weight:600;color:rgba(255,255,255,.78);border-left:1px solid #535b62;transition:background .18s,color .18s;white-space:nowrap}
+  .seg label:first-child span{border-left:0}
+  .seg input:checked+span{background:var(--eiche-hell);color:var(--anthrazit)}
+  .seg input:focus-visible+span{outline:2px solid #fff;outline-offset:-3px}
+  .ergebnis{min-height:128px}
+  .ergebnis .stufe{display:flex;gap:5px;margin-bottom:12px}
+  .ergebnis .stufe i{height:4px;flex:1;background:var(--anthrazit-3);transition:background .3s}
+  .ergebnis .stufe i.an{background:var(--eiche-hell)}
+  .ergebnis h3{font-size:23px}
+  .ergebnis p{font-size:14.5px;color:rgba(255,255,255,.78);margin-top:6px}
+  .ergebnis a{color:var(--eiche-hell);font-weight:600;border-bottom:1px solid currentColor}
+
+  /* Ablauf */
+  .ablauf-kopf{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap}
+  .schritte{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px;border-top:1px solid var(--anthrazit)}
+  .schritte li{padding:24px 28px 0 0}
+  .schritte li+li{padding-left:28px;border-left:1px solid var(--linie)}
+  .schritte .nr{font-family:'Fraunces',serif;font-style:italic;font-size:15px;color:var(--eiche-dunkel)}
+  .schritte h3{font-size:24px;margin-top:6px}
+  .schritte p{color:var(--text-2);font-size:15px;margin-top:8px}
+
+  /* Kontakt */
+  .kontakt{background:var(--sand)}
+  .k-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:70px;align-items:start}
+  .k-daten{margin-top:30px;border-top:1px solid #cfc5b2}
+  .k-daten div{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:14px 0;border-bottom:1px solid #cfc5b2;font-size:15.5px}
+  .k-daten dt{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--eiche-dunkel);padding-top:4px}
+  .k-daten a{border-bottom:1px solid var(--eiche);transition:color .2s}
+  .k-daten a:hover{color:var(--eiche-dunkel)}
+  .k-daten .gross{font-family:'Fraunces',serif;font-size:24px;line-height:1.2;border:0}
+  form{background:var(--papier);padding:30px;border:1px solid var(--linie);border-radius:2px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .feld{display:flex;flex-direction:column;gap:6px}
+  .feld.voll{grid-column:1/-1}
+  .feld label{font-size:13px;font-weight:600}
+  .feld input,.feld select,.feld textarea{width:100%;min-height:48px;padding:11px 13px;background:#fff;border:1px solid #cdc4b3;border-radius:2px;font-size:16px;transition:border-color .2s,box-shadow .2s}
+  .feld textarea{min-height:96px;resize:vertical}
+  .feld input:focus,.feld select:focus,.feld textarea:focus{outline:0;border-color:var(--eiche);box-shadow:0 0 0 3px rgba(168,116,58,.18)}
+  form .btn{grid-column:1/-1;width:100%}
+  .klein{grid-column:1/-1;font-size:12.5px;color:var(--text-2);line-height:1.5}
+  .f-hinweis{grid-column:1/-1;padding:14px 16px;background:#f3e9d8;border-left:2px solid var(--eiche);font-size:14.5px;line-height:1.5}
+  .f-hinweis[hidden]{display:none}
+  .f-hinweis b{display:block}
+
+  /* Footer */
+  footer{background:var(--anthrazit);color:rgba(255,255,255,.7);padding:44px 0 34px;font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px 40px;flex-wrap:wrap}
+  footer .logo b{color:#fff}
+  footer .logo span{color:rgba(255,255,255,.6)}
+  footer nav{display:flex;gap:22px}
+  footer a:hover{color:#fff}
+  .f-unten{width:100%;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;display:flex;justify-content:space-between;gap:10px 30px;flex-wrap:wrap}
+
+  /* Sticky Call */
+  .ruf{display:none}
+
+  /* Reveal */
+  .js .rv{opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .js .rv.da{opacity:1;transform:none}
+
+  @media(max-width:900px){
+    section{padding:54px 0}
+    .burger{display:block}
+    .nav{position:absolute;top:66px;left:0;right:0;background:var(--grund);border-bottom:1px solid var(--linie);flex-direction:column;align-items:stretch;gap:0;padding:6px var(--pad) 20px;box-shadow:0 18px 30px -18px rgba(35,39,43,.35);visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .22s var(--ease),transform .22s var(--ease),visibility .22s}
+    .nav.offen{visibility:visible;opacity:1;transform:none}
+    .nav a:not(.btn){padding:14px 0;font-size:17px;border-bottom:1px solid var(--linie)}
+    .nav a:not(.btn)::after{display:none}
+    .nav .btn{margin-top:16px;min-height:50px}
+
+    .hero{background:var(--anthrazit)}
+    .hero-bild{position:relative;height:250px;z-index:0}
+    .hero-bild img{object-position:66% 50%}
+    .hero-bild::after{background:linear-gradient(180deg,rgba(35,39,43,0) 55%,var(--anthrazit) 100%)}
+    .hero .wrap{min-height:0;padding-top:6px;padding-bottom:36px}
+    h1{font-size:clamp(40px,11.6vw,54px);margin-top:14px}
+    .hero p{font-size:16px;margin-top:14px}
+    .hero-btns{margin-top:22px}
+    .hero-btns .btn{flex:1 1 100%}
+    .leiste ul{grid-template-columns:1fr}
+    .leiste .wrap{padding-top:4px;padding-bottom:6px}
+    .leiste li{padding:11px 0;border-left:0;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;align-items:baseline;gap:14px;font-size:13px;text-align:right}
+    .leiste li:first-child{border-top:0}
+    .leiste b{font-size:16px;text-align:left;white-space:nowrap}
+
+    .lst-grid,.check-grid,.k-grid{grid-template-columns:1fr;gap:28px}
+    .lst-kopf{position:static}
+    .lst-kopf .btn{display:none}
+    .lst li{grid-template-columns:34px 1fr;padding:14px 0}
+    .lst h3{font-size:19.5px}
+    .lst p{font-size:14px;line-height:1.45;margin-top:2px}
+
+    .tabs{margin-top:24px}
+    .tabs button{font-size:17px;padding:12px 2px;max-width:none}
+    .panel{grid-template-columns:1fr;gap:20px;padding-top:22px}
+    .profil{padding:10px 60px}
+    .panel h3{font-size:23px}
+    .panel>div>p{font-size:15px}
+    .eig{grid-template-columns:1fr;gap:0;margin-top:16px}
+    .eig div{display:grid;grid-template-columns:84px 1fr;gap:10px;padding:10px 0}
+    .eig dd{margin-top:0;font-size:14.5px}
+    .eig dt{padding-top:3px}
+
+    .check{padding:20px 18px}
+    .frage{padding-bottom:14px;margin-bottom:14px;gap:10px}
+    .frage legend{flex:1 1 100%;width:100%;font-size:15px}
+    .seg{width:100%}
+    .seg label{flex:1}
+    .seg span{text-align:center;padding:10px 6px;font-size:13.5px}
+    .thermo{margin-top:22px;padding:14px 16px}
+    .ergebnis{min-height:150px}
+
+    .schritte{grid-template-columns:1fr;margin-top:28px}
+    .schritte li,.schritte li+li{padding:16px 0;border-left:0;border-bottom:1px solid var(--linie);display:grid;grid-template-columns:34px 1fr;column-gap:6px}
+    .schritte .nr{padding-top:5px}
+    .schritte h3{font-size:20px;margin-top:0}
+    .schritte p{grid-column:2;font-size:14.5px;margin-top:4px}
+
+    .k-daten{margin-top:22px}
+    .k-daten div{grid-template-columns:84px 1fr;padding:12px 0}
+    form{padding:20px 18px;grid-template-columns:1fr;gap:13px}
+
+    footer{padding:34px 0 96px}
+    .ruf{display:grid;grid-template-columns:1.5fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:rgba(245,241,233,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--linie);transform:translateY(110%);transition:transform .35s var(--ease)}
+    .ruf.da{transform:none}
+    .ruf .btn{min-height:48px;padding:0 10px;font-size:15px}
+  }
+  @media(max-width:360px){
+    .logo span{display:none}
+    .seg span{font-size:12.5px;padding:10px 3px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .js .rv{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Ortwein + Sohn Fensterbau – Startseite">
+      <svg viewBox="0 0 36 36" aria-hidden="true">
+        <rect x="1.5" y="1.5" width="33" height="33" fill="none" stroke="#23272b" stroke-width="3"/>
+        <rect x="6" y="6" width="9" height="14" fill="#a8743a"/>
+        <path d="M17.5 3v30M3 22.5h30" stroke="#23272b" stroke-width="3"/>
+      </svg>
+      <div><b>Ortwein + Sohn</b><span>Fensterbau · Glaserei</span></div>
+    </a>
+    <button class="burger" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
+    <nav class="nav" id="nav" aria-label="Hauptnavigation">
+      <a href="#leistungen">Leistungen</a>
+      <a href="#werkstoffe">Werkstoffe</a>
+      <a href="#check">Fenster-Check</a>
+      <a href="#ablauf">Ablauf</a>
+      <a href="#kontakt">Kontakt</a>
+      <a class="btn btn-dunkel" href="tel:+497328919166">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+        07328 919166
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="inhalt">
+  <div class="hero" id="top">
+    <div class="hero-bild"><img src="img/hero_ortwein.jpg" alt="Raumhohe Holzfenster mit Schiebetür und Blick über die Hügellandschaft" width="1344" height="756" fetchpriority="high"></div>
+    <div class="wrap">
+      <div class="hero-text">
+        <span class="kicker">Fensterbau &amp; Glaserei in Königsbronn</span>
+        <h1>Mehr Licht. <em>Weniger Zug.</em></h1>
+        <p>Ortwein + Sohn baut und montiert Fenster aus Holz, Holz-Alu und Kunststoff – dazu Haustüren, Sonnenschutz und alles, was aus Glas ist. Aufmaß und Einbau übernehmen wir selbst.</p>
+        <div class="hero-btns">
+          <a class="btn btn-eiche" href="#kontakt">Aufmaß-Termin anfragen</a>
+          <a class="btn btn-linie" href="#check">Fenster-Check starten</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="leiste">
+    <div class="wrap">
+      <ul>
+        <li><b>Fensterbau</b>Holz, Holz-Alu, Kunststoff</li>
+        <li><b>Glaserei</b>Spiegel, Reparaturverglasung</li>
+        <li><b>Energieberatung</b>mit Thermografie</li>
+      </ul>
+    </div>
+  </div>
+
+  <section id="leistungen">
+    <div class="wrap lst-grid">
+      <div class="lst-kopf rv">
+        <span class="kicker">Leistungen</span>
+        <h2>Vom Kellerfenster bis zum Wintergarten.</h2>
+        <p class="lead">Sieben Arbeitsfelder, ein Ansprechpartner im Betrieb. Sie sagen uns, was Sie stört – wir schauen es uns vor Ort an.</p>
+        <a class="btn btn-dunkel" href="#kontakt">Anfrage stellen</a>
+      </div>
+      <ul class="lst rv">
+        <li><span class="nr">01</span><div><h3>Fenster</h3><p>Holz, Kunststoff und Holz-Alu – für Neubau, Sanierung und Altbau mit Sprossen.</p></div></li>
+        <li><span class="nr">02</span><div><h3>Haustüren</h3><p>Eingangstüren mit guter Dämmung und Sicherheitsbeschlägen, passend zur Fassade.</p></div></li>
+        <li><span class="nr">03</span><div><h3>Rollläden, Jalousien &amp; Markisen</h3><p>Sonnen- und Sichtschutz, auf Wunsch mit Motor – auch zum Nachrüsten.</p></div></li>
+        <li><span class="nr">04</span><div><h3>Insektenschutz</h3><p>Spannrahmen, Drehtüren und Rollos nach Maß für Fenster und Terrassentüren.</p></div></li>
+        <li><span class="nr">05</span><div><h3>Überdachungen &amp; Wintergärten</h3><p>Terrassendächer und Glasanbauten, geplant und montiert vom Fensterbauer.</p></div></li>
+        <li><span class="nr">06</span><div><h3>Glaserei</h3><p>Spiegel nach Maß und Glasreparaturen – vom Sprung in der Scheibe bis zum blinden Isolierglas.</p></div></li>
+        <li><span class="nr">07</span><div><h3>Energieberatung &amp; Thermografie</h3><p>Wärmebilder zeigen, wo Ihr Haus Heizenergie verliert – bevor Sie investieren.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="werk" id="werkstoffe">
+    <div class="wrap">
+      <div class="rv">
+        <span class="kicker">Werkstoffe</span>
+        <h2>Drei Rahmen, drei Charaktere.</h2>
+        <p class="lead">Welches Material passt, hängt von Haus, Wetterseite und Budget ab. Ein erster Überblick:</p>
+      </div>
+      <div class="tabs rv" role="tablist" aria-label="Rahmenwerkstoffe">
+        <button type="button" role="tab" id="t-holz" aria-controls="p-holz" aria-selected="true">Holz</button>
+        <button type="button" role="tab" id="t-alu" aria-controls="p-alu" aria-selected="false" tabindex="-1">Holz-Alu</button>
+        <button type="button" role="tab" id="t-kst" aria-controls="p-kst" aria-selected="false" tabindex="-1">Kunststoff</button>
+      </div>
+
+      <div class="panel" id="p-holz" role="tabpanel" aria-labelledby="t-holz">
+        <div class="profil">
+          <svg viewBox="0 0 220 150" role="img" aria-label="Schematischer Schnitt durch einen Holzrahmen">
+            <rect x="97" y="6" width="5" height="72" fill="#b9cdd3"/><rect x="108" y="6" width="5" height="72" fill="#b9cdd3"/><rect x="119" y="6" width="5" height="72" fill="#b9cdd3"/>
+            <path d="M62 62h34v18h30V62h32v66H62z" fill="#b98447"/>
+            <path d="M68 92c22-7 56 7 84 0M68 104c22-7 56 7 84 0M68 116c22-7 56 7 84 0" fill="none" stroke="#8f5f28" stroke-width="1.3"/>
+            <text x="8" y="142">Außen</text><text x="178" y="142">Innen</text>
+          </svg>
+        </div>
+        <div>
+          <h3>Holz – der Klassiker</h3>
+          <p>Warm in der Hand und im Raum. Holz lässt sich in fast jeder Form bauen, auch mit Rundbogen oder schmalen Sprossen, und kann nach Jahren neu gestrichen statt ersetzt werden.</p>
+          <dl class="eig">
+            <div><dt>Wirkung</dt><dd>Natürliche Oberfläche, innen wie außen</dd></div>
+            <div><dt>Pflege</dt><dd>Anstrich außen regelmäßig prüfen und auffrischen</dd></div>
+            <div><dt>Passt zu</dt><dd>Altbau, Denkmal, Häuser mit Holzcharakter</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="panel" id="p-alu" role="tabpanel" aria-labelledby="t-alu" hidden>
+        <div class="profil">
+          <svg viewBox="0 0 220 150" role="img" aria-label="Schematischer Schnitt durch einen Holz-Alu-Rahmen">
+            <rect x="97" y="6" width="5" height="72" fill="#b9cdd3"/><rect x="108" y="6" width="5" height="72" fill="#b9cdd3"/><rect x="119" y="6" width="5" height="72" fill="#b9cdd3"/>
+            <path d="M70 62h26v18h30V62h32v66H70z" fill="#b98447"/>
+            <path d="M76 92c20-7 50 7 76 0M76 104c20-7 50 7 76 0M76 116c20-7 50 7 76 0" fill="none" stroke="#8f5f28" stroke-width="1.3"/>
+            <path d="M56 56h40v8H66v64H56z" fill="#2e3439"/>
+            <text x="8" y="142">Außen</text><text x="178" y="142">Innen</text>
+          </svg>
+        </div>
+        <div>
+          <h3>Holz-Alu – innen warm, außen robust</h3>
+          <p>Der Holzrahmen bleibt im Raum sichtbar, außen schützt eine Aluminiumschale vor Regen und Sonne. Die Schale gibt es in vielen Farbtönen, auch in Anthrazit.</p>
+          <dl class="eig">
+            <div><dt>Wirkung</dt><dd>Holz im Wohnraum, klare Kante an der Fassade</dd></div>
+            <div><dt>Pflege</dt><dd>Außen kein Streichen, gelegentlich abwaschen</dd></div>
+            <div><dt>Passt zu</dt><dd>Wetterseiten, große Glasflächen, Neubau</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="panel" id="p-kst" role="tabpanel" aria-labelledby="t-kst" hidden>
+        <div class="profil">
+          <svg viewBox="0 0 220 150" role="img" aria-label="Schematischer Schnitt durch einen Kunststoffrahmen mit Kammern">
+            <rect x="97" y="6" width="5" height="72" fill="#b9cdd3"/><rect x="108" y="6" width="5" height="72" fill="#b9cdd3"/><rect x="119" y="6" width="5" height="72" fill="#b9cdd3"/>
+            <path d="M62 62h34v18h30V62h32v66H62z" fill="#fff" stroke="#2e3439" stroke-width="2"/>
+            <g fill="none" stroke="#2e3439" stroke-width="1.3"><rect x="68" y="88" width="14" height="34"/><rect x="86" y="88" width="14" height="34"/><rect x="104" y="88" width="14" height="34"/><rect x="122" y="88" width="14" height="34"/><rect x="140" y="88" width="12" height="34"/><rect x="68" y="68" width="22" height="14"/><rect x="132" y="68" width="20" height="14"/></g>
+            <text x="8" y="142">Außen</text><text x="178" y="142">Innen</text>
+          </svg>
+        </div>
+        <div>
+          <h3>Kunststoff – unkompliziert</h3>
+          <p>Mehrkammerprofile dämmen gut und brauchen kaum Aufmerksamkeit. Neben Weiß gibt es Dekore in Holzoptik und Grautönen. In der Regel der günstigste Einstieg.</p>
+          <dl class="eig">
+            <div><dt>Wirkung</dt><dd>Glatte, gleichmäßige Oberfläche</dd></div>
+            <div><dt>Pflege</dt><dd>Abwischen genügt, kein Anstrich</dd></div>
+            <div><dt>Passt zu</dt><dd>Sanierung mit festem Budget, Mietobjekte</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dunkel" id="check">
+    <div class="wrap check-grid">
+      <div class="rv">
+        <span class="kicker">Fenster-Check</span>
+        <h2>Tauschen, reparieren oder lassen?</h2>
+        <p class="lead">Vier Fragen, eine erste Einschätzung. Sie ersetzt keinen Blick vor Ort, zeigt aber die Richtung.</p>
+        <div class="thermo">
+          <b>Thermografie in der Heizperiode</b>
+          Wärmebilder brauchen einen deutlichen Temperaturunterschied zwischen innen und außen. Die kalten Monate sind dafür die richtige Zeit.
+        </div>
+      </div>
+      <form class="check rv" id="fcheck" style="display:block;background:var(--anthrazit-2);border-color:var(--anthrazit-3)" onsubmit="return false">
+        <fieldset class="frage">
+          <legend>Wann wurden die Fenster eingebaut?</legend>
+          <div class="seg">
+            <label><input type="radio" name="alter" value="2"><span>vor 1995</span></label>
+            <label><input type="radio" name="alter" value="1"><span>1995–2010</span></label>
+            <label><input type="radio" name="alter" value="0"><span>nach 2010</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="frage">
+          <legend>Zieht es bei geschlossenem Fenster?</legend>
+          <div class="seg">
+            <label><input type="radio" name="zug" value="2"><span>Ja</span></label>
+            <label><input type="radio" name="zug" value="0"><span>Nein</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="frage">
+          <legend>Beschlägt das Glas zwischen den Scheiben?</legend>
+          <div class="seg">
+            <label><input type="radio" name="blind" value="2"><span>Ja</span></label>
+            <label><input type="radio" name="blind" value="0"><span>Nein</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="frage">
+          <legend>Klemmen Griffe oder Flügel?</legend>
+          <div class="seg">
+            <label><input type="radio" name="griff" value="1"><span>Ja</span></label>
+            <label><input type="radio" name="griff" value="0"><span>Nein</span></label>
+          </div>
+        </fieldset>
+        <div class="ergebnis" id="ergebnis" aria-live="polite">
+          <div class="stufe" aria-hidden="true"><i></i><i></i><i></i></div>
+          <h3>Noch 4 Antworten</h3>
+          <p>Die Einschätzung erscheint, sobald alle Fragen beantwortet sind.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section id="ablauf">
+    <div class="wrap">
+      <div class="ablauf-kopf rv">
+        <div>
+          <span class="kicker">Ablauf</span>
+          <h2>In drei Schritten zum neuen Fenster.</h2>
+        </div>
+        <p class="lead" style="max-width:40ch">Familienbetrieb heißt bei uns: Wer das Aufmaß nimmt, kennt auch die Baustelle.</p>
+      </div>
+      <ol class="schritte rv">
+        <li><span class="nr">1.</span><h3>Aufmaß vor Ort</h3><p>Wir sehen uns Fenster, Laibung und Anschlüsse an und besprechen Material, Glas und Sonnenschutz.</p></li>
+        <li><span class="nr">2.</span><h3>Klares Angebot</h3><p>Sie erhalten ein Angebot mit allen Positionen – von der Demontage bis zur Entsorgung der alten Fenster.</p></li>
+        <li><span class="nr">3.</span><h3>Saubere Montage</h3><p>Einbau durch unsere eigenen Monteure, mit abgedeckten Böden und besenreiner Übergabe.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="kontakt" id="kontakt">
+    <div class="wrap k-grid">
+      <div class="rv">
+        <span class="kicker">Kontakt</span>
+        <h2>Rufen Sie an oder schreiben Sie uns.</h2>
+        <p class="lead">Ein paar Stichworte genügen. Wir melden uns für einen Termin zum Aufmaß.</p>
+        <dl class="k-daten">
+          <div><dt>Telefon</dt><dd><a class="gross" href="tel:+497328919166">07328 919166</a></dd></div>
+          <div><dt>E-Mail</dt><dd><a href="mailto:info@ortwein-fensterbau.de">info@ortwein-fensterbau.de</a></dd></div>
+          <div><dt>Werkstatt</dt><dd>Schwarzer Weg 20<br>89551 Königsbronn<br><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Schwarzer+Weg+20%2C+89551+K%C3%B6nigsbronn" target="_blank" rel="noopener noreferrer">Route planen</a></dd></div>
+        </dl>
+      </div>
+      <form class="rv" id="anfrage" novalidate>
+        <div class="feld"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+        <div class="feld"><label for="f-tel">Telefon</label><input id="f-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required></div>
+        <div class="feld voll"><label for="f-thema">Worum geht es?</label>
+          <select id="f-thema" name="thema">
+            <option>Fenster</option>
+            <option>Haustür</option>
+            <option>Rollläden, Jalousien, Markisen</option>
+            <option>Insektenschutz</option>
+            <option>Überdachung / Wintergarten</option>
+            <option>Glasreparatur / Spiegel</option>
+            <option>Energieberatung / Thermografie</option>
+          </select>
+        </div>
+        <div class="feld voll"><label for="f-text">Ihre Nachricht</label><textarea id="f-text" name="nachricht" placeholder="z. B. 6 Fenster im Obergeschoss, Baujahr 1988"></textarea></div>
+        <button class="btn btn-eiche" type="submit">Anfrage senden</button>
+        <p class="f-hinweis" id="f-hinweis" role="status" hidden></p>
+        <p class="klein">Ihre Angaben verwenden wir nur, um Ihre Anfrage zu bearbeiten.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Nach oben">
+      <svg viewBox="0 0 36 36" aria-hidden="true">
+        <rect x="1.5" y="1.5" width="33" height="33" fill="none" stroke="#fff" stroke-width="3"/>
+        <rect x="6" y="6" width="9" height="14" fill="#d8b684"/>
+        <path d="M17.5 3v30M3 22.5h30" stroke="#fff" stroke-width="3"/>
+      </svg>
+      <div><b>Ortwein + Sohn</b><span>Fensterbau · Glaserei</span></div>
+    </a>
+    <nav aria-label="Rechtliches"><a href="#">Impressum</a><a href="#">Datenschutz</a></nav>
+    <div class="f-unten">
+      <span>Schwarzer Weg 20 · 89551 Königsbronn · <a href="tel:+497328919166">07328 919166</a></span>
+      <span>© 2026 Ortwein + Sohn Fensterbau</span>
+    </div>
+  </div>
+</footer>
+
+<div class="ruf" id="ruf">
+  <a class="btn btn-dunkel" href="tel:+497328919166">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+    07328 919166
+  </a>
+  <a class="btn btn-eiche" href="#kontakt">Anfrage</a>
+</div>
+
+<script>
+(function(){
+  var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+
+  // Mobile-Navigation
+  var burger=$('.burger'), nav=$('#nav');
+  function menu(auf){
+    nav.classList.toggle('offen',auf);
+    burger.setAttribute('aria-expanded',auf);
+    burger.setAttribute('aria-label',auf?'Menü schließen':'Menü öffnen');
+  }
+  burger.addEventListener('click',function(){menu(!nav.classList.contains('offen'))});
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))menu(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('offen')){menu(false);burger.focus()}});
+  document.addEventListener('click',function(e){if(nav.classList.contains('offen')&&!e.target.closest('.kopf'))menu(false)});
+
+  // Werkstoff-Tabs
+  var tabs=$$('[role="tab"]');
+  function zeige(tab,fokus){
+    tabs.forEach(function(t){
+      var an=t===tab;
+      t.setAttribute('aria-selected',an);
+      t.tabIndex=an?0:-1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden=!an;
+    });
+    if(fokus)tab.focus();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){zeige(t)});
+    t.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+        e.preventDefault();
+        zeige(tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length],true);
+      }
+    });
+  });
+
+  // Fenster-Check
+  var fc=$('#fcheck'), erg=$('#ergebnis'), namen=['alter','zug','blind','griff'];
+  var stufen=[
+    {t:'Kein Handlungsdruck',p:'Ihre Fenster machen einen guten Eindruck. Einmal im Jahr Dichtungen reinigen und Beschläge ölen – das reicht.'},
+    {t:'Reparatur lohnt sich',p:'Das klingt nach Einstellen, neuen Dichtungen oder einem Glastausch. Der Rahmen kann in vielen Fällen bleiben.'},
+    {t:'Austausch prüfen lassen',p:'Hier geht vermutlich spürbar Heizwärme verloren. Eine Thermografie zeigt, ob es am Fenster liegt oder am Anschluss zur Wand.'}
+  ];
+  function rechne(){
+    var summe=0, offen=0, w={};
+    namen.forEach(function(n){
+      var r=fc.querySelector('input[name="'+n+'"]:checked');
+      if(r){w[n]=+r.value;summe+=w[n]}else offen++;
+    });
+    var balken=$$('.stufe i',erg), h=$('h3',erg), p=$('p',erg);
+    if(offen){
+      balken.forEach(function(b){b.classList.remove('an')});
+      h.textContent='Noch '+offen+(offen===1?' Antwort':' Antworten');
+      p.textContent='Die Einschätzung erscheint, sobald alle Fragen beantwortet sind.';
+      return;
+    }
+    var s=summe>=3?2:summe>=1?1:0, text=stufen[s].p;
+    if(s===1&&w.blind)text='Beschlag zwischen den Scheiben heißt: Das Isolierglas ist undicht. Oft lässt sich nur die Scheibe tauschen, der Rahmen bleibt.';
+    else if(s===1&&w.griff&&summe===1)text='Schwergängige Flügel lassen sich meist nachstellen. Eine Wartung der Beschläge genügt in der Regel.';
+    balken.forEach(function(b,i){b.classList.toggle('an',i<=s)});
+    h.textContent=stufen[s].t;
+    p.innerHTML=text+' <a href="#kontakt">'+(s?'Termin anfragen':'Trotzdem eine Frage?')+'</a>';
+  }
+  fc.addEventListener('change',rechne);
+
+  // Kontaktformular (Demo)
+  var form=$('#anfrage'), hinweis=$('#f-hinweis');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=$('#f-name'), tel=$('#f-tel');
+    if(!name.value.trim()||!tel.value.trim()){
+      hinweis.innerHTML='<b>Bitte Name und Telefonnummer angeben.</b>Dann können wir Sie zurückrufen.';
+      hinweis.hidden=false;
+      (name.value.trim()?tel:name).focus();
+      return;
+    }
+    hinweis.innerHTML='<b>Demo-Ansicht – es wurde nichts versendet.</b>Auf der fertigen Website geht diese Anfrage direkt an info@ortwein-fensterbau.de.';
+    hinweis.hidden=false;
+  });
+
+  // Sticky-Call ein-/ausblenden
+  var ruf=$('#ruf'), kontakt=$('#kontakt'), tick=false;
+  function rufCheck(){
+    var k=kontakt.getBoundingClientRect();
+    ruf.classList.toggle('da',window.scrollY>320&&k.top>window.innerHeight*.6);
+    tick=false;
+  }
+  window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(rufCheck)}},{passive:true});
+  rufCheck();
+
+  // Reveal
+  var rv=$$('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('da');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    rv.forEach(function(el){io.observe(el)});
+  }else rv.forEach(function(el){el.classList.add('da')});
+})();
+</script>
+</body>
+</html>
