@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klempnerei Dieter Keck – Bauklempnerei in Titanzink &amp; Kupfer, Hermaringen</title>
+<meta name="description" content="Klempnerei Dieter Keck, Hermaringen: Dachrinnen, Kamin- und Gaubenverkleidungen, Stehfalzdächer und Reparaturen in Titanzink, Kupfer und Aluminium. Telefon 07322 5914.">
+<meta name="theme-color" content="#1c2024">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --graphit:#1c2024;
+    --graphit-2:#242a30;
+    --zink:#8d969e;
+    --zink-hell:#c9cfd4;
+    --zink-text:#626b73;
+    --papier:#f2f0ec;
+    --papier-2:#e9e6e0;
+    --linie:#d6d2c9;
+    --kupfer:#a95b33;
+    --kupfer-hell:#dc8f61;
+    --kupfer-dunkel:#8a4724;
+    --text:#1c2024;
+    --text-2:#4f575f;
+    --wrap:1200px;
+    --pad:24px;
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:'Inter',-apple-system,'Segoe UI',sans-serif;background:var(--papier);color:var(--text);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+  h1,h2,h3{font-family:'Archivo',sans-serif;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+  p{text-wrap:pretty}
+  a{color:inherit;text-decoration:none}
+  img,svg{display:block;max-width:100%}
+  ul,ol{list-style:none}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+  .mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11.5px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;line-height:1.4}
+  :focus-visible{outline:2px solid var(--kupfer);outline-offset:3px}
+  ::selection{background:var(--kupfer);color:#fff}
+
+  /* ---------- Header ---------- */
+  header{position:sticky;top:0;z-index:60;background:rgba(242,240,236,.93);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--linie)}
+  .nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .brand svg{flex:none}
+  .brand-txt{min-width:0}
+  .brand-txt strong{display:block;font-family:'Archivo',sans-serif;font-size:17px;font-weight:800;letter-spacing:-.015em;line-height:1.15;white-space:nowrap}
+  .brand-txt span{display:block;font-size:10.5px;font-weight:500;color:var(--text-2);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;margin-top:2px}
+  .links{display:flex;gap:32px;font-size:14px;font-weight:500;color:var(--text-2)}
+  .links a{position:relative;padding:6px 0;transition:color .2s}
+  .links a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1.5px;background:var(--kupfer);transition:right .35s var(--ease)}
+  .links a:hover{color:var(--text)}
+  .links a:hover::after{right:0}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:'Inter',sans-serif;font-weight:600;font-size:14px;line-height:1.2;border-radius:2px;padding:12px 20px;white-space:nowrap;transition:background .25s,color .25s,border-color .25s;cursor:pointer;border:1px solid transparent}
+  .btn svg{width:16px;height:16px;flex:none;transition:transform .3s var(--ease)}
+  .btn:hover svg.arr{transform:translateX(3px)}
+  .btn-cu{background:var(--kupfer);color:#fff}
+  .btn-cu:hover{background:var(--kupfer-dunkel)}
+  .btn-line{border-color:rgba(255,255,255,.34);color:#fff}
+  .btn-line:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+  .btn-lg{padding:15px 24px;font-size:15px}
+  .tnum{font-variant-numeric:tabular-nums;letter-spacing:.01em}
+
+  /* ---------- Hero ---------- */
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);background:var(--graphit);color:#fff;position:relative}
+  .hero-l{position:relative;display:flex;flex-direction:column;justify-content:center;padding:72px 56px 80px max(var(--pad), calc((100vw - var(--wrap))/2 + var(--pad)));overflow:hidden}
+  /* Scharenteilung als feine Falzlinien */
+  .hero-l::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.055) 0 1px,transparent 1px 64px);mask-image:linear-gradient(180deg,#000 0%,transparent 78%);-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 78%);pointer-events:none}
+  .hero-l>*{position:relative}
+  .eyebrow{display:flex;align-items:center;gap:12px;color:var(--kupfer-hell);margin-bottom:22px}
+  .eyebrow::before{content:"";width:28px;height:1px;background:currentColor;flex:none}
+  .hero h1{font-size:clamp(38px,4.9vw,66px);line-height:1.02;letter-spacing:-.036em;font-weight:800;margin-bottom:22px}
+  .hero h1 em{font-style:normal;color:var(--zink-hell)}
+  .hero h1 .cu{color:var(--kupfer-hell)}
+  .hero-l p{font-size:17px;line-height:1.6;color:rgba(255,255,255,.76);max-width:460px;margin-bottom:30px}
+  .h-btns{display:flex;flex-wrap:wrap;gap:12px}
+  .hero-r{position:relative;min-height:520px;overflow:hidden}
+  .hero-r img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.05);transition:transform 1.8s var(--ease)}
+  .loaded .hero-r img{transform:scale(1)}
+  .hero-r::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,32,36,.38),transparent 32%),linear-gradient(0deg,rgba(28,32,36,.3),transparent 36%)}
+  .plate{position:absolute;right:24px;bottom:24px;z-index:2;background:rgba(28,32,36,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);border-left:2px solid var(--kupfer-hell);padding:12px 18px 13px 16px;color:#fff;max-width:calc(100% - 48px)}
+  .plate .mono{color:var(--zink-hell);display:block;margin-bottom:3px;font-size:10.5px}
+  .plate strong{font-family:'Archivo',sans-serif;font-size:15px;font-weight:600;letter-spacing:-.005em}
+
+  .facts{background:var(--graphit-2);color:#fff;border-top:1px solid rgba(255,255,255,.08)}
+  .facts .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+  .fact{padding:22px 28px 22px 0;display:flex;gap:14px;align-items:center}
+  .fact + .fact{padding-left:28px;border-left:1px solid rgba(255,255,255,.1)}
+  .fact svg{width:24px;height:24px;flex:none;color:var(--kupfer-hell)}
+  .fact strong{display:block;font-family:'Archivo',sans-serif;font-size:15px;font-weight:600;line-height:1.3}
+  .fact span{display:block;font-size:13px;color:rgba(255,255,255,.64);line-height:1.4;margin-top:1px}
+  .fact a{color:#fff}
+  .fact a:hover{color:var(--kupfer-hell)}
+
+  /* ---------- Sections ---------- */
+  section{padding:88px 0}
+  section[id]{scroll-margin-top:36px}
+  .hero{padding:0}
+  #kontakt{padding-top:0;scroll-margin-top:96px}
+  .sec-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:end;margin-bottom:40px}
+  .sec-k{display:flex;align-items:center;gap:12px;color:var(--kupfer-dunkel);margin-bottom:14px}
+  .sec-k::before{content:"";width:28px;height:1px;background:currentColor;flex:none}
+  .sec-h{font-size:clamp(28px,3.4vw,44px);line-height:1.07;letter-spacing:-.03em}
+  .lead{font-size:16.5px;line-height:1.6;color:var(--text-2);max-width:460px}
+
+  /* Leistungen: vier Tafeln */
+  .svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--linie);border:1px solid var(--linie)}
+  .svc-item{background:#fbfaf8;padding:26px 24px 24px;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"ico n" "h h" "p p" "t t";grid-template-rows:auto auto 1fr auto;position:relative;transition:background .3s}
+  .svc-item::before{content:"";position:absolute;left:-1px;top:-1px;height:2px;width:0;background:var(--kupfer);transition:width .9s var(--ease) .15s}
+  .svc-item.in::before{width:calc(100% + 2px)}
+  .svc-item:hover{background:#fff}
+  .svc-ico{grid-area:ico;width:48px;height:48px;border:1px solid var(--linie);display:grid;place-items:center;background:var(--papier);color:var(--graphit);transition:border-color .3s,color .3s,background .3s}
+  .svc-item:hover .svc-ico{border-color:var(--kupfer);color:var(--kupfer);background:#fff}
+  .svc-ico svg{width:28px;height:28px}
+  .svc-n{grid-area:n;color:var(--zink-text);align-self:start;padding-top:2px}
+  .svc-item h3{grid-area:h;font-size:20px;line-height:1.2;margin:20px 0 8px}
+  .svc-item p{grid-area:p;color:var(--text-2);font-size:14.5px;line-height:1.55}
+  .tags{grid-area:t;display:flex;flex-wrap:wrap;margin-top:16px;padding-top:13px;border-top:1px solid var(--linie);font-size:12.5px;font-weight:500;line-height:1.5;color:var(--text)}
+  .tags li + li::before{content:"·";margin:0 7px;color:var(--kupfer)}
+
+  /* Werkstoffe */
+  .mat{background:var(--graphit);color:#fff;position:relative;overflow:hidden}
+  .mat .sec-k{color:var(--kupfer-hell)}
+  .mat .lead{color:rgba(255,255,255,.72)}
+  .mat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12)}
+  .m-card{background:var(--graphit);display:flex;flex-direction:column}
+  .swatch{height:116px;position:relative;overflow:hidden;flex:none}
+  .swatch::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,transparent 0 58px,rgba(0,0,0,.28) 58px 60px,rgba(255,255,255,.24) 60px 61px,transparent 61px 64px)}
+  .swatch::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.24) 48%,transparent 66%);transform:translateX(-100%);transition:transform 1.2s var(--ease)}
+  .m-card:hover .swatch::after{transform:translateX(100%)}
+  .sw-zink{background:linear-gradient(160deg,#b0b8be 0%,#8a939a 45%,#717a82 100%)}
+  .sw-kupfer{background:linear-gradient(160deg,#e3a074 0%,#bf6c3e 45%,#8a4724 100%)}
+  .sw-alu{background:linear-gradient(160deg,#636a71 0%,#474d53 50%,#353a3f 100%)}
+  .sym{position:absolute;left:20px;bottom:10px;z-index:1;font-family:'Archivo',sans-serif;font-weight:800;font-size:46px;line-height:1;letter-spacing:-.04em;color:rgba(28,32,36,.82)}
+  .sw-alu .sym{color:rgba(255,255,255,.86)}
+  .sym-n{position:absolute;right:16px;top:14px;z-index:1;color:rgba(28,32,36,.78);font-size:10.5px}
+  .sw-alu .sym-n{color:rgba(255,255,255,.74)}
+  .m-body{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+  .m-body h3{font-size:24px;line-height:1.15;margin-bottom:8px}
+  .m-body p{color:rgba(255,255,255,.72);font-size:14.5px;line-height:1.55;margin-bottom:18px}
+  .spec{margin-top:auto}
+  .spec div{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid rgba(255,255,255,.12);font-size:13.5px;line-height:1.4}
+  .spec div:last-child{padding-bottom:0}
+  .spec dt{color:rgba(255,255,255,.58);flex:none}
+  .spec dd{text-align:right}
+
+  /* Detail: Doppelstehfalz + Ablauf */
+  .detail{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:64px;align-items:center}
+  .drawing{background-color:#fff;background-image:linear-gradient(rgba(28,32,36,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(28,32,36,.04) 1px,transparent 1px);background-size:20px 20px;background-position:-1px -1px;border:1px solid var(--linie);position:relative}
+  .dr-head{display:flex;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid var(--linie);background:#fff;color:var(--zink-text);font-size:10.5px}
+  .dr-head span:first-child{color:var(--text)}
+  .drawing>svg{width:100%;height:auto;padding:14px 18px 6px}
+  .folds{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--linie);background:#fff}
+  .fold{display:flex;align-items:center;gap:12px;padding:12px 18px;color:var(--zink-text);font-size:10.5px}
+  .fold + .fold{border-left:1px solid var(--linie)}
+  .fold svg{width:40px;height:34px;flex:none}
+  .fold b{font-weight:500;color:var(--kupfer-dunkel);margin-right:5px}
+  .fold:last-child{color:var(--text)}
+  .js .draw .ln{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.5s var(--ease)}
+  .js .draw .ln.l2{transition-delay:.45s}
+  .js .draw .ln.l3{transition-delay:.9s;transition-duration:1.9s}
+  .js .draw.in .ln{stroke-dashoffset:0}
+  .js .draw .lbl{opacity:0;transition:opacity .7s 1.9s}
+  .js .draw .lbl.early{transition-delay:.2s}
+  .js .draw.in .lbl{opacity:1}
+  .js .draw .fold{opacity:.3;transition:opacity .6s}
+  .js .draw.in .fold{opacity:1}
+  .js .draw.in .fold:nth-child(1){transition-delay:.5s}
+  .js .draw.in .fold:nth-child(2){transition-delay:1.2s}
+  .js .draw.in .fold:nth-child(3){transition-delay:1.9s}
+  .steps{counter-reset:s;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;margin-top:26px;border-top:1px solid var(--linie)}
+  .steps li{position:relative;padding:15px 0 15px 36px;border-bottom:1px solid var(--linie)}
+  .steps li::before{counter-increment:s;content:"0" counter(s);position:absolute;left:0;top:18px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;color:var(--kupfer-dunkel)}
+  .steps strong{display:block;font-family:'Archivo',sans-serif;font-size:16px;font-weight:600;line-height:1.3}
+  .steps span{display:block;font-size:14px;line-height:1.45;color:var(--text-2);margin-top:2px}
+
+  /* Einsatzgebiet: Schild unter dem Ablauf */
+  .region{margin-top:56px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px 32px;align-items:center;background:var(--papier-2);border:1px solid var(--linie);border-left:2px solid var(--kupfer);padding:20px 24px}
+  .region .mono{display:block;color:var(--kupfer-dunkel);margin-bottom:4px;font-size:10.5px}
+  .region p{font-family:'Archivo',sans-serif;font-weight:600;font-size:18px;line-height:1.3;letter-spacing:-.015em}
+  .places{display:flex;flex-wrap:wrap;gap:6px}
+  .places li{font-size:13px;font-weight:500;line-height:1.3;border:1px solid var(--linie);background:var(--papier);padding:6px 11px}
+
+  /* Kontakt */
+  .contact{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border:1px solid var(--linie);background:#fff}
+  .c-info{background:var(--graphit);color:#fff;padding:36px 36px 34px;display:flex;flex-direction:column}
+  .c-info h3{font-size:22px;line-height:1.2;margin-bottom:4px}
+  .c-info .sub{color:rgba(255,255,255,.64);font-size:14px;margin-bottom:26px}
+  .c-row{padding:15px 0;border-top:1px solid rgba(255,255,255,.12)}
+  .c-row .mono{color:var(--zink-hell);font-size:10.5px;display:block;margin-bottom:4px}
+  .c-row strong{font-family:'Archivo',sans-serif;font-weight:600;font-size:16px;line-height:1.4}
+  .c-row a.tel{display:inline-block;font-family:'Archivo',sans-serif;font-weight:700;font-size:30px;line-height:1.1;letter-spacing:-.02em;color:var(--kupfer-hell);transition:color .2s}
+  .c-row a.tel:hover{color:#fff}
+  .c-info .btn{margin-top:auto;align-self:flex-start}
+  .c-row:last-of-type{margin-bottom:26px}
+  form{padding:36px}
+  .f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:12.5px;font-weight:600;color:var(--text-2);margin-bottom:6px;letter-spacing:.02em}
+  .field input,.field textarea,.field select{width:100%;padding:12px 14px;border:1px solid var(--linie);border-radius:0;font-family:inherit;font-size:16px;line-height:1.4;background:var(--papier);color:var(--text);transition:border-color .2s,background .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+  .field ::placeholder{color:#7d858c;opacity:1}
+  .field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%234f575f' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+  .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--kupfer);background:#fff;box-shadow:inset 0 -2px 0 var(--kupfer)}
+  .field textarea{min-height:92px;resize:vertical;display:block}
+  form .btn{width:100%;margin-top:4px}
+  .f-note{font-size:12.5px;color:var(--text-2);margin-top:12px}
+  .f-ok{display:none;margin-top:14px;padding:12px 16px;border-left:2px solid var(--kupfer);background:var(--papier);font-size:14px}
+  .f-ok.show{display:block}
+
+  footer{background:var(--graphit);color:rgba(255,255,255,.66);padding:32px 0 84px;font-size:13px}
+  .f-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px 24px}
+  .f-row .brand-txt strong{color:#fff;font-size:16px}
+  .f-row .brand-txt span{color:rgba(255,255,255,.6);letter-spacing:.04em;text-transform:none;font-size:12.5px;white-space:normal}
+  .f-links{display:flex;flex-wrap:wrap;gap:8px 22px}
+  .f-links a{transition:color .2s}
+  .f-links a:hover{color:#fff}
+
+  /* Scroll-Animationen */
+  .js .rv{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+  .js .rv.in{opacity:1;transform:none}
+  .js .rv.d1{transition-delay:.08s}.js .rv.d2{transition-delay:.16s}.js .rv.d3{transition-delay:.24s}
+  .js .hero .rv{transition-duration:1s}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none!important;animation:none!important}
+    .js .rv{opacity:1;transform:none}
+    .js .draw .ln{stroke-dashoffset:0}
+    .js .draw .lbl,.js .draw .fold{opacity:1}
+    .svc-item::before{width:calc(100% + 2px)}
+    .hero-r img{transform:none}
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1100px){
+    .svc{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .region{grid-template-columns:minmax(0,1fr) auto}
+    .region .places{grid-row:2;grid-column:1}
+    .region .btn{grid-row:1 / span 2;grid-column:2}
+  }
+  @media (max-width:1020px){
+    .detail{grid-template-columns:1fr;gap:36px}
+    .contact{grid-template-columns:1fr}
+    .c-info .btn{margin-top:0}
+  }
+  @media (max-width:860px){
+    .links{display:none}
+    .hero{grid-template-columns:1fr}
+    .hero-r{min-height:0;aspect-ratio:16/10;order:-1}
+    .hero-l{padding:44px var(--pad) 52px}
+    .facts .wrap{grid-template-columns:1fr 1fr}
+    .fact-tel{display:none}
+    .mat-grid{grid-template-columns:1fr}
+    .m-card{display:grid;grid-template-columns:112px minmax(0,1fr)}
+    .swatch{height:auto}
+    .sec-head{grid-template-columns:1fr;gap:14px;margin-bottom:32px}
+    section{padding:72px 0}
+  }
+  @media (max-width:520px){
+    :root{--pad:20px}
+    section{padding:60px 0}
+    #kontakt{padding-top:0}
+    .nav{height:60px}
+    .brand{gap:10px}
+    header .brand svg{width:40px;height:40px}
+    .brand-txt strong{font-size:16px}
+    .brand-txt span{font-size:9.5px;letter-spacing:.07em}
+    .nav .btn{padding:0;width:44px;height:44px}
+    .nav .btn svg{width:18px;height:18px}
+    .nav .btn .num{display:none}
+
+    .hero-l{padding:34px var(--pad) 40px}
+    .eyebrow{margin-bottom:16px}
+    .hero h1{font-size:clamp(33px,8.8vw,38px);margin-bottom:16px}
+    .hero-l p{font-size:15.5px;line-height:1.55;margin-bottom:24px}
+    .h-btns{gap:10px}
+    .h-btns .btn{flex:1 1 150px;padding:15px 12px;font-size:14.5px}
+    .plate{right:12px;bottom:12px;padding:9px 13px 10px 12px;max-width:calc(100% - 24px)}
+    .plate .mono{font-size:9.5px}
+    .plate strong{font-size:13px}
+    .fact{padding:16px 14px 16px 0;align-items:flex-start}
+    .fact + .fact{padding-left:16px}
+    .fact svg{display:none}
+    .fact strong{font-size:14px}
+    .fact span{font-size:12.5px}
+
+    .sec-head{margin-bottom:26px;gap:12px}
+    .sec-k{margin-bottom:12px}
+    .sec-h{font-size:28px}
+    .lead{font-size:15.5px;line-height:1.55}
+
+    .svc{grid-template-columns:1fr}
+    .svc-item{padding:18px 16px 18px;grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:"ico h n" "ico p p" "ico t t";grid-template-rows:auto;column-gap:14px}
+    .svc-ico{width:44px;height:44px}
+    .svc-ico svg{width:26px;height:26px}
+    .svc-item h3{font-size:18px;margin:1px 0 5px}
+    .svc-item p{font-size:14.5px;line-height:1.5}
+    .tags{margin-top:10px;padding-top:9px;font-size:12px}
+    .tags li + li::before{margin:0 6px}
+
+    .m-card{grid-template-columns:84px minmax(0,1fr)}
+    .sym{left:12px;bottom:10px;font-size:34px}
+    .sym-n{right:auto;left:12px;top:12px;font-size:9.5px}
+    .m-body{padding:16px 16px 16px}
+    .m-body h3{font-size:20px;margin-bottom:5px}
+    .m-body p{font-size:14px;line-height:1.5;margin-bottom:12px}
+    .spec div{font-size:13px;padding:7px 0}
+
+    .detail{gap:28px}
+    .dr-head{padding:10px 12px;font-size:9.5px}
+    .drawing>svg{padding:10px 8px 4px}
+    .fold{flex-direction:column;align-items:flex-start;gap:6px;padding:10px 12px;font-size:9.5px}
+    .steps{grid-template-columns:1fr;margin-top:20px}
+    .steps li{padding:12px 0 12px 34px}
+    .steps li::before{top:15px}
+    .region{margin-top:32px;grid-template-columns:1fr;padding:18px 18px 18px 16px;gap:14px}
+    .region .places,.region .btn{grid-row:auto;grid-column:auto}
+    .region p{font-size:17px}
+    .region .btn{width:100%}
+    .places li{font-size:12.5px;padding:5px 9px}
+
+    .c-info{padding:26px 20px 24px}
+    .c-info .sub{margin-bottom:20px}
+    .c-row{padding:13px 0}
+    .c-row:last-of-type{margin-bottom:20px}
+    .c-row a.tel{font-size:28px}
+    .c-info .btn{align-self:stretch}
+    form{padding:24px 20px 26px}
+    .f2{gap:12px}
+    .f2.stack{grid-template-columns:1fr;gap:0}
+    .field input,.field textarea,.field select{padding:12px}
+    footer{padding:28px 0 80px}
+    .f-links{gap:6px 18px}
+    p{hyphens:auto;-webkit-hyphens:auto}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand" aria-label="Klempnerei Dieter Keck – zum Seitenanfang">
+      <!-- Logo: Satteldach mit Doppelstehfalz-Bahnen, Kupferfirst -->
+      <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+        <rect width="44" height="44" fill="#1c2024"/>
+        <defs><clipPath id="roofL"><path d="M8 30 L22 13 L36 30 Z"/></clipPath></defs>
+        <path d="M8 30 L22 13 L36 30 Z" fill="#8d969e"/>
+        <g clip-path="url(#roofL)" stroke="#c9cfd4" stroke-width="1.1">
+          <line x1="13" y1="10" x2="13" y2="32"/><line x1="17.5" y1="10" x2="17.5" y2="32"/>
+          <line x1="22" y1="10" x2="22" y2="32"/><line x1="26.5" y1="10" x2="26.5" y2="32"/>
+          <line x1="31" y1="10" x2="31" y2="32"/>
+        </g>
+        <path d="M5.5 31 L22 11 L38.5 31" fill="none" stroke="#d9895a" stroke-width="2.4" stroke-linejoin="miter" stroke-linecap="square"/>
+        <path d="M8 34.5 H36" stroke="#d9895a" stroke-width="1.6"/>
+      </svg>
+      <span class="brand-txt"><strong>Klempnerei Keck</strong><span>Bauklempnerei · Hermaringen</span></span>
+    </a>
+    <nav class="links" aria-label="Hauptnavigation">
+      <a href="#leistungen">Leistungen</a>
+      <a href="#werkstoffe">Werkstoffe</a>
+      <a href="#ablauf">Ablauf</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="btn btn-cu" href="tel:+4973225914" aria-label="Anrufen: 07322 5914">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+      <span class="num tnum">07322 5914</span>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero" aria-label="Einleitung">
+  <div class="hero-l">
+    <div class="eyebrow mono rv">Dieter Keck · Hermaringen &amp; Brenztal</div>
+    <h1 class="rv d1">Meisterhandwerk<br>in <em>Zink</em> und <span class="cu">Kupfer</span>.</h1>
+    <p class="rv d2">Bauklempnerei für Dach und Fassade: Rinnen, Kamin- und Gaubenverkleidungen, Stehfalzdächer und Reparaturen. Von Hand gefalzt, gelötet und montiert.</p>
+    <div class="h-btns rv d3">
+      <a class="btn btn-cu btn-lg" href="#kontakt">Anfrage senden
+        <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="btn btn-line btn-lg tnum" href="tel:+4973225914">07322 5914</a>
+    </div>
+  </div>
+  <div class="hero-r">
+    <img src="img/hero_keck.jpg" width="1344" height="756" alt="Stehfalzdach aus Titanzink und Kupfer – Klempnerei Keck, Hermaringen" fetchpriority="high">
+    <div class="plate"><span class="mono">Werkstatt</span><strong>Unter dem Benzenberg 1 · 89568 Hermaringen</strong></div>
+  </div>
+</section>
+
+<div class="facts" aria-label="Auf einen Blick">
+  <div class="wrap">
+    <div class="fact">
+      <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 22 L14 6 L25 22"/><path d="M9 14v10M14 6v18M19 14v10"/></svg>
+      <div><strong>Titanzink · Kupfer · Aluminium</strong><span>Drei Werkstoffe, ein Handwerk</span></div>
+    </div>
+    <div class="fact">
+      <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14 25s8-7.5 8-13.5a8 8 0 0 0-16 0C6 17.5 14 25 14 25z"/><circle cx="14" cy="11.5" r="3"/></svg>
+      <div><strong>Hermaringen &amp; Brenztal</strong><span>Giengen, Heidenheim und Umgebung</span></div>
+    </div>
+    <div class="fact fact-tel">
+      <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 5h5l2.3 5.8-3 1.8a12.5 12.5 0 0 0 5.6 5.6l1.8-3L23.5 17.5v5a2 2 0 0 1-2 2A18.5 18.5 0 0 1 4 7a2 2 0 0 1 2-2z"/></svg>
+      <div><strong><a class="tnum" href="tel:+4973225914">07322 5914</a></strong><span>Direkt beim Betrieb anrufen</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ Leistungen ============ -->
+<section id="leistungen">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-k mono rv">Leistungen</div>
+        <h2 class="sec-h rv d1">Alles, was am Dach aus Blech ist.</h2>
+      </div>
+      <p class="lead rv d2">Vom einzelnen Fallrohr bis zum kompletten Metalldach: geplant, gefertigt und montiert aus einer Hand.</p>
+    </div>
+
+    <div class="svc">
+      <article class="svc-item rv">
+        <div class="svc-ico" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9h22"/><path d="M5 9v3a5 5 0 0 0 5 5h10a5 5 0 0 0 5-5V9"/><path d="M22 17v12"/><path d="M26 17v12"/><path d="M22 29h4"/></svg>
+        </div>
+        <span class="svc-n mono">01</span>
+        <h3>Dachrinnen &amp; Fallrohre</h3>
+        <p>Halbrund oder als Kastenrinne, neu montiert oder komplett erneuert. Mit Gefälle, das auch Starkregen sauber abführt.</p>
+        <ul class="tags"><li>Kastenrinnen</li><li>Laubschutz</li><li>Reinigung</li></ul>
+      </article>
+
+      <article class="svc-item rv d1">
+        <div class="svc-ico" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 24 L13 13 L24 24"/><path d="M19 19V6h5v18"/><path d="M18 6h7"/><path d="M6 28h22"/></svg>
+        </div>
+        <span class="svc-n mono">02</span>
+        <h3>Kamin &amp; Gauben</h3>
+        <p>Einfassungen, Kaminköpfe und verblechte Gauben. Die Anschlüsse nehmen Temperaturbewegung auf und bleiben dicht.</p>
+        <ul class="tags"><li>Ortgang</li><li>Traufe</li><li>Wandanschluss</li></ul>
+      </article>
+
+      <article class="svc-item rv d2">
+        <div class="svc-ico" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 26h26"/><path d="M5 26V12M11 26V12M17 26V12M23 26V12M29 26V12"/><path d="M4 12h2M10 12h2M16 12h2M22 12h2M28 12h2"/></svg>
+        </div>
+        <span class="svc-n mono">03</span>
+        <h3>Stehfalz &amp; Metalldach</h3>
+        <p>Doppelstehfalz für Wohnhaus, Anbau, Garage und Carport. In der Werkstatt vorbereitet, auf dem Dach gefalzt.</p>
+        <ul class="tags"><li>Attika</li><li>Mauerabdeckung</li><li>Fassade</li></ul>
+      </article>
+
+      <article class="svc-item rv d3">
+        <div class="svc-ico" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 4a6 6 0 0 0-5.6 8.2L4 21.6V27h5.4l9.4-9.4A6 6 0 0 0 27 12l-4 1-3-3 1-4a6 6 0 0 0-2-2z"/></svg>
+        </div>
+        <span class="svc-n mono">04</span>
+        <h3>Reparatur &amp; Wartung</h3>
+        <p>Undichte Stöße, gelöste Lötnähte, Sturmschäden: Ursache finden, nachlöten oder tauschen – im Werkstoff des Bestands.</p>
+        <ul class="tags"><li>Lötarbeiten</li><li>Sturmschäden</li><li>Inspektion</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Werkstoffe ============ -->
+<section id="werkstoffe" class="mat">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-k mono rv">Werkstoffe</div>
+        <h2 class="sec-h rv d1">Das richtige Metall für jedes Detail.</h2>
+      </div>
+      <p class="lead rv d2">Jedes Metall altert anders und verträgt sich anders mit seinen Nachbarn. Wir beraten, was zu Dach, Bestand und Budget passt.</p>
+    </div>
+
+    <div class="mat-grid">
+      <article class="m-card rv">
+        <div class="swatch sw-zink" aria-hidden="true"><span class="sym-n mono">01</span><span class="sym">Zn</span></div>
+        <div class="m-body">
+          <h3>Titanzink</h3>
+          <p>Der Klassiker am Dach: gut zu löten, walzblank oder vorbewittert, mit den Jahren mattgrau geschützt.</p>
+          <dl class="spec">
+            <div><dt>Patina</dt><dd>blaugrau, matt</dd></div>
+            <div><dt>Einsatz</dt><dd>Rinnen, Gauben, Stehfalz</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="m-card rv d1">
+        <div class="swatch sw-kupfer" aria-hidden="true"><span class="sym-n mono">02</span><span class="sym">Cu</span></div>
+        <div class="m-body">
+          <h3>Kupfer</h3>
+          <p>Der edelste Werkstoff der Klempnerei. Dunkelt braun nach und bekommt über Jahrzehnte seine grüne Patina.</p>
+          <dl class="spec">
+            <div><dt>Patina</dt><dd>braun, später grün</dd></div>
+            <div><dt>Einsatz</dt><dd>Kaminköpfe, Erker, Dächer</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="m-card rv d2">
+        <div class="swatch sw-alu" aria-hidden="true"><span class="sym-n mono">03</span><span class="sym">Al</span></div>
+        <div class="m-body">
+          <h3>Aluminium</h3>
+          <p>Leicht und farbig beschichtet. Für moderne Architektur, flache Dächer und Anschlüsse in Fensterfarbe.</p>
+          <dl class="spec">
+            <div><dt>Farbe</dt><dd>nach RAL-Karte</dd></div>
+            <div><dt>Einsatz</dt><dd>Attika, Fassade</dd></div>
+          </dl>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Detail, Ablauf & Einsatzgebiet ============ -->
+<section id="ablauf">
+  <div class="wrap">
+    <div class="detail">
+      <figure class="drawing draw rv">
+        <div class="dr-head mono"><span>Detail · Doppelstehfalz</span><span>Schnitt, o. M.</span></div>
+        <svg viewBox="0 44 400 246" fill="none" role="img" aria-label="Schnittzeichnung eines Doppelstehfalzes: Die Kupferschar greift über die Aufkantung der Titanzinkschar und ist zweifach umgelegt. Eine verdeckte Hafte hält den Falz auf der Schalung.">
+          <!-- Schalung -->
+          <rect x="20" y="234" width="360" height="20" fill="#e9e6e0"/>
+          <path stroke="#c6c1b6" stroke-width="1" d="M24 254l20-20M54 254l20-20M84 254l20-20M114 254l20-20M144 254l20-20M174 254l20-20M204 254l20-20M234 254l20-20M264 254l20-20M294 254l20-20M324 254l20-20M354 254l20-20"/>
+          <!-- Trennlage -->
+          <path class="lbl early" d="M20 230.5H380" stroke="#8d969e" stroke-width="1.6" stroke-dasharray="6 4"/>
+          <!-- Hafte mit Nagel -->
+          <path class="lbl" d="M250 225V242" stroke="#626b73" stroke-width="1.4"/>
+          <path class="ln l2" pathLength="1" d="M258 226.5H211.5V92.5H184.5V114" stroke="#7b848c" stroke-width="1.6" stroke-linejoin="round"/>
+          <!-- Schar Titanzink (Unterdeckung) -->
+          <path class="ln" pathLength="1" d="M20 222H207V97H189V127" stroke="#1c2024" stroke-width="3.4" stroke-linejoin="round"/>
+          <!-- Schar Kupfer (Überdeckung, zweifach umgelegt) -->
+          <path class="ln l3" pathLength="1" d="M380 222H216V88H180V136H198V106" stroke="#b4643a" stroke-width="3.4" stroke-linejoin="round"/>
+          <!-- Maßkette Falzhöhe -->
+          <g class="lbl" stroke="#7b848c" stroke-width="1">
+            <path d="M144 88H174M150 88V221"/>
+            <path d="M146 96l4-8 4 8M146 213l4 8 4-8"/>
+          </g>
+          <!-- Hinweislinien -->
+          <g class="lbl" stroke-width="1">
+            <path d="M220 84L242 62H250" stroke="#1c2024"/>
+            <path d="M60 231V268" stroke="#7b848c"/>
+            <path d="M240 227V268" stroke="#7b848c"/>
+          </g>
+          <g class="lbl">
+            <circle cx="220" cy="84" r="2" fill="#1c2024"/>
+            <circle cx="60" cy="230.5" r="2" fill="#626b73"/>
+            <circle cx="240" cy="226.5" r="2" fill="#626b73"/>
+          </g>
+          <!-- Beschriftung -->
+          <g class="lbl" font-family="'JetBrains Mono',ui-monospace,monospace" font-size="12.5" font-weight="500" fill="#1c2024">
+            <text x="255" y="66">doppelt gefalzt</text>
+            <text x="140" y="151" text-anchor="end">Falzhöhe</text>
+            <text x="140" y="168" text-anchor="end" fill="#626b73">ca. 25 mm</text>
+            <text x="20" y="207">Schar Titanzink</text>
+            <text x="380" y="207" text-anchor="end" fill="#8a4724">Schar Kupfer</text>
+            <text x="20" y="283" fill="#4f575f">Trennlage auf Schalung</text>
+            <text x="234" y="283" fill="#4f575f">Hafte, verdeckt</text>
+          </g>
+        </svg>
+        <figcaption class="folds mono">
+          <div class="fold">
+            <svg viewBox="0 0 40 34" fill="none" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 30H17V12H10" stroke="#1c2024"/><path d="M38 30H21V8H6V13" stroke="#b4643a"/></svg>
+            <span><b>1</b>Aufkanten</span>
+          </div>
+          <div class="fold">
+            <svg viewBox="0 0 40 34" fill="none" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 30H17V12H10" stroke="#1c2024"/><path d="M38 30H21V8H6V16H13" stroke="#b4643a"/></svg>
+            <span><b>2</b>Winkelfalz</span>
+          </div>
+          <div class="fold">
+            <svg viewBox="0 0 40 34" fill="none" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 30H17V10H11V20" stroke="#1c2024"/><path d="M38 30H21V6H7V24H14V14" stroke="#b4643a"/></svg>
+            <span><b>3</b>Doppelfalz</span>
+          </div>
+        </figcaption>
+      </figure>
+
+      <div>
+        <div class="sec-k mono rv">Ablauf</div>
+        <h2 class="sec-h rv d1">Ein Dach ist nur so dicht wie sein Anschluss.</h2>
+        <ol class="steps">
+          <li class="rv"><strong>Anruf oder Anfrage</strong><span>Kurz schildern, worum es geht – gern mit Foto.</span></li>
+          <li class="rv d1"><strong>Termin vor Ort</strong><span>Aufmaß, Blick auf Bestand und Anschlüsse.</span></li>
+          <li class="rv d2"><strong>Schriftliches Angebot</strong><span>Werkstoff, Ausführung, klare Positionen.</span></li>
+          <li class="rv d3"><strong>Fertigung &amp; Montage</strong><span>Zuschnitt in der Werkstatt, Falzen auf dem Dach.</span></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="region rv">
+      <div>
+        <span class="mono">Einsatzgebiet</span>
+        <p>Aus Hermaringen für das Brenztal und den Landkreis Heidenheim.</p>
+      </div>
+      <ul class="places"><li>Hermaringen</li><li>Giengen an der Brenz</li><li>Heidenheim</li><li>Brenztal</li></ul>
+      <a class="btn btn-cu tnum" href="tel:+4973225914">07322 5914 anrufen</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Kontakt ============ -->
+<section id="kontakt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-k mono rv">Kontakt</div>
+        <h2 class="sec-h rv d1">Ihr Vorhaben, kurz beschrieben.</h2>
+      </div>
+      <p class="lead rv d2">Wir melden uns mit einem Terminvorschlag für die Besichtigung.</p>
+    </div>
+
+    <div class="contact rv">
+      <div class="c-info">
+        <h3>Klempnerei Dieter Keck</h3>
+        <p class="sub">Bauklempnerei · Blechbearbeitung</p>
+        <div class="c-row"><span class="mono">Telefon</span><a class="tel tnum" href="tel:+4973225914">07322 5914</a></div>
+        <div class="c-row"><span class="mono">Adresse</span><strong>Unter dem Benzenberg 1<br>89568 Hermaringen</strong></div>
+        <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=Unter+dem+Benzenberg+1+89568+Hermaringen" target="_blank" rel="noopener">Route planen
+          <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+
+      <form id="anfrage" novalidate>
+        <div class="f2">
+          <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" placeholder="Vor- und Nachname"></div>
+          <div class="field"><label for="f-tel">Telefon</label><input id="f-tel" name="tel" type="tel" autocomplete="tel" placeholder="07322 …"></div>
+        </div>
+        <div class="f2 stack">
+          <div class="field"><label for="f-ort">Ort</label><input id="f-ort" name="ort" autocomplete="address-level2" placeholder="z. B. Giengen"></div>
+          <div class="field"><label for="f-art">Leistung</label>
+            <select id="f-art" name="art">
+              <option>Dachrinnen &amp; Fallrohre</option>
+              <option>Kamin &amp; Gauben</option>
+              <option>Stehfalz &amp; Metalldach</option>
+              <option>Reparatur &amp; Wartung</option>
+              <option>Sonstiges</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label for="f-msg">Worum geht es?</label><textarea id="f-msg" name="msg" placeholder="z. B. Rinne tropft am Stoß über dem Eingang, Haus Baujahr 1978"></textarea></div>
+        <button class="btn btn-cu btn-lg" type="submit">Rückruf anfordern</button>
+        <p class="f-note">Ihre Angaben werden nur zur Bearbeitung der Anfrage verwendet.</p>
+        <p class="f-ok" id="f-ok" role="status">Demo-Vorschau: In der fertigen Website geht diese Anfrage direkt an die Klempnerei Keck.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap f-row">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 44 44" aria-hidden="true">
+        <rect width="44" height="44" fill="#242a30"/>
+        <path d="M8 30 L22 13 L36 30 Z" fill="#8d969e"/>
+        <path d="M5.5 31 L22 11 L38.5 31" fill="none" stroke="#d9895a" stroke-width="2.4"/>
+        <path d="M8 34.5 H36" stroke="#d9895a" stroke-width="1.6"/>
+      </svg>
+      <span class="brand-txt"><strong>Klempnerei Dieter Keck</strong><span>Unter dem Benzenberg 1 · 89568 Hermaringen</span></span>
+    </div>
+    <div class="f-links"><span>© 2026</span><a class="tnum" href="tel:+4973225914">07322 5914</a><a href="#">Impressum</a><a href="#">Datenschutz</a></div>
+  </div>
+</footer>
+
+<div style="position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:rgba(10,12,16,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#f8fafc;padding:7px 14px;border-radius:999px;font-family:-apple-system,sans-serif;font-size:12px;display:flex;align-items:center;gap:10px;z-index:999;border:1px solid rgba(255,255,255,.14);white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.35);">
+  <span>Entwurf: <strong>Kim Betcher</strong></span>
+  <a href="index.html" style="background:#fff;color:#0a0c10;font-weight:700;padding:3px 10px;border-radius:999px;text-decoration:none;font-size:11px;">Alle 4 Demos</a>
+</div>
+
+<script>
+  window.addEventListener('load', function(){ document.body.classList.add('loaded'); });
+  (function(){
+    var els = document.querySelectorAll('.rv');
+    if (!('IntersectionObserver' in window)) { els.forEach(function(e){ e.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.1 });
+    els.forEach(function(e){ io.observe(e); });
+  })();
+  document.getElementById('anfrage').addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('f-ok').classList.add('show');
+  });
+</script>
+</body>
+</html>

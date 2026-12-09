@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0c0f">
+<title>M. Holz Metallverarbeitung – Schlosserei, Sonderbau &amp; Glasperlenstrahlen in Herbrechtingen</title>
+<meta name="description" content="M. Holz Metallverarbeitung, Herbrechtingen: Geländer, Tore, Schweißkonstruktionen, Blechbearbeitung, Plasmaschneiden und Glasperlenstrahlen. Inhaber Mathias Holz, Grundweg 23, 07324 41190.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+  :root{
+    --bg:#0a0c0f;--bg2:#0f1216;--panel:#13171c;--panel2:#181d23;
+    --line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.15);
+    --text:#e6e9ed;--muted:#a3abb6;--dim:#7d8591;
+    --steel:#c9ced6;--glow:#f5a524;--glow2:#ffc46b;--glowdim:rgba(245,165,36,.12);
+    --display:'Archivo','Inter',sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+    --ease:cubic-bezier(.2,.7,.2,1);
+    --r:3px;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;overflow-x:hidden}
+  img,svg{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  ul,ol{list-style:none}
+  ::selection{background:var(--glow);color:#0a0c0f}
+  :focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+  .wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+
+  /* Typo */
+  h1,h2,h3{font-family:var(--display);font-stretch:112%;letter-spacing:-.02em;color:#fff;font-weight:700;text-wrap:balance}
+  p{text-wrap:pretty}
+  .label{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--glow);display:inline-flex;align-items:center;gap:10px}
+  .label::before{content:"";width:20px;height:1px;background:currentColor}
+  .h2{font-size:clamp(28px,3.9vw,46px);line-height:1.04;margin-top:14px}
+  .h2 em{font-style:normal;color:var(--steel);font-weight:500}
+  .lead{color:var(--muted);font-size:clamp(15px,1.3vw,16.5px);line-height:1.65;max-width:520px}
+  .tel{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:15px;line-height:1.2;padding:15px 22px;border-radius:var(--r);transition:background .2s,color .2s,border-color .2s,transform .2s;white-space:nowrap;cursor:pointer;border:1px solid transparent;font-family:inherit}
+  .btn svg{width:16px;height:16px;flex:none;transition:transform .25s var(--ease)}
+  .btn-glow{background:var(--glow);color:#0a0c0f}
+  .btn-glow:hover{background:var(--glow2)}
+  .btn-glow:hover svg.arr{transform:translateX(3px)}
+  .btn-line{border-color:var(--line2);color:#fff;background:rgba(10,12,15,.4)}
+  .btn-line:hover{border-color:var(--glow);color:var(--glow)}
+  .btn:active{transform:translateY(1px)}
+
+  /* Header */
+  header{position:fixed;inset:0 0 auto 0;z-index:60;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+  header.solid{background:rgba(10,12,15,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+  .nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .brand svg{width:40px;height:40px;flex:none}
+  .brand-txt{line-height:1.05;min-width:0}
+  .brand-txt b{display:block;font-family:var(--display);font-stretch:118%;font-size:16.5px;font-weight:800;letter-spacing:.03em;color:#fff;text-transform:uppercase}
+  .brand-txt small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:4px;white-space:nowrap}
+  .links{display:flex;gap:30px;font-size:14px;font-weight:500;color:#bcc2cb}
+  .links a{position:relative;padding:6px 0;transition:color .2s}
+  .links a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--glow);transition:right .25s var(--ease)}
+  .links a:hover{color:#fff}.links a:hover::after{right:0}
+  .nav-cta{padding:11px 16px;font-size:14px}
+  .burger{display:none;width:44px;height:44px;border:1px solid var(--line2);border-radius:var(--r);background:transparent;color:#fff;cursor:pointer;align-items:center;justify-content:center}
+  .burger span,.burger span::before,.burger span::after{display:block;width:18px;height:1.5px;background:currentColor;position:relative;transition:transform .25s,background .25s}
+  .burger span::before,.burger span::after{content:"";position:absolute;left:0}
+  .burger span::before{top:-6px}.burger span::after{top:6px}
+  .menu-open .burger span{background:transparent}
+  .menu-open .burger span::before{transform:translateY(6px) rotate(45deg)}
+  .menu-open .burger span::after{transform:translateY(-6px) rotate(-45deg)}
+  .mobile-menu{display:none}
+
+  /* Hero */
+  .hero{position:relative;min-height:min(100vh,860px);min-height:min(100svh,860px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate;padding:0}
+  .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 60%;z-index:-3;transform:scale(1.04);animation:heroIn 2.4s var(--ease) forwards}
+  @keyframes heroIn{to{transform:scale(1)}}
+  .hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(10,12,15,.96) 0%,rgba(10,12,15,.84) 36%,rgba(10,12,15,.28) 72%,rgba(10,12,15,.4) 100%),linear-gradient(0deg,var(--bg) 0%,rgba(10,12,15,0) 38%)}
+  .hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:80px 80px;mask-image:linear-gradient(90deg,#000 0%,transparent 55%);-webkit-mask-image:linear-gradient(90deg,#000 0%,transparent 55%);opacity:.5}
+  .hero-inner{padding-top:120px;padding-bottom:48px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:24px}
+  .hero-meta b{color:var(--glow);font-weight:500}
+  .hero h1{font-size:clamp(38px,7.2vw,98px);line-height:.94;letter-spacing:-.035em;font-weight:800;font-stretch:108%;max-width:860px;text-wrap:initial}
+  .hero h1 .thin{display:block;font-weight:500;color:var(--steel);font-stretch:100%;letter-spacing:-.03em}
+  .hero h1 .glow{color:var(--glow)}
+  .hero-slogan{margin-top:28px;max-width:500px;font-size:clamp(16px,1.5vw,18.5px);line-height:1.5;color:#dde0e5;border-left:2px solid var(--glow);padding-left:18px}
+  .hero-slogan small{display:block;margin-top:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .hero-strip{border-top:1px solid var(--line);background:rgba(10,12,15,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .strip-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+  .strip-item{padding:18px 20px 18px 0;display:flex;flex-direction:column;gap:3px}
+  .strip-item+.strip-item{padding-left:22px;border-left:1px solid var(--line)}
+  .strip-item span{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+  .strip-item b{font-family:var(--display);font-stretch:110%;font-weight:600;font-size:15.5px;color:#fff;line-height:1.3}
+
+  section{padding:clamp(60px,7.4vw,104px) 0;position:relative;scroll-margin-top:60px}
+  .sec-head{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+
+  /* Leistungen + Werkstatt */
+  .work{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(32px,5vw,72px);align-items:start}
+  .svc{border-top:1px solid var(--line2)}
+  .svc-row{display:grid;grid-template-columns:46px 1fr;gap:0 8px;padding:19px 0 20px;border-bottom:1px solid var(--line);position:relative}
+  .svc-row::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:var(--glow);transition:width .5s var(--ease)}
+  .svc-row:hover::before{width:100%}
+  .svc-num{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--glow);padding-top:6px}
+  .svc-row h3{font-size:clamp(18.5px,1.75vw,22px);line-height:1.2;font-weight:650;transition:color .25s}
+  .svc-row p{color:var(--muted);font-size:14.5px;line-height:1.55;margin-top:5px;max-width:520px}
+  .svc-row p a{color:var(--steel);border-bottom:1px solid var(--line2);white-space:nowrap;transition:color .2s,border-color .2s}
+  .svc-row p a:hover{color:var(--glow);border-color:var(--glow)}
+
+  .shop{border:1px solid var(--line2);background:var(--panel);position:relative;scroll-margin-top:90px}
+  .shop::before,.shop::after{content:"";position:absolute;width:11px;height:11px;border:solid var(--glow);pointer-events:none}
+  .shop::before{top:-1px;left:-1px;border-width:1px 0 0 1px}
+  .shop::after{bottom:-1px;right:-1px;border-width:0 1px 1px 0}
+  .shop-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--line)}
+  .shop-head b{color:var(--steel);font-weight:500}
+  .proc-grid{display:grid;grid-template-columns:1fr 1fr}
+  .proc{padding:15px 16px 16px;border-bottom:1px solid var(--line);transition:background .3s;min-width:0}
+  .proc:nth-child(odd){border-right:1px solid var(--line)}
+  .proc:hover{background:var(--panel2)}
+  .proc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--dim)}
+  .proc-top svg{width:24px;height:24px;color:var(--steel);flex:none}
+  .proc b{display:block;font-family:var(--display);font-stretch:108%;font-size:16px;font-weight:650;letter-spacing:-.01em;color:#fff;line-height:1.2}
+  .proc small{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--muted);margin-top:4px}
+  .proc.hl{background:linear-gradient(150deg,rgba(245,165,36,.13),rgba(245,165,36,0) 65%)}
+  .proc.hl .proc-top{color:var(--glow)}
+  .mats{display:grid;grid-template-columns:repeat(5,1fr)}
+  .mat{position:relative;min-height:96px;padding:10px 10px 11px;display:flex;flex-direction:column;min-width:0}
+  .mat+.mat{border-left:1px solid rgba(0,0,0,.45)}
+  .mat i{font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:rgba(255,255,255,.82)}
+  .mat b{font-family:var(--display);font-stretch:115%;font-weight:700;font-size:24px;line-height:1;letter-spacing:-.02em;color:#fff;margin-top:auto}
+  .mat span{font-size:11px;font-weight:500;color:rgba(255,255,255,.88);margin-top:4px;line-height:1.2}
+  .m-st{background:linear-gradient(155deg,#3b4048 0%,#24282e 60%,#1a1d22 100%)}
+  .m-es{background:repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 4px),linear-gradient(155deg,#6c737c 0%,#454b53 55%,#2b3036 100%)}
+  .m-al{background:linear-gradient(155deg,#858c95 0%,#565d65 55%,#363b41 100%)}
+  .m-cu{background:linear-gradient(155deg,#9c5530 0%,#683318 55%,#3b1d0e 100%)}
+  .m-ms{background:linear-gradient(155deg,#9a7d34 0%,#69561f 55%,#393012 100%)}
+
+  /* Glasperlenstrahlen */
+  .tech{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden}
+  .tech::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent);-webkit-mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent);pointer-events:none}
+  .tech .wrap{position:relative}
+  .bead{display:grid;grid-template-columns:1.08fr .92fr;border:1px solid var(--line2);background:var(--panel);box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}
+  .bead-visual{display:flex;flex-direction:column;padding:16px clamp(16px,2.4vw,28px) 14px;min-height:430px;border-right:1px solid var(--line2);background:radial-gradient(120% 90% at 50% 0%,#151a20 0%,#0c0f13 70%)}
+  .bead-cap,.bead-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .bead-cap{margin-bottom:12px}
+  .bead-hint{display:inline-flex;align-items:center;gap:8px;color:var(--muted)}
+  .bead-hint svg{width:16px;height:16px;color:var(--glow)}
+  .bead-stage{position:relative;flex:1;min-height:220px;overflow:hidden;border-radius:2px;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;box-shadow:0 26px 50px -18px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.12)}
+  .plate{position:absolute;inset:0}
+  .plate-raw{background:
+      radial-gradient(ellipse 9% 16% at 71% 28%,rgba(20,16,12,.35),transparent 70%),
+      radial-gradient(ellipse 14% 9% at 12% 76%,rgba(20,16,12,.3),transparent 70%),
+      linear-gradient(90deg,transparent 12%,rgba(58,104,190,.30) 21%,rgba(118,72,150,.34) 26.5%,rgba(196,128,52,.44) 31%,rgba(36,27,22,.62) 34%,rgba(196,128,52,.44) 37%,rgba(118,72,150,.34) 41.5%,rgba(58,104,190,.30) 47%,transparent 56%),
+      repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px),
+      linear-gradient(115deg,#454a51,#6a7078 35%,#3c4147 60%,#595f67)}
+  .plate-done{clip-path:inset(0 0 0 var(--cut,50%));background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+      radial-gradient(90% 70% at 70% 20%,rgba(255,255,255,.22),transparent 60%),
+      linear-gradient(135deg,#b2b7be,#d2d6db 45%,#a7acb3)}
+  .seam{position:absolute;top:0;bottom:0;left:34%;width:13px;transform:translateX(-50%);border-radius:7px}
+  .plate-raw .seam{background:repeating-linear-gradient(180deg,rgba(0,0,0,.42) 0 2px,rgba(255,255,255,.10) 2px 6px);box-shadow:0 0 0 1px rgba(0,0,0,.25),0 0 14px rgba(0,0,0,.35)}
+  .plate-done .seam{background:repeating-linear-gradient(180deg,rgba(0,0,0,.10) 0 2px,rgba(255,255,255,.34) 2px 6px);box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+  .plate-tag{position:absolute;top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:5px 8px;border-radius:2px;pointer-events:none}
+  .plate-raw .plate-tag{left:12px;background:rgba(10,12,15,.72);color:#d9dde2}
+  .plate-done .plate-tag{right:12px;background:rgba(255,255,255,.78);color:#14181d}
+  .bead-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+  .bead-handle{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:1px;background:var(--glow);pointer-events:none;box-shadow:0 0 14px rgba(245,165,36,.75),0 0 0 1px rgba(10,12,15,.25)}
+  .bead-handle::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:10px;transform:translateX(-50%);background:var(--glow);clip-path:polygon(0 0,100% 0,50% 7px,50% calc(100% - 7px),100% 100%,0 100%,50% calc(100% - 7px),50% 7px)}
+  .bead-handle::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;transform:translate(-50%,-50%);border-radius:50%;border:1px solid var(--glow);background:#0a0c0f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5a524' stroke-width='1.8' stroke-linecap='square'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center/20px no-repeat;box-shadow:0 0 0 5px rgba(10,12,15,.3),0 10px 24px rgba(0,0,0,.55);transition:transform .2s var(--ease),box-shadow .2s}
+  .bead-stage:hover .bead-handle::after,.bead-visual.drag .bead-handle::after{transform:translate(-50%,-50%) scale(1.08);box-shadow:0 0 0 5px rgba(245,165,36,.16),0 10px 24px rgba(0,0,0,.55)}
+  .bead-range:focus-visible~.bead-handle::after{outline:2px solid #fff;outline-offset:3px}
+  .bead-rule{height:8px;margin:9px 0 7px;border-right:1px solid rgba(255,255,255,.3);background:linear-gradient(90deg,rgba(255,255,255,.3) 1px,transparent 1px) 0 0/10% 100% repeat-x,linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px) 0 100%/2% 50% repeat-x}
+  .bead-foot span:last-child{color:var(--glow)}
+  .bead-text{padding:clamp(26px,3.6vw,48px);display:flex;flex-direction:column;justify-content:center}
+  .bead-text .h2{font-size:clamp(27px,3.1vw,38px);margin-bottom:14px}
+  .bead-text p{color:var(--muted);font-size:15px;line-height:1.65}
+  .bead-list{margin:22px 0 26px;border-top:1px solid var(--line)}
+  .bead-list li{display:grid;grid-template-columns:124px 1fr;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.5}
+  .bead-list li span{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding-top:3px}
+  .bead-text .btn{align-self:flex-start}
+
+  /* Ablauf */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+  .steps::before{content:"";position:absolute;left:0;right:0;top:20px;height:1px;background:var(--line2)}
+  .step{padding-right:26px;position:relative}
+  .step-dot{width:41px;height:41px;border:1px solid var(--line2);background:var(--bg);display:grid;place-items:center;font-family:var(--mono);font-size:12px;color:var(--glow);position:relative;margin-bottom:20px;transition:border-color .3s,background .3s}
+  .step:hover .step-dot{border-color:var(--glow);background:#17130b}
+  .step h3{font-size:19px;font-weight:650;margin-bottom:6px}
+  .step p{color:var(--muted);font-size:14.5px;line-height:1.55}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:clamp(30px,4vw,48px)}
+  .fact{background:var(--bg2);padding:16px 20px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
+  .fact b{font-family:var(--display);font-stretch:110%;font-size:16px;color:#fff;font-weight:650}
+  .fact span{font-size:13.5px;color:var(--muted)}
+
+  /* Kontakt */
+  .contact{border-top:1px solid var(--line);background:linear-gradient(180deg,var(--bg2),var(--bg) 70%)}
+  .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,4vw,60px);align-items:start}
+  .c-big{display:inline-block;font-family:var(--display);font-stretch:112%;font-weight:700;font-size:clamp(34px,4.2vw,52px);letter-spacing:-.02em;color:#fff;line-height:1;margin:22px 0 10px;transition:color .2s}
+  .c-big:hover{color:var(--glow)}
+  .c-mail{display:inline-block;font-size:clamp(14.5px,1.4vw,16.5px);color:var(--steel);border-bottom:1px solid var(--line2);padding-bottom:2px;overflow-wrap:anywhere;transition:color .2s,border-color .2s}
+  .c-mail:hover{color:var(--glow);border-color:var(--glow)}
+  .c-table{margin-top:28px;border-top:1px solid var(--line2)}
+  .c-row{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.5}
+  .c-row span{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);padding-top:4px}
+  .c-row b{font-weight:500;color:#fff}
+  .form{background:var(--panel);border:1px solid var(--line2);padding:clamp(20px,3vw,34px);position:relative}
+  .form-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .form-head b{color:var(--glow);font-weight:500;text-align:right}
+  .f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .field{margin-bottom:13px}
+  .field label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+  .field input,.field textarea,.field select{width:100%;padding:13px 14px;background:var(--bg);border:1px solid var(--line2);border-radius:2px;color:#fff;font-family:inherit;font-size:16px;line-height:1.4;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+  .field ::placeholder{color:#6d7581;opacity:1}
+  .field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a3abb6' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:16px;padding-right:40px}
+  .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--glow);box-shadow:0 0 0 3px var(--glowdim)}
+  .field textarea{min-height:92px;resize:vertical;display:block}
+  .form .btn{width:100%;margin-top:4px}
+  .form-note{margin-top:12px;font-size:12.5px;color:var(--dim)}
+  .form-ok{display:none;margin-top:14px;padding:13px 15px;border:1px solid rgba(245,165,36,.4);background:var(--glowdim);font-size:14px;color:#fff}
+  .form.sent .form-ok{display:block}
+
+  footer{border-top:1px solid var(--line);padding:40px 0 84px;background:var(--bg2)}
+  .f-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px;align-items:start}
+  .f-grid h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);font-weight:500;margin-bottom:10px}
+  .f-grid p,.f-grid a{font-size:14px;color:#b3bac3;display:block;line-height:1.8}
+  .f-grid a:hover{color:var(--glow)}
+  .f-grid a.brand{display:flex;line-height:1.05;margin-bottom:14px}
+  .f-bottom{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12.5px;color:var(--dim)}
+
+  /* Reveal */
+  .js .rv{opacity:0;transform:translateY(20px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
+  .js .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .js .rv{opacity:1;transform:none;transition:none}
+    .hero-img{animation:none;transform:none}
+  }
+
+  /* Responsive */
+  @media (max-width:1020px){
+    .links{display:none}
+    .work{grid-template-columns:1fr}
+    .bead{grid-template-columns:1fr}
+    .bead-visual{border-right:none;border-bottom:1px solid var(--line2);min-height:360px}
+    .burger{display:inline-flex}
+    .mobile-menu{display:block;position:fixed;inset:70px 0 auto 0;background:rgba(10,12,15,.97);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:6px clamp(18px,4vw,40px) 20px;transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s;z-index:59}
+    .menu-open .mobile-menu{opacity:1;transform:none;visibility:visible}
+    .menu-open header{background:rgba(10,12,15,.97);border-color:var(--line)}
+    .mobile-menu a{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);font-family:var(--display);font-stretch:110%;font-size:19px;font-weight:600;color:#fff}
+    .mobile-menu a small{font-family:var(--mono);font-size:11px;color:var(--glow);align-self:center}
+    .mobile-menu .btn{margin-top:16px;width:100%;justify-content:center;padding:15px 22px;border:1px solid transparent;font-family:inherit;font-stretch:normal;font-size:15px;color:#0a0c0f}
+  }
+  @media (max-width:760px){
+    .nav{height:62px}
+    .nav-cta{display:none}
+    .brand svg{width:38px;height:38px}
+    .mobile-menu{inset:62px 0 auto 0}
+    .hero{min-height:0}
+    .hero::before{background:linear-gradient(180deg,rgba(10,12,15,.6) 0%,rgba(10,12,15,.72) 38%,rgba(10,12,15,.95) 76%,var(--bg) 100%)}
+    .hero::after{display:none}
+    .hero-img{object-position:72% 50%}
+    .hero-inner{padding-top:112px;padding-bottom:30px}
+    .hero-meta{font-size:10px;letter-spacing:.12em;gap:4px 14px;margin-bottom:18px}
+    .hero h1{font-size:clamp(34px,9.7vw,46px);line-height:.97}
+    .hero-slogan{margin-top:22px;padding-left:15px}
+    .hero-btns{margin-top:24px;gap:10px}
+    .hero-btns .btn{flex:1 1 100%}
+    .strip-grid{grid-template-columns:1fr 1fr}
+    .strip-item,.strip-item+.strip-item{padding:13px 12px 13px 0;border-left:none}
+    .strip-item:nth-child(even){padding-left:14px;border-left:1px solid var(--line)}
+    .strip-item:nth-child(n+3){border-top:1px solid var(--line)}
+    .strip-item b{font-size:14px}
+    .sec-head{grid-template-columns:1fr;gap:12px}
+    .svc-row{grid-template-columns:34px 1fr;padding:16px 0 17px}
+    .svc-row p,.bead-text p,.step p{hyphens:auto;-webkit-hyphens:auto}
+    .proc{padding:13px 13px 14px}
+    .proc b{font-size:14.5px;font-stretch:100%}
+    .proc-top{letter-spacing:.1em}
+    .mat{min-height:84px;padding:9px 7px 10px}
+    .mat b{font-size:21px}
+    .mat span{font-size:10.5px}
+    .bead-visual{min-height:310px;padding:14px 14px 12px}
+    .bead-cap,.bead-foot{font-size:9.5px;letter-spacing:.1em}
+    .bead-stage{min-height:200px}
+    .bead-list{margin:18px 0 22px}
+    .bead-list li{grid-template-columns:1fr;gap:1px;padding:10px 0}
+    .bead-text .btn{align-self:stretch}
+    .steps{grid-template-columns:1fr}
+    .steps::before{left:20px;right:auto;top:0;bottom:24px;width:1px;height:auto}
+    .step{display:grid;grid-template-columns:41px 1fr;gap:0 16px;padding:0 0 20px}
+    .step:last-child{padding-bottom:0}
+    .step-dot{margin:0}
+    .step h3{font-size:18px;margin:1px 0 3px}
+    .facts{grid-template-columns:1fr}
+    .fact{padding:13px 16px}
+    .contact-grid{grid-template-columns:1fr}
+    .c-row{grid-template-columns:92px 1fr;gap:12px}
+    .f2{grid-template-columns:1fr;gap:0}
+    .form-head{margin-bottom:16px}
+    footer{padding-top:34px}
+    .f-grid{grid-template-columns:1fr;gap:20px}
+    .f-grid a.brand{margin-bottom:10px}
+    .f-bottom{margin-top:24px}
+  }
+  @media (max-width:360px){
+    .brand-txt small{letter-spacing:.12em}
+    .mat i{display:none}
+    .form-head b{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- Logo-Symbol einmal definiert -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="steelGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef0f3"/><stop offset=".5" stop-color="#9aa1aa"/><stop offset="1" stop-color="#d9dde2"/>
+    </linearGradient>
+    <symbol id="logo" viewBox="0 0 48 48">
+      <path d="M10 3h28l7 7v28l-7 7H10l-7-7V10z" fill="#12161b" stroke="url(#steelGrad)" stroke-width="1.6"/>
+      <path d="M8.5 6.5h31M8.5 41.5h31" stroke="#f5a524" stroke-width=".9" opacity=".55"/>
+      <path d="M12 34V14l7.5 11L27 14v20" fill="none" stroke="url(#steelGrad)" stroke-width="3.2" stroke-linejoin="miter" stroke-linecap="square"/>
+      <path d="M27 24h9M36 14v20" fill="none" stroke="url(#steelGrad)" stroke-width="3.2" stroke-linecap="square"/>
+      <circle cx="27" cy="24" r="2.6" fill="#f5a524"/>
+      <circle cx="27" cy="24" r="5" fill="#f5a524" opacity=".18"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header id="top-bar">
+  <div class="wrap nav">
+    <a href="#top" class="brand" aria-label="M. Holz Metallverarbeitung – Startseite">
+      <svg aria-hidden="true"><use href="#logo"/></svg>
+      <span class="brand-txt"><b>M. Holz</b><small>Metallverarbeitung</small></span>
+    </a>
+    <nav class="links" aria-label="Hauptnavigation">
+      <a href="#leistungen">Leistungen</a>
+      <a href="#strahlen">Glasperlenstrahlen</a>
+      <a href="#ablauf">Ablauf</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="btn btn-glow nav-cta tel" href="tel:+49732441190">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>
+      07324 41190
+    </a>
+    <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobile-menu"><span></span></button>
+  </div>
+</header>
+<nav class="mobile-menu" id="mobile-menu" aria-label="Mobile Navigation">
+  <a href="#leistungen">Leistungen <small>01</small></a>
+  <a href="#strahlen">Glasperlenstrahlen <small>02</small></a>
+  <a href="#ablauf">Ablauf <small>03</small></a>
+  <a href="#kontakt">Kontakt <small>04</small></a>
+  <a class="btn btn-glow tel" href="tel:+49732441190">Anrufen: 07324 41190</a>
+</nav>
+
+<main id="top">
+<section class="hero">
+  <img class="hero-img" src="img/hero_mholz.jpg" alt="WIG-Schweißnaht an einem Edelstahlrohr in der Werkstatt von M. Holz Metallverarbeitung" fetchpriority="high">
+  <div class="wrap hero-inner">
+    <div class="hero-meta rv"><span><b>N 48°37′</b> · E 10°10′</span><span>Grundweg 23 · 89542 Herbrechtingen</span></div>
+    <h1 class="rv" style="--d:.08s"><span class="thin">Metall nach Maß.</span>Geschweißt, gekantet, <span class="glow">gestrahlt.</span></h1>
+    <p class="hero-slogan rv" style="--d:.16s">„Für jedes Problem gibt es eine Lösung – und dafür sind wir Ihr Mann.“<small>Mathias Holz · Inhaber</small></p>
+    <div class="hero-btns rv" style="--d:.24s">
+      <a class="btn btn-glow" href="#kontakt">Projekt anfragen
+        <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-line tel" href="tel:+49732441190">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>
+        07324 41190</a>
+    </div>
+  </div>
+  <div class="hero-strip">
+    <div class="wrap strip-grid">
+      <div class="strip-item"><span>Werkstoffe</span><b>Stahl · Edelstahl · Alu</b></div>
+      <div class="strip-item"><span>Oberfläche</span><b>Eigene Strahlkabine</b></div>
+      <div class="strip-item"><span>Kunden</span><b>Privat &amp; Industrie</b></div>
+      <div class="strip-item"><span>Aufmaß</span><b>Kreis Heidenheim &amp; Ostalb</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- Leistungen, Maschinenpark, Werkstoffe -->
+<section id="leistungen">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv">
+        <span class="label">01 · Leistungen</span>
+        <h2 class="h2">Kein Standard <em>von der Stange.</em></h2>
+      </div>
+      <p class="lead rv" style="--d:.08s">Vom Edelstahlgeländer am Einfamilienhaus bis zur Schweißkonstruktion für den Industriebetrieb – gefertigt in Herbrechtingen, auf Maß, nach Zeichnung oder nach Muster.</p>
+    </div>
+
+    <div class="work">
+      <ol class="svc">
+        <li class="svc-row rv">
+          <span class="svc-num">01</span>
+          <div><h3>Geländer, Zäune &amp; Tore</h3>
+          <p>Balkon- und Treppengeländer, Handläufe, Fenstergitter und Gartentore – aus Edelstahl, verzinktem oder pulverbeschichtetem Stahl und Schmiedeeisen.</p></div>
+        </li>
+        <li class="svc-row rv" style="--d:.05s">
+          <span class="svc-num">02</span>
+          <div><h3>Industrie &amp; Sonderbau</h3>
+          <p>Schweißkonstruktionen, Gestelle, Behälter und passgenaue Einzelteile nach Zeichnung oder Muster – auch als Kleinserie.</p></div>
+        </li>
+        <li class="svc-row rv" style="--d:.1s">
+          <span class="svc-num">03</span>
+          <div><h3>Blechbearbeitung &amp; Plasma</h3>
+          <p>Blechtafeln kanten, Rohre biegen, drehen und plasmaschneiden – nach Zeichnung oder Schablone.</p></div>
+        </li>
+        <li class="svc-row rv" style="--d:.15s">
+          <span class="svc-num">04</span>
+          <div><h3>Glasperlenstrahlen</h3>
+          <p>Reinigen, entzundern und seidenmatt veredeln in der eigenen Strahlkabine. <a href="#strahlen">Vorher/Nachher ansehen</a></p></div>
+        </li>
+        <li class="svc-row rv" style="--d:.2s">
+          <span class="svc-num">05</span>
+          <div><h3>Feuerkörbe &amp; Metall-Design</h3>
+          <p>Feuerkörbe, Gartenelemente und Einzelstücke aus massivem Stahl – handgefertigt, nicht aus dem Katalog.</p></div>
+        </li>
+      </ol>
+
+      <aside class="shop rv" id="maschinenpark" style="--d:.1s" aria-label="Maschinenpark und Werkstoffe">
+        <div class="shop-head"><b>Maschinenpark</b><span>Alles unter einem Dach</span></div>
+        <ul class="proc-grid">
+          <li class="proc">
+            <div class="proc-top"><span>P-01 · Fügen</span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 38L30 18"/><path d="M27 15l6 6 6-6-6-6z"/><path d="M6 42l4-4" stroke="#f5a524" stroke-width="2.6"/><path d="M4 36l3 1M9 44l1-3M2 41l3-1" stroke="#f5a524"/></svg></div>
+            <b>Schweißen</b><small>WIG · MAG</small>
+          </li>
+          <li class="proc">
+            <div class="proc-top"><span>P-02 · Trennen</span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="30" width="36" height="8"/><path d="M24 6v14M20 10h8"/><path d="M24 20l-2 10M24 20l2 10" stroke="#f5a524" stroke-width="2.2"/></svg></div>
+            <b>Plasmaschneiden</b><small>Konturen · Zuschnitt</small>
+          </li>
+          <li class="proc">
+            <div class="proc-top"><span>P-03 · Umformen</span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 36h14l14-22"/><path d="M14 40h24M26 8l12 8" opacity=".6"/><path d="M34 14l4 2" stroke="#f5a524" stroke-width="2.4"/></svg></div>
+            <b>Kanten &amp; Rohrbiegen</b><small>Blech · Rohr · Profil</small>
+          </li>
+          <li class="proc">
+            <div class="proc-top"><span>P-04 · Spanen</span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="18" width="10" height="12"/><path d="M14 20h22v8H14"/><path d="M20 20v8M26 20v8" opacity=".5"/><path d="M38 12l-4 8" stroke="#f5a524" stroke-width="2.4"/></svg></div>
+            <b>Drehen</b><small>Bolzen · Buchsen</small>
+          </li>
+          <li class="proc">
+            <div class="proc-top"><span>P-05 · Montage</span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 8h32v32H8z"/><path d="M16 14v20M32 14v20M16 24h16"/><path d="M8 8l4 4M40 8l-4 4M8 40l4-4M40 40l-4-4" stroke="#f5a524"/></svg></div>
+            <b>Aufmaß &amp; Montage</b><small>Einbau · Reparatur</small>
+          </li>
+          <li class="proc hl">
+            <div class="proc-top"><span>P-06 · Veredeln</span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="28" width="36" height="12"/><path d="M24 4v10M18 6l4 9M30 6l-4 9" stroke="#f5a524" stroke-width="2.2"/><circle cx="16" cy="22" r="1.2" fill="#f5a524" stroke="none"/><circle cx="24" cy="20" r="1.2" fill="#f5a524" stroke="none"/><circle cx="32" cy="22" r="1.2" fill="#f5a524" stroke="none"/></svg></div>
+            <b>Glasperlenstrahlen</b><small>Eigene Kabine</small>
+          </li>
+        </ul>
+        <div class="shop-head"><b>Werkstoffe</b><span>Nach Einsatz gewählt</span></div>
+        <ul class="mats">
+          <li class="mat m-st"><i>Fe</i><b>St</b><span>Stahl</span></li>
+          <li class="mat m-es"><i>CrNi</i><b>VA</b><span>Edelstahl</span></li>
+          <li class="mat m-al"><i>Al</i><b>Al</b><span>Aluminium</span></li>
+          <li class="mat m-cu"><i>Cu</i><b>Cu</b><span>Kupfer</span></li>
+          <li class="mat m-ms"><i>CuZn</i><b>Ms</b><span>Messing</span></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- Glasperlenstrahlen -->
+<section id="strahlen" class="tech">
+  <div class="wrap">
+    <div class="bead rv">
+      <div class="bead-visual" id="bead">
+        <div class="bead-cap">
+          <span>Probeblech 1.4301</span>
+          <span class="bead-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M3 12h18"/></svg>Ziehen</span>
+        </div>
+        <div class="bead-stage">
+          <div class="plate plate-raw"><i class="seam"></i><span class="plate-tag">Roh</span></div>
+          <div class="plate plate-done"><i class="seam"></i><span class="plate-tag">Gestrahlt</span></div>
+          <input class="bead-range" type="range" min="6" max="94" value="50" aria-label="Vergleich: vor und nach dem Glasperlenstrahlen">
+          <div class="bead-handle"></div>
+        </div>
+        <div class="bead-rule" aria-hidden="true"></div>
+        <div class="bead-foot"><span>Vorher · Anlauffarben</span><span>Nachher · seidenmatt</span></div>
+      </div>
+      <div class="bead-text">
+        <span class="label">02 · Oberfläche</span>
+        <h2 class="h2">Glasperlen&shy;strahlen <em>aus der eigenen Kabine.</em></h2>
+        <p>Feine Glaskugeln treffen mit Druckluft auf das Werkstück. Anlauffarben, Zunder und leichte Verschmutzungen verschwinden, die Oberfläche wird gleichmäßig seidenmatt – bei sehr geringem Materialabtrag.</p>
+        <ul class="bead-list">
+          <li><span>Geeignet für</span>Edelstahl, Stahl, Aluminium, Kupfer und Messing</li>
+          <li><span>Einsatz</span>Schweißnähte egalisieren, Bauteile aufbereiten, Sichtflächen veredeln</li>
+          <li><span>Ihr Vorteil</span>Keine Fremdvergabe, kurze Wege – auch für mitgebrachte Einzelteile</li>
+        </ul>
+        <a class="btn btn-glow" href="#kontakt">Teile zum Strahlen anfragen
+          <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Ablauf -->
+<section id="ablauf">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv">
+        <span class="label">03 · Ablauf</span>
+        <h2 class="h2">Vom Anruf <em>bis zur Montage.</em></h2>
+      </div>
+      <p class="lead rv" style="--d:.08s">Sie sprechen von Anfang bis Ende mit dem, der Ihr Teil auch baut. Keine Hotline, keine Weiterleitung.</p>
+    </div>
+    <ol class="steps">
+      <li class="step rv"><div class="step-dot">01</div><div><h3>Anfrage</h3><p>Anruf, E-Mail oder Foto mit Skizze – grobe Maße genügen für den Anfang.</p></div></li>
+      <li class="step rv" style="--d:.06s"><div class="step-dot">02</div><div><h3>Aufmaß</h3><p>Vor Ort im Kreis Heidenheim und auf der Ostalb, mit Beratung zu Werkstoff und Oberfläche.</p></div></li>
+      <li class="step rv" style="--d:.12s"><div class="step-dot">03</div><div><h3>Fertigung</h3><p>Zuschnitt, Schweißen, Kanten und Strahlen in der Werkstatt am Grundweg.</p></div></li>
+      <li class="step rv" style="--d:.18s"><div class="step-dot">04</div><div><h3>Montage</h3><p>Einbau beim Kunden oder Abholung in Herbrechtingen – wie es für Sie passt.</p></div></li>
+    </ol>
+    <div class="facts rv">
+      <div class="fact"><b>Direkter Draht</b><span>Kein Vertrieb, kein Callcenter</span></div>
+      <div class="fact"><b>Ab Stückzahl 1</b><span>Auch Einzelteile und Reparaturen</span></div>
+      <div class="fact"><b>Regional</b><span>Herbrechtingen und Umgebung</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Kontakt -->
+<section id="kontakt" class="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <span class="label rv">04 · Kontakt</span>
+      <h2 class="h2 rv" style="--d:.05s">Anrufen oder <em>Skizze schicken.</em></h2>
+      <div class="rv" style="--d:.1s">
+        <a class="c-big tel" href="tel:+49732441190">07324 41190</a><br>
+        <a class="c-mail" href="mailto:info@mholz-metallverarbeitung.de">info@mholz-metallverarbeitung.de</a>
+      </div>
+      <div class="c-table rv" style="--d:.15s">
+        <div class="c-row"><span>Betrieb</span><b>M. Holz Metallverarbeitung</b></div>
+        <div class="c-row"><span>Inhaber</span><b>Mathias Holz</b></div>
+        <div class="c-row"><span>Werkstatt</span><b>Grundweg 23<br>89542 Herbrechtingen</b></div>
+      </div>
+    </div>
+
+    <form class="form rv" id="form" style="--d:.08s" novalidate>
+      <div class="form-head"><span>Projektanfrage</span><b>Antwort durch den Inhaber</b></div>
+      <div class="f2">
+        <div class="field"><label for="f-name">Name / Firma</label><input id="f-name" name="name" autocomplete="name" placeholder="Vor- und Nachname"></div>
+        <div class="field"><label for="f-kontakt">Telefon oder E-Mail</label><input id="f-kontakt" name="kontakt" autocomplete="tel" placeholder="07324 …"></div>
+      </div>
+      <div class="field"><label for="f-art">Art des Projekts</label>
+        <select id="f-art" name="art">
+          <option>Geländer, Zaun oder Tor</option>
+          <option>Industrie / Sonderanfertigung</option>
+          <option>Blechbearbeitung / Plasmaschneiden</option>
+          <option>Glasperlenstrahlen</option>
+          <option>Feuerkorb / Metall-Design</option>
+          <option>Reparatur / Sonstiges</option>
+        </select>
+      </div>
+      <div class="field"><label for="f-text">Beschreibung</label><textarea id="f-text" name="text" placeholder="Maße, Werkstoff, Einbauort – Fotos gern per E-Mail nachreichen."></textarea></div>
+      <button class="btn btn-glow" type="submit">Anfrage senden
+        <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <p class="form-note">Ihre Angaben werden nur zur Bearbeitung der Anfrage verwendet.</p>
+      <div class="form-ok" role="status">Demo-Vorschau: In der fertigen Website geht diese Anfrage direkt an info@mholz-metallverarbeitung.de.</div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <a href="#top" class="brand" aria-label="Nach oben">
+          <svg aria-hidden="true"><use href="#logo"/></svg>
+          <span class="brand-txt"><b>M. Holz</b><small>Metallverarbeitung</small></span>
+        </a>
+        <p style="max-width:320px">Schlosserei, Sonderbau und Glasperlenstrahlen in Herbrechtingen.</p>
+      </div>
+      <div>
+        <h4>Werkstatt</h4>
+        <p>M. Holz Metallverarbeitung · Mathias Holz<br>Grundweg 23 · 89542 Herbrechtingen</p>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <a class="tel" href="tel:+49732441190">07324 41190</a>
+        <a href="mailto:info@mholz-metallverarbeitung.de" style="overflow-wrap:anywhere">info@mholz-metallverarbeitung.de</a>
+      </div>
+    </div>
+    <div class="f-bottom"><span>© 2026 M. Holz Metallverarbeitung</span><span>Impressum · Datenschutz</span></div>
+  </div>
+</footer>
+
+<div style="position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:rgba(10,12,16,.88);backdrop-filter:blur(10px);color:#f8fafc;padding:7px 14px;border-radius:999px;font-family:-apple-system,sans-serif;font-size:12px;display:flex;align-items:center;gap:10px;z-index:999;border:1px solid rgba(255,255,255,.14);white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.35);">
+  <span>Entwurf: <strong>Kim Betcher</strong></span>
+  <a href="index.html" style="background:#fff;color:#0a0c10;font-weight:700;padding:3px 10px;border-radius:999px;text-decoration:none;font-size:11px;">Alle 4 Demos</a>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement, header=document.getElementById('top-bar');
+  var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  // Header
+  function onScroll(){header.classList.toggle('solid',window.scrollY>40)}
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+
+  // Mobile-Menü
+  var burger=document.getElementById('burger');
+  function setMenu(open){root.classList.toggle('menu-open',open);burger.setAttribute('aria-expanded',open);burger.setAttribute('aria-label',open?'Menü schließen':'Menü öffnen')}
+  burger.addEventListener('click',function(){setMenu(!root.classList.contains('menu-open'))});
+  document.querySelectorAll('#mobile-menu a').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
+
+  // Vorher/Nachher-Regler
+  var bead=document.getElementById('bead'), stage=bead.querySelector('.bead-stage'), range=bead.querySelector('.bead-range');
+  var MIN=+range.min, MAX=+range.max, touched=false, drag=null;
+  function setCut(v){
+    v=Math.max(MIN,Math.min(MAX,v));
+    bead.style.setProperty('--cut',v+'%');
+    range.value=Math.round(v);
+    range.setAttribute('aria-valuetext',Math.round(100-v)+' Prozent gestrahlt');
+  }
+  function fromPointer(e){var r=stage.getBoundingClientRect();setCut((e.clientX-r.left)/r.width*100)}
+  range.addEventListener('input',function(){touched=true;setCut(+range.value)});
+  stage.addEventListener('pointerdown',function(e){
+    if(e.button)return;
+    touched=true;
+    drag={id:e.pointerId,x:e.clientX,live:e.pointerType!=='touch'};
+    try{stage.setPointerCapture(e.pointerId)}catch(_){}
+    if(drag.live){bead.classList.add('drag');fromPointer(e)}
+  });
+  stage.addEventListener('pointermove',function(e){
+    if(!drag||e.pointerId!==drag.id)return;
+    // Touch: erst nach klarer Seitwärtsbewegung übernehmen, damit Scrollen frei bleibt
+    if(!drag.live){if(Math.abs(e.clientX-drag.x)<6)return;drag.live=true;bead.classList.add('drag')}
+    fromPointer(e);
+  });
+  function endDrag(e){if(drag&&e.pointerId===drag.id){drag=null;bead.classList.remove('drag')}}
+  stage.addEventListener('pointerup',endDrag);
+  stage.addEventListener('pointercancel',endDrag);
+  setCut(+range.value);
+
+  // Einmaliger Wisch beim ersten Sichtkontakt
+  function sweep(){
+    if(calm||touched)return;
+    var from=86,to=50,t0=null;
+    function tick(t){
+      if(touched)return;
+      if(t0===null)t0=t;
+      var p=Math.min(1,(t-t0)/1300), e=1-Math.pow(1-p,3);
+      setCut(from+(to-from)*e);
+      if(p<1)requestAnimationFrame(tick);
+    }
+    setCut(from);requestAnimationFrame(tick);
+  }
+
+  // Scroll-Reveal
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -5% 0px'});
+    els.forEach(function(el){io.observe(el)});
+    var bo=new IntersectionObserver(function(entries){if(entries[0].isIntersecting){bo.disconnect();sweep()}},{threshold:.45});
+    bo.observe(stage);
+  } else { els.forEach(function(el){el.classList.add('in')}) }
+
+  // Formular (Demo)
+  var form=document.getElementById('form');
+  form.addEventListener('submit',function(e){e.preventDefault();form.classList.add('sent')});
+})();
+</script>
+</body>
+</html>

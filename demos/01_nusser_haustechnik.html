@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nusser Haustechnik – Heizung, Wärmepumpe, Bad &amp; Lüftung in Herbrechtingen</title>
+<meta name="description" content="Nusser Haustechnik, Achim Nusser: Heizung, Wärmepumpen, Badsanierung, Sanitär und Lüftung in Herbrechtingen und im Landkreis Heidenheim. Telefon 07324 4100796.">
+<meta name="theme-color" content="#f4f1eb">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+  :root{
+    --paper:#f4f1eb;
+    --paper-2:#ebe6dc;
+    --stone:#d5ccbc;
+    --ink:#15171a;
+    --ink-2:#2b2e31;
+    --muted:#59554e;
+    --line:rgba(21,23,26,.14);
+    --line-soft:rgba(21,23,26,.08);
+    --copper:#85552f;
+    --copper-l:#d09b6c;
+    --dark:#15171a;
+    --on-dark:#ece8e1;
+    --on-dark-2:rgba(236,232,225,.72);
+    --on-dark-3:rgba(236,232,225,.58);
+    --line-dark:rgba(236,232,225,.14);
+    --header:72px;
+    --bar:0px;
+    --wrap:1200px;
+    --gut:clamp(20px,4vw,40px);
+    --sec:clamp(60px,9vw,128px);
+    --display:'Inter Tight','Inter',-apple-system,'Segoe UI',sans-serif;
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header) + 8px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{font-family:'Inter',-apple-system,'Segoe UI',sans-serif;font-size:16px;line-height:1.6;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;overflow-x:hidden}
+  body.menu-open{overflow:hidden}
+  img,svg{display:block}
+  img{max-width:100%}
+  a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  ul,ol{list-style:none}
+  p{text-wrap:pretty}
+  ::selection{background:var(--ink);color:var(--paper)}
+  :focus-visible{outline:2px solid var(--copper);outline-offset:3px}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+  .h{font-family:var(--display);font-weight:600;letter-spacing:-.035em;line-height:1.05;text-wrap:balance}
+  .label{font-family:var(--display);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;line-height:1.5;color:var(--muted);display:flex;align-items:center;gap:12px}
+  .label b{color:var(--copper);font-weight:600;font-variant-numeric:tabular-nums}
+  .label::after{content:"";flex:0 0 32px;height:1px;background:currentColor;opacity:.4}
+  .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  /* ---------- Buttons ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 24px;font-family:var(--display);font-size:15px;font-weight:600;letter-spacing:-.005em;white-space:nowrap;border-radius:2px;transition:background-color .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease),transform .15s var(--ease)}
+  .btn:active{transform:scale(.975)}
+  .btn svg{flex:none;transition:transform .3s var(--ease)}
+  .btn-ink{background:var(--ink);color:var(--paper)}
+  .btn-line{box-shadow:inset 0 0 0 1px var(--ink);color:var(--ink)}
+  .btn-light{background:var(--paper);color:var(--ink)}
+  @media (hover:hover){
+    .btn:hover svg.arr{transform:translateX(4px)}
+    .btn-ink:hover{background:var(--copper)}
+    .btn-line:hover{background:var(--ink);color:var(--paper)}
+    .btn-light:hover{background:#fff}
+  }
+
+  /* ---------- Header ---------- */
+  .site-header{position:fixed;inset:0 0 auto 0;z-index:60;height:var(--header);background:rgba(244,241,235,.88);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 1px 0 transparent;transition:box-shadow .3s}
+  .site-header.scrolled{box-shadow:0 1px 0 var(--line)}
+  .nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .brand svg{flex:none}
+  .brand-text{display:flex;flex-direction:column;line-height:1}
+  .brand-name{font-family:var(--display);font-size:15px;font-weight:600;letter-spacing:.22em;text-transform:uppercase}
+  .brand-sub{font-size:10px;font-weight:500;letter-spacing:.21em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+  .nav-links{display:flex;gap:32px;font-size:14px;font-weight:500;color:var(--ink-2)}
+  .nav-links a{position:relative;padding:8px 0}
+  .nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--copper);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+  .nav-links a:hover::after,.nav-links a[aria-current="true"]::after{transform:scaleX(1)}
+  .nav-links a[aria-current="true"]{color:var(--ink)}
+  .nav-cta{display:flex;align-items:center;gap:6px}
+  .nav-phone{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;box-shadow:inset 0 0 0 1px var(--line);font-family:var(--display);font-weight:600;font-size:14px;border-radius:2px;transition:box-shadow .25s,background-color .25s,color .25s}
+  @media (hover:hover){.nav-phone:hover{background:var(--ink);color:var(--paper);box-shadow:inset 0 0 0 1px var(--ink)}}
+  .burger{display:none;width:44px;height:44px;margin-right:-10px;align-items:center;justify-content:center;position:relative;z-index:70}
+  .burger span{position:absolute;left:11px;right:11px;height:1.5px;background:var(--ink);transition:transform .35s var(--ease)}
+  .burger span:nth-child(1){transform:translateY(-4px)}
+  .burger span:nth-child(2){transform:translateY(4px)}
+  .burger[aria-expanded="true"] span:nth-child(1){transform:rotate(45deg)}
+  .burger[aria-expanded="true"] span:nth-child(2){transform:rotate(-45deg)}
+
+  .mobile-menu{position:fixed;inset:0;z-index:55;background:var(--paper);padding:calc(var(--header) + 16px) var(--gut) calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .3s var(--ease),visibility 0s linear .3s;overflow-y:auto}
+  .mobile-menu.open{opacity:1;visibility:visible;transition:opacity .3s var(--ease),visibility 0s}
+  .mobile-menu nav{display:flex;flex-direction:column;border-top:1px solid var(--ink)}
+  .mobile-menu nav a{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line);font-family:var(--display);font-size:28px;font-weight:500;letter-spacing:-.03em;line-height:1.2;transform:translateY(10px);opacity:0;transition:transform .5s var(--ease),opacity .5s var(--ease)}
+  .mobile-menu nav a small{font-family:var(--display);font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--copper);font-variant-numeric:tabular-nums}
+  .mobile-menu.open nav a{transform:none;opacity:1}
+  .mobile-menu.open nav a:nth-child(2){transition-delay:.04s}
+  .mobile-menu.open nav a:nth-child(3){transition-delay:.08s}
+  .mobile-menu.open nav a:nth-child(4){transition-delay:.12s}
+  .mobile-menu.open nav a:nth-child(5){transition-delay:.16s}
+  .mm-foot{margin-top:auto;padding-top:28px;display:grid;gap:10px;font-size:13.5px;color:var(--muted);text-align:center}
+  .mm-foot .btn{width:100%}
+  .mm-foot p{margin-top:8px}
+
+  /* ---------- Hero ---------- */
+  .hero{padding-top:var(--header);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:min(100svh,820px)}
+  .hero-text{padding:clamp(48px,8vh,88px) clamp(24px,4vw,64px) 40px max(var(--gut),calc((100vw - var(--wrap))/2 + var(--gut)));display:flex;flex-direction:column;justify-content:space-between;gap:48px}
+  .hero h1{font-size:clamp(44px,4.9vw,72px);margin:26px 0 24px}
+  .hero h1 span{display:block}
+  .hero h1 em{font-style:normal;color:var(--copper)}
+  .hero-lead{font-size:clamp(16px,1.3vw,18px);line-height:1.55;color:var(--muted);max-width:40ch;margin-bottom:32px}
+  .hero-lead strong{font-weight:500;color:var(--ink)}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+  .hero-meta{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;border-top:1px solid var(--line);padding-top:18px}
+  .hero-meta div{padding-right:28px;margin-right:28px;border-right:1px solid var(--line)}
+  .hero-meta div:last-child{border:0;margin:0;padding:0}
+  .hero-meta dt{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);line-height:1.5}
+  .hero-meta dd{font-family:var(--display);font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.35;margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .hero-media{position:relative;overflow:hidden;background:var(--stone)}
+  .hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;transform:scale(1.05);transition:transform 1.6s var(--ease)}
+  .loaded .hero-media img{transform:none}
+  .hero-media::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(to top,rgba(21,23,26,.42),rgba(21,23,26,0));pointer-events:none}
+  .hero-caption{position:absolute;z-index:1;left:20px;bottom:20px;right:20px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;color:#fff;font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
+  .status{display:inline-flex;align-items:center;gap:9px;height:36px;padding:0 13px;background:rgba(244,241,235,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--ink);letter-spacing:0;text-transform:none;font-size:13px;font-weight:500;border-radius:2px}
+  .dot{flex:none;width:8px;height:8px;border-radius:50%;background:#2f8552;animation:pulse 2.4s infinite}
+  .dot.off{background:#b08a2e;animation:none}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,133,82,.45)}70%{box-shadow:0 0 0 8px rgba(47,133,82,0)}100%{box-shadow:0 0 0 0 rgba(47,133,82,0)}}
+
+  /* ---------- Sections ---------- */
+  .sec{padding:var(--sec) 0}
+  .sec-head{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px;align-items:start;margin-bottom:clamp(28px,5vw,64px)}
+  .sec-head .label{padding-top:14px}
+  .h2{font-size:clamp(30px,4.1vw,56px)}
+  .lead{font-size:clamp(16px,1.3vw,17.5px);line-height:1.55;color:var(--muted);max-width:48ch}
+
+  /* Leistungen */
+  .services{border-top:1px solid var(--ink)}
+  .svc{display:grid;grid-template-columns:44px minmax(0,3.2fr) minmax(0,5fr) minmax(0,3.6fr) 30px;column-gap:28px;align-items:start;padding:30px 0;border-bottom:1px solid var(--line);position:relative}
+  .svc::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:100%;background:var(--copper);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+  .svc-num{grid-area:1/1;font-family:var(--display);font-size:13px;font-weight:600;color:var(--copper);letter-spacing:.06em;line-height:30px;font-variant-numeric:tabular-nums}
+  .svc h3{grid-area:1/2;font-family:var(--display);font-size:clamp(21px,2vw,26px);font-weight:600;letter-spacing:-.025em;line-height:1.15;transition:transform .45s var(--ease)}
+  .svc p{grid-area:1/3;color:var(--muted);font-size:15.5px;line-height:1.55}
+  .svc ul{grid-area:1/4;display:grid;gap:6px;font-size:13.5px;line-height:1.45;color:var(--ink-2)}
+  .svc li{display:grid;grid-template-columns:16px 1fr}
+  .svc li::before{content:"";width:8px;height:1px;background:var(--copper);margin-top:.72em}
+  .svc-icon{grid-area:1/5;width:30px;height:30px;color:var(--ink);opacity:.8;transition:color .3s,opacity .3s}
+  @media (hover:hover){
+    .svc:hover::before{transform:scaleX(1)}
+    .svc:hover h3{transform:translateX(6px)}
+    .svc:hover .svc-icon{color:var(--copper);opacity:1}
+  }
+
+  /* Bad */
+  .feature{background:var(--paper-2)}
+  .feature-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(28px,6vw,88px);align-items:center}
+  .feature-media{position:relative;aspect-ratio:5/4;overflow:hidden;background:var(--stone)}
+  .feature-media img{width:100%;height:100%;object-fit:cover;object-position:88% 60%;transition:transform 1.2s var(--ease)}
+  @media (hover:hover){.feature-media:hover img{transform:scale(1.03)}}
+  .feature-media figcaption{position:absolute;left:0;bottom:0;background:var(--paper-2);padding:11px 16px 0 0;font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .feature .h2{font-size:clamp(30px,3.6vw,48px);margin:20px 0 18px}
+  .feature .lead{margin-bottom:28px}
+  .spec{border-top:1px solid var(--ink)}
+  .spec div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.5}
+  .spec dt{color:var(--muted)}
+  .spec dd{font-weight:500}
+
+  /* Störung */
+  .emergency{background:var(--dark);color:var(--on-dark)}
+  .emergency .label{color:var(--on-dark-3)}
+  .emergency .label b{color:var(--copper-l)}
+  .em-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:end;margin-bottom:clamp(32px,5vw,64px)}
+  .em-top .h2{margin:20px 0 16px}
+  .emergency .lead{color:var(--on-dark-2)}
+  .hours{box-shadow:inset 0 0 0 1px var(--line-dark);padding:22px 24px 24px;border-radius:2px}
+  .hours-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;font-family:var(--display);font-weight:600;font-size:15px}
+  .hours-state{display:inline-flex;align-items:center;gap:8px;font-family:'Inter',sans-serif;font-size:12.5px;font-weight:500;color:var(--on-dark-2)}
+  .hours dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line-dark);font-size:14.5px}
+  .hours dt{color:var(--on-dark-2)}
+  .hours dd{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .hours .btn{width:100%;margin-top:14px}
+  .cases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(236,232,225,.3)}
+  .case{padding:24px 24px 0 0}
+  .case + .case{padding-left:24px;border-left:1px solid var(--line-dark)}
+  .case:last-child{padding-right:0}
+  .case-k{font-family:var(--display);font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--copper-l);margin-bottom:10px}
+  .case h3{font-family:var(--display);font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1.2;margin-bottom:8px}
+  .case p{font-size:14px;line-height:1.55;color:var(--on-dark-2)}
+  .case.alert h3{color:#f3c9a5}
+
+  /* Ablauf */
+  .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
+  .step{padding:24px 24px 0 0}
+  .step + .step{padding-left:24px;border-left:1px solid var(--line)}
+  .step:last-child{padding-right:0}
+  .step-n{display:block;font-family:var(--display);font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--copper);font-variant-numeric:tabular-nums;margin-bottom:clamp(20px,3vw,44px)}
+  .step h3{font-family:var(--display);font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1.2;margin-bottom:8px}
+  .step p{font-size:14.5px;line-height:1.55;color:var(--muted)}
+
+  /* Fragen + Einsatzgebiet */
+  .info{padding-top:0}
+  .split{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(36px,6vw,96px);align-items:start}
+  .info .h2{font-size:clamp(28px,3.2vw,44px);margin:20px 0 24px}
+  .faq-list{border-top:1px solid var(--ink)}
+  .faq details{border-bottom:1px solid var(--line);interpolate-size:allow-keywords}
+  .faq details::details-content{block-size:0;overflow:clip;transition:block-size .4s var(--ease),content-visibility .4s allow-discrete}
+  .faq details[open]::details-content{block-size:auto}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 0;font-family:var(--display);font-size:17.5px;font-weight:600;letter-spacing:-.015em;line-height:1.3;transition:color .2s}
+  .faq summary::-webkit-details-marker{display:none}
+  @media (hover:hover){.faq summary:hover{color:var(--copper)}}
+  .faq summary i{flex:none;width:13px;height:13px;position:relative}
+  .faq summary i::before,.faq summary i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;margin-top:-.75px;background:currentColor;transition:transform .35s var(--ease)}
+  .faq summary i::after{transform:rotate(90deg)}
+  .faq details[open] summary i::after{transform:rotate(0)}
+  .faq-body{padding:0 36px 20px 0;color:var(--muted);font-size:15px;line-height:1.6}
+  .region .label{margin-bottom:16px}
+  .towns{font-family:var(--display);font-size:clamp(17px,1.7vw,21px);font-weight:500;letter-spacing:-.015em;line-height:1.5;color:var(--muted);text-wrap:balance}
+  .towns li{display:inline}
+  .towns li + li::before{content:"·";margin:0 .45em;color:var(--stone)}
+  .towns .home{color:var(--ink);font-weight:600}
+  .region-note{font-size:14px;color:var(--muted);margin-top:14px;max-width:38ch}
+
+  /* Kontakt */
+  .contact{background:var(--paper-2)}
+  .contact-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
+  .contact .h2{margin:20px 0 16px}
+  .tel-xl{display:inline-block;margin:26px 0 24px;font-family:var(--display);font-size:clamp(34px,3.7vw,50px);font-weight:600;letter-spacing:-.035em;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap;background:linear-gradient(var(--copper),var(--copper)) 0 100%/100% 2px no-repeat;padding-bottom:6px;transition:color .25s}
+  @media (hover:hover){.tel-xl:hover{color:var(--copper)}}
+  .c-list{border-top:1px solid var(--ink)}
+  .c-list div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.5}
+  .c-list dt{color:var(--muted);font-size:14.5px}
+  .c-list dd{font-weight:500;overflow-wrap:anywhere}
+  .c-list a{background:linear-gradient(var(--stone),var(--stone)) 0 100%/100% 1px no-repeat;padding-bottom:2px;transition:color .2s}
+  @media (hover:hover){.c-list a:hover{color:var(--copper)}}
+  .form{background:var(--paper);padding:clamp(22px,3.6vw,44px);box-shadow:0 1px 0 var(--line-soft),0 24px 48px -32px rgba(21,23,26,.25)}
+  .form-title{font-family:var(--display);font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+  .form-sub{color:var(--muted);font-size:14.5px;margin:4px 0 22px}
+  .topics{display:flex;flex-wrap:wrap;gap:8px;border:0;margin-bottom:22px}
+  .topics legend,.field label{display:block;font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .topics legend{margin-bottom:10px}
+  .topics label{position:relative}
+  .topics input{position:absolute;opacity:0;pointer-events:none}
+  .topics span{display:inline-flex;align-items:center;height:40px;padding:0 15px;box-shadow:inset 0 0 0 1px var(--line);font-size:14px;font-weight:500;border-radius:999px;cursor:pointer;transition:background-color .2s,color .2s,box-shadow .2s,transform .15s}
+  .topics span:active{transform:scale(.96)}
+  @media (hover:hover){.topics span:hover{box-shadow:inset 0 0 0 1px var(--ink)}}
+  .topics input:checked + span{background:var(--ink);color:var(--paper);box-shadow:inset 0 0 0 1px var(--ink)}
+  .topics input:focus-visible + span{outline:2px solid var(--copper);outline-offset:2px}
+  .f-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .field{margin-bottom:18px}
+  .field input,.field textarea{display:block;width:100%;padding:10px 0 11px;border:0;border-radius:0;background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 2px no-repeat;box-shadow:inset 0 -1px 0 var(--stone);font:inherit;font-size:16px;line-height:1.5;color:var(--ink);-webkit-appearance:none;appearance:none;transition:background-size .4s var(--ease)}
+  .field input:focus,.field textarea:focus{outline:none;background-size:100% 2px}
+  .field ::placeholder{color:#8b857b;opacity:1}
+  .field textarea{min-height:76px;resize:vertical}
+  .consent{display:grid;grid-template-columns:20px 1fr;gap:12px;font-size:13px;color:var(--muted);margin:4px 0 20px;line-height:1.5;cursor:pointer}
+  .consent input{width:18px;height:18px;margin-top:1px;accent-color:var(--ink)}
+  .form .btn{width:100%}
+  .form-done{display:none;margin-top:14px;padding:13px 16px;background:var(--paper-2);border-left:2px solid var(--copper);font-size:14px;line-height:1.5}
+  .form-done.show{display:block;animation:rise .5s var(--ease)}
+  @keyframes rise{from{opacity:0;transform:translateY(6px)}}
+
+  /* Footer */
+  footer{background:var(--dark);color:var(--on-dark-2);padding:44px 0 calc(64px + var(--bar));font-size:14px}
+  .f-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px 40px;padding-bottom:28px;border-bottom:1px solid var(--line-dark)}
+  footer .brand{color:var(--on-dark)}
+  footer .brand-sub{color:var(--on-dark-3)}
+  .f-contact{display:flex;flex-wrap:wrap;gap:6px 28px;font-style:normal;line-height:1.5}
+  .f-contact a,.f-bottom a{transition:color .2s}
+  .f-contact a:hover,.f-bottom a:hover{color:#fff}
+  .f-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;padding-top:20px;font-size:12.5px;color:var(--on-dark-3)}
+  .f-bottom nav{display:flex;gap:24px}
+
+  /* Sticky Call Bar (mobil) */
+  .callbar{position:fixed;left:0;right:0;bottom:0;z-index:80;display:none;grid-template-columns:1.4fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(244,241,235,.94);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 -1px 0 var(--line);transform:translateY(110%);transition:transform .45s var(--ease)}
+  .bar-on .callbar{transform:none}
+  .menu-open .callbar{transform:translateY(110%)}
+  .callbar .btn{height:48px;padding:0 12px}
+
+  /* Demo-Banner */
+  .demo-banner{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:10px;padding:5px 5px 5px 13px;background:rgba(21,23,26,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:rgba(244,241,235,.86);border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 10px 24px -8px rgba(0,0,0,.4);font-size:11.5px;line-height:1.4;white-space:nowrap;transition:bottom .45s var(--ease),opacity .3s}
+  .demo-banner strong{font-weight:600;color:#fff}
+  .demo-banner a{background:var(--paper);color:var(--ink);font-weight:600;padding:3px 10px;border-radius:999px;font-size:11px;transition:background-color .2s}
+  .demo-banner a:hover{background:#fff}
+  .menu-open .demo-banner{opacity:0;pointer-events:none}
+
+  /* Reveal */
+  .js .rv{opacity:0;transform:translateY(16px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
+  .js .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
+    .js .rv{opacity:1;transform:none}
+    .hero-media img{transform:none}
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1080px){
+    .nav-links{gap:22px}
+    .svc{grid-template-columns:44px minmax(0,4fr) minmax(0,7fr) 30px;row-gap:14px}
+    .svc-icon{grid-area:1/4}
+    .svc ul{grid-area:2/3;display:block}
+    .svc li{display:inline}
+    .svc li::before{content:none}
+    .svc li + li::before{content:"·";display:inline;width:auto;height:auto;background:none;margin:0 .5em;color:var(--copper)}
+    .cases,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .case,.step{padding-bottom:24px}
+    .case:nth-child(3),.step:nth-child(3){padding-left:0;border-left:0}
+    .case:nth-child(n+3){border-top:1px solid var(--line-dark)}
+    .step:nth-child(n+3){border-top:1px solid var(--line)}
+    .case:nth-child(n+3),.step:nth-child(n+3){padding-bottom:0}
+    .step-n{margin-bottom:16px}
+  }
+  @media (max-width:900px){
+    :root{--header:60px}
+    .nav-links,.nav-phone .np-text{display:none}
+    .nav-phone{width:44px;padding:0;justify-content:center;box-shadow:none}
+    .burger{display:flex}
+    .hero{display:flex;flex-direction:column;min-height:0}
+    .hero-text{display:contents}
+    .hero-copy{order:1;padding:30px var(--gut) 30px}
+    .hero-media{order:2;aspect-ratio:4/3}
+    .hero-meta{order:3;margin:0 var(--gut);padding:16px 0;border-top:0;border-bottom:1px solid var(--line);grid-template-columns:repeat(3,minmax(0,1fr));justify-content:stretch}
+    .hero-meta div{padding-right:8px;margin-right:10px}
+    .hero h1{margin:18px 0 16px}
+    .hero-lead{margin-bottom:24px}
+    .sec-head,.feature-grid,.em-top,.split,.contact-grid{grid-template-columns:minmax(0,1fr)}
+    .sec-head{gap:16px}
+    .sec-head .label{padding-top:0}
+    .feature-media{aspect-ratio:16/10}
+  }
+  @media (max-width:640px){
+    :root{--bar:68px}
+    .callbar{display:grid}
+    .demo-banner{bottom:calc(10px + env(safe-area-inset-bottom));font-size:11px}
+    .bar-on .demo-banner{bottom:calc(var(--bar) + 10px + env(safe-area-inset-bottom))}
+    footer{padding-bottom:calc(64px + var(--bar) + env(safe-area-inset-bottom))}
+    .hero h1{font-size:clamp(36px,10.4vw,46px)}
+    .hero-actions{display:grid;grid-template-columns:1fr 1fr}
+    .hero-actions .btn{padding:0 10px}
+    .hero-meta dd{font-size:13.5px}
+    .hero-caption{left:12px;right:12px;bottom:12px}
+    .hero-caption .cap-text{display:none}
+    .svc{grid-template-columns:auto minmax(0,1fr) 26px;column-gap:12px;row-gap:8px;align-items:center;padding:20px 0 22px}
+    .svc-num{line-height:1}
+    .svc-icon{grid-area:1/3;width:26px;height:26px}
+    .svc p{grid-area:2/1/3/-1;font-size:15px}
+    .svc ul{grid-area:3/1/4/-1;font-size:13px}
+    .feature .h2{margin:18px 0 14px}
+    .feature .lead{margin-bottom:22px}
+    .spec div,.c-list div{grid-template-columns:88px minmax(0,1fr);gap:12px}
+    .hours{padding:18px 18px 20px}
+    .cases,.steps{grid-template-columns:minmax(0,1fr)}
+    .case,.case + .case,.case:last-child{padding:18px 0;border-left:0}
+    .case + .case{border-top:1px solid var(--line-dark)}
+    .case:last-child{padding-bottom:0}
+    .case{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:baseline}
+    .case-k{grid-area:1/2;margin:0}
+    .case h3{grid-area:1/1;font-size:18px;margin-bottom:6px}
+    .case p{grid-area:2/1/3/-1}
+    .step,.step + .step,.step:last-child{display:grid;grid-template-columns:36px minmax(0,1fr);padding:16px 0;border-left:0}
+    .step + .step{border-top:1px solid var(--line)}
+    .step:last-child{padding-bottom:0}
+    .step-n{grid-row:span 2;margin:0;line-height:22px}
+    .step h3{font-size:18px;margin-bottom:4px}
+    .faq summary{font-size:16.5px;padding:17px 0}
+    .faq-body{padding-right:0}
+    .towns{font-size:16px}
+    .tel-xl{margin:22px 0 20px}
+    .f-row{gap:14px}
+    .f-top{flex-direction:column;align-items:flex-start}
+    .f-contact{flex-direction:column}
+  }
+  @media (max-width:374px){
+    .hero-actions .btn svg{display:none}
+    .hero-meta dd{font-size:13px}
+    .f-row{grid-template-columns:1fr;gap:0}
+  }
+</style>
+</head>
+<body>
+
+<!-- Logo-Symbol, einmal definiert -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logo-mark" viewBox="0 0 44 44">
+      <rect x=".75" y=".75" width="42.5" height="42.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M13 32V15.5a3.5 3.5 0 0 1 6.3-2.1L25 21.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <path d="M31 12v16.5a3.5 3.5 0 0 1-6.3 2.1L19 22.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="31" cy="12" r="2.6" fill="#a8703f"/>
+    </symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24">
+      <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="site-header" id="top">
+  <div class="wrap nav">
+    <a href="#top" class="brand" aria-label="Nusser Haustechnik – zum Seitenanfang">
+      <svg width="38" height="38" aria-hidden="true"><use href="#logo-mark"/></svg>
+      <span class="brand-text"><span class="brand-name">Nusser</span><span class="brand-sub">Haustechnik</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <a href="#leistungen">Leistungen</a>
+      <a href="#bad">Bad</a>
+      <a href="#notdienst">Störung</a>
+      <a href="#ablauf">Ablauf</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="nav-phone" href="tel:+4973244100796" aria-label="Anrufen: 07324 4100796">
+        <svg width="18" height="18" aria-hidden="true"><use href="#i-phone"/></svg>
+        <span class="np-text num">07324 4100796</span>
+      </a>
+      <button class="burger" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+  <nav aria-label="Mobile Navigation">
+    <a href="#leistungen">Leistungen <small>01</small></a>
+    <a href="#bad">Badgestaltung <small>02</small></a>
+    <a href="#notdienst">Bei Störung <small>03</small></a>
+    <a href="#ablauf">Ablauf <small>04</small></a>
+    <a href="#kontakt">Kontakt <small>05</small></a>
+  </nav>
+  <div class="mm-foot">
+    <a class="btn btn-ink" href="tel:+4973244100796"><svg width="16" height="16" aria-hidden="true"><use href="#i-phone"/></svg><span class="num">07324 4100796</span></a>
+    <a class="btn btn-line" href="mailto:shknusser@gmx.de">shknusser@gmx.de</a>
+    <p>Herbrechtinger Str. 69 · 89542 Herbrechtingen</p>
+  </div>
+</div>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-text">
+    <div class="hero-copy">
+      <p class="label rv"><b>SHK</b> Herbrechtingen</p>
+      <h1 class="h rv" id="hero-title" style="--d:.06s"><span>Ruhige Bäder.</span> <span><em>Effiziente</em> Wärme.</span></h1>
+      <p class="hero-lead rv" style="--d:.12s">Heizung, Wärmepumpe, Bad und Lüftung. <strong>Achim Nusser</strong> plant, baut und wartet persönlich.</p>
+      <div class="hero-actions rv" style="--d:.18s">
+        <a class="btn btn-ink" href="#kontakt">Termin anfragen
+          <svg class="arr" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-line" href="tel:+4973244100796"><svg width="16" height="16" aria-hidden="true"><use href="#i-phone"/></svg><span class="num">07324 4100796</span></a>
+      </div>
+    </div>
+    <dl class="hero-meta rv" style="--d:.24s">
+      <div><dt>Inhaber</dt><dd>Achim Nusser</dd></div>
+      <div><dt>Standort</dt><dd>Herbrechtingen</dd></div>
+      <div><dt>Büro</dt><dd>Mo–Fr ab 7:30</dd></div>
+    </dl>
+  </div>
+  <figure class="hero-media">
+    <img src="img/hero_nusser.jpg" width="1344" height="756" alt="Modernes Bad mit bodengleicher Walk-in-Dusche, Natursteinoptik und schwarzen Armaturen" fetchpriority="high">
+    <figcaption class="hero-caption">
+      <span class="cap-text">Badgestaltung · Beispiel</span>
+      <span class="status"><i class="dot" id="status-dot"></i><span id="status-text">Telefonisch erreichbar</span></span>
+    </figcaption>
+  </figure>
+</section>
+
+<!-- ============ LEISTUNGEN ============ -->
+<section id="leistungen" class="sec" aria-labelledby="l-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label rv"><b>01</b> Leistungen</p>
+      <h2 class="h h2 rv" id="l-title">Haustechnik, die man im Alltag nicht bemerkt.</h2>
+    </div>
+
+    <div class="services">
+      <article class="svc rv">
+        <span class="svc-num">01</span>
+        <h3>Wärmepumpe</h3>
+        <p>Luft-Wasser-Wärmepumpen für Neubau und Bestand. Ausgelegt auf Ihr Haus, nicht aufs Datenblatt.</p>
+        <ul>
+          <li>Heizlast nach DIN EN 12831</li>
+          <li>Hydraulischer Abgleich</li>
+          <li>Unterlagen für die BEG-Förderung</li>
+        </ul>
+        <svg class="svc-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="9" width="26" height="20" rx="1"/><circle cx="14" cy="19" r="5.5"/><path d="M14 13.5v11M8.5 19h11M10.1 15.1l7.8 7.8M17.9 15.1l-7.8 7.8"/><path d="M24 14h4M24 18h4M24 22h4"/></svg>
+      </article>
+
+      <article class="svc rv">
+        <span class="svc-num">02</span>
+        <h3>Heizungs&shy;modernisierung</h3>
+        <p>Tausch alter Gas- und Ölkessel, Brennwerttechnik oder der schrittweise Weg zur Wärmepumpe.</p>
+        <ul>
+          <li>Kesseltausch</li>
+          <li>Speicher und Warmwasser</li>
+          <li>Klarheit zum Gebäudeenergiegesetz</li>
+        </ul>
+        <svg class="svc-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M18 5c1 5-4 7.5-4 12.5a4 4 0 0 0 8 0c0-1.6-.6-2.8-1.4-3.8"/><path d="M8 31h20M11 27h14"/></svg>
+      </article>
+
+      <article class="svc rv">
+        <span class="svc-num">03</span>
+        <h3>Bad &amp; Sanitär</h3>
+        <p>Komplettsanierung oder Teilumbau, von der bodengleichen Dusche bis zum Gäste-WC.</p>
+        <ul>
+          <li>Bodengleiche Duschen</li>
+          <li>Barrierearm nach DIN 18040-2</li>
+          <li>Trinkwasserinstallation</li>
+        </ul>
+        <svg class="svc-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 6h7v3H9zM12.5 9v4"/><path d="M6 13h13"/><path d="M8 17v.01M12.5 17v.01M17 17v.01M8 21v.01M12.5 21v.01M17 21v.01" stroke-linecap="round" stroke-width="2"/><path d="M23 6v25M28 6v25M23 31h5"/></svg>
+      </article>
+
+      <article class="svc rv">
+        <span class="svc-num">04</span>
+        <h3>Lüftung</h3>
+        <p>Wohnraumlüftung mit Wärmerückgewinnung: frische Luft ohne Wärmeverlust, weniger Feuchte.</p>
+        <ul>
+          <li>Zentral und dezentral</li>
+          <li>Konzept nach DIN 1946-6</li>
+          <li>Filterservice</li>
+        </ul>
+        <svg class="svc-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 13h17a4 4 0 1 0-4-4"/><path d="M5 19h24a4 4 0 1 1-4 4"/><path d="M5 25h9"/></svg>
+      </article>
+
+      <article class="svc rv">
+        <span class="svc-num">05</span>
+        <h3>Wartung &amp; Kundendienst</h3>
+        <p>Jährlich gewartet verbraucht eine Anlage weniger und fällt seltener aus. Wir erinnern an den Termin.</p>
+        <ul>
+          <li>Heizung und Wärmepumpe</li>
+          <li>Störungsdiagnose und Reparatur</li>
+          <li>Wartungsprotokoll</li>
+        </ul>
+        <svg class="svc-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="18" cy="18" r="12"/><path d="M18 10v8l5 3"/><path d="M18 3v3M18 30v3M3 18h3M30 18h3"/></svg>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BAD ============ -->
+<section id="bad" class="sec feature" aria-labelledby="b-title">
+  <div class="wrap feature-grid">
+    <figure class="feature-media rv">
+      <img src="img/hero_nusser.jpg" width="1344" height="756" alt="Waschtisch aus Naturstein mit schwarzer Wandarmatur und indirekter Beleuchtung" loading="lazy">
+      <figcaption>Waschtisch · Wandarmatur · Licht</figcaption>
+    </figure>
+    <div>
+      <p class="label rv"><b>02</b> Badgestaltung</p>
+      <h2 class="h h2 rv" id="b-title">Ein Bad, das in zehn Jahren noch stimmt.</h2>
+      <p class="lead rv" style="--d:.06s">Ruhige Materialien, Technik hinter der Wand. Geplant mit Aufmaß und Grundriss, bevor die erste Fliese fällt.</p>
+      <dl class="spec rv" style="--d:.12s">
+        <div><dt>Planung</dt><dd>Aufmaß vor Ort, Grundriss, Materialauswahl</dd></div>
+        <div><dt>Bauzeit</dt><dd>Typisch 2 bis 4 Wochen</dd></div>
+        <div><dt>Gewerke</dt><dd>Fliesen, Elektro und Trockenbau abgestimmt</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STÖRUNG ============ -->
+<section id="notdienst" class="sec emergency" aria-labelledby="n-title">
+  <div class="wrap">
+    <div class="em-top">
+      <div>
+        <p class="label rv"><b>03</b> Bei Störung</p>
+        <h2 class="h h2 rv" id="n-title">Heizung kalt? Wasser läuft?</h2>
+        <p class="lead rv" style="--d:.06s">Direkt anrufen und kurz schildern, was passiert ist. Bis wir da sind, hilft der erste Handgriff.</p>
+      </div>
+      <aside class="hours rv" style="--d:.1s" aria-label="Erreichbarkeit">
+        <div class="hours-head">
+          <span>Erreichbarkeit</span>
+          <span class="hours-state"><i class="dot" id="hours-dot"></i><span id="hours-text">Telefon</span></span>
+        </div>
+        <dl>
+          <div><dt>Montag bis Donnerstag</dt><dd>7:30 – 17:00</dd></div>
+          <div><dt>Freitag</dt><dd>7:30 – 13:00</dd></div>
+          <div><dt>Heizungsausfall im Winter</dt><dd>nach Absprache</dd></div>
+        </dl>
+        <a class="btn btn-light" href="tel:+4973244100796"><svg width="16" height="16" aria-hidden="true"><use href="#i-phone"/></svg><span class="num">07324 4100796</span></a>
+      </aside>
+    </div>
+
+    <div class="cases">
+      <div class="case rv">
+        <p class="case-k">Heizung</p>
+        <h3>Heizung bleibt kalt</h3>
+        <p>Anlagendruck prüfen (üblich 1,5 bis 2 bar), Störcode fotografieren, einmal entstören.</p>
+      </div>
+      <div class="case rv" style="--d:.05s">
+        <p class="case-k">Wasser</p>
+        <h3>Rohrbruch oder Leck</h3>
+        <p>Hauptabsperrventil am Wasserzähler schließen. Bei Wasser nahe Steckdosen die Sicherung ausschalten.</p>
+      </div>
+      <div class="case rv" style="--d:.1s">
+        <p class="case-k">Warmwasser</p>
+        <h3>Kein warmes Wasser</h3>
+        <p>Läuft die Heizung? Warmwasser-Freigabe und Zeitprogramm am Regler prüfen.</p>
+      </div>
+      <div class="case alert rv" style="--d:.15s">
+        <p class="case-k">Gas</p>
+        <h3>Gasgeruch</h3>
+        <p>Kein Licht, keine Schalter. Fenster öffnen, Haus verlassen, von draußen den Gasversorger oder 112 anrufen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABLAUF ============ -->
+<section id="ablauf" class="sec" aria-labelledby="a-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label rv"><b>04</b> Ablauf</p>
+      <h2 class="h h2 rv" id="a-title">Vier Schritte. Ein Ansprechpartner.</h2>
+    </div>
+    <ol class="steps">
+      <li class="step rv"><span class="step-n">01</span><h3>Anruf</h3><p>Sie schildern Ihr Vorhaben, wir vereinbaren einen Termin.</p></li>
+      <li class="step rv" style="--d:.06s"><span class="step-n">02</span><h3>Termin vor Ort</h3><p>Aufmaß im Heizraum oder Bad und eine ehrliche Einschätzung.</p></li>
+      <li class="step rv" style="--d:.12s"><span class="step-n">03</span><h3>Angebot</h3><p>Schriftlich, nachvollziehbar, mit Zeitplan und Förderhinweisen.</p></li>
+      <li class="step rv" style="--d:.18s"><span class="step-n">04</span><h3>Montage &amp; Übergabe</h3><p>Saubere Baustelle, Einweisung, danach Wartung aus einer Hand.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ FRAGEN & EINSATZGEBIET ============ -->
+<section class="sec info" aria-label="Häufige Fragen und Einsatzgebiet">
+  <div class="wrap split">
+    <div class="faq">
+      <p class="label rv">Häufige Fragen</p>
+      <h2 class="h h2 rv">Gut zu wissen.</h2>
+      <div class="faq-list rv" style="--d:.06s">
+        <details>
+          <summary>Eignet sich mein Haus für eine Wärmepumpe? <i aria-hidden="true"></i></summary>
+          <div class="faq-body">In vielen Bestandsgebäuden ja, oft auch ohne Fußbodenheizung. Entscheidend sind Heizlast und Vorlauftemperatur. Das prüfen wir vor Ort.</div>
+        </details>
+        <details>
+          <summary>Helfen Sie beim Förderantrag? <i aria-hidden="true"></i></summary>
+          <div class="faq-body">Ja. Wir stellen die technischen Nachweise für die Bundesförderung (BEG) zusammen. Der Antrag muss in der Regel vor Auftragsbeginn gestellt werden.</div>
+        </details>
+        <details>
+          <summary>Übernehmen Sie auch kleine Reparaturen? <i aria-hidden="true"></i></summary>
+          <div class="faq-body">Ja, etwa einen tropfenden Wasserhahn, einen laufenden Spülkasten oder einen defekten Thermostatkopf. Einfach anrufen.</div>
+        </details>
+      </div>
+    </div>
+    <div class="region rv" style="--d:.1s">
+      <p class="label">Einsatzgebiet</p>
+      <ul class="towns">
+        <li class="home">Herbrechtingen</li><li>Bolheim</li><li>Giengen</li><li>Heidenheim</li><li>Hermaringen</li><li>Sontheim</li><li>Niederstotzingen</li><li>Steinheim</li><li>Nattheim</li><li>Gerstetten</li>
+      </ul>
+      <p class="region-note">Kurze Wege im Brenztal, damit wir bei Störungen schnell vor Ort sind.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KONTAKT ============ -->
+<section id="kontakt" class="sec contact" aria-labelledby="k-title">
+  <div class="wrap contact-grid">
+    <div>
+      <p class="label rv"><b>05</b> Kontakt</p>
+      <h2 class="h h2 rv" id="k-title">Sprechen wir über Ihr Haus.</h2>
+      <p class="lead rv" style="--d:.06s">Am schnellsten per Telefon. Sind wir auf der Baustelle, rufen wir zurück.</p>
+      <a class="tel-xl rv" style="--d:.1s" href="tel:+4973244100796">07324 4100796</a>
+      <dl class="c-list rv" style="--d:.14s">
+        <div><dt>Betrieb</dt><dd>Nusser Haustechnik<br>Inhaber Achim Nusser</dd></div>
+        <div><dt>Adresse</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Herbrechtinger+Str.+69%2C+89542+Herbrechtingen" target="_blank" rel="noopener">Herbrechtinger Str. 69, 89542 Herbrechtingen</a></dd></div>
+        <div><dt>E-Mail</dt><dd><a href="mailto:shknusser@gmx.de">shknusser@gmx.de</a></dd></div>
+      </dl>
+    </div>
+
+    <form class="form rv" id="contact-form" style="--d:.08s" novalidate>
+      <p class="form-title">Rückruf anfordern</p>
+      <p class="form-sub">Antwort in der Regel innerhalb eines Werktags.</p>
+      <fieldset class="topics">
+        <legend>Worum geht es?</legend>
+        <label><input type="radio" name="thema" value="Wärmepumpe" checked><span>Wärmepumpe</span></label>
+        <label><input type="radio" name="thema" value="Heizung"><span>Heizung</span></label>
+        <label><input type="radio" name="thema" value="Bad"><span>Bad</span></label>
+        <label><input type="radio" name="thema" value="Lüftung"><span>Lüftung</span></label>
+        <label><input type="radio" name="thema" value="Wartung"><span>Wartung</span></label>
+        <label><input type="radio" name="thema" value="Störung"><span>Störung</span></label>
+      </fieldset>
+      <div class="f-row">
+        <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="f-tel">Telefon</label><input id="f-tel" name="telefon" type="tel" inputmode="tel" autocomplete="tel" required></div>
+      </div>
+      <div class="field"><label for="f-msg">Anliegen und Ort</label><textarea id="f-msg" name="nachricht" rows="2" placeholder="z. B. Heizung von 1998, Giengen"></textarea></div>
+      <label class="consent"><input type="checkbox" required><span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden.</span></label>
+      <button class="btn btn-ink" type="submit">Anfrage senden
+        <svg class="arr" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <p class="form-done" id="form-done" role="status">Demo-Vorschau: In der fertigen Website geht diese Anfrage direkt an shknusser@gmx.de.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <a href="#top" class="brand" aria-label="Nusser Haustechnik – zum Seitenanfang">
+        <svg width="38" height="38" aria-hidden="true"><use href="#logo-mark"/></svg>
+        <span class="brand-text"><span class="brand-name">Nusser</span><span class="brand-sub">Haustechnik</span></span>
+      </a>
+      <address class="f-contact">
+        <span>Herbrechtinger Str. 69, 89542 Herbrechtingen</span>
+        <a class="num" href="tel:+4973244100796">07324 4100796</a>
+        <a href="mailto:shknusser@gmx.de">shknusser@gmx.de</a>
+      </address>
+    </div>
+    <div class="f-bottom">
+      <span>© 2026 Nusser Haustechnik · Inhaber Achim Nusser</span>
+      <nav aria-label="Rechtliches"><a href="#">Impressum</a><a href="#">Datenschutz</a></nav>
+    </div>
+  </div>
+</footer>
+
+<!-- Sticky Anruf-Leiste (mobil) -->
+<div class="callbar" id="callbar">
+  <a class="btn btn-ink" href="tel:+4973244100796"><svg width="16" height="16" aria-hidden="true"><use href="#i-phone"/></svg>Jetzt anrufen</a>
+  <a class="btn btn-line" href="#kontakt">Anfrage</a>
+</div>
+
+<div class="demo-banner" id="demo-banner">
+  <span>Entwurf: <strong>Kim Betcher</strong></span>
+  <a href="index.html">Alle 4 Demos</a>
+</div>
+
+<script>
+(function(){
+  var html=document.documentElement, body=document.body;
+  window.addEventListener('load',function(){html.classList.add('loaded')});
+  setTimeout(function(){html.classList.add('loaded')},120);
+
+  /* Header-Linie + Anruf-Leiste */
+  var header=document.querySelector('.site-header'), ticking=false;
+  function onScroll(){
+    var y=window.scrollY||0;
+    header.classList.toggle('scrolled',y>8);
+    body.classList.toggle('bar-on',y>200);
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+  onScroll();
+
+  /* Mobile-Menü */
+  var burger=document.querySelector('.burger'), menu=document.getElementById('mobile-menu');
+  function setMenu(open){
+    burger.setAttribute('aria-expanded',open);
+    burger.setAttribute('aria-label',open?'Menü schließen':'Menü öffnen');
+    menu.classList.toggle('open',open);
+    menu.setAttribute('aria-hidden',!open);
+    body.classList.toggle('menu-open',open);
+  }
+  burger.addEventListener('click',function(){setMenu(burger.getAttribute('aria-expanded')!=='true')});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('open')){setMenu(false);burger.focus()}});
+  window.addEventListener('resize',function(){if(window.innerWidth>900&&menu.classList.contains('open'))setMenu(false)});
+
+  if('IntersectionObserver' in window){
+    /* Scroll-Reveal */
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}});
+    },{rootMargin:'0px 0px -6% 0px',threshold:.06});
+    document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+
+    /* Aktiver Navigationspunkt */
+    var links={};
+    document.querySelectorAll('.nav-links a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+    var spy=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting)return;
+        for(var id in links)links[id].removeAttribute('aria-current');
+        if(links[en.target.id])links[en.target.id].setAttribute('aria-current','true');
+      });
+    },{rootMargin:'-45% 0px -50% 0px'});
+    document.querySelectorAll('main section[id]').forEach(function(s){spy.observe(s)});
+  } else {
+    document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')});
+  }
+
+  /* Erreichbarkeit (Europe/Berlin) */
+  try{
+    var parts=new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+    var get=function(t){return (parts.find(function(p){return p.type===t})||{}).value};
+    var wd=get('weekday').replace('.',''), m=parseInt(get('hour'),10)*60+parseInt(get('minute'),10);
+    var open=(['Mo','Di','Mi','Do'].indexOf(wd)>-1&&m>=450&&m<1020)||(wd==='Fr'&&m>=450&&m<780);
+    document.getElementById('status-text').textContent=open?'Jetzt erreichbar':'Rückruf am nächsten Werktag';
+    document.getElementById('hours-text').textContent=open?'Jetzt erreichbar':'Außerhalb der Zeiten';
+    if(!open){document.getElementById('status-dot').classList.add('off');document.getElementById('hours-dot').classList.add('off')}
+  }catch(e){}
+
+  /* Formular (Demo) */
+  var form=document.getElementById('contact-form');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!form.checkValidity()){form.reportValidity();return}
+    document.getElementById('form-done').classList.add('show');
+  });
+})();
+</script>
+</body>
+</html>
