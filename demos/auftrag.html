@@ -109,6 +109,8 @@ tbody tr:last-child td{border-bottom:1px solid var(--tinte)}
 .zwei-sp{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px}
 .anfr{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 14px;margin:6px 0}.anfr label{display:flex;gap:6px;align-items:center;cursor:pointer}
 @media (max-width:699px){.anfr{grid-template-columns:1fr}}
+.stufe{font:600 13px "Archivo";border:none;border-bottom:1px solid var(--tinte);background:transparent;margin-left:6px;padding:1px 2px}
+@media print{.stufe{appearance:none;border:none;margin-left:2px}}
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:0 18px}
 @media (max-width:899px){.trio{grid-template-columns:1fr}}
 .unterschriften{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:10px}
@@ -184,18 +186,17 @@ tbody tr:last-child td{border-bottom:1px solid var(--tinte)}
    <tr><td>Zusatzfunktionen<br><span style="font-size:11px;color:var(--grau)">Speisekarte, Formular, Rückruf, Check, Wegweiser</span></td><td><span class="nein">–</span></td><td class="empf gr">1</td><td class="gr">bis 3</td></tr>
    <tr><td>Inhalte selbst pflegen</td><td><span class="nein">–</span></td><td class="empf"><span class="nein">–</span></td><td><svg class="ja" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></td></tr>
    <tr><td>Abstimmungsrunden</td><td class="gr">1</td><td class="empf gr">1</td><td class="gr">2</td></tr>
-   <tr><td>Pflege pro Monat</td><td class="gr">29 €</td><td class="empf gr">39 €</td><td class="gr">49 €</td></tr>
   </tbody>
  </table>
 
  <div class="unten">
   <div class="box">
-   <h2>Pflege <span><small>ab</small> 29 €<small>/ Monat</small></span></h2>
+   <h2>Pflege <span><small>monatlich kündbar</small></span></h2>
    <ul>
-    <li>Hosting, Domain, sichere Verbindung</li>
-    <li>Tägliche Sicherung</li>
-    <li>Kleine Änderungen auf Zuruf</li>
-    <li>Monatlich kündbar</li>
+    <li><span><b>Basis</b> · Hosting, Domain, Sicherung, Updates</span><b>29 €</b></li>
+    <li><span><b>Komfort</b> · dazu 2 Änderungen im Monat</span><b>39 €</b></li>
+    <li><span><b>Rundum</b> · Änderungen ohne Grenze in 2 Werktagen, Google-Profil</span><b>49 €</b></li>
+    <li>Für jedes Paket frei wählbar</li>
    </ul>
   </div>
   <div class="box">
@@ -267,7 +268,7 @@ tbody tr:last-child td{border-bottom:1px solid var(--tinte)}
   <div class="gross">Festpreis einmalig</div><div class="gross" id="gesamt"></div>
   <div>davon bei Auftrag (50 %)</div><div id="anz"></div>
   <div>wenn die Seite online ist (50 %)</div><div id="rest"></div>
-  <div><label><input type="checkbox" data-k="pflege" checked> Pflege <span id="pfln"></span> ab Onlinegang</label></div><div id="pfl"></div>
+  <div>Pflege ab Onlinegang <select data-k="pflegestufe" class="stufe"><option value="">keine</option><option value="Basis|29">Basis</option><option value="Komfort|39" selected>Komfort</option><option value="Rundum|49">Rundum</option></select></div><div id="pfl"></div>
  </div>
  <p>Alle Preise sind Endpreise. Die Rechnung stellt Juschkin Labs; nach § 19 UStG wird keine Umsatzsteuer berechnet. Rechnungen sind innerhalb von 7 Tagen zahlbar.</p>
 
@@ -277,7 +278,7 @@ tbody tr:last-child td{border-bottom:1px solid var(--tinte)}
   <div><h3><i>04</i>Inhalte und Nutzungsrechte</h3>
  <p>Der Auftraggeber versichert, die Rechte an den gelieferten Inhalten zu haben, und ist für deren Richtigkeit verantwortlich. Beispielbilder aus dem Entwurf werden durch eigene Fotos oder lizenzfreie Bilder ersetzt. Nach vollständiger Zahlung darf der Auftraggeber die Website zeitlich und räumlich unbegrenzt nutzen.</p></div>
   <div><h3><i>05</i>Pflege</h3>
- <p>Wenn oben angekreuzt: Hosting, Domain, sichere Verbindung, tägliche Sicherung und kleine Änderungen (z. B. Öffnungszeiten, Urlaub, ein neues Foto) ab Onlinegang, monatlich zum Preis des gewählten Pakets: Start 29 €, Plus 39 €, Pro 49 €. Die Pflege ist monatlich zum Monatsende in Textform kündbar. Nach einer Kündigung erhält der Auftraggeber die Dateien seiner Website; die Domain wird auf Wunsch übertragen.</p></div>
+ <p>Ab Onlinegang in der oben gewählten Stufe; was jede Stufe enthält, steht auf Seite 1. Monatlich zum Monatsende in Textform kündbar. Nach einer Kündigung erhält der Auftraggeber die Dateien seiner Website; die Domain wird auf Wunsch übertragen.</p></div>
  </div>
  <section id="anfrage">
  <h3><i>06</i>Weitere Leistungen auf Anfrage</h3>
@@ -314,9 +315,9 @@ function speichern(){const d={};$$('[data-k]').forEach(e=>d[e.dataset.k]=e.type=
 function rechnen(){const p=$('input[name=paket]:checked');const pp=+p.value;let x=0;
  $$('#extras .zeile').forEach(z=>{const n=+z.querySelector('input').value||0;x+=n*+z.dataset.p;z.classList.toggle('an',n>0)});
  const g=pp+x,a=Math.ceil(g/2);
- $('#pname').textContent=p.dataset.n;$('#pfln').textContent=p.dataset.n;$('#ppreis').textContent=eur(pp);$('#xpreis').textContent=eur(x);$('#gesamt').textContent=eur(g);
+ $('#pname').textContent=p.dataset.n;$('#ppreis').textContent=eur(pp);$('#xpreis').textContent=eur(x);$('#gesamt').textContent=eur(g);
  $('#anz').textContent=eur(a);$('#rest').textContent=eur(g-a);
- $('#pfl').textContent=$('[data-k=pflege]').checked?({Start:29,Plus:39,Pro:49}[p.dataset.n])+' € / Monat':'nicht gewählt'}
+ const st=$('[data-k=pflegestufe]').value;$('#pfl').textContent=st?st.split('|')[1]+' € / Monat':'nicht gewählt'}
 function neueNr(){const d=new Date(),z=n=>String(n).padStart(2,'0');return `W-${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}`}
 function heute(){return new Date().toLocaleDateString('de-DE')}
 // Unterschriftsfelder
