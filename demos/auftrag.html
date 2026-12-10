@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="de" class="gesperrt">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auftrag Website · Juschkin Labs</title>
+<style>
+
+@font-face{font-family:"Bricolage";src:url(heidenheim/fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Archivo";src:url(heidenheim/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--hell:#f6f2ea;--tinte:#1b1a17;--grau:#6b665c;--linie:#d9d1c2;--akz:#a8742c;--akz-hell:#d9a85a;--serif:"Iowan Old Style","Palatino Linotype",Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"Archivo",system-ui,sans-serif;background:var(--hell);color:var(--tinte);line-height:1.4}
+.blatt{max-width:980px;margin:0 auto;padding:22px 14px 26px}
+.kopf{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-bottom:1px solid var(--tinte);padding-bottom:12px}
+.rubrik{font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--akz)}
+h1{font:600 clamp(26px,5.4vw,46px)/1 "Bricolage";letter-spacing:-.03em;margin-top:6px}
+h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--akz)}
+.wer{text-align:right;font-size:12px;color:var(--grau);line-height:1.35}
+.wer b{display:block;color:var(--tinte);font:600 14px/1.2 "Bricolage"}
+.wer a{color:var(--tinte);text-decoration:none;font-weight:600}
+
+table{width:100%;border-collapse:collapse;margin-top:14px;table-layout:fixed}
+col.l{width:38%}
+th,td{padding:7px 6px;text-align:center;border-bottom:1px solid var(--linie);font-size:13px;vertical-align:middle}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+thead th{vertical-align:bottom;padding-top:12px;padding-bottom:12px;border-bottom:1px solid var(--tinte)}
+.pk{font:600 17px/1 "Bricolage";display:block}
+.pr{font:600 clamp(22px,4.6vw,38px)/1 "Bricolage";letter-spacing:-.035em;display:block;margin-top:8px;white-space:nowrap}
+.ein{font-size:10.5px;color:var(--grau);font-weight:400;display:block;margin-top:4px}
+.fuer{font-size:10.5px;color:var(--grau);font-weight:400;display:block;margin-top:6px;line-height:1.25}
+.empf{background:var(--tinte);color:var(--hell)}
+thead .empf{position:relative}
+.empf .ein,.empf .fuer{color:#b9b2a4}
+td.empf{border-bottom-color:#3a3833}
+.band{display:inline-block;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;background:var(--akz-hell);color:var(--tinte);padding:3px 6px;border-radius:2px;margin-bottom:8px}
+.ja{display:inline-block;width:14px;height:14px;color:var(--akz)}
+.empf .ja{color:var(--akz-hell)}
+.nein{color:#bdb6a8}
+.gr{font-weight:600}
+tbody tr:last-child td{border-bottom:1px solid var(--tinte)}
+
+.unten{display:grid;grid-template-columns:1fr;gap:16px;margin-top:16px}
+.box h2{font:600 15px/1 "Bricolage";display:flex;justify-content:space-between;align-items:flex-end;height:34px;box-sizing:border-box;border-bottom:1px solid var(--tinte);padding-bottom:6px;margin-bottom:2px}
+.box h2 span{font-size:20px;line-height:1;letter-spacing:-.02em}
+.box h2 small{font:400 11px "Archivo";color:var(--grau);margin-left:4px}
+.box ul{list-style:none}
+.box li{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:5px 0;border-bottom:1px solid var(--linie)}
+.box li b{font-weight:600;white-space:nowrap}
+.fuss{margin-top:14px;font-size:11px;color:var(--grau);line-height:1.5}
+.fuss b{color:var(--tinte);font-weight:600}
+
+@media (max-width:699px){
+ .band{font-size:7px;letter-spacing:.1em;padding:2px 4px;margin-bottom:5px}
+ .pr{font-size:21px}
+ .pk{font-size:15px}
+ th,td{padding:5px 4px;font-size:12px}
+ thead th{padding-top:8px;padding-bottom:8px}
+ .unten{grid-template-columns:1fr 1fr;gap:12px 14px}
+ .unten .box:first-child{grid-column:1/-1}
+ .box li{font-size:11.5px;padding:4px 0}
+ .box h2{font-size:13px}
+ .box h2 span{font-size:17px;line-height:1}
+ .fuer{font-size:9.5px}
+}
+@media (min-width:700px){
+ .blatt{padding:40px 32px}
+ th,td{font-size:14px;padding:9px 10px}
+ .fuer,.ein{font-size:12px}
+ .pk{font-size:20px}
+ .unten{grid-template-columns:1fr 1fr 1fr;gap:28px}
+ .box li{font-size:13.5px}
+ .fuss{font-size:12px}
+}
+@page{size:A4;margin:12mm}
+@media print{body{background:#fff}.blatt{padding:0;max-width:none}.empf{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* ---------- Vertrag ---------- */
+.leiste{position:sticky;top:0;z-index:50;background:var(--tinte);color:var(--hell);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 18px;font-size:13px}
+.leiste span{color:#b9b2a4}
+.leiste button{font:600 13px "Archivo";padding:9px 14px;border-radius:2px;border:1px solid var(--hell);background:transparent;color:var(--hell);cursor:pointer}
+.leiste button.voll{background:var(--hell);color:var(--tinte)}
+.seite2{page-break-before:always;break-before:page}
+.v{font-size:13px;line-height:1.5}
+.v h2{font:600 clamp(24px,3.4vw,34px)/1.05 "Bricolage";letter-spacing:-.025em;margin-top:6px}
+.v .nrz{font-size:11px;color:var(--grau);margin-top:6px}
+.v h3{font:600 14px/1.2 "Bricolage";margin:18px 0 6px;padding-bottom:5px;border-bottom:1px solid var(--tinte);display:flex;gap:10px}
+.v h3 i{font-style:normal;color:var(--akz);font-size:11px;letter-spacing:.12em;padding-top:2px}
+.v p{margin:4px 0}
+.parteien{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:14px}
+.partei b{display:block;font:600 11px "Archivo";letter-spacing:.14em;text-transform:uppercase;color:var(--akz);margin-bottom:4px}
+.feld{display:block;width:100%;border:none;border-bottom:1px solid var(--linie);background:transparent;font:13px/1.4 "Archivo";color:var(--tinte);padding:4px 0;outline:none;resize:none}
+.feld:focus{border-bottom-color:var(--akz);background:#fffaf0}
+.feld::placeholder{color:#b3ac9f}
+.fest{padding:4px 0;border-bottom:1px solid var(--linie)}
+.pakete{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0}
+.pakete label{border:1px solid var(--linie);padding:8px 10px;cursor:pointer;display:flex;gap:8px;align-items:baseline;border-radius:2px}
+.pakete label:has(input:checked){border-color:var(--tinte);background:var(--tinte);color:var(--hell)}
+.pakete b{font:600 15px "Bricolage"}
+.pakete span{margin-left:auto;font-weight:600}
+.zeile{display:grid;grid-template-columns:20px 1fr 56px 70px;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid var(--linie)}
+.zeile input[type=number]{width:52px;font:13px "Archivo";border:1px solid var(--linie);background:transparent;padding:2px 4px;text-align:right}
+.zeile .b{text-align:right;font-weight:600;white-space:nowrap}
+.summe{display:grid;grid-template-columns:1fr auto;gap:2px 20px;margin-top:8px;max-width:420px;margin-left:auto}
+.summe div:nth-child(even){text-align:right;font-weight:600;white-space:nowrap}
+.summe .gross{font:600 18px "Bricolage";border-top:1px solid var(--tinte);padding-top:4px}
+.zwei-sp{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px}
+.unterschriften{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:10px}
+.us canvas{display:block;width:100%;height:110px;border-bottom:1px solid var(--tinte);background:#fffdf8;touch-action:none;cursor:crosshair}
+.us .kl{display:flex;justify-content:space-between;font-size:11px;color:var(--grau);margin-top:4px}
+.us button{font:11px "Archivo";border:none;background:none;color:var(--akz);cursor:pointer;text-decoration:underline}
+@media (max-width:699px){.parteien,.unterschriften,.zwei-sp,.pakete{grid-template-columns:1fr}}
+@media print{
+ .leiste,.us button,.nurbild{display:none!important}
+ .feld{border-bottom-color:#ccc}
+ .feld::placeholder{color:transparent}
+ .zeile input[type=number]{border:none}
+ .pakete label:has(input:checked){-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .pakete label:not(:has(input:checked)){color:#bbb}
+ .zeile:not(.an){display:none}
+ .v{font-size:10.5px;line-height:1.4}
+ .v h3{margin:9px 0 4px;padding-bottom:3px;font-size:12.5px}
+ .v p{margin:2px 0}
+ .v .feld{font-size:11.5px;padding:2px 0}
+ .v .fest{padding:2px 0}
+ .parteien{margin-top:8px}
+ .pakete{margin:4px 0}.pakete label{padding:5px 8px}
+ .zeile{padding:2px 0}
+ .summe{margin-top:4px}.summe .gross{font-size:15px}
+ .us canvas{background:#fff;height:80px}
+ .seite2{padding-top:0}
+}
+</style>
+<script defer src="https://clerk.kim-betcher.de/npm/@clerk/ui@1/dist/ui.browser.js" crossorigin="anonymous"></script><script defer crossorigin="anonymous" data-clerk-publishable-key="pk_live_Y2xlcmsua2ltLWJldGNoZXIuZGUk" src="https://clerk.kim-betcher.de/npm/@clerk/clerk-js@6/dist/clerk.browser.js"></script><script defer src="zugang.js"></script>
+<style>#zugang{display:none}.gesperrt body>*:not(#zugang){display:none!important}.gesperrt #zugang{display:flex;flex-direction:column;align-items:center;gap:18px;min-height:100vh;padding:56px 16px;background:#f6f2ea;color:#1b1a17;font:16px/1.5 system-ui,sans-serif;text-align:center}#zugang b{font-size:22px}#zugang p{color:#6b665c}</style>
+</head>
+<body>
+<div id="zugang"><b>Kim Betcher · Entwürfe</b><p>Anmeldung wird geladen …</p><div class="login"></div></div>
+
+<div class="leiste"><span>Auftrag Website · wird auf diesem Rechner gespeichert</span><div style="display:flex;gap:8px"><button id="neu">Neuer Auftrag</button><button class="voll" id="pdf">Als PDF speichern</button></div></div>
+
+<main class="blatt">
+ <div class="kopf">
+  <div><div class="rubrik">Preise</div><h1>Ihre Website. <em>Fester Preis.</em></h1></div>
+  <div class="wer"><b>Kim Betcher</b>Webdesign · Heidenheim<br><a href="tel:+4915140411184">0151 40411184</a></div>
+ </div>
+
+ <table>
+  <colgroup><col class="l"><col><col><col></colgroup>
+  <thead>
+   <tr>
+    <th></th>
+    <th><span class="pk">Start</span><span class="pr">690 €</span><span class="ein">einmalig</span><span class="fuer">Laden, Imbiss, Werkstatt</span></th>
+    <th class="empf"><span class="band">Empfehlung</span><span class="pk">Plus</span><span class="pr">890 €</span><span class="ein">einmalig</span><span class="fuer">Restaurant, Salon, Büro</span></th>
+    <th><span class="pk">Pro</span><span class="pr">1.290 €</span><span class="ein">einmalig</span><span class="fuer">Praxis, Betrieb mit mehreren Bereichen</span></th>
+   </tr>
+  </thead>
+  <tbody>
+   <tr><td>Umfang</td><td class="gr">1 Seite</td><td class="empf gr">1 Seite</td><td class="gr">mehrere Seiten</td></tr>
+   <tr><td>Auf dem Handy perfekt lesbar</td><td><svg class="ja" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></td><td class="empf"><svg class="ja" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></td><td><svg class="ja" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></td></tr>
+   <tr><td>Anrufen mit einem Tipp, Anfahrt, Öffnungszeiten</td><td><svg class="ja" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></td><td class="empf"><svg class="ja" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></td><td><svg class="ja" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></td></tr>
+   <tr><td>Anzeige „Jetzt geöffnet“</td><td><svg class="ja" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></td><td class="empf"><svg class="ja" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></td><td><svg class="ja" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></td></tr>
+   <tr><td>Ihre Fotos, Ihr Logo, Ihre Farben</td><td><svg class="ja" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></td><td class="empf"><svg class="ja" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></td><td><svg class="ja" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></td></tr>
+   <tr><td>Impressum und Datenschutz</td><td><svg class="ja" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></td><td class="empf"><svg class="ja" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></td><td><svg class="ja" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></td></tr>
+   <tr><td>Bei Google eingerichtet</td><td><svg class="ja" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></td><td class="empf"><svg class="ja" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></td><td><svg class="ja" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></td></tr>
+   <tr><td>Zusatzfunktionen<br><span style="font-size:11px;color:var(--grau)">Speisekarte, Formular, Rückruf, Check, Wegweiser</span></td><td><span class="nein">–</span></td><td class="empf gr">1</td><td class="gr">bis 3</td></tr>
+   <tr><td>Inhalte selbst pflegen</td><td><span class="nein">–</span></td><td class="empf"><span class="nein">–</span></td><td><svg class="ja" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></td></tr>
+   <tr><td>Abstimmungsrunden</td><td class="gr">1</td><td class="empf gr">1</td><td class="gr">2</td></tr>
+  </tbody>
+ </table>
+
+ <div class="unten">
+  <div class="box">
+   <h2>Pflege <span>29 €<small>/ Monat</small></span></h2>
+   <ul>
+    <li>Hosting, Domain, sichere Verbindung</li>
+    <li>Tägliche Sicherung</li>
+    <li>Kleine Änderungen auf Zuruf</li>
+    <li>Monatlich kündbar</li>
+   </ul>
+  </div>
+  <div class="box">
+   <h2>Extras</h2>
+   <ul>
+    <li>Fotos bei Ihnen vor Ort <b>150 €</b></li>
+    <li>Weitere Unterseite <b>120 €</b></li>
+    <li>Texte neu geschrieben <b>150 €</b></li>
+    <li>Anbindung Terminsystem <b>190 €</b></li>
+   </ul>
+  </div>
+  <div class="box">
+   <h2>Ablauf</h2>
+   <ul>
+    <li>Online in <b>2 Wochen</b></li>
+    <li>Bei Auftrag <b>50 %</b></li>
+    <li>Wenn die Seite online ist <b>50 %</b></li>
+    <li>Fester Preis, keine Stunden</li>
+   </ul>
+  </div>
+ </div>
+
+ <p class="fuss"><b>Alle Preise sind Endpreise.</b> Die Rechnung kommt von Juschkin Labs; nach § 19 UStG wird keine Umsatzsteuer berechnet.</p>
+</main>
+
+<main class="blatt v seite2" id="vertrag">
+ <div class="kopf">
+  <div><div class="rubrik">Auftrag</div><h2>Erstellung einer Website</h2><div class="nrz">Auftrag Nr. <span id="nr"></span></div></div>
+  <div class="wer"><b>Juschkin Labs</b>Kim Betcher · Heidenheim<br><a href="tel:+4915140411184">0151 40411184</a></div>
+ </div>
+
+ <div class="parteien">
+  <div class="partei"><b>Auftragnehmer</b>
+   <div class="fest">Juschkin Labs, Ansprechpartner Kim Betcher</div>
+   <input class="feld" data-k="an_adresse" value="Am Hohlgraben 13, 89518 Heidenheim">
+   <div class="fest">kim@juschkinlabs.de · 0151 40411184</div>
+  </div>
+  <div class="partei"><b>Auftraggeber</b>
+   <input class="feld" data-k="firma" placeholder="Firma">
+   <input class="feld" data-k="person" placeholder="Name der unterschreibenden Person">
+   <input class="feld" data-k="adresse" placeholder="Straße, PLZ Ort">
+   <input class="feld" data-k="kontakt" placeholder="Telefon · E-Mail">
+  </div>
+ </div>
+
+ <h3><i>01</i>Leistung</h3>
+ <p>Juschkin Labs erstellt für den Auftraggeber eine Website im folgenden Paket. Was jedes Paket enthält, steht in der Preisübersicht auf Seite 1; sie ist Teil dieses Auftrags.</p>
+ <div class="pakete">
+  <label><input type="radio" name="paket" value="690" data-n="Start"><b>Start</b><span>690 €</span></label>
+  <label><input type="radio" name="paket" value="890" data-n="Plus" checked><b>Plus</b><span>890 €</span></label>
+  <label><input type="radio" name="paket" value="1290" data-n="Pro"><b>Pro</b><span>1.290 €</span></label>
+ </div>
+ <div class="zwei-sp">
+  <input class="feld" data-k="funktionen" placeholder="Zusatzfunktion(en), z. B. Speisekarte mit Filter">
+  <input class="feld" data-k="domain" placeholder="Wunschadresse, z. B. www.ihre-firma.de">
+ </div>
+ <p style="margin-top:8px"><b>Extras</b> (Anzahl eintragen)</p>
+ <div id="extras">
+  <div class="zeile" data-p="150"><span></span><span>Fotos vor Ort</span><input type="number" min="0" max="9" value="0" data-k="x_fotos"><span class="b">150 €</span></div>
+  <div class="zeile" data-p="120"><span></span><span>Weitere Unterseite</span><input type="number" min="0" max="20" value="0" data-k="x_seite"><span class="b">je 120 €</span></div>
+  <div class="zeile" data-p="150"><span></span><span>Texte komplett neu geschrieben</span><input type="number" min="0" max="9" value="0" data-k="x_texte"><span class="b">150 €</span></div>
+  <div class="zeile" data-p="190"><span></span><span>Anbindung an Buchungs- oder Terminsystem</span><input type="number" min="0" max="9" value="0" data-k="x_buchung"><span class="b">190 €</span></div>
+ </div>
+
+ <h3><i>02</i>Preis und Zahlung</h3>
+ <div class="summe">
+  <div>Paket <span id="pname"></span></div><div id="ppreis"></div>
+  <div>Extras</div><div id="xpreis"></div>
+  <div class="gross">Festpreis einmalig</div><div class="gross" id="gesamt"></div>
+  <div>davon bei Auftrag (50 %)</div><div id="anz"></div>
+  <div>wenn die Seite online ist (50 %)</div><div id="rest"></div>
+  <div><label><input type="checkbox" data-k="pflege" checked> Pflege ab Onlinegang</label></div><div id="pfl">29 € / Monat</div>
+ </div>
+ <p>Alle Preise sind Endpreise. Die Rechnung stellt Juschkin Labs; nach § 19 UStG wird keine Umsatzsteuer berechnet. Rechnungen sind innerhalb von 7 Tagen zahlbar.</p>
+
+ <h3><i>03</i>Ablauf und Mitwirkung</h3>
+ <p>Der Auftraggeber liefert Fotos, Logo, Texte bzw. Stichpunkte sowie die Angaben für Impressum und Datenschutz. Die Website geht etwa zwei Wochen, nachdem alles vorliegt, online. Vor dem Onlinegang sieht der Auftraggeber die fertige Seite und kann Änderungen nennen (Abstimmungsrunden je Paket laut Seite 1). Die Seite geht online, sobald der Auftraggeber sie freigibt; damit gilt sie als abgenommen.</p>
+
+ <h3><i>04</i>Inhalte und Nutzungsrechte</h3>
+ <p>Der Auftraggeber versichert, die Rechte an den gelieferten Inhalten zu haben, und ist für deren Richtigkeit verantwortlich. Beispielbilder aus dem Entwurf werden durch eigene Fotos oder lizenzfreie Bilder ersetzt. Nach vollständiger Zahlung darf der Auftraggeber die Website zeitlich und räumlich unbegrenzt nutzen.</p>
+
+ <h3><i>05</i>Pflege</h3>
+ <p>Wenn oben angekreuzt: Hosting, Domain, sichere Verbindung, tägliche Sicherung und kleine Änderungen (z. B. Öffnungszeiten, Urlaub, ein neues Foto) für 29 € im Monat ab Onlinegang. Die Pflege ist monatlich zum Monatsende in Textform kündbar. Nach einer Kündigung erhält der Auftraggeber die Dateien seiner Website; die Domain wird auf Wunsch übertragen.</p>
+
+ <h3><i>06</i>Sonstiges</h3>
+ <textarea class="feld" data-k="sonder" rows="2" placeholder="Besondere Vereinbarungen (falls keine: leer lassen)"></textarea>
+ <p style="margin-top:6px">Änderungen und Ergänzungen dieses Auftrags bedürfen der Textform. Es gilt deutsches Recht.</p>
+
+ <div class="zwei-sp" style="margin-top:14px"><input class="feld" data-k="ort" value="Heidenheim" placeholder="Ort"><input class="feld" data-k="datum" placeholder="Datum"></div>
+ <div class="unterschriften">
+  <div class="us"><canvas id="u_kunde"></canvas><div class="kl"><span>Auftraggeber</span><button data-loesch="u_kunde">löschen</button></div></div>
+  <div class="us"><canvas id="u_kim"></canvas><div class="kl"><span>Juschkin Labs, Kim Betcher</span><button data-loesch="u_kim">löschen</button></div></div>
+ </div>
+</main>
+
+<script>
+(()=>{const S='auftrag-website-v1',$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const eur=n=>n.toLocaleString('de-DE')+' €';
+let daten={};try{daten=JSON.parse(localStorage.getItem(S)||'{}')}catch{}
+function speichern(){const d={};$$('[data-k]').forEach(e=>d[e.dataset.k]=e.type==='checkbox'?e.checked:e.value);
+ d.paket=$('input[name=paket]:checked')?.value;d.nr=$('#nr').textContent;
+ ['u_kunde','u_kim'].forEach(id=>{d[id]=document.getElementById(id)._bild||''});
+ localStorage.setItem(S,JSON.stringify(d))}
+function rechnen(){const p=$('input[name=paket]:checked');const pp=+p.value;let x=0;
+ $$('#extras .zeile').forEach(z=>{const n=+z.querySelector('input').value||0;x+=n*+z.dataset.p;z.classList.toggle('an',n>0)});
+ const g=pp+x,a=Math.ceil(g/2);
+ $('#pname').textContent=p.dataset.n;$('#ppreis').textContent=eur(pp);$('#xpreis').textContent=eur(x);$('#gesamt').textContent=eur(g);
+ $('#anz').textContent=eur(a);$('#rest').textContent=eur(g-a);
+ $('#pfl').textContent=$('[data-k=pflege]').checked?'29 € / Monat':'nicht gewählt'}
+function neueNr(){const d=new Date(),z=n=>String(n).padStart(2,'0');return `W-${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}`}
+function heute(){return new Date().toLocaleDateString('de-DE')}
+// Unterschriftsfelder
+function feld(id){const c=document.getElementById(id),x=c.getContext('2d');let an=false,lp=null;c._bild=null;
+ function stift(){x.setTransform(2,0,0,2,0,0);x.lineWidth=1.8;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#1b1a17'}
+ function malen(url){const i=new Image();i.onload=()=>{if(c._bild!==url)return;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);stift()};i.src=url}
+ function groesse(){const r=c.getBoundingClientRect();if(!r.width)return;const w=Math.round(r.width*2),h=Math.round(r.height*2);if(c.width===w&&c.height===h)return;c.width=w;c.height=h;stift();if(c._bild)malen(c._bild)}
+ const pt=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ c.addEventListener('pointerdown',e=>{groesse();an=true;lp=pt(e);c.setPointerCapture(e.pointerId)});
+ c.addEventListener('pointermove',e=>{if(!an)return;const p=pt(e);x.beginPath();x.moveTo(...lp);x.lineTo(...p);x.stroke();lp=p});
+ const ende=()=>{if(an){an=false;c._bild=c.toDataURL();c.dataset.leer='0';speichern()}};c.addEventListener('pointerup',ende);c.addEventListener('pointercancel',ende);
+ c.dataset.leer='1';new ResizeObserver(groesse).observe(c);groesse();
+ return{leeren(){c._bild=null;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);stift();c.dataset.leer='1'},laden(url){if(url&&url.length>30){c._bild=url;c.dataset.leer='0';malen(url)}}}}
+const fl={u_kunde:feld('u_kunde'),u_kim:feld('u_kim')};
+// Laden
+$$('[data-k]').forEach(e=>{if(e.dataset.k in daten){e.type==='checkbox'?e.checked=daten[e.dataset.k]:e.value=daten[e.dataset.k]}});
+if(daten.paket){const r=$(`input[name=paket][value="${daten.paket}"]`);if(r)r.checked=true}
+$('#nr').textContent=daten.nr||neueNr();if(!$('[data-k=datum]').value)$('[data-k=datum]').value=heute();
+fl.u_kunde.laden(daten.u_kunde);fl.u_kim.laden(daten.u_kim);
+rechnen();
+document.addEventListener('input',()=>{rechnen();speichern()});document.addEventListener('change',()=>{rechnen();speichern()});
+$$('[data-loesch]').forEach(b=>b.onclick=()=>{fl[b.dataset.loesch].leeren();speichern()});
+$('#neu').onclick=()=>{if(!confirm('Neuen Auftrag beginnen? Die Eingaben dieses Auftrags werden geleert.'))return;localStorage.removeItem(S);location.reload()};
+$('#pdf').onclick=()=>{const f=($('[data-k=firma]').value||'Kunde').replace(/[^\wäöüÄÖÜß-]+/g,'_');const alt=document.title;document.title=`Auftrag_${f}_${$('#nr').textContent}`;print();document.title=alt};
+})();
+</script>
+</body>
+</html>
