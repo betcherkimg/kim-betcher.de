@@ -6,336 +6,392 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dr. med. Wolfgang Eger – Orthopädie und Unfallchirurgie in Heidenheim</title>
 <meta name="description" content="Praxis Dr. med. Wolfgang Eger, Facharzt für Orthopädie und Unfallchirurgie, Hauptstraße 3, 89522 Heidenheim. Sprechzeiten, Leistungen, Termin online über Doctolib. Telefon 07321 24644.">
-<meta name="theme-color" content="#16313a">
+<meta name="theme-color" content="#ffffff">
 <script>document.documentElement.classList.add('js');</script>
 <style>
   @font-face{font-family:"Bricolage";src:url(fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
   @font-face{font-family:"Archivo";src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
   :root{
-    --grund:#f3f6f4;
     --weiss:#ffffff;
-    --tinte:#13252a;
-    --text-2:#3f5156;
+    --grund:#f1f5f2;
+    --grund-2:#e3ebe6;
+    --tinte:#10262d;
+    --text-2:#47595e;
     --salbei:#3d6957;
     --salbei-dunkel:#2c5041;
-    --salbei-hell:#d6e5dc;
-    --salbei-zart:#eaf1ec;
-    --linie:#d3ded7;
-    --nacht:#16313a;
-    --nacht-2:#1e3d47;
-    --nacht-3:#2b4f5a;
+    --salbei-hell:#a9cdb9;
+    --nacht:#12303a;
+    --linie:rgba(16,38,45,.15);
+    --linie-d:rgba(255,255,255,.16);
+    --auf-d:rgba(255,255,255,.74);
     --offen:#2f8a57;
-    --zu:#b2672a;
-    --wrap:1180px;
-    --pad:22px;
-    --ease:cubic-bezier(.2,.7,.2,1);
+    --kopf:72px;
+    --wrap:1200px;
+    --pad:clamp(20px,4vw,40px);
+    --sec:clamp(72px,9vw,128px);
+    --display:"Bricolage","Archivo",-apple-system,"Segoe UI",sans-serif;
     --serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+    --ease:cubic-bezier(.2,.7,.2,1);
   }
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:84px}
-  body{font-family:"Archivo",-apple-system,"Segoe UI",sans-serif;background:var(--grund);color:var(--tinte);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  h1,h2,h3{font-family:"Bricolage","Archivo",sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.12;text-wrap:balance}
-  p{text-wrap:pretty}
-  a{color:inherit}
-  svg{display:block;max-width:100%}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--kopf) + 12px)}
+  body{font-family:"Archivo",-apple-system,"Segoe UI",sans-serif;background:var(--weiss);color:var(--tinte);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
+  img,svg{display:block}
+  img{max-width:100%}
+  a{color:inherit;-webkit-tap-highlight-color:transparent}
   button,input,select,textarea{font:inherit;color:inherit}
   ul,ol{list-style:none}
-  :focus-visible{outline:3px solid var(--salbei);outline-offset:3px;border-radius:4px}
+  p{text-wrap:pretty}
+  ::selection{background:var(--nacht);color:#fff}
+  :focus-visible{outline:2px solid var(--salbei);outline-offset:3px;border-radius:2px}
   .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
   .skip{position:absolute;left:-999px;top:8px;background:var(--nacht);color:#fff;padding:10px 14px;z-index:100}
   .skip:focus{left:8px}
+  .num{font-variant-numeric:tabular-nums;white-space:nowrap}
 
-  .kicker{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--salbei-dunkel)}
-  .kicker::before{content:"";width:24px;height:2px;background:currentColor;border-radius:2px}
-  .dunkel .kicker{color:#a9cdb9}
-  h2{font-size:clamp(32px,4.2vw,46px);margin-top:12px}
-  .lead{color:var(--text-2);margin-top:14px;max-width:58ch;font-size:19px}
-  section{padding:96px 0}
+  h1,h2,h3,h4{font-family:var(--display);font-weight:600;letter-spacing:-.03em;line-height:1.08;text-wrap:balance}
+  h2{font-size:clamp(32px,4vw,56px)}
+  .kicker{display:flex;align-items:center;gap:12px;font-family:var(--display);font-size:12px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;line-height:1.5;color:var(--text-2)}
+  .kicker::before{content:"";flex:0 0 28px;height:1px;background:var(--salbei)}
+  .lead{color:var(--text-2);font-size:clamp(16.5px,1.3vw,18px);line-height:1.55;max-width:52ch}
+  .sec{padding:var(--sec) 0}
+  .hell{background:var(--grund)}
+  .sec-kopf{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px;align-items:start;margin-bottom:clamp(32px,5vw,64px)}
+  .sec-kopf .kicker{padding-top:16px}
+  .sec-kopf .lead{margin-top:20px}
 
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 24px;font-weight:600;font-size:17px;border:2px solid transparent;border-radius:10px;cursor:pointer;text-decoration:none;text-align:center;line-height:1.2;transition:background .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease)}
-  .btn:active{transform:translateY(1px)}
-  .btn svg{width:20px;height:20px;flex:none}
+  /* Knöpfe */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:54px;padding:0 24px;font-family:var(--display);font-weight:600;font-size:16px;letter-spacing:-.005em;line-height:1.2;border:0;border-radius:2px;cursor:pointer;text-decoration:none;text-align:center;white-space:nowrap;transition:background-color .25s var(--ease),color .25s var(--ease),box-shadow .25s var(--ease),transform .15s var(--ease)}
+  .btn:active{transform:scale(.98)}
+  .btn svg{width:18px;height:18px;flex:none}
   .btn-haupt{background:var(--salbei);color:#fff}
-  .btn-haupt:hover{background:var(--salbei-dunkel)}
-  .btn-rand{border-color:var(--tinte);color:var(--tinte);background:transparent}
-  .btn-rand:hover{background:var(--tinte);color:#fff}
-  .btn-gross{min-height:64px;font-size:19px;padding:0 30px}
-  .btn small{display:block;font-size:13px;font-weight:500;opacity:.85;margin-top:2px}
+  .btn-rand{box-shadow:inset 0 0 0 1px var(--tinte);color:var(--tinte);background:transparent}
+  .btn small{display:block;font-family:"Archivo",sans-serif;font-size:12.5px;font-weight:400;letter-spacing:0;opacity:.86;margin-top:3px}
   .btn .zwei{display:flex;flex-direction:column;align-items:flex-start;text-align:left}
+  .btn-gross{min-height:62px;padding:0 26px}
+  @media(hover:hover){
+    .btn-haupt:hover{background:var(--salbei-dunkel)}
+    .btn-rand:hover{background:var(--tinte);color:#fff}
+  }
 
   /* Kopf */
-  .kopf{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linie)}
-  .kopf .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;gap:16px}
+  .kopf{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.3) blur(12px);-webkit-backdrop-filter:saturate(1.3) blur(12px);border-bottom:1px solid var(--linie)}
+  .kopf .wrap{display:flex;align-items:center;justify-content:space-between;height:var(--kopf);gap:20px}
   .logo{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
-  .logo svg{width:40px;height:40px;flex:none}
-  .logo b{display:block;font-family:"Bricolage",sans-serif;font-weight:650;font-size:19px;letter-spacing:-.01em;line-height:1.1;white-space:nowrap}
-  .logo span{display:block;font-size:13px;color:var(--text-2);margin-top:2px;white-space:nowrap}
-  .nav{display:flex;align-items:center;gap:28px}
-  .nav a{font-size:16px;font-weight:500;text-decoration:none;padding:6px 0;position:relative}
-  .nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--salbei);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
+  .logo svg{width:38px;height:38px;flex:none}
+  .logo b{display:block;font-family:var(--display);font-weight:600;font-size:17px;letter-spacing:-.015em;line-height:1.1;white-space:nowrap}
+  .logo span{display:block;font-size:10.5px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--text-2);margin-top:5px;white-space:nowrap}
+  .kopf-rechts{display:flex;align-items:center;gap:4px}
+  .nav{display:flex;align-items:center;gap:30px}
+  .nav a{font-size:15px;font-weight:500;text-decoration:none;padding:8px 0;position:relative}
+  .nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--salbei);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
   .nav a:not(.btn):hover::after{transform:scaleX(1)}
-  .nav .btn{min-height:46px;padding:0 18px;font-size:16px}
-  .burger{display:none;width:48px;height:48px;margin-right:-10px;background:none;border:0;cursor:pointer;position:relative}
-  .burger i{position:absolute;left:12px;right:12px;height:2px;background:var(--tinte);transition:transform .25s var(--ease),opacity .2s}
-  .burger i:nth-child(1){top:16px}.burger i:nth-child(2){top:23px}.burger i:nth-child(3){top:30px}
-  .burger[aria-expanded="true"] i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .nav .btn{min-height:44px;padding:0 18px;font-size:15px;margin-left:6px}
+  .kopf-tel{display:none;width:44px;height:44px;align-items:center;justify-content:center}
+  .kopf-tel svg{width:20px;height:20px}
+  .burger{display:none;width:44px;height:44px;margin-right:-10px;background:none;border:0;cursor:pointer;position:relative}
+  .burger i{position:absolute;left:11px;right:11px;top:50%;height:1.5px;margin-top:-.75px;background:var(--tinte);transition:transform .3s var(--ease),opacity .2s}
+  .burger i:nth-child(1){transform:translateY(-6px)}
+  .burger i:nth-child(3){transform:translateY(6px)}
+  .burger[aria-expanded="true"] i:nth-child(1){transform:rotate(45deg)}
   .burger[aria-expanded="true"] i:nth-child(2){opacity:0}
-  .burger[aria-expanded="true"] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .burger[aria-expanded="true"] i:nth-child(3){transform:rotate(-45deg)}
 
-  /* Hero */
-  .hero{background:var(--weiss);border-bottom:1px solid var(--linie)}
-  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center;padding-top:72px;padding-bottom:80px}
-  h1{font-size:clamp(40px,5.4vw,66px);margin-top:18px;letter-spacing:-.03em;line-height:1.04}
-  h1 span{color:var(--salbei)}
-  .hero-text>p{margin-top:22px;font-size:20px;color:var(--text-2);max-width:42ch}
-  .hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-  .hero-arzt{margin-top:30px;padding-top:22px;border-top:1px solid var(--linie);font-size:16px;color:var(--text-2)}
-  .hero-arzt b{display:block;color:var(--tinte);font-size:18px;font-weight:600}
+  /* Titel */
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(calc(100vh - var(--kopf)),780px);min-height:min(calc(100svh - var(--kopf)),780px);background:var(--weiss)}
+  .hero-text{display:flex;flex-direction:column;justify-content:space-between;gap:44px;padding:clamp(48px,9vh,92px) clamp(24px,4vw,56px) 36px max(var(--pad),calc((100vw - var(--wrap))/2 + var(--pad)))}
+  h1{font-size:clamp(40px,4.2vw,62px);letter-spacing:-.035em;line-height:1.03;margin:26px 0 24px}
+  h1 em{display:block;font-size:.97em;font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.015em;color:var(--salbei);margin-top:.08em}
+  .hero-lead{font-size:clamp(16.5px,1.3vw,18.5px);line-height:1.55;color:var(--text-2);max-width:40ch}
+  .hero-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+  .hero-arzt{border-top:1px solid var(--linie);padding-top:18px;font-size:14.5px;line-height:1.5;color:var(--text-2);max-width:54ch}
+  .hero-arzt b{display:block;font-family:var(--display);font-weight:600;font-size:16px;letter-spacing:-.01em;color:var(--tinte)}
+  .hero-medien{display:flex;flex-direction:column;min-width:0}
+  .foto{position:relative;margin:0;overflow:hidden;background:var(--grund-2)}
+  .foto img{width:100%;height:100%;object-fit:cover}
+  .foto figcaption{position:absolute;left:0;bottom:0;background:var(--grund);padding:10px 16px 0 0;font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;line-height:1.5;color:var(--text-2)}
+  .hero-foto{flex:1;min-height:400px}
+  .hero-foto img{position:absolute;inset:0;object-position:72% 50%}
+  .hero-foto figcaption{padding-left:24px}
 
-  .bild{position:relative;border-radius:22px;overflow:hidden;min-height:520px;background:
-      url(img/eger_hero.jpg) center/cover no-repeat,
-      radial-gradient(circle at 78% 18%,rgba(255,255,255,.55),rgba(255,255,255,0) 46%),
-      linear-gradient(160deg,#dbe8e0 0%,#c6dacd 48%,#a9c4b5 100%)}
-  .bild-svg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
-  .bild.foto .bild-svg{display:none}
-  .status{position:absolute;left:18px;right:18px;bottom:18px;z-index:1;background:rgba(255,255,255,.96);border-radius:14px;padding:18px 20px;box-shadow:0 18px 40px -22px rgba(19,37,42,.5)}
-
+  .statusleiste{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--grund)}
+  .statusleiste>*{padding:18px 24px 20px}
+  .statusleiste>*+*{border-left:1px solid var(--linie)}
   .live{display:flex;gap:12px;align-items:flex-start}
-  .live .punkt{width:12px;height:12px;border-radius:50%;background:var(--zu);flex:none;margin-top:8px;box-shadow:0 0 0 4px rgba(178,103,42,.16)}
-  .live.offen .punkt{background:var(--offen);box-shadow:0 0 0 4px rgba(47,138,87,.18)}
-  .live b{display:block;font-size:19px;font-weight:650;line-height:1.3}
-  .live span{display:block;font-size:16px;color:var(--text-2);line-height:1.4;margin-top:2px}
-  .status .tel-live{margin-top:12px;padding-top:12px;border-top:1px solid var(--linie);font-size:15.5px;color:var(--text-2)}
-  .status .tel-live b{color:var(--tinte);font-weight:600}
+  .punkt{flex:none;width:9px;height:9px;border-radius:50%;margin-top:.48em;box-shadow:inset 0 0 0 2px #8a9a9c}
+  .live.offen .punkt{background:var(--offen);box-shadow:none}
+  .live b{display:block;font-family:var(--display);font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.35}
+  .live span{display:block;font-size:14px;color:var(--text-2);line-height:1.45;margin-top:1px}
+  .tel-live{font-size:14px;line-height:1.45;color:var(--text-2)}
+  .tel-live b{display:block;font-family:var(--display);font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.35;color:var(--tinte);margin-bottom:1px}
 
-  .leiste{background:var(--salbei-zart);border-bottom:1px solid var(--linie)}
-  .leiste ul{display:grid;grid-template-columns:repeat(3,1fr)}
-  .leiste li{padding:22px 0 22px 26px;font-size:16px;color:var(--text-2);border-left:1px solid var(--linie)}
+  .leiste{background:var(--nacht);color:var(--auf-d)}
+  .leiste ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .leiste li{padding:26px 24px 28px 28px;font-size:14.5px;line-height:1.45;border-left:1px solid var(--linie-d)}
   .leiste li:first-child{padding-left:0;border-left:0}
-  .leiste b{display:block;color:var(--tinte);font-family:"Bricolage",sans-serif;font-weight:600;font-size:19px}
+  .leiste b{display:block;color:#fff;font-family:var(--display);font-weight:600;font-size:18px;letter-spacing:-.015em;margin-bottom:3px}
 
   /* Wegweiser */
-  .weg-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
-  .wahl{display:grid;gap:12px;margin-top:30px}
-  .wahl label{position:relative;display:grid;grid-template-columns:44px 1fr 22px;gap:14px;align-items:center;padding:18px 18px;background:var(--weiss);border:2px solid var(--linie);border-radius:14px;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s}
-  .wahl label:hover{border-color:#a6c2b2}
-  .wahl input{position:absolute;opacity:0;width:1px;height:1px}
-  .wahl .ico{width:44px;height:44px;border-radius:12px;background:var(--salbei-zart);display:grid;place-items:center;color:var(--salbei-dunkel)}
-  .wahl .ico svg{width:24px;height:24px}
-  .wahl b{display:block;font-size:18.5px;font-weight:650;line-height:1.25}
-  .wahl small{display:block;font-size:15px;color:var(--text-2);line-height:1.35;margin-top:2px}
-  .wahl .pfeil{width:22px;height:22px;color:#8aa597;transition:transform .2s var(--ease),color .2s}
-  .wahl input:checked+label{border-color:var(--salbei);background:#f6faf7;box-shadow:0 10px 26px -18px rgba(61,105,87,.7)}
-  .wahl input:checked+label .ico{background:var(--salbei);color:#fff}
-  .wahl input:checked+label .pfeil{color:var(--salbei);transform:translateX(3px)}
-  .wahl input:focus-visible+label{outline:3px solid var(--salbei);outline-offset:3px}
+  .wahl{border-top:1px solid var(--tinte)}
+  .w-zeile{position:relative;border-bottom:1px solid var(--linie)}
+  .w-zeile>input{position:absolute;left:0;top:34px;opacity:0;width:1px;height:1px}
+  .w-zeile>label{display:grid;grid-template-columns:44px minmax(0,5fr) minmax(0,6fr) 28px;column-gap:24px;align-items:center;padding:32px 28px;cursor:pointer;transition:background-color .25s var(--ease)}
+  .w-nr{font-family:var(--display);font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--salbei);font-variant-numeric:tabular-nums}
+  .w-zeile label b{font-family:var(--display);font-size:clamp(22px,2.2vw,30px);font-weight:600;letter-spacing:-.025em;line-height:1.15;transition:transform .4s var(--ease)}
+  .w-zeile label small{font-size:16px;line-height:1.45;color:var(--text-2)}
+  .pfeil{width:26px;height:26px;justify-self:end;transition:transform .35s var(--ease),color .25s}
+  @media(hover:hover){
+    .w-zeile>label:hover{background:var(--grund)}
+    .w-zeile>label:hover b{transform:translateX(6px)}
+  }
+  .w-zeile>input:checked+label{background:var(--grund);box-shadow:inset 0 2px 0 var(--salbei)}
+  .w-zeile>input:checked+label .pfeil{transform:rotate(90deg);color:var(--salbei)}
+  .w-zeile>input:focus-visible+label{outline:2px solid var(--salbei);outline-offset:-2px}
 
-  .antwort{background:var(--weiss);border:1px solid var(--linie);border-radius:20px;padding:36px;min-height:420px}
+  .antwort{background:var(--grund);padding:14px 28px 48px 96px}
   .antwort[hidden],.feld-hinweis[hidden]{display:none}
-  .js .antwort{animation:rein .4s var(--ease)}
-  @keyframes rein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-  .antwort .schritt{font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--salbei-dunkel)}
-  .antwort h3{font-size:30px;margin-top:8px}
-  .antwort>p{color:var(--text-2);margin-top:10px;max-width:56ch}
-  .antwort .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-  .leer{display:grid;place-items:center;text-align:center;color:var(--text-2);background:repeating-linear-gradient(135deg,#f7faf8 0 12px,#f1f6f3 12px 24px)}
-  .leer svg{width:56px;height:56px;margin:0 auto 14px;color:#8aa597}
-  .leer p{max-width:30ch;margin:0 auto}
-  .kasten{margin-top:26px;padding:18px 20px;border-radius:12px;background:var(--salbei-zart);border-left:4px solid var(--salbei);font-size:16.5px}
-  .kasten b{display:block;font-size:17.5px;margin-bottom:2px}
-  .kasten.warm{background:#fbf3ea;border-left-color:var(--zu)}
-  .zwei-wege{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
-  .weg{border:1px solid var(--linie);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px}
-  .weg h4{font-family:"Bricolage",sans-serif;font-size:20px;font-weight:600}
-  .weg p{font-size:16px;color:var(--text-2);flex:1}
-  .weg .btn{width:100%}
-  .weg .live{font-size:15px}
-  .weg .live b{font-size:16px}
-  .weg .live span{font-size:14.5px}
+  .js .antwort{animation:rein .45s var(--ease)}
+  @keyframes rein{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  .a-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:start}
+  .a-grid.form{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+  .schritt{display:block;line-height:1.5;font-family:var(--display);font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--salbei-dunkel)}
+  .antwort h3{font-size:clamp(24px,2.4vw,32px);margin-top:10px}
+  .a-text>p{color:var(--text-2);margin-top:12px;max-width:54ch}
+  .antwort .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .hinweis{border-top:1px solid var(--tinte);padding-top:16px;font-size:15.5px;line-height:1.55;color:var(--text-2)}
+  .hinweis b{display:block;font-family:var(--display);font-weight:600;font-size:17px;letter-spacing:-.01em;line-height:1.3;color:var(--tinte);margin-bottom:6px}
+  .hinweis a{color:var(--tinte);font-weight:600;text-decoration-color:var(--salbei);text-underline-offset:4px;white-space:nowrap}
+  .zwei-wege{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--tinte);margin-top:30px}
+  .weg{padding:22px 32px 0 0;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+  .weg+.weg{padding:22px 0 0 32px;border-left:1px solid var(--linie)}
+  .weg h4{font-size:21px;letter-spacing:-.02em}
+  .weg p{font-size:15.5px;color:var(--text-2);flex:1;max-width:40ch}
+  .weg .live{flex:1}
 
-  .rezept{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+  .rezept{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .feld{display:flex;flex-direction:column;gap:6px}
   .feld.voll{grid-column:1/-1}
-  .feld label{font-size:15.5px;font-weight:600}
+  .feld label{font-size:14.5px;font-weight:600}
   .feld label i{font-style:normal;font-weight:400;color:var(--text-2)}
-  .feld input,.feld textarea{width:100%;min-height:54px;padding:12px 14px;background:#fff;border:2px solid #c5d3cb;border-radius:10px;font-size:17px;transition:border-color .2s,box-shadow .2s}
-  .feld textarea{min-height:92px;resize:vertical}
-  .feld input:focus,.feld textarea:focus{outline:0;border-color:var(--salbei);box-shadow:0 0 0 4px rgba(61,105,87,.16)}
-  .zustimmung{grid-column:1/-1;display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;font-size:15px;color:var(--text-2);line-height:1.45;cursor:pointer}
-  .zustimmung input{width:22px;height:22px;margin-top:1px;accent-color:var(--salbei)}
-  .rezept .btn{grid-column:1/-1;width:100%}
-  .feld-hinweis{grid-column:1/-1;padding:16px 18px;border-radius:10px;background:var(--salbei-zart);border-left:4px solid var(--salbei);font-size:16.5px;line-height:1.5}
-  .feld-hinweis.fehler{background:#fbf3ea;border-left-color:var(--zu)}
+  .feld input,.feld textarea{width:100%;min-height:52px;padding:12px 14px;background:#fff;border:1px solid #afc0b8;border-radius:2px;font-size:16.5px;transition:border-color .2s,box-shadow .2s}
+  .feld textarea{min-height:92px;resize:vertical;display:block}
+  .feld input:focus,.feld textarea:focus{outline:0;border-color:var(--salbei);box-shadow:inset 0 0 0 1px var(--salbei)}
+  .feld ::placeholder{color:#7d8d8f}
+  .zustimmung{grid-column:1/-1;display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;font-size:14.5px;color:var(--text-2);line-height:1.5;cursor:pointer}
+  .zustimmung input{-webkit-appearance:none;appearance:none;width:22px;height:22px;margin-top:1px;border:1px solid #8fa39a;border-radius:2px;background:#fff;cursor:pointer}
+  .zustimmung input:checked{border-color:var(--salbei);background:var(--salbei) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M5.5 11.5l3.8 3.8 7.4-8.6' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") center/100% no-repeat}
+  .zustimmung a{text-decoration-color:var(--salbei);text-underline-offset:3px}
+  .rezept .btn{grid-column:1/-1;justify-self:start}
+  .feld-hinweis{grid-column:1/-1;padding:14px 18px;background:#fff;box-shadow:inset 2px 0 0 var(--salbei);font-size:15.5px;line-height:1.5}
+  .feld-hinweis.fehler{box-shadow:inset 2px 0 0 var(--tinte)}
   .feld-hinweis b{display:block}
 
   /* Leistungen */
-  .leist{background:var(--weiss);border-top:1px solid var(--linie);border-bottom:1px solid var(--linie)}
-  .leist-kopf{display:flex;justify-content:space-between;align-items:end;gap:20px 48px;flex-wrap:wrap}
-  .gruppen{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
-  .gruppe{border:1px solid var(--linie);border-radius:18px;padding:28px;background:var(--grund)}
-  .gruppe .g-ico{width:52px;height:52px;border-radius:14px;background:var(--weiss);border:1px solid var(--linie);display:grid;place-items:center;color:var(--salbei)}
-  .gruppe .g-ico svg{width:28px;height:28px}
-  .gruppe h3{font-size:26px;margin-top:18px}
-  .gruppe ul{margin-top:14px}
-  .gruppe li{padding:11px 0 11px 28px;border-top:1px solid var(--linie);position:relative;font-size:17px;line-height:1.4}
-  .gruppe li::before{content:"";position:absolute;left:2px;top:19px;width:12px;height:2px;background:var(--salbei);border-radius:2px}
-  .gruppe li small{display:block;color:var(--text-2);font-size:15px;margin-top:2px}
+  .l-raster{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:32px;row-gap:56px}
+  .l-foto{height:clamp(340px,34vw,480px)}
+  .l-foto1{grid-area:1/1/2/9}
+  .l-foto2{grid-area:1/9/2/13}
+  .l-foto1 img{object-position:40% 58%}
+  .l-foto2 img{object-position:47% 50%}
+  .g1{grid-area:2/1/3/5}.g2{grid-area:2/5/3/9}.g3{grid-area:2/9/3/13}
+  .gruppe h3{display:flex;align-items:baseline;gap:16px;font-size:clamp(22px,2vw,27px);letter-spacing:-.025em;border-top:1px solid var(--tinte);padding:18px 0 20px}
+  .gruppe h3 span{font-size:13px;letter-spacing:.08em;color:var(--salbei);font-variant-numeric:tabular-nums}
+  .gruppe li{padding:13px 0 14px;border-top:1px solid var(--linie);font-size:16.5px;line-height:1.4}
+  .gruppe li:last-child{border-bottom:1px solid var(--linie)}
+  .gruppe li small{display:block;color:var(--text-2);font-size:14px;line-height:1.45;margin-top:2px}
 
-  .erkl{display:grid;grid-template-columns:.7fr 1.3fr;gap:64px;margin-top:80px;align-items:start}
-  .erkl h3{font-size:30px}
-  .erkl-kopf p{color:var(--text-2);margin-top:12px}
-  .akk details{border-top:1px solid var(--linie)}
-  .akk details:last-child{border-bottom:1px solid var(--linie)}
-  .akk summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-family:"Bricolage",sans-serif;font-size:22px;font-weight:600;line-height:1.25}
+  .erkl{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px;align-items:start}
+  .erkl h2{font-size:clamp(28px,3.2vw,44px);margin-top:20px}
+  .erkl-kopf p{color:var(--text-2);margin-top:18px;max-width:34ch}
+  .akk{border-top:1px solid var(--tinte)}
+  .akk details{border-bottom:1px solid var(--linie)}
+  .akk summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-family:var(--display);font-size:clamp(19px,1.7vw,23px);font-weight:600;letter-spacing:-.02em;line-height:1.25;transition:color .25s}
   .akk summary::-webkit-details-marker{display:none}
-  .akk summary i{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--linie);position:relative;transition:transform .25s var(--ease),border-color .2s,background .2s}
-  .akk summary i::before,.akk summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;background:var(--salbei-dunkel);border-radius:2px}
-  .akk summary i::after{transform:rotate(90deg);transition:transform .25s var(--ease)}
-  .akk details[open] summary i{background:var(--salbei-zart);border-color:var(--salbei)}
+  .akk summary i{flex:none;position:relative;width:16px;height:16px;margin-right:4px}
+  .akk summary i::before,.akk summary i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;margin-top:-.75px;background:currentColor;transition:transform .35s var(--ease)}
+  .akk summary i::after{transform:rotate(90deg)}
   .akk details[open] summary i::after{transform:rotate(0)}
-  .akk .inhalt{padding:0 0 24px;color:var(--text-2);max-width:66ch}
+  @media(hover:hover){.akk summary:hover{color:var(--salbei)}}
+  .akk .inhalt{padding:0 40px 26px 0;color:var(--text-2);font-size:16px;max-width:66ch}
+  .akk .inhalt strong{color:var(--tinte);font-weight:600}
   .akk .inhalt p+p,.akk .inhalt p+ul,.akk .inhalt ul+p{margin-top:12px}
-  .akk .inhalt ul{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px}
-  .akk .inhalt li{position:relative;padding-left:18px;font-size:16.5px;line-height:1.45}
-  .akk .inhalt li::before{content:"";position:absolute;left:0;top:10px;width:7px;height:7px;border-radius:50%;background:var(--salbei)}
-  .op-hinweis{margin-top:28px}
+  .akk .inhalt ul{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px}
+  .akk .inhalt li{display:grid;grid-template-columns:18px 1fr;font-size:15.5px;line-height:1.45}
+  .akk .inhalt li::before{content:"";width:8px;height:1px;background:var(--salbei);margin-top:.72em}
+  .notiz{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr);gap:8px 32px;margin-top:44px;padding-top:18px;border-top:1px solid var(--tinte);font-size:15.5px;line-height:1.55;color:var(--text-2)}
+  .notiz b{font-family:var(--display);font-weight:600;font-size:17px;letter-spacing:-.01em;color:var(--tinte)}
 
   /* Sprechzeiten */
-  .zeit-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
-  .zeiten{margin-top:30px;background:var(--weiss);border:1px solid var(--linie);border-radius:18px;overflow:hidden}
-  .zeiten table{width:100%;border-collapse:collapse;font-size:17.5px}
-  .zeiten caption{text-align:left;padding:18px 22px 6px;font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--salbei-dunkel)}
-  .zeiten th,.zeiten td{text-align:left;padding:14px 22px;border-top:1px solid var(--linie);vertical-align:top}
-  .zeiten th{font-weight:600;width:34%}
+  .zeit-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,88px);align-items:start}
+  .zeit-grid h2{margin:20px 0 20px}
+  .live-gross{margin-top:34px;border-top:1px solid var(--tinte)}
+  .live-gross .live{padding:16px 0 17px;border-bottom:1px solid var(--linie)}
+  .notfall{margin-top:20px;font-size:15px;color:var(--text-2);max-width:48ch}
+  .notfall a{color:var(--tinte);font-weight:600;text-decoration-color:var(--salbei);text-underline-offset:3px}
+  .tabellen{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding-top:10px}
+  .zeiten table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.5}
+  .zeiten caption{text-align:left;padding:0 0 14px 14px;font-family:var(--display);font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-2)}
+  .zeiten tbody{border-top:1px solid var(--tinte)}
+  .zeiten tr{border-bottom:1px solid var(--linie)}
+  .zeiten th,.zeiten td{text-align:left;padding:15px 14px 16px;vertical-align:top}
+  .zeiten th{font-weight:500;width:46%}
   .zeiten td{font-variant-numeric:tabular-nums}
-  .zeiten tr.heute{background:var(--salbei-zart)}
-  .zeiten tr.heute th::after{content:"heute";display:inline-block;margin-left:10px;padding:1px 8px;border-radius:20px;background:var(--salbei);color:#fff;font-size:12.5px;font-weight:600;vertical-align:2px}
+  .zeiten tr.heute{background:var(--weiss);box-shadow:inset 2px 0 0 var(--salbei)}
+  .zeiten tr.heute th{font-weight:600}
+  .zeiten tr.heute th::after{content:"heute";display:block;font-family:var(--display);font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--salbei);margin-top:1px}
   .zeiten .weg-txt{color:var(--text-2)}
-  .live-gross{margin-top:28px;padding:22px 24px;background:var(--weiss);border:1px solid var(--linie);border-radius:18px}
-  .live-gross .live+.live{margin-top:14px;padding-top:14px;border-top:1px solid var(--linie)}
-  .notfall{margin-top:22px;font-size:16px;color:var(--text-2)}
-  .notfall a{color:var(--tinte);font-weight:600}
 
   /* Arzt */
   .dunkel{background:var(--nacht);color:#fff}
-  .dunkel .lead{color:rgba(255,255,255,.78)}
-  .arzt-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:72px;align-items:start}
-  .monogramm{margin-top:34px;width:150px;height:150px;border-radius:50%;background:
-      linear-gradient(150deg,var(--nacht-3),var(--nacht-2));display:grid;place-items:center;font-family:var(--serif);font-size:54px;color:#cfe2d7;letter-spacing:.02em;border:1px solid rgba(255,255,255,.14)}
-  .team{margin-top:34px;padding:22px 24px;border-radius:14px;background:var(--nacht-2);border:1px solid var(--nacht-3);font-size:16.5px;color:rgba(255,255,255,.82)}
-  .team b{display:block;color:#fff;font-family:"Bricolage",sans-serif;font-weight:600;font-size:20px;margin-bottom:6px}
-  .laufbahn{position:relative;margin-top:6px}
-  .laufbahn li{position:relative;display:grid;grid-template-columns:118px 1fr;gap:20px;padding:16px 0;border-bottom:1px solid var(--nacht-3)}
-  .laufbahn li:first-child{border-top:1px solid var(--nacht-3)}
-  .laufbahn .jahr{font-family:var(--serif);font-size:20px;color:#a9cdb9;font-variant-numeric:tabular-nums;line-height:1.35}
-  .laufbahn p{font-size:17px;color:rgba(255,255,255,.88);line-height:1.5}
-  .laufbahn p small{display:block;color:rgba(255,255,255,.62);font-size:15px;margin-top:2px}
+  .dunkel .kicker{color:var(--auf-d)}
+  .dunkel .kicker::before{background:var(--salbei-hell)}
+  .dunkel .lead{color:var(--auf-d)}
+  .arzt-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,88px);align-items:start}
+  .arzt-grid h2{margin:20px 0 20px}
+  .arzt-kopf{position:sticky;top:calc(var(--kopf) + 40px)}
+  .team{margin-top:44px;padding-top:18px;border-top:1px solid var(--linie-d);font-size:15.5px;line-height:1.55;color:var(--auf-d);max-width:46ch}
+  .team b{display:block;color:#fff;font-family:var(--display);font-weight:600;font-size:18px;letter-spacing:-.015em;margin-bottom:6px}
+  .laufbahn{border-top:1px solid rgba(255,255,255,.4);margin-top:10px}
+  .laufbahn li{display:grid;grid-template-columns:128px minmax(0,1fr);gap:24px;padding:18px 0 19px;border-bottom:1px solid var(--linie-d)}
+  .laufbahn .jahr{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--salbei-hell);font-variant-numeric:tabular-nums;line-height:1.35}
+  .laufbahn p{font-size:17px;color:rgba(255,255,255,.92);line-height:1.45}
+  .laufbahn p small{display:block;color:rgba(255,255,255,.62);font-size:14.5px;line-height:1.5;margin-top:3px}
   .laufbahn li.jetzt .jahr{color:#fff}
   .laufbahn li.jetzt p{color:#fff;font-weight:600}
+  .laufbahn li.jetzt p small{font-weight:400}
 
   /* Kontakt */
-  .k-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
-  .k-daten{margin-top:30px;border-top:1px solid var(--linie)}
-  .k-daten div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--linie)}
-  .k-daten dt{font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--salbei-dunkel);padding-top:4px}
-  .k-daten dd{font-size:18px}
+  .k-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,88px);align-items:start}
+  .k-grid h2{margin:20px 0 22px}
+  .k-ort{color:var(--text-2);font-size:17px}
+  .k-ort b{display:block;font-family:var(--display);font-weight:600;font-size:19px;letter-spacing:-.015em;color:var(--tinte)}
+  .k-grid .btn{margin-top:26px}
+  .k-daten{border-top:1px solid var(--tinte);margin-top:10px}
+  .k-daten div{display:grid;grid-template-columns:128px minmax(0,1fr);gap:24px;align-items:baseline;padding:18px 0 19px;border-bottom:1px solid var(--linie)}
+  .k-daten dt{font-family:var(--display);font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-2)}
+  .k-daten dd{font-size:17px;overflow-wrap:anywhere}
   .k-daten a{text-decoration-color:var(--salbei);text-underline-offset:4px}
-  .k-daten .gross{font-family:"Bricolage",sans-serif;font-size:28px;font-weight:600;line-height:1.2;text-decoration:none}
-  .karte{position:relative;border-radius:20px;overflow:hidden;background:var(--salbei-zart);border:1px solid var(--linie);min-height:360px;display:flex;flex-direction:column;justify-content:flex-end}
-  .karte>svg{position:absolute;inset:0;width:100%;height:100%}
-  .karte-info{position:relative;margin:18px;background:#fff;border-radius:14px;padding:20px 22px;box-shadow:0 18px 40px -24px rgba(19,37,42,.5)}
-  .karte-info b{display:block;font-size:20px;font-family:"Bricolage",sans-serif;font-weight:600}
-  .karte-info p{font-size:16.5px;color:var(--text-2);margin-top:4px}
-  .karte-info .btn{margin-top:16px;min-height:50px;font-size:16px}
+  .k-daten .gross{font-family:var(--display);font-size:clamp(34px,4.4vw,60px);font-weight:600;letter-spacing:-.035em;line-height:1.05;text-decoration:none;white-space:nowrap;transition:color .25s}
+  @media(hover:hover){.k-daten .gross:hover{color:var(--salbei)}}
 
   /* Fuß */
-  footer{background:var(--nacht);color:rgba(255,255,255,.75);padding:52px 0 34px;font-size:16px}
+  footer{background:var(--nacht);color:var(--auf-d);padding:56px 0 34px;font-size:14.5px}
   footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px 40px;flex-wrap:wrap}
   footer .logo b{color:#fff}
-  footer .logo span{color:rgba(255,255,255,.65)}
-  footer nav{display:flex;gap:24px}
+  footer .logo span{color:rgba(255,255,255,.62)}
+  footer nav{display:flex;gap:28px}
   footer a{text-decoration:none}
-  footer a:hover{color:#fff;text-decoration:underline}
-  .f-unten{width:100%;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);font-size:14.5px;display:flex;justify-content:space-between;gap:10px 30px;flex-wrap:wrap}
-  .entwurf{width:100%;font-size:12.5px;color:rgba(255,255,255,.5)}
+  footer a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+  .f-unten{width:100%;padding-top:22px;border-top:1px solid var(--linie-d);display:flex;justify-content:space-between;gap:8px 30px;flex-wrap:wrap}
+  .entwurf{width:100%;font-size:12.5px;color:rgba(255,255,255,.52)}
 
   .balken{display:none}
 
-  @media(max-width:960px){
-    body{font-size:17px}
-    section{padding:56px 0}
-    .lead{font-size:17.5px}
+  @media(max-width:1080px){
+    .nav{gap:22px}
+    .w-zeile>label{grid-template-columns:36px minmax(0,1fr) 28px;row-gap:4px}
+    .w-nr{grid-area:1/1}
+    .w-zeile label b{grid-area:1/2}
+    .w-zeile label small{grid-area:2/2}
+    .pfeil{grid-area:1/3/3/4}
+    .antwort{padding-left:88px}
+    .tabellen{grid-template-columns:1fr;gap:36px}
+  }
+  @media(max-width:900px){
+    :root{--kopf:60px}
+    .kopf-tel{display:flex}
     .burger{display:block}
-    .nav{position:absolute;top:68px;left:0;right:0;background:#fff;border-bottom:1px solid var(--linie);flex-direction:column;align-items:stretch;gap:0;padding:6px var(--pad) 22px;box-shadow:0 18px 30px -18px rgba(19,37,42,.35);visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .22s var(--ease),transform .22s var(--ease),visibility .22s}
+    .logo svg{width:34px;height:34px}
+    .logo b{font-size:16px}
+    .logo span{font-size:9.5px;letter-spacing:.13em;margin-top:4px}
+    .nav{position:absolute;top:100%;left:0;right:0;margin-top:1px;background:#fff;border-bottom:1px solid var(--tinte);flex-direction:column;align-items:stretch;gap:0;padding:0 var(--pad) 22px;visibility:hidden;opacity:0;transform:translateY(-6px);transition:opacity .25s var(--ease),transform .25s var(--ease),visibility .25s}
     .nav.offen{visibility:visible;opacity:1;transform:none}
-    .nav a:not(.btn){padding:15px 0;font-size:18px;border-bottom:1px solid var(--linie)}
+    .nav a:not(.btn){padding:16px 0;font-family:var(--display);font-size:21px;font-weight:500;letter-spacing:-.02em;border-bottom:1px solid var(--linie)}
     .nav a:not(.btn)::after{display:none}
-    .nav .btn{margin-top:16px;min-height:54px;font-size:17px}
-    .kopf .wrap{height:68px}
-    .logo svg{width:36px;height:36px}
-    .logo b{font-size:17.5px}
-    .logo span{font-size:12.5px}
+    .nav .btn{margin:18px 0 0;min-height:54px;font-size:16px}
 
-    .hero .wrap{grid-template-columns:1fr;gap:28px;padding-top:30px;padding-bottom:40px}
-    h1{font-size:clamp(36px,10.4vw,48px);margin-top:14px}
-    .hero-text>p{font-size:18px;margin-top:16px}
-    .hero-btns{margin-top:24px}
-    .hero-btns .btn{flex:1 1 100%}
-    .hero-arzt{display:none}
-    .bild{min-height:0;border-radius:18px;display:flex;flex-direction:column}
-    .bild-svg{position:relative;inset:auto;height:150px}
-    .status{position:relative;left:auto;right:auto;bottom:auto;margin:0 10px 10px;padding:16px 16px}
-    .live b{font-size:18px}
+    .hero{display:flex;flex-direction:column;min-height:0}
+    .hero-medien{order:1}
+    .hero-text{order:2;padding:24px var(--pad) 44px;gap:34px}
+    .hero-foto{flex:none;height:55vh;height:55svh;min-height:380px}
+    .hero-foto img{object-position:70% 50%}
+    .hero-foto figcaption{padding-left:var(--pad)}
+    .statusleiste>*{padding:12px var(--pad) 13px}
+    h1{font-size:clamp(34px,9.6vw,44px);margin:14px 0 16px}
+    .hero-btns{margin-top:26px}
+
+    .sec-kopf,.erkl,.zeit-grid,.arzt-grid,.k-grid,.a-grid,.a-grid.form{grid-template-columns:minmax(0,1fr)}
+    .arzt-kopf{position:static}
+    .sec-kopf{gap:18px}
+    .sec-kopf .kicker{padding-top:0}
+    .sec-kopf .lead{margin-top:16px}
+    .a-grid{gap:30px}
+    .erkl{gap:30px}
+    .erkl h2{margin-top:18px}
+    .erkl-kopf p{max-width:52ch}
+    .tabellen{grid-template-columns:1fr 1fr;gap:28px;padding-top:0}
+    .l-raster{column-gap:20px;row-gap:40px}
+    .l-foto{height:clamp(260px,40vw,340px)}
+  }
+  @media(max-width:640px){
+    body{font-size:16.5px}
+    h2{font-size:clamp(32px,8.8vw,38px)}
+    .erkl h2{font-size:clamp(30px,8vw,34px)}
+    .hero-btns{display:grid;grid-template-columns:1fr}
+    .hero-btns .btn{width:100%}
+    .statusleiste{grid-template-columns:1fr}
+    .statusleiste>*+*{border-left:0;border-top:1px solid var(--linie);padding-left:calc(var(--pad) + 21px)}
+    .live b,.tel-live b{font-size:15.5px}
+    .tel-live b{display:inline}
     .leiste ul{grid-template-columns:1fr}
-    .leiste li{padding:14px 0;border-left:0;border-top:1px solid var(--linie);font-size:15px}
+    .leiste li,.leiste li:first-child{padding:16px 0 17px;border-left:0;border-top:1px solid var(--linie-d)}
     .leiste li:first-child{border-top:0}
-    .leiste b{font-size:17.5px}
+    .leiste ul{padding:8px 0}
+    .leiste b{font-size:17px}
 
-    .weg-grid,.zeit-grid,.arzt-grid,.k-grid,.erkl{grid-template-columns:1fr;gap:28px}
-    .wahl{margin-top:22px;gap:10px}
-    .wahl label{grid-template-columns:40px 1fr 20px;gap:12px;padding:14px}
-    .wahl .ico{width:40px;height:40px}
-    .wahl b{font-size:17.5px}
-    .wahl small{font-size:14.5px}
-    .antwort{padding:22px 18px;min-height:0;border-radius:16px}
-    .leer{padding:28px 18px}
-    .antwort h3{font-size:25px}
+    .w-zeile>label{grid-template-columns:26px minmax(0,1fr) 22px;column-gap:10px;padding:22px 12px;align-items:start}
+    .w-nr{padding-top:4px}
+    .pfeil{align-self:center}
+    .w-zeile label b{font-size:19.5px;text-wrap:balance}
+    .w-zeile label small{font-size:14.5px}
+    .pfeil{width:22px;height:22px}
+    .antwort{padding:8px 12px 30px}
     .antwort .btns .btn{flex:1 1 100%}
-    .zwei-wege{grid-template-columns:1fr}
+    .zwei-wege{grid-template-columns:1fr;margin-top:24px}
+    .weg,.weg+.weg{padding:20px 0 24px;border-left:0}
+    .weg+.weg{border-top:1px solid var(--linie);padding-bottom:0}
+    .weg .btn{width:100%}
     .rezept{grid-template-columns:1fr;gap:14px}
+    .rezept .btn{width:100%}
 
-    .gruppen{grid-template-columns:1fr;gap:14px;margin-top:30px}
-    .gruppe{padding:22px 20px}
-    .gruppe h3{font-size:23px;margin-top:14px}
-    .gruppe li{font-size:16.5px}
-    .erkl{margin-top:48px}
-    .erkl h3{font-size:26px}
-    .akk summary{font-size:19px;padding:17px 0}
+    .l-raster{display:block}
+    .l-foto{height:auto;aspect-ratio:4/3}
+    .l-foto2{margin-top:52px}
+    .gruppe{margin-top:26px}
+    .g3{margin-top:44px}
+    .akk summary{padding:19px 0}
+    .akk .inhalt{padding-right:0}
     .akk .inhalt ul{grid-template-columns:1fr}
+    .notiz{grid-template-columns:1fr;margin-top:36px}
 
-    .zeiten table{font-size:16.5px}
-    .zeiten th,.zeiten td{padding:13px 16px}
-    .zeiten caption{padding:16px 16px 4px}
-    .zeiten th{width:38%}
-
-    .monogramm{width:110px;height:110px;font-size:40px;margin-top:24px}
-    .laufbahn li{grid-template-columns:82px 1fr;gap:12px;padding:14px 0}
+    .tabellen{grid-template-columns:1fr;gap:36px;padding-top:14px}
+    .zeiten th{width:42%}
+    .team{margin-top:32px}
+    .laufbahn li{grid-template-columns:76px minmax(0,1fr);gap:14px;padding:15px 0 16px}
     .laufbahn .jahr{font-size:17px}
     .laufbahn p{font-size:16px}
+    .k-daten div{grid-template-columns:84px minmax(0,1fr);gap:14px;padding:16px 0 17px}
+    .k-grid .btn{width:100%}
 
-    .k-daten div{grid-template-columns:86px 1fr;padding:14px 0}
-    .k-daten dd{font-size:17px}
-    .k-daten .gross{font-size:25px}
-    .karte{min-height:300px}
-
-    footer{padding:40px 0 110px}
-    .balken{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--linie);box-shadow:0 -10px 24px -18px rgba(19,37,42,.45);transform:translateY(115%);transition:transform .35s var(--ease)}
+    footer{padding:44px 0 calc(104px + env(safe-area-inset-bottom))}
+    .f-unten{flex-direction:column}
+    .balken{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--linie);transform:translateY(110%);transition:transform .4s var(--ease)}
     .balken.da{transform:none}
-    .balken .btn{min-height:54px;padding:0 10px;font-size:17px}
+    .balken .btn{min-height:50px;padding:0 10px;font-size:15.5px}
   }
-  @media(max-width:370px){
+  @media(max-width:374px){
     .logo span{display:none}
-    .btn-gross{font-size:17.5px;padding:0 18px}
+    .btn-gross{padding:0 18px}
   }
   @media(prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -346,66 +402,85 @@
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logo" viewBox="0 0 40 40">
+      <rect x=".75" y=".75" width="38.5" height="38.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="12" y="9.5" width="13" height="5" fill="currentColor"/>
+      <rect x="14.5" y="17.5" width="13" height="5" fill="#3d6957"/>
+      <rect x="12" y="25.5" width="15" height="5" fill="currentColor"/>
+    </symbol>
+    <symbol id="logo-hell" viewBox="0 0 40 40">
+      <rect x=".75" y=".75" width="38.5" height="38.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="12" y="9.5" width="13" height="5" fill="currentColor"/>
+      <rect x="14.5" y="17.5" width="13" height="5" fill="#a9cdb9"/>
+      <rect x="12" y="25.5" width="15" height="5" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-tel" viewBox="0 0 24 24">
+      <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-kal" viewBox="0 0 24 24">
+      <path d="M3.5 5.5h17v15h-17zM3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-pfeil" viewBox="0 0 24 24">
+      <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    </symbol>
+    <symbol id="i-ort" viewBox="0 0 24 24">
+      <path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    </symbol>
+  </defs>
+</svg>
+
 <header class="kopf">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Praxis Dr. med. Wolfgang Eger – Startseite">
-      <svg viewBox="0 0 40 40" aria-hidden="true">
-        <rect width="40" height="40" rx="11" fill="#3d6957"/>
-        <rect x="13" y="7" width="12" height="6" rx="3" fill="#fff"/>
-        <rect x="14.5" y="15.5" width="13" height="7" rx="3.5" fill="#fff" opacity=".85"/>
-        <rect x="13" y="25" width="15" height="8" rx="4" fill="#fff" opacity=".7"/>
-      </svg>
+      <svg aria-hidden="true"><use href="#logo"/></svg>
       <div><b>Dr. med. Wolfgang Eger</b><span>Orthopädie · Unfallchirurgie</span></div>
     </a>
-    <button class="burger" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
-    <nav class="nav" id="nav" aria-label="Hauptnavigation">
-      <a href="#anliegen">Ihr Anliegen</a>
-      <a href="#leistungen">Leistungen</a>
-      <a href="#sprechzeiten">Sprechzeiten</a>
-      <a href="#praxis">Dr. Eger</a>
-      <a href="#kontakt">Kontakt</a>
-      <a class="btn btn-haupt" href="https://www.doctolib.de/einzelpraxis/heidenheim-an-der-brenz/dr-med-wolfgang-eger-facharzt-fuer-orthopaedie-und-unfallchirurgie" target="_blank" rel="noopener noreferrer">Termin online</a>
-    </nav>
+    <div class="kopf-rechts">
+      <a class="kopf-tel" href="tel:+49732124644" aria-label="Anrufen: 07321 24644"><svg aria-hidden="true"><use href="#i-tel"/></svg></a>
+      <button class="burger" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
+      <nav class="nav" id="nav" aria-label="Hauptnavigation">
+        <a href="#anliegen">Ihr Anliegen</a>
+        <a href="#leistungen">Leistungen</a>
+        <a href="#sprechzeiten">Sprechzeiten</a>
+        <a href="#praxis">Dr. Eger</a>
+        <a href="#kontakt">Kontakt</a>
+        <a class="btn btn-haupt" href="https://www.doctolib.de/einzelpraxis/heidenheim-an-der-brenz/dr-med-wolfgang-eger-facharzt-fuer-orthopaedie-und-unfallchirurgie" target="_blank" rel="noopener noreferrer">Termin online</a>
+      </nav>
+    </div>
   </div>
 </header>
 
 <main id="inhalt">
   <div class="hero" id="top">
-    <div class="wrap">
-      <div class="hero-text">
-        <span class="kicker">Facharztpraxis in Heidenheim</span>
-        <h1>Orthopädie und Unfall&shy;chirurgie in der <span>Hauptstraße&nbsp;3</span></h1>
-        <p>Untersuchung und Behandlung bei Beschwerden an Wirbelsäule, Gelenken, Muskeln und Sehnen. Termine buchen Sie online oder telefonisch.</p>
+    <div class="hero-text">
+      <div>
+        <p class="kicker">Facharztpraxis in Heidenheim</p>
+        <h1>Orthopädie und Unfall&shy;chirurgie <em>in der Hauptstraße&nbsp;3</em></h1>
+        <p class="hero-lead">Untersuchung und Behandlung bei Beschwerden an Wirbelsäule, Gelenken, Muskeln und Sehnen. Termine buchen Sie online oder telefonisch.</p>
         <div class="hero-btns">
           <a class="btn btn-haupt btn-gross" href="https://www.doctolib.de/einzelpraxis/heidenheim-an-der-brenz/dr-med-wolfgang-eger-facharzt-fuer-orthopaedie-und-unfallchirurgie" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>
+            <svg aria-hidden="true"><use href="#i-kal"/></svg>
             <span class="zwei">Termin online buchen<small>über Doctolib</small></span>
           </a>
           <a class="btn btn-rand btn-gross" href="tel:+49732124644">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
-            07321 24644
+            <svg aria-hidden="true"><use href="#i-tel"/></svg>
+            <span class="num">07321 24644</span>
           </a>
         </div>
-        <p class="hero-arzt"><b>Dr. med. Wolfgang Eger</b>Facharzt für Orthopädie und Unfallchirurgie, seit 2003 in Heidenheim niedergelassen</p>
       </div>
+      <p class="hero-arzt"><b>Dr. med. Wolfgang Eger</b>Facharzt für Orthopädie und Unfallchirurgie, seit 2003 in Heidenheim niedergelassen</p>
+    </div>
 
-      <div class="bild" id="bild">
-        <svg class="bild-svg" viewBox="0 0 400 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs>
-            <pattern id="punkte" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#3d6957" opacity=".16"/></pattern>
-          </defs>
-          <rect width="400" height="480" fill="url(#punkte)"/>
-          <circle cx="210" cy="230" r="170" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/>
-          <circle cx="210" cy="230" r="120" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/>
-          <path d="M186 20 C 240 120, 250 200, 222 260 S 160 400, 171 470" fill="none" stroke="#2c5041" stroke-opacity=".25" stroke-width="10" stroke-linecap="round"/>
-          <g fill="#ffffff" stroke="#2c5041" stroke-opacity=".28" stroke-width="1.5">
-            <rect x="161" y="28" width="50" height="21" rx="9" transform="rotate(-9 186 38)"/><rect x="171" y="60" width="54" height="22" rx="9" transform="rotate(-10 198 71)"/><rect x="181" y="93" width="57" height="22" rx="9" transform="rotate(-10 210 104)"/><rect x="190" y="126" width="61" height="22" rx="9" transform="rotate(-8 221 137)"/><rect x="195" y="158" width="65" height="23" rx="10" transform="rotate(-4 228 170)"/><rect x="196" y="191" width="68" height="24" rx="10" transform="rotate(0 230 203)"/><rect x="191" y="224" width="72" height="24" rx="10" transform="rotate(5 227 236)"/><rect x="182" y="257" width="76" height="24" rx="10" transform="rotate(8 220 269)"/><rect x="169" y="290" width="79" height="25" rx="10" transform="rotate(10 209 302)"/><rect x="155" y="322" width="83" height="26" rx="11" transform="rotate(10 196 335)"/><rect x="141" y="355" width="87" height="26" rx="11" transform="rotate(9 184 368)"/><rect x="130" y="388" width="90" height="26" rx="11" transform="rotate(6 175 401)"/><rect x="124" y="420" width="94" height="27" rx="11" transform="rotate(2 171 434)"/>
-          </g>
-        </svg>
-        <div class="status" aria-live="polite">
-          <div class="live" data-live="praxis"><i class="punkt" aria-hidden="true"></i><div><b>Sprechzeiten</b><span>Mo–Do 8:00–12:30 und 14:00–17:30 Uhr, Mi nachmittags geschlossen</span></div></div>
-          <p class="tel-live" data-live="telefon-zeile">Telefonisch erreichbar Mo–Do ab 8:00 Uhr</p>
-        </div>
+    <div class="hero-medien">
+      <figure class="foto hero-foto">
+        <img src="img/eger_hero.jpg" width="1344" height="756" alt="Heller Empfangsbereich einer Arztpraxis mit Holztresen, blauen Stühlen und Grünpflanzen" fetchpriority="high" decoding="async">
+        <figcaption>Beispielbild – hier steht Ihr Foto</figcaption>
+      </figure>
+      <div class="statusleiste" aria-live="polite">
+        <div class="live" data-live="praxis"><i class="punkt" aria-hidden="true"></i><div><b>Sprechzeiten</b><span>Mo–Do 8:00–12:30 und 14:00–17:30 Uhr, Mi nachmittags geschlossen</span></div></div>
+        <p class="tel-live" data-live="telefon-zeile">Telefonisch erreichbar Mo–Do ab 8:00 Uhr</p>
       </div>
     </div>
   </div>
@@ -420,113 +495,134 @@
     </div>
   </div>
 
-  <section id="anliegen">
-    <div class="wrap weg-grid">
-      <div>
-        <span class="kicker">Ihr Anliegen</span>
-        <h2>Worum geht es bei Ihnen?</h2>
-        <p class="lead">Wählen Sie aus. Wir zeigen Ihnen den passenden Weg zum Termin oder zum Rezept.</p>
-        <div class="wahl" role="radiogroup" aria-label="Ihr Anliegen">
-          <input type="radio" name="anliegen" id="a-neu" value="neu">
-          <label for="a-neu">
-            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 21a7 7 0 0 1 14 0M19 8v6M16 11h6"/></svg></span>
-            <span><b>Ich bin zum ersten Mal hier</b><small>Ersttermin als neue Patientin oder neuer Patient</small></span>
-            <svg class="pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-          </label>
-          <input type="radio" name="anliegen" id="a-termin" value="termin">
-          <label for="a-termin">
-            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
-            <span><b>Ich bin bereits in Behandlung</b><small>Termin vereinbaren, Kontrolle, Besprechung</small></span>
-            <svg class="pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-          </label>
-          <input type="radio" name="anliegen" id="a-rezept" value="rezept">
-          <label for="a-rezept">
-            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/></svg></span>
-            <span><b>Ich brauche ein Rezept</b><small>Folgerezept für Patientinnen und Patienten der Praxis</small></span>
-            <svg class="pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-          </label>
+  <section class="sec" id="anliegen">
+    <div class="wrap">
+      <div class="sec-kopf">
+        <p class="kicker">Ihr Anliegen</p>
+        <div>
+          <h2>Worum geht es bei Ihnen?</h2>
+          <p class="lead">Wählen Sie aus. Wir zeigen Ihnen den passenden Weg zum Termin oder zum Rezept.</p>
         </div>
       </div>
 
-      <div aria-live="polite">
-        <div class="antwort leer" id="w-leer">
-          <div>
-            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="20"/><path d="M30 18l-4 10-10 4 4-10z"/></svg>
-            <p>Wählen Sie Ihr Anliegen aus. Hier erscheint dann der nächste Schritt.</p>
-          </div>
-        </div>
-
-        <div class="antwort" id="w-neu" hidden>
-          <span class="schritt">Neue Patientinnen und Patienten</span>
-          <h3>Ersttermin online buchen</h3>
-          <p>Bei Doctolib sehen Sie freie Termine und buchen direkt, auch außerhalb der Sprechzeiten. Haben Sie bereits Röntgenbilder, MRT-Befunde oder Arztbriefe? Bringen Sie diese bitte zum Termin mit.</p>
-          <div class="btns">
-            <a class="btn btn-haupt btn-gross" href="https://www.doctolib.de/einzelpraxis/heidenheim-an-der-brenz/dr-med-wolfgang-eger-facharzt-fuer-orthopaedie-und-unfallchirurgie" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>
-              <span class="zwei">Zu Doctolib<small>Termin online buchen</small></span>
-            </a>
-          </div>
-          <div class="kasten warm">
-            <b>Akute Beschwerden nach Unfall oder Verletzung?</b>
-            Für akute Erkrankungen, Unfälle und Verletzungen gibt es an den Sprechtagen eine offene Sprechstunde von 10:00 bis 12:30 Uhr. Telefonisch können Sie sich ab 8:00 Uhr anmelden: <a href="tel:+49732124644">07321 24644</a>.
-          </div>
-        </div>
-
-        <div class="antwort" id="w-termin" hidden>
-          <span class="schritt">Patientinnen und Patienten der Praxis</span>
-          <h3>Termin vereinbaren</h3>
-          <p>Buchen Sie online oder rufen Sie uns an. Nennen Sie den Grund des Termins, etwa eine MRT-Besprechung oder eine Behandlung mit Hyaluronsäure, PRP (Eigenblut) oder Stoßwellen.</p>
-          <div class="zwei-wege">
-            <div class="weg">
-              <h4>Online</h4>
-              <p>Freie Termine einsehen und direkt buchen, auch außerhalb der Telefonzeiten.</p>
-              <a class="btn btn-haupt" href="https://www.doctolib.de/einzelpraxis/heidenheim-an-der-brenz/dr-med-wolfgang-eger-facharzt-fuer-orthopaedie-und-unfallchirurgie" target="_blank" rel="noopener noreferrer">Über Doctolib buchen</a>
-            </div>
-            <div class="weg">
-              <h4>Telefon</h4>
-              <div class="live" data-live="telefon"><i class="punkt" aria-hidden="true"></i><div><b>Telefonzeiten</b><span>Mo, Di, Do 8:00–12:00 und 14:30–16:00 Uhr, Mi 8:00–12:00 Uhr</span></div></div>
-              <a class="btn btn-rand" href="tel:+49732124644">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
-                07321 24644 anrufen
-              </a>
+      <div class="wahl" role="radiogroup" aria-label="Ihr Anliegen">
+        <div class="w-zeile">
+          <input type="radio" name="anliegen" id="a-neu" value="neu">
+          <label for="a-neu">
+            <span class="w-nr" aria-hidden="true">01</span>
+            <b>Ich bin zum ersten Mal hier</b>
+            <small>Ersttermin als neue Patientin oder neuer Patient</small>
+            <svg class="pfeil" aria-hidden="true"><use href="#i-pfeil"/></svg>
+          </label>
+          <div aria-live="polite">
+            <div class="antwort" id="w-neu" hidden>
+              <div class="a-grid">
+                <div class="a-text">
+                  <span class="schritt">Neue Patientinnen und Patienten</span>
+                  <h3>Ersttermin online buchen</h3>
+                  <p>Bei Doctolib sehen Sie freie Termine und buchen direkt, auch außerhalb der Sprechzeiten. Haben Sie bereits Röntgenbilder, MRT-Befunde oder Arztbriefe? Bringen Sie diese bitte zum Termin mit.</p>
+                  <div class="btns">
+                    <a class="btn btn-haupt btn-gross" href="https://www.doctolib.de/einzelpraxis/heidenheim-an-der-brenz/dr-med-wolfgang-eger-facharzt-fuer-orthopaedie-und-unfallchirurgie" target="_blank" rel="noopener noreferrer">
+                      <svg aria-hidden="true"><use href="#i-kal"/></svg>
+                      <span class="zwei">Zu Doctolib<small>Termin online buchen</small></span>
+                    </a>
+                  </div>
+                </div>
+                <div class="hinweis">
+                  <b>Akute Beschwerden nach Unfall oder Verletzung?</b>
+                  Für akute Erkrankungen, Unfälle und Verletzungen gibt es an den Sprechtagen eine offene Sprechstunde von 10:00 bis 12:30 Uhr. Telefonisch können Sie sich ab 8:00 Uhr anmelden: <a href="tel:+49732124644">07321 24644</a>.
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        <div class="antwort" id="w-rezept" hidden>
-          <span class="schritt">Nur für Patientinnen und Patienten der Praxis</span>
-          <h3>Folgerezept anfragen</h3>
-          <p>Die Praxis bearbeitet Rezeptanfragen innerhalb von höchstens drei Werktagen.</p>
-          <form class="rezept" id="rezept" novalidate>
-            <div class="feld"><label for="r-name">Name</label><input id="r-name" name="name" type="text" autocomplete="family-name" required></div>
-            <div class="feld"><label for="r-vorname">Vorname</label><input id="r-vorname" name="vorname" type="text" autocomplete="given-name" required></div>
-            <div class="feld"><label for="r-geb">Geburtsdatum</label><input id="r-geb" name="geburtsdatum" type="text" inputmode="numeric" placeholder="TT.MM.JJJJ" autocomplete="bday" required></div>
-            <div class="feld"><label for="r-tel">Telefon <i>(für Rückfragen)</i></label><input id="r-tel" name="telefon" type="tel" inputmode="tel" autocomplete="tel"></div>
-            <div class="feld voll"><label for="r-mail">E-Mail <i>(optional)</i></label><input id="r-mail" name="email" type="email" autocomplete="email"></div>
-            <div class="feld voll"><label for="r-praep">Präparat</label><textarea id="r-praep" name="praeparat" placeholder="Name des Medikaments und Stärke, wie auf der Packung" required></textarea></div>
-            <label class="zustimmung"><input type="checkbox" id="r-ok" name="zustimmung"> <span>Ich stimme der Verarbeitung meiner Angaben zur Bearbeitung der Rezeptanfrage zu. Hinweise in der <a href="#">Datenschutzerklärung</a>.</span></label>
-            <button class="btn btn-haupt" type="submit">Rezeptanfrage senden</button>
-            <p class="feld-hinweis" id="r-hinweis" role="status" hidden></p>
-          </form>
+        <div class="w-zeile">
+          <input type="radio" name="anliegen" id="a-termin" value="termin">
+          <label for="a-termin">
+            <span class="w-nr" aria-hidden="true">02</span>
+            <b>Ich bin bereits in Behandlung</b>
+            <small>Termin vereinbaren, Kontrolle, Besprechung</small>
+            <svg class="pfeil" aria-hidden="true"><use href="#i-pfeil"/></svg>
+          </label>
+          <div aria-live="polite">
+            <div class="antwort" id="w-termin" hidden>
+              <div class="a-text">
+                <span class="schritt">Patientinnen und Patienten der Praxis</span>
+                <h3>Termin vereinbaren</h3>
+                <p>Buchen Sie online oder rufen Sie uns an. Nennen Sie den Grund des Termins, etwa eine MRT-Besprechung oder eine Behandlung mit Hyaluronsäure, PRP (Eigenblut) oder Stoßwellen.</p>
+              </div>
+              <div class="zwei-wege">
+                <div class="weg">
+                  <h4>Online</h4>
+                  <p>Freie Termine einsehen und direkt buchen, auch außerhalb der Telefonzeiten.</p>
+                  <a class="btn btn-haupt" href="https://www.doctolib.de/einzelpraxis/heidenheim-an-der-brenz/dr-med-wolfgang-eger-facharzt-fuer-orthopaedie-und-unfallchirurgie" target="_blank" rel="noopener noreferrer">Über Doctolib buchen</a>
+                </div>
+                <div class="weg">
+                  <h4>Telefon</h4>
+                  <div class="live" data-live="telefon"><i class="punkt" aria-hidden="true"></i><div><b>Telefonzeiten</b><span>Mo, Di, Do 8:00–12:00 und 14:30–16:00 Uhr, Mi 8:00–12:00 Uhr</span></div></div>
+                  <a class="btn btn-rand" href="tel:+49732124644">
+                    <svg aria-hidden="true"><use href="#i-tel"/></svg>
+                    07321 24644 anrufen
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="w-zeile">
+          <input type="radio" name="anliegen" id="a-rezept" value="rezept">
+          <label for="a-rezept">
+            <span class="w-nr" aria-hidden="true">03</span>
+            <b>Ich brauche ein Rezept</b>
+            <small>Folgerezept für Patientinnen und Patienten der Praxis</small>
+            <svg class="pfeil" aria-hidden="true"><use href="#i-pfeil"/></svg>
+          </label>
+          <div aria-live="polite">
+            <div class="antwort" id="w-rezept" hidden>
+              <div class="a-grid form">
+                <div class="a-text">
+                  <span class="schritt">Nur für Patientinnen und Patienten der Praxis</span>
+                  <h3>Folgerezept anfragen</h3>
+                  <p>Die Praxis bearbeitet Rezeptanfragen innerhalb von höchstens drei Werktagen.</p>
+                </div>
+                <form class="rezept" id="rezept" novalidate>
+                  <div class="feld"><label for="r-name">Name</label><input id="r-name" name="name" type="text" autocomplete="family-name" required></div>
+                  <div class="feld"><label for="r-vorname">Vorname</label><input id="r-vorname" name="vorname" type="text" autocomplete="given-name" required></div>
+                  <div class="feld"><label for="r-geb">Geburtsdatum</label><input id="r-geb" name="geburtsdatum" type="text" inputmode="numeric" placeholder="TT.MM.JJJJ" autocomplete="bday" required></div>
+                  <div class="feld"><label for="r-tel">Telefon <i>(für Rückfragen)</i></label><input id="r-tel" name="telefon" type="tel" inputmode="tel" autocomplete="tel"></div>
+                  <div class="feld voll"><label for="r-mail">E-Mail <i>(optional)</i></label><input id="r-mail" name="email" type="email" autocomplete="email"></div>
+                  <div class="feld voll"><label for="r-praep">Präparat</label><textarea id="r-praep" name="praeparat" placeholder="Name des Medikaments und Stärke, wie auf der Packung" required></textarea></div>
+                  <label class="zustimmung"><input type="checkbox" id="r-ok" name="zustimmung"> <span>Ich stimme der Verarbeitung meiner Angaben zur Bearbeitung der Rezeptanfrage zu. Hinweise in der <a href="#">Datenschutzerklärung</a>.</span></label>
+                  <button class="btn btn-haupt" type="submit">Rezeptanfrage senden</button>
+                  <p class="feld-hinweis" id="r-hinweis" role="status" hidden></p>
+                </form>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="leist" id="leistungen">
+  <section class="sec hell" id="leistungen">
     <div class="wrap">
-      <div class="leist-kopf">
+      <div class="sec-kopf">
+        <p class="kicker">Leistungen</p>
         <div>
-          <span class="kicker">Leistungen</span>
           <h2>Diagnostik und Behandlung in der Praxis</h2>
+          <p class="lead">Orthopädie und Unfallchirurgie, Sportverletzungen und die Behandlung der Osteoporose. Röntgen, Ultraschall und Knochendichtemessung finden direkt in der Praxis statt.</p>
         </div>
-        <p class="lead" style="max-width:44ch">Orthopädie und Unfallchirurgie, Sportverletzungen und die Behandlung der Osteoporose. Röntgen, Ultraschall und Knochendichtemessung finden direkt in der Praxis statt.</p>
       </div>
 
-      <div class="gruppen">
-        <div class="gruppe">
-          <span class="g-ico"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V7a3 3 0 0 1 3-3h3M18 4h3a3 3 0 0 1 3 3v3M24 18v3a3 3 0 0 1-3 3h-3M10 24H7a3 3 0 0 1-3-3v-3M8 14h12"/></svg></span>
-          <h3>Diagnostik</h3>
+      <div class="l-raster">
+        <figure class="foto l-foto l-foto1">
+          <img src="img/eger_ultraschall.jpg" width="1024" height="768" alt="Untersuchungsraum mit Ultraschallgerät neben einer Untersuchungsliege" loading="lazy" decoding="async">
+          <figcaption>Beispielbild – hier steht Ihr Foto</figcaption>
+        </figure>
+        <div class="gruppe g1">
+          <h3><span aria-hidden="true">01</span>Diagnostik</h3>
           <ul>
             <li>Digitales Röntgen</li>
             <li>Ultraschall der Sehnen und Gelenke</li>
@@ -534,9 +630,12 @@
             <li>Knochendichtemessung<small>DEXA-Methode</small></li>
           </ul>
         </div>
-        <div class="gruppe">
-          <span class="g-ico"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 24s-9-5.2-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.8-9 12-9 12z"/><path d="M9 13h3l1.5-3 2 6 1.5-3H19"/></svg></span>
-          <h3>Therapie</h3>
+        <figure class="foto l-foto l-foto2">
+          <img src="img/eger_behandlung.jpg" width="1024" height="768" alt="Behandlungsraum mit Liege und Wirbelsäulenmodell im Regal" loading="lazy" decoding="async">
+          <figcaption>Beispielbild – hier steht Ihr Foto</figcaption>
+        </figure>
+        <div class="gruppe g2">
+          <h3><span aria-hidden="true">02</span>Therapie</h3>
           <ul>
             <li>Chirotherapie</li>
             <li>Akupunktur</li>
@@ -545,9 +644,8 @@
             <li>Gezielte Infiltrationen an der Wirbelsäule</li>
           </ul>
         </div>
-        <div class="gruppe">
-          <span class="g-ico"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="20" height="18" rx="3"/><path d="M4 11h20M9 4v4M19 4v4M10 16h3v3h-3z"/></svg></span>
-          <h3>Weitere Angebote</h3>
+        <div class="gruppe g3">
+          <h3><span aria-hidden="true">03</span>Weitere Angebote</h3>
           <ul>
             <li>Sportverletzungen</li>
             <li>Osteoporose<small>Erkennung und Behandlung</small></li>
@@ -557,12 +655,17 @@
           </ul>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="erkl">
-        <div class="erkl-kopf">
-          <h3>Genauer erklärt</h3>
-          <p>Was bei einzelnen Untersuchungen und Behandlungen geschieht. Ob ein Verfahren für Sie infrage kommt, besprechen Sie in der Sprechstunde.</p>
-        </div>
+  <section class="sec" id="erklaert">
+    <div class="wrap erkl">
+      <div class="erkl-kopf">
+        <p class="kicker">Leistungen</p>
+        <h2>Genauer erklärt</h2>
+        <p>Was bei einzelnen Untersuchungen und Behandlungen geschieht. Ob ein Verfahren für Sie infrage kommt, besprechen Sie in der Sprechstunde.</p>
+      </div>
+      <div>
         <div class="akk">
           <details>
             <summary>Stoßwellentherapie<i aria-hidden="true"></i></summary>
@@ -608,19 +711,19 @@
             </div>
           </details>
         </div>
-      </div>
 
-      <div class="kasten op-hinweis">
-        <b>Ambulante Operationen</b>
-        Dr. Eger hat seine operative Tätigkeit im Januar 2025 beendet. Von 2003 bis 2024 operierte er ambulant in der Praxisklinik Giengen, vor allem am Kniegelenk, an Hand, Vorfuß und Ellenbogen.
+        <div class="notiz">
+          <b>Ambulante Operationen</b>
+          <p>Dr. Eger hat seine operative Tätigkeit im Januar 2025 beendet. Von 2003 bis 2024 operierte er ambulant in der Praxisklinik Giengen, vor allem am Kniegelenk, an Hand, Vorfuß und Ellenbogen.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="sprechzeiten">
+  <section class="sec hell" id="sprechzeiten">
     <div class="wrap zeit-grid">
       <div>
-        <span class="kicker">Sprechzeiten</span>
+        <p class="kicker">Sprechzeiten</p>
         <h2>Wann Sie uns erreichen</h2>
         <p class="lead">Termine online über Doctolib, auch außerhalb der Sprechzeiten. Für akute Beschwerden gibt es an den Sprechtagen eine offene Sprechstunde von 10:00 bis 12:30 Uhr.</p>
         <div class="live-gross" aria-live="polite">
@@ -629,7 +732,7 @@
         </div>
         <p class="notfall">Außerhalb der Sprechzeiten: ärztlicher Bereitschaftsdienst <a href="tel:116117">116 117</a>. Im Notfall <a href="tel:112">112</a>.</p>
       </div>
-      <div>
+      <div class="tabellen">
         <div class="zeiten">
           <table>
             <caption>Sprechzeiten</caption>
@@ -656,13 +759,12 @@
     </div>
   </section>
 
-  <section class="dunkel" id="praxis">
+  <section class="sec dunkel" id="praxis">
     <div class="wrap arzt-grid">
-      <div>
-        <span class="kicker">Ihr Arzt</span>
+      <div class="arzt-kopf">
+        <p class="kicker">Ihr Arzt</p>
         <h2>Dr. med. Wolfgang Eger</h2>
         <p class="lead">Facharzt für Orthopädie und Unfallchirurgie. Seit Juli 2003 in Heidenheim niedergelassen.</p>
-        <div class="monogramm" aria-hidden="true">WE</div>
         <div class="team">
           <b>Das Praxisteam</b>
           Das Team empfängt Sie an der Anmeldung, übernimmt Röntgen und Knochendichtemessung, assistiert in der Sprechstunde und führt die physikalische Therapie durch.
@@ -681,43 +783,23 @@
     </div>
   </section>
 
-  <section id="kontakt">
+  <section class="sec" id="kontakt">
     <div class="wrap k-grid">
       <div>
-        <span class="kicker">Kontakt und Anfahrt</span>
+        <p class="kicker">Kontakt und Anfahrt</p>
         <h2>So finden Sie die Praxis</h2>
-        <dl class="k-daten">
-          <div><dt>Telefon</dt><dd><a class="gross" href="tel:+49732124644">07321 24644</a></dd></div>
-          <div><dt>Fax</dt><dd>07321 20190</dd></div>
-          <div><dt>E-Mail</dt><dd><a href="mailto:info@orthopaedie-eger.de">info@orthopaedie-eger.de</a></dd></div>
-          <div><dt>Adresse</dt><dd>Hauptstraße 3<br>89522 Heidenheim</dd></div>
-        </dl>
+        <p class="k-ort"><b>Praxis Dr. Eger</b>Hauptstraße 3, 89522 Heidenheim</p>
+        <a class="btn btn-rand" href="https://www.openstreetmap.org/search?query=Hauptstra%C3%9Fe%203%2C%2089522%20Heidenheim" target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true"><use href="#i-ort"/></svg>
+          Route planen
+        </a>
       </div>
-      <div class="karte">
-        <svg viewBox="0 0 560 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <rect width="560" height="380" fill="#e5eee8"/>
-          <path d="M-20 300 C 120 250, 210 330, 330 280 S 520 200, 600 230" fill="none" stroke="#c4dbe3" stroke-width="26" stroke-linecap="round"/>
-          <g fill="none" stroke="#fff" stroke-linecap="round">
-            <path d="M-10 120 L 600 150" stroke-width="16"/>
-            <path d="M250 -10 L 285 400" stroke-width="14"/>
-            <path d="M80 -10 C 110 120, 60 230, 130 400" stroke-width="9"/>
-            <path d="M420 -10 L 450 400" stroke-width="9"/>
-            <path d="M-10 40 L 600 70" stroke-width="7"/>
-          </g>
-          <g fill="#d4e3da"><rect x="150" y="160" width="70" height="50" rx="6"/><rect x="300" y="170" width="90" height="40" rx="6"/><rect x="310" y="80" width="80" height="40" rx="6"/><rect x="120" y="70" width="90" height="34" rx="6"/><rect x="470" y="90" width="70" height="40" rx="6"/></g>
-          <circle cx="270" cy="134" r="30" fill="#3d6957" opacity=".16"/>
-          <path d="M270 92c-12 0-21 9-21 21 0 15 21 33 21 33s21-18 21-33c0-12-9-21-21-21z" fill="#3d6957"/>
-          <circle cx="270" cy="113" r="7" fill="#fff"/>
-        </svg>
-        <div class="karte-info">
-          <b>Praxis Dr. Eger</b>
-          <p>Hauptstraße 3, 89522 Heidenheim</p>
-          <a class="btn btn-rand" href="https://www.openstreetmap.org/search?query=Hauptstra%C3%9Fe%203%2C%2089522%20Heidenheim" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-            Route planen
-          </a>
-        </div>
-      </div>
+      <dl class="k-daten">
+        <div><dt>Telefon</dt><dd><a class="gross" href="tel:+49732124644">07321 24644</a></dd></div>
+        <div><dt>Fax</dt><dd class="num">07321 20190</dd></div>
+        <div><dt>E-Mail</dt><dd><a href="mailto:info@orthopaedie-eger.de">info@orthopaedie-eger.de</a></dd></div>
+        <div><dt>Adresse</dt><dd>Hauptstraße 3<br>89522 Heidenheim</dd></div>
+      </dl>
     </div>
   </section>
 </main>
@@ -725,12 +807,7 @@
 <footer>
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Nach oben">
-      <svg viewBox="0 0 40 40" aria-hidden="true">
-        <rect width="40" height="40" rx="11" fill="#2b4f5a"/>
-        <rect x="13" y="7" width="12" height="6" rx="3" fill="#fff"/>
-        <rect x="14.5" y="15.5" width="13" height="7" rx="3.5" fill="#fff" opacity=".85"/>
-        <rect x="13" y="25" width="15" height="8" rx="4" fill="#fff" opacity=".7"/>
-      </svg>
+      <svg aria-hidden="true"><use href="#logo-hell"/></svg>
       <div><b>Dr. med. Wolfgang Eger</b><span>Orthopädie · Unfallchirurgie</span></div>
     </a>
     <nav aria-label="Rechtliches"><a href="#">Impressum</a><a href="#">Datenschutz</a></nav>
@@ -738,17 +815,17 @@
       <span>Hauptstraße 3 · 89522 Heidenheim · <a href="tel:+49732124644">07321 24644</a></span>
       <span>Fax 07321 20190 · <a href="mailto:info@orthopaedie-eger.de">info@orthopaedie-eger.de</a></span>
     </div>
-    <p class="entwurf">Entwurf von Juschkin Labs · Inhalte teilweise Beispiele · <a href="#">Impressum</a></p>
+    <p class="entwurf">Entwurf von Juschkin Labs · Inhalte und Fotos teilweise Beispiele · <a href="#">Impressum</a></p>
   </div>
 </footer>
 
 <div class="balken" id="balken">
   <a class="btn btn-rand" href="tel:+49732124644">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+    <svg aria-hidden="true"><use href="#i-tel"/></svg>
     Anrufen
   </a>
   <a class="btn btn-haupt" href="https://www.doctolib.de/einzelpraxis/heidenheim-an-der-brenz/dr-med-wolfgang-eger-facharzt-fuer-orthopaedie-und-unfallchirurgie" target="_blank" rel="noopener noreferrer">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+    <svg aria-hidden="true"><use href="#i-kal"/></svg>
     Termin online
   </a>
 </div>
@@ -768,11 +845,6 @@
   nav.addEventListener('click',function(e){if(e.target.closest('a'))menu(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('offen')){menu(false);burger.focus()}});
   document.addEventListener('click',function(e){if(nav.classList.contains('offen')&&!e.target.closest('.kopf'))menu(false)});
-
-  // Foto nur zeigen, wenn es wirklich da ist
-  var probe=new Image();
-  probe.onload=function(){$('#bild').classList.add('foto')};
-  probe.src='img/eger_hero.jpg';
 
   // Sprechzeiten (Minuten ab Mitternacht, Europe/Berlin). Freitag bis Sonntag: keine Angaben.
   var SPRECH={1:[[480,750],[840,1050]],2:[[480,750],[840,1050]],3:[[480,750]],4:[[480,750],[840,1050]]};
@@ -829,13 +901,12 @@
   setInterval(aktualisiere,30000);
 
   // Wegweiser „Ihr Anliegen“
-  var felder={neu:$('#w-neu'),termin:$('#w-termin'),rezept:$('#w-rezept')}, leer=$('#w-leer');
+  var felder={neu:$('#w-neu'),termin:$('#w-termin'),rezept:$('#w-rezept')};
   $$('input[name="anliegen"]').forEach(function(r){
     r.addEventListener('change',function(){
-      leer.hidden=true;
       Object.keys(felder).forEach(function(k){felder[k].hidden=k!==r.value});
-      if(window.matchMedia('(max-width:960px)').matches){
-        var ziel=felder[r.value].getBoundingClientRect().top+window.scrollY-84;
+      if(window.matchMedia('(max-width:900px)').matches){
+        var ziel=r.closest('.w-zeile').getBoundingClientRect().top+window.scrollY-68;
         window.scrollTo({top:ziel,behavior:'smooth'});
       }
     });

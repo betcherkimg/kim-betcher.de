@@ -15,288 +15,303 @@
   :root{
     --tinte:#0c0f16;
     --nacht:#111a2b;
-    --nacht-2:#172238;
-    --nacht-3:#22304d;
+    --nacht-3:#26334f;
     --linie:rgba(239,231,216,.14);
+    --linie-2:rgba(239,231,216,.42);
     --papier:#efe7d8;
     --papier-2:rgba(239,231,216,.74);
-    --papier-3:rgba(239,231,216,.52);
+    --papier-3:rgba(239,231,216,.54);
     --bernstein:#e8a64a;
     --bernstein-hell:#f4c983;
-    --messing:#b8935a;
+    --kopf:64px;
     --wrap:1180px;
     --pad:22px;
+    --sec:128px;
     --ease:cubic-bezier(.2,.7,.2,1);
+    --display:"Bricolage","Archivo",sans-serif;
     --serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;
   }
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:74px;overflow-x:clip}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--kopf) + 10px);overflow-x:clip}
   body{font-family:"Archivo",-apple-system,"Segoe UI",sans-serif;background:var(--tinte);color:var(--papier);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
-  h1,h2,h3,h4{font-family:"Bricolage","Archivo",sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.02;text-wrap:balance}
+  h1,h2,h3,h4{font-family:var(--display);font-weight:700;letter-spacing:-.03em;line-height:1.02;text-wrap:balance}
+  h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em;color:var(--bernstein)}
   p{text-wrap:pretty}
-  a{color:inherit;text-decoration:none}
-  svg{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+  img,svg{display:block;max-width:100%}
   button,input,select{font:inherit;color:inherit}
+  button{-webkit-tap-highlight-color:transparent}
   ul,ol{list-style:none}
-  :focus-visible{outline:2px solid var(--bernstein);outline-offset:3px;border-radius:2px}
+  ::selection{background:var(--bernstein);color:var(--tinte)}
+  :focus-visible{outline:2px solid var(--bernstein);outline-offset:3px}
   .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
   .skip{position:absolute;left:-999px;top:8px;background:var(--bernstein);color:var(--tinte);padding:10px 14px;z-index:100}
   .skip:focus{left:8px}
-  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-  .kicker{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--bernstein)}
-  .kicker::before{content:"";width:22px;height:2px;background:currentColor}
-  h2{font-size:clamp(36px,5.4vw,64px);margin-top:14px}
-  .lead{color:var(--papier-2);margin-top:16px;max-width:52ch;font-size:17px}
+  .kicker{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;line-height:1.5;color:var(--bernstein)}
+  .kicker::before{content:"";flex:none;width:28px;height:1px;background:currentColor}
+  h2{font-size:clamp(38px,4.5vw,60px);margin-top:22px}
+  .lead{color:var(--papier-2);margin-top:22px;max-width:48ch;font-size:17px;line-height:1.6}
+  .txt{color:var(--bernstein-hell);border-bottom:1px solid rgba(244,201,131,.5);transition:border-color .2s}
+  .txt:hover{border-color:var(--bernstein-hell)}
 
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;font-weight:700;font-size:15.5px;letter-spacing:.01em;border:1.5px solid transparent;border-radius:3px;cursor:pointer;transition:background .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease)}
-  .btn:active{transform:translateY(1px)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;font-weight:600;font-size:15px;letter-spacing:.01em;white-space:nowrap;border:1px solid transparent;border-radius:2px;cursor:pointer;transition:background-color .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease)}
   .btn svg{width:18px;height:18px;flex:none}
   .btn-licht{background:var(--bernstein);color:var(--tinte)}
-  .btn-licht:hover{background:var(--bernstein-hell)}
-  .btn-linie{border-color:rgba(239,231,216,.4);color:var(--papier)}
-  .btn-linie:hover{border-color:var(--bernstein);color:var(--bernstein-hell)}
+  .btn-linie{border-color:var(--linie-2);color:var(--papier)}
+  @media(hover:hover){
+    .btn-licht:hover{background:var(--bernstein-hell)}
+    .btn-linie:hover{border-color:var(--bernstein);color:var(--bernstein-hell)}
+  }
+
+  /* Bilder */
+  .bild{position:relative;overflow:hidden;background:var(--nacht-3)}
+  .bild img{width:100%;height:100%;object-fit:cover}
+  .bildzeile{font-size:10.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;line-height:1.5;color:var(--papier-3)}
+  figcaption.bildzeile{margin-top:12px}
 
   /* Kopf */
-  .kopf{position:sticky;top:0;z-index:50;background:rgba(12,15,22,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linie)}
-  .kopf .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+  .kopf{position:sticky;top:0;z-index:50;background:rgba(12,15,22,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--linie)}
+  .kopf .wrap{display:flex;align-items:center;justify-content:space-between;height:var(--kopf);gap:16px}
   .logo{display:flex;align-items:center;gap:12px}
-  .schild{display:inline-grid;place-items:center;height:30px;padding:0 9px;border:2px solid var(--bernstein);border-radius:3px;font-family:"Bricolage",sans-serif;font-weight:800;font-size:13px;letter-spacing:.2em;color:var(--bernstein);line-height:1;position:relative}
-  .schild::before,.schild::after{content:"";position:absolute;top:50%;width:3px;height:3px;margin-top:-1.5px;border-radius:50%;background:var(--bernstein)}
-  .schild::before{left:2.5px}.schild::after{right:2.5px}
-  .logo b{display:block;font-family:"Bricolage",sans-serif;font-weight:700;font-size:16px;line-height:1.1;white-space:nowrap}
-  .logo span.u{display:block;font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--papier-3);margin-top:2px;white-space:nowrap}
-  .nav{display:flex;align-items:center;gap:30px}
-  .nav a{font-size:14.5px;font-weight:600;position:relative;padding:6px 0}
-  .nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--bernstein);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
+  .schild{display:inline-grid;place-items:center;height:28px;padding:0 8px 0 10px;border:1px solid var(--bernstein);border-radius:2px;font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.22em;color:var(--bernstein);line-height:1}
+  .logo b{display:block;font-family:var(--display);font-weight:600;font-size:16px;letter-spacing:-.01em;line-height:1.1;white-space:nowrap}
+  .logo .u{display:block;font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--papier-3);margin-top:4px;white-space:nowrap}
+  .nav{display:flex;align-items:center;gap:34px}
+  .nav a{font-size:14px;font-weight:500;position:relative;padding:8px 0;color:var(--papier-2)}
+  .nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--bernstein);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+  .nav a:not(.btn):hover{color:var(--papier)}
   .nav a:not(.btn):hover::after{transform:scaleX(1)}
-  .nav .btn{min-height:42px;padding:0 16px;font-size:14px}
-  .burger{display:none;width:44px;height:44px;margin-right:-8px;background:none;border:0;cursor:pointer;position:relative}
-  .burger i{position:absolute;left:11px;right:11px;height:2px;background:var(--papier);transition:transform .25s var(--ease),opacity .2s}
-  .burger i:nth-child(1){top:15px}.burger i:nth-child(2){top:21px}.burger i:nth-child(3){top:27px}
-  .burger[aria-expanded="true"] i:nth-child(1){transform:translateY(6px) rotate(45deg)}
-  .burger[aria-expanded="true"] i:nth-child(2){opacity:0}
-  .burger[aria-expanded="true"] i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+  .nav .btn{min-height:42px;padding:0 16px;font-size:14px;font-weight:600;color:var(--papier)}
+  .nav .btn svg{width:16px;height:16px}
+  .burger{display:none;width:44px;height:44px;margin-right:-10px;background:none;border:0;cursor:pointer;position:relative}
+  .burger i{position:absolute;left:11px;right:11px;height:1.5px;background:var(--papier);transition:transform .3s var(--ease)}
+  .burger i:nth-child(1){top:17px}.burger i:nth-child(2){top:26px}
+  .burger[aria-expanded="true"] i:nth-child(1){transform:translateY(4.5px) rotate(45deg)}
+  .burger[aria-expanded="true"] i:nth-child(2){transform:translateY(-4.5px) rotate(-45deg)}
 
-  /* Einstieg: das Haus */
-  .hero{position:relative;isolation:isolate;overflow:hidden;
+  /* Einstieg: Titelfoto hinter der Überschrift */
+  .hero{position:relative;isolation:isolate;overflow:hidden;background:var(--tinte);display:flex;align-items:flex-end;min-height:min(820px,calc(100vh - var(--kopf)))}
+  .hero-foto{position:absolute;inset:0;z-index:-2}
+  .hero-foto img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+  .hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
     background:
-      linear-gradient(180deg,rgba(12,15,22,.55) 0%,rgba(12,15,22,.35) 40%,rgba(12,15,22,.92) 100%),
-      url(img/zollamt_hero.jpg) center/cover no-repeat,
-      radial-gradient(60% 70% at 78% 30%,rgba(232,166,74,.30) 0%,rgba(232,166,74,.08) 45%,rgba(232,166,74,0) 70%),
-      linear-gradient(160deg,#16213a 0%,#0f1626 55%,#0c0f16 100%);}
-  .hero-muster{position:absolute;inset:0;z-index:-1;opacity:.5;pointer-events:none}
-  .hero-muster svg{width:100%;height:100%}
-  .hero .wrap{display:grid;grid-template-columns:1.25fr .9fr;gap:40px;align-items:center;min-height:min(680px,calc(100vh - 64px));padding-top:70px;padding-bottom:80px}
-  .hero .kicker{color:var(--bernstein-hell)}
-  h1{font-size:clamp(54px,8.4vw,112px);margin-top:20px;letter-spacing:-.035em;line-height:.92}
-  h1 span{display:block;color:var(--bernstein)}
-  .hero-text>p{margin-top:24px;font-size:18.5px;color:var(--papier-2);max-width:40ch}
-  .hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-  .hero-info{margin-top:28px;font-size:14.5px;color:var(--papier-3)}
-  .hero-info a{color:var(--bernstein-hell);border-bottom:1px solid rgba(244,201,131,.5)}
-  .stempel{width:100%;max-width:400px;justify-self:end;transform:rotate(-9deg);filter:drop-shadow(0 0 40px rgba(232,166,74,.18))}
-  .stempel text{font-family:"Bricolage",sans-serif;font-weight:800;fill:var(--bernstein)}
+      linear-gradient(90deg,rgba(12,15,22,.9) 0%,rgba(12,15,22,.62) 34%,rgba(12,15,22,0) 68%),
+      linear-gradient(180deg,rgba(12,15,22,.3) 0%,rgba(12,15,22,0) 24%,rgba(12,15,22,0) 56%,rgba(12,15,22,.88) 100%)}
+  .hero .wrap{width:100%;padding-top:120px;padding-bottom:72px;position:relative}
+  h1{font-size:clamp(60px,6vw,84px);margin-top:26px;letter-spacing:-.04em;line-height:.94}
+  h1 em{display:block;letter-spacing:-.025em}
+  .hero-text>p{margin-top:28px;font-size:18px;line-height:1.55;color:var(--papier-2);max-width:38ch}
+  .hero-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+  .hero .bildzeile{position:absolute;right:var(--pad);bottom:28px;color:var(--papier-2)}
 
-  /* Laufband */
-  .band{background:var(--bernstein);color:var(--tinte);overflow:hidden;border-top:1px solid rgba(0,0,0,.2);border-bottom:1px solid rgba(0,0,0,.2)}
-  .band-spur{display:flex;width:max-content;animation:lauf 38s linear infinite}
-  .band ul{display:flex;align-items:center;flex:none}
-  .band li{font-family:"Bricolage",sans-serif;font-weight:800;font-size:18px;letter-spacing:.14em;text-transform:uppercase;padding:13px 0;display:flex;align-items:center;white-space:nowrap}
-  .band li::after{content:"";width:8px;height:8px;margin:0 22px;background:var(--tinte);transform:rotate(45deg)}
-  @keyframes lauf{to{transform:translateX(-50%)}}
+  /* Eckdaten unter dem Titelfoto */
+  .eckdaten{background:var(--tinte);border-bottom:1px solid var(--linie)}
+  .eckdaten dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .eckdaten dl>div{padding:26px 28px 28px;border-left:1px solid var(--linie)}
+  .eckdaten dl>div:first-child{padding-left:0;border-left:0}
+  .eckdaten dt{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--papier-3)}
+  .eckdaten dd{font-family:var(--display);font-weight:600;font-size:19px;letter-spacing:-.015em;line-height:1.3;margin-top:6px}
+  .eckdaten dd a{border-bottom:1px solid rgba(232,166,74,.7)}
+  .eckdaten dd a:hover{color:var(--bernstein-hell)}
 
-  section{padding:96px 0}
+  section{padding:var(--sec) 0}
 
   /* Termine */
   .termine{background:var(--nacht)}
-  .t-kopf{display:flex;justify-content:space-between;align-items:end;gap:28px 40px;flex-wrap:wrap}
-  .filter{display:flex;border:1.5px solid rgba(239,231,216,.3);border-radius:3px;overflow:hidden}
-  .filter button{background:none;border:0;border-left:1.5px solid rgba(239,231,216,.3);padding:11px 18px;font-weight:700;font-size:14.5px;cursor:pointer;color:var(--papier-2);white-space:nowrap;transition:background .18s,color .18s;min-height:46px}
-  .filter button:first-child{border-left:0}
-  .filter button small{font-size:12px;font-weight:600;opacity:.7;margin-left:5px}
-  .filter button[aria-pressed="true"]{background:var(--bernstein);color:var(--tinte)}
-  .filter button:focus-visible{outline:2px solid var(--papier);outline-offset:-4px}
+  .t-kopf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:end}
+  .t-foto .bild{aspect-ratio:3/2}
+  .t-foto img{object-position:50% 62%}
 
-  .t-block{margin-top:52px}
-  .t-block>h3{font-size:15px;font-family:"Archivo",sans-serif;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--papier);display:flex;align-items:center;gap:14px}
-  .t-block>h3::after{content:"";flex:1;height:1px;background:var(--linie)}
-  .t-block>p.unter{color:var(--papier-3);font-size:14.5px;margin-top:6px}
-  .t-liste{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:22px}
+  .filter{display:flex;gap:38px;margin-top:72px;border-bottom:1px solid var(--linie)}
+  .filter button{position:relative;background:none;border:0;min-height:52px;padding:0;font-weight:500;font-size:16px;cursor:pointer;color:var(--papier-3);white-space:nowrap;transition:color .2s}
+  .filter button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--bernstein);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+  .filter button small{display:inline-block;font-size:11px;font-weight:600;margin-left:6px;transform:translateY(-6px);color:var(--bernstein);font-variant-numeric:tabular-nums}
+  .filter button:hover{color:var(--papier)}
+  .filter button[aria-pressed="true"]{color:var(--papier);font-weight:600}
+  .filter button[aria-pressed="true"]::after{transform:scaleX(1)}
+
+  .t-block{margin-top:64px}
+  .t-rubrik{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--linie-2)}
+  .t-rubrik h3{font-family:"Archivo",sans-serif;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;line-height:1.5;color:var(--papier)}
+  .t-rubrik p{color:var(--papier-3);font-size:14px}
+
+  /* Plakat-Zeilen */
+  .plakat{display:grid;grid-template-columns:270px minmax(0,1fr) auto;column-gap:48px;align-items:center;padding:38px 0;border-bottom:1px solid var(--linie)}
+  .plakat[hidden]{display:none}
+  .plakat--demo{border-left:2px solid var(--bernstein);padding-left:26px}
+  .js .plakat--demo{animation:rein .4s var(--ease)}
+  .pl-datum{display:flex;align-items:flex-end;gap:16px}
+  .pl-datum b{font-family:var(--display);font-weight:700;font-size:96px;line-height:.76;letter-spacing:-.055em;color:var(--bernstein)}
+  .pl-datum span{font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;line-height:1.5}
+  .pl-datum span em{display:block;font-style:normal;font-weight:400;font-size:14px;letter-spacing:0;text-transform:none;color:var(--papier-3)}
+  .pl-art{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--papier-3)}
+  .pl-art b{font-weight:600;color:var(--bernstein)}
+  .pl-titel{font-size:clamp(34px,3.4vw,46px);text-transform:uppercase;letter-spacing:-.03em;line-height:.98;margin-top:8px;overflow-wrap:anywhere}
+  .pl-text{margin-top:8px;font-size:15px;color:var(--papier-2)}
+  .pl-fuss{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;justify-content:flex-end}
+  .kal{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 18px;border-radius:2px;font-weight:600;font-size:14.5px;white-space:nowrap;cursor:pointer;color:var(--papier);border:1px solid var(--linie-2);background:transparent;transition:background-color .2s,color .2s,border-color .2s}
+  .kal svg{width:18px;height:18px;flex:none;color:var(--bernstein);transition:color .2s}
+  @media(hover:hover){.kal:hover{border-color:var(--bernstein);color:var(--bernstein-hell)}}
+  .kal.ok,.kal.ok:hover{background:var(--bernstein);border-color:var(--bernstein);color:var(--tinte)}
+  .kal.ok svg{color:var(--tinte)}
+  .pl-weg{background:none;border:0;font-size:13.5px;font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;cursor:pointer;color:var(--papier-3);min-height:44px}
+  .pl-weg:hover{color:var(--papier)}
+  .t-leer-filter{color:var(--papier-3);font-size:15px;padding:26px 0;border-bottom:1px solid var(--linie)}
+  .t-leer-filter[hidden]{display:none}
 
   /* Leerzustand */
-  .leer{grid-column:1/-1;border:2px dashed rgba(232,166,74,.45);border-radius:4px;padding:34px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:start;background:repeating-linear-gradient(135deg,rgba(232,166,74,.03) 0 12px,transparent 12px 24px)}
+  .leer{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 72px;align-items:start;padding:44px 0 48px;border-bottom:1px solid var(--linie)}
   .leer[hidden]{display:none}
-  .leer-zeichen{width:84px;height:84px;color:var(--bernstein)}
-  .leer h4{font-size:26px;letter-spacing:-.01em}
-  .leer p{color:var(--papier-2);margin-top:8px;max-width:56ch}
-  .leer p a{color:var(--bernstein-hell);border-bottom:1px solid rgba(244,201,131,.5)}
-  .leer .btn{margin-top:20px}
+  .leer h4{font-size:30px;font-weight:600;letter-spacing:-.025em;line-height:1.1}
+  .leer p{color:var(--papier-2);max-width:54ch}
+  .leer .btn{margin-top:24px}
 
   /* Eintragen (Demo) */
-  .eintragen{grid-column:1/-1;margin-top:4px;background:var(--nacht-2);border:1px solid var(--nacht-3);border-radius:4px;padding:28px;display:grid;grid-template-columns:2fr 1.1fr .8fr 1.2fr;gap:16px;align-items:end}
+  .eintragen{margin-top:32px;background:var(--tinte);border:1px solid var(--linie);padding:34px 34px 36px;display:grid;grid-template-columns:2fr 1.1fr .8fr 1.2fr;gap:18px;align-items:end}
   .eintragen[hidden]{display:none}
   .js .eintragen:not([hidden]){animation:rein .35s var(--ease)}
   @keyframes rein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-  .eintragen .e-kopf{grid-column:1/-1}
-  .eintragen .e-kopf b{font-family:"Bricolage",sans-serif;font-size:21px;font-weight:700;display:block}
-  .eintragen .e-kopf span{font-size:14px;color:var(--papier-3)}
-  .feld{display:flex;flex-direction:column;gap:6px;min-width:0}
-  .feld label,.feld .lbl{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--papier-2)}
-  .feld input{width:100%;min-height:50px;padding:11px 13px;background:var(--tinte);border:1.5px solid var(--nacht-3);border-radius:3px;font-size:16px;color:var(--papier);color-scheme:dark;transition:border-color .2s,box-shadow .2s}
-  .feld input:focus{outline:0;border-color:var(--bernstein);box-shadow:0 0 0 3px rgba(232,166,74,.2)}
-  .art-wahl{display:flex;border:1.5px solid var(--nacht-3);border-radius:3px;overflow:hidden;min-height:50px}
-  .art-wahl label{flex:1;position:relative;cursor:pointer;display:flex}
-  .art-wahl input{position:absolute;opacity:0;inset:0;cursor:pointer}
-  .art-wahl span{flex:1;display:grid;place-items:center;font-size:14.5px;font-weight:700;color:var(--papier-2);border-left:1.5px solid var(--nacht-3);background:var(--tinte);transition:background .18s,color .18s}
+  .eintragen .e-kopf{grid-column:1/-1;margin-bottom:6px}
+  .eintragen .e-kopf b{font-family:var(--display);font-size:24px;font-weight:600;letter-spacing:-.02em;display:block}
+  .eintragen .e-kopf span{font-size:14.5px;color:var(--papier-3)}
+  .feld{display:flex;flex-direction:column;gap:8px;min-width:0}
+  .feld label,.feld .lbl{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--papier-2)}
+  .feld input{width:100%;height:50px;padding:11px 13px;background:var(--nacht);border:1px solid var(--nacht-3);border-radius:2px;font-size:16px;color:var(--papier);color-scheme:dark;transition:border-color .2s}
+  .feld input::placeholder{color:var(--papier-3)}
+  .feld input:focus{outline:0;border-color:var(--bernstein)}
+  .art-wahl{display:flex;border:1px solid var(--nacht-3);border-radius:2px;overflow:hidden;min-height:50px}
+  .art-wahl label{flex:1;position:relative;cursor:pointer;display:flex;letter-spacing:0;text-transform:none}
+  .art-wahl input{position:absolute;opacity:0;inset:0;cursor:pointer;-webkit-appearance:none;appearance:none;border:0;border-radius:0;height:auto;min-height:0}
+  .art-wahl span{flex:1;display:grid;place-items:center;font-size:14.5px;font-weight:600;color:var(--papier-2);border-left:1px solid var(--nacht-3);background:var(--nacht);transition:background-color .18s,color .18s}
   .art-wahl label:first-child span{border-left:0}
   .art-wahl input:checked+span{background:var(--bernstein);color:var(--tinte)}
   .art-wahl input:focus-visible+span{outline:2px solid var(--papier);outline-offset:-4px}
-  .e-aktion{grid-column:1/-1;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-  .e-aktion .klein{font-size:13px;color:var(--papier-3)}
-  .hinweis{grid-column:1/-1;padding:14px 16px;background:rgba(232,166,74,.12);border-left:3px solid var(--bernstein);font-size:14.5px;line-height:1.5;color:var(--papier)}
+  .e-aktion{grid-column:1/-1;display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;margin-top:6px}
+  .e-aktion .klein{font-size:13.5px;color:var(--papier-3)}
+  .hinweis{grid-column:1/-1;padding:14px 18px;border-left:2px solid var(--bernstein);background:rgba(232,166,74,.08);font-size:14.5px;line-height:1.55;color:var(--papier)}
   .hinweis[hidden]{display:none}
-  .hinweis b{display:block}
-
-  /* Plakate */
-  .plakat{position:relative;overflow:hidden;border-radius:4px;padding:26px 26px 22px;min-height:400px;display:flex;flex-direction:column;isolation:isolate}
-  .plakat[hidden]{display:none}
-  .plakat::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
-  .plakat--konzert{background:radial-gradient(90% 70% at 85% 0%,rgba(232,166,74,.38),rgba(232,166,74,0) 60%),linear-gradient(170deg,#1d2a47,#0e1524);color:var(--papier)}
-  .plakat--konzert::before{background-image:radial-gradient(rgba(239,231,216,.10) 1px,transparent 1.6px);background-size:9px 9px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 75%);mask-image:linear-gradient(180deg,#000,transparent 75%)}
-  .plakat--fest{background:linear-gradient(170deg,#f0b45c,#d98f33);color:var(--tinte)}
-  .plakat--fest::before{background-image:radial-gradient(rgba(12,15,22,.10) 1px,transparent 1.6px);background-size:9px 9px;-webkit-mask-image:linear-gradient(0deg,#000,transparent 70%);mask-image:linear-gradient(0deg,#000,transparent 70%)}
-  .plakat--demo{outline:2px dashed var(--bernstein);outline-offset:-8px}
-  .pl-deko{position:absolute;z-index:-1;pointer-events:none}
-  .plakat--konzert .pl-deko{right:-90px;bottom:-90px;width:320px;height:320px;color:var(--bernstein);opacity:.4}
-  .plakat--fest .pl-deko{left:0;right:0;top:0;width:100%;height:46px;color:var(--tinte)}
-  .pl-kopf{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:11.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
-  .plakat--fest .pl-kopf{margin-top:30px}
-  .pl-art{border:1.5px solid currentColor;padding:5px 9px;border-radius:2px}
-  .plakat--konzert .pl-art{color:var(--bernstein)}
-  .pl-ort{opacity:.7;text-align:right}
-  .pl-datum{display:flex;align-items:flex-end;gap:14px;margin-top:auto;padding-top:34px}
-  .pl-datum b{font-family:"Bricolage",sans-serif;font-weight:800;font-size:104px;line-height:.78;letter-spacing:-.05em}
-  .plakat--konzert .pl-datum b{color:var(--bernstein)}
-  .pl-datum span{font-weight:800;font-size:15px;letter-spacing:.14em;text-transform:uppercase;line-height:1.3;padding-bottom:2px}
-  .pl-datum span em{display:block;font-style:normal;font-weight:500;letter-spacing:.04em;text-transform:none;opacity:.75}
-  .pl-titel{font-size:clamp(34px,3.6vw,46px);text-transform:uppercase;letter-spacing:-.025em;line-height:.95;margin-top:18px;overflow-wrap:anywhere}
-  .pl-text{margin-top:10px;font-size:15px;opacity:.8}
-  .pl-fuss{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1.5px solid currentColor;border-top-color:rgba(127,127,127,.4)}
-  .kal{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 16px;border-radius:3px;font-weight:700;font-size:14.5px;cursor:pointer;border:1.5px solid currentColor;background:transparent;transition:background .2s,color .2s}
-  .kal svg{width:18px;height:18px;flex:none}
-  .plakat--konzert .kal{color:var(--bernstein-hell)}
-  .plakat--konzert .kal:hover{background:var(--bernstein);color:var(--tinte);border-color:var(--bernstein)}
-  .plakat--fest .kal:hover{background:var(--tinte);color:var(--bernstein-hell);border-color:var(--tinte)}
-  .kal.ok{background:currentColor}
-  .kal.ok span,.kal.ok svg{color:var(--tinte)}
-  .plakat--fest .kal.ok span,.plakat--fest .kal.ok svg{color:var(--bernstein-hell)}
-  .pl-weg{background:none;border:0;font-size:13.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:.75;min-height:44px}
-  .pl-stempel{position:absolute;right:22px;top:76px;width:118px;height:118px;transform:rotate(14deg);opacity:.92;pointer-events:none}
-  .pl-stempel text{font-family:"Bricolage",sans-serif;font-weight:800}
-  .plakat--konzert .pl-stempel{color:#f0c27a}
-  .plakat--fest .pl-stempel{color:#7a2f14}
-  .t-leer-filter{grid-column:1/-1;color:var(--papier-3);font-size:15px;padding:18px 0}
-  .t-leer-filter[hidden]{display:none}
+  .hinweis b{display:block;font-weight:600}
 
   /* Bistro */
   .bistro{background:var(--tinte)}
-  .b-grid{display:grid;grid-template-columns:1fr 1.35fr;gap:70px;align-items:start}
-  .b-karten{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--linie);border:1px solid var(--linie);border-radius:4px;overflow:hidden}
-  .b-karte{background:var(--tinte);padding:28px 26px}
-  .b-karte svg{width:38px;height:38px;color:var(--bernstein)}
-  .b-karte h3{font-size:26px;margin-top:18px;letter-spacing:-.015em}
-  .b-karte p{color:var(--papier-2);font-size:15px;margin-top:8px}
-  .b-karte--zeit{background:linear-gradient(160deg,var(--nacht-2),var(--nacht));}
-  .b-karte--zeit a.txt{display:inline-flex;gap:8px;align-items:center;margin-top:16px;font-weight:700;color:var(--bernstein-hell);border-bottom:1.5px solid rgba(244,201,131,.5);padding-bottom:2px}
-  .zitat{margin-top:34px;padding:22px 0 0;border-top:1px solid var(--linie);font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.4;color:var(--papier-2);max-width:30ch}
+  .b-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:84px;align-items:start}
+  .b-foto .bild{aspect-ratio:4/5}
+  .b-foto img{object-position:46% 50%}
+  .b-liste{margin-top:48px;border-top:1px solid var(--linie-2)}
+  .b-liste li{display:grid;grid-template-columns:54px minmax(0,1fr);padding:24px 0 26px;border-bottom:1px solid var(--linie)}
+  .b-liste .nr{font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--bernstein);padding-top:7px;font-variant-numeric:tabular-nums}
+  .b-liste h3{font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+  .b-liste p{color:var(--papier-2);font-size:15.5px;margin-top:6px;max-width:52ch}
+  .b-liste p+p{margin-top:12px}
+  .zitat{margin-top:40px;padding-top:28px;border-top:1px solid var(--linie);font-family:var(--serif);font-style:italic;font-size:24px;line-height:1.35;color:var(--papier);max-width:26ch}
 
   /* Anfahrt */
-  .anfahrt{background:var(--nacht);border-top:1px solid var(--linie)}
-  .a-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
-  .a-daten{margin-top:30px;border-top:1px solid var(--linie)}
-  .a-daten div{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:16px 0;border-bottom:1px solid var(--linie);font-size:16px}
-  .a-daten dt{font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--bernstein);padding-top:4px}
-  .a-daten a{border-bottom:1.5px solid rgba(232,166,74,.6);transition:color .2s}
-  .a-daten a:hover{color:var(--bernstein-hell)}
-  .a-daten .gross{font-family:"Bricolage",sans-serif;font-weight:700;font-size:24px;line-height:1.2}
-  .a-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-  .zollschild{width:100%;max-width:520px;justify-self:center}
-  .zollschild text{font-family:"Bricolage",sans-serif;font-weight:800}
-  .koord{text-align:center;font-size:12px;letter-spacing:.2em;color:var(--papier-3);margin-top:16px;text-transform:uppercase}
+  .anfahrt{background:var(--nacht)}
+  .a-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-areas:"kopf daten" "knopf daten";grid-template-rows:auto 1fr;column-gap:84px;row-gap:40px;align-items:start}
+  .a-kopf{grid-area:kopf}
+  .a-knopf{grid-area:knopf}
+  .a-daten{grid-area:daten;border-top:1px solid var(--linie-2)}
+  .a-daten>div{display:grid;grid-template-columns:140px minmax(0,1fr);gap:12px;padding:20px 0;border-bottom:1px solid var(--linie);font-size:16px}
+  .a-daten dt{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--papier-3);padding-top:5px}
+  .a-daten dd a{border-bottom:1px solid rgba(232,166,74,.7);transition:color .2s}
+  .a-daten dd a:hover{color:var(--bernstein-hell)}
+  .a-daten .gross{display:block;font-family:var(--display);font-weight:600;font-size:24px;letter-spacing:-.02em;line-height:1.2;margin-bottom:6px}
+  .a-btns{display:flex;gap:10px;flex-wrap:wrap}
+  .koord{margin-top:22px}
 
   /* Fuß */
-  footer{background:var(--tinte);color:var(--papier-3);padding:46px 0 34px;font-size:14px;border-top:1px solid var(--linie)}
+  footer{background:var(--tinte);color:var(--papier-3);padding:56px 0 36px;font-size:14px;border-top:1px solid var(--linie)}
   footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px 40px;flex-wrap:wrap}
-  footer nav{display:flex;gap:22px;flex-wrap:wrap}
+  footer .logo b{color:var(--papier)}
+  footer nav{display:flex;gap:26px;flex-wrap:wrap}
   footer a:hover{color:var(--papier)}
-  .f-unten{width:100%;padding-top:20px;border-top:1px solid var(--linie);font-size:12.5px;display:flex;justify-content:space-between;gap:10px 30px;flex-wrap:wrap}
+  .f-unten{width:100%;margin-top:16px;padding-top:22px;border-top:1px solid var(--linie);font-size:12.5px;display:flex;justify-content:space-between;gap:8px 30px;flex-wrap:wrap}
 
   /* Aktionsleiste Handy */
   .leiste{display:none}
 
   @media(max-width:900px){
-    section{padding:56px 0}
+    :root{--kopf:60px;--sec:72px}
     .burger{display:block}
-    .nav{position:absolute;top:64px;left:0;right:0;background:var(--tinte);border-bottom:1px solid var(--linie);flex-direction:column;align-items:stretch;gap:0;padding:6px var(--pad) 20px;box-shadow:0 24px 30px -18px rgba(0,0,0,.6);visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .22s var(--ease),transform .22s var(--ease),visibility .22s}
+    .logo b{font-size:15.5px}
+    .nav{position:absolute;top:var(--kopf);left:0;right:0;background:var(--tinte);border-bottom:1px solid var(--linie);flex-direction:column;align-items:stretch;gap:0;padding:4px var(--pad) 22px;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .22s var(--ease),transform .22s var(--ease),visibility .22s}
     .nav.offen{visibility:visible;opacity:1;transform:none}
-    .nav a:not(.btn){padding:15px 0;font-size:18px;border-bottom:1px solid var(--linie)}
+    .nav a:not(.btn){padding:16px 0;font-family:var(--display);font-size:24px;font-weight:600;letter-spacing:-.02em;color:var(--papier);border-bottom:1px solid var(--linie)}
     .nav a:not(.btn)::after{display:none}
-    .nav .btn{margin-top:16px;min-height:52px;font-size:15.5px}
+    .nav .btn{margin-top:18px;min-height:52px;font-size:15px}
 
-    .hero .wrap{grid-template-columns:1fr;min-height:0;padding-top:30px;padding-bottom:46px;gap:0;position:relative}
-    .stempel{position:absolute;right:6px;top:18px;width:132px;max-width:none;opacity:.95}
-    .hero .kicker{max-width:calc(100% - 130px);line-height:1.5}
-    .hero .kicker::before{display:none}
-    h1{font-size:clamp(50px,15vw,70px);margin-top:54px}
-    .hero-text>p{font-size:16.5px;margin-top:18px}
+    .hero{min-height:max(560px,calc(100vh - var(--kopf)));min-height:max(560px,calc(100svh - var(--kopf)))}
+    .hero-foto{bottom:auto;height:78%}
+    .hero-foto img{object-position:68% 50%}
+    .hero::before{background:linear-gradient(180deg,rgba(12,15,22,.45) 0%,rgba(12,15,22,0) 14%,rgba(12,15,22,0) 34%,rgba(12,15,22,.78) 58%,#0c0f16 78%)}
+    .hero .wrap{padding-top:120px;padding-bottom:30px}
+    .hero .kicker{font-size:10.5px;letter-spacing:.11em;gap:10px;white-space:nowrap}
+    .hero .kicker::before{width:16px}
+    h1{font-size:clamp(44px,12.6vw,52px);margin-top:16px}
+    .hero-text>p{font-size:16.5px;margin-top:16px;max-width:34ch}
     .hero-btns{margin-top:24px}
-    .hero-btns .btn{flex:1 1 100%}
-    .hero-info{margin-top:20px}
-    .band li{font-size:15px;padding:10px 0}
-    .band li::after{margin:0 16px;width:7px;height:7px}
+    .hero-btns .btn{flex:1 1 auto;padding:0 14px}
+    .hero-btns .btn svg{display:none}
+    .hero .bildzeile{position:static;margin-top:22px;padding-top:14px;border-top:1px solid var(--linie);color:var(--papier-3)}
 
-    h2{font-size:clamp(34px,10vw,46px)}
-    .lead{font-size:16px}
-    .filter{width:100%}
-    .filter button{flex:1;padding:10px 4px;font-size:14px}
-    .t-block{margin-top:36px}
-    .t-liste{grid-template-columns:1fr;gap:16px;margin-top:16px}
-    .leer{grid-template-columns:1fr;padding:22px 20px;gap:12px}
-    .leer-zeichen{width:56px;height:56px}
-    .leer h4{font-size:22px}
-    .leer p{font-size:15px}
-    .leer .btn{width:100%;margin-top:14px}
-    .eintragen{grid-template-columns:1fr 1fr;padding:20px 18px;gap:14px}
+    .eckdaten dl{grid-template-columns:1fr}
+    .eckdaten dl>div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px;align-items:baseline;padding:15px 0;border-left:0;border-top:1px solid var(--linie)}
+    .eckdaten dl>div:first-child{border-top:0}
+    .eckdaten dd{font-size:16px;margin-top:0}
+
+    h2{font-size:clamp(36px,10vw,42px);margin-top:18px}
+    .lead{font-size:16.5px;margin-top:18px}
+    .t-kopf{grid-template-columns:1fr;gap:36px}
+    .t-foto{margin:0 calc(var(--pad) * -1)}
+    .t-foto .bild{aspect-ratio:4/3}
+    .t-foto figcaption{padding:0 var(--pad)}
+    .filter{margin-top:44px;gap:30px}
+    .filter button{font-size:15.5px}
+    .t-block{margin-top:44px}
+
+    .plakat{grid-template-columns:1fr;padding:30px 0 32px}
+    .plakat--demo{padding-left:18px}
+    .pl-datum b{font-size:84px}
+    .pl-mitte{margin-top:24px}
+    .pl-titel{font-size:36px}
+    .pl-fuss{margin-top:22px;justify-content:flex-start}
+    .pl-fuss .kal{flex:1 1 100%;min-height:52px}
+
+    .leer{grid-template-columns:1fr;gap:14px;padding:32px 0 36px}
+    .leer h4{font-size:26px}
+    .leer .btn{width:100%;margin-top:22px;white-space:normal;text-align:center}
+    .eintragen{grid-template-columns:1fr 1fr;padding:24px 18px 26px;gap:16px 12px;margin-top:24px}
     .eintragen .f-titel,.eintragen .f-art{grid-column:1/-1}
     .e-aktion .btn{width:100%}
-    .plakat{min-height:0;padding:22px 20px 18px}
-    .pl-datum{padding-top:40px}
-    .plakat--konzert .pl-deko{opacity:.25}
-    .pl-datum b{font-size:88px}
-    .pl-titel{font-size:36px}
-    .pl-stempel{width:100px;height:100px;top:70px;right:14px}
-    .pl-fuss .kal{flex:1 1 100%;justify-content:center;min-height:50px}
 
-    .b-grid,.a-grid{grid-template-columns:1fr;gap:30px}
-    .b-karten{grid-template-columns:1fr}
-    .b-karte{padding:22px 20px;display:grid;grid-template-columns:44px 1fr;column-gap:14px}
-    .b-karte svg{width:34px;height:34px;grid-row:span 3}
-    .b-karte h3{margin-top:0;font-size:22px}
-    .b-karte p{font-size:14.5px;margin-top:4px}
-    .zitat{font-size:18px;margin-top:24px}
-    .a-daten div{grid-template-columns:86px 1fr;padding:13px 0;font-size:15px}
+    .b-grid{display:flex;flex-direction:column}
+    .b-links,.b-rechts{display:contents}
+    .b-kopf{order:1}.b-foto{order:2}.b-liste{order:3}.zitat{order:4}
+    .b-foto{margin-top:36px}
+    .b-foto .bild{aspect-ratio:4/3}
+    .b-foto img{object-position:50% 50%}
+    .b-liste{margin-top:36px}
+    .b-liste li{grid-template-columns:42px minmax(0,1fr);padding:20px 0 22px}
+    .b-liste h3{font-size:22px}
+    .b-liste p{font-size:15px}
+    .zitat{font-size:21px;margin-top:34px;padding-top:0;border-top:0}
+
+    .a-grid{grid-template-columns:1fr;grid-template-areas:"kopf" "daten" "knopf";row-gap:0}
+    .a-daten{margin-top:32px}
+    .a-daten>div{grid-template-columns:100px minmax(0,1fr);padding:16px 0;font-size:15.5px}
     .a-daten .gross{font-size:21px}
+    .a-knopf{margin-top:28px}
     .a-btns .btn{flex:1 1 100%}
-    .zollschild{max-width:360px}
 
-    footer{padding:36px 0 104px}
-    .leiste{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:rgba(12,15,22,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--linie);transform:translateY(110%);transition:transform .35s var(--ease)}
+    footer{padding:44px 0 104px}
+    .f-unten{margin-top:6px}
+    .leiste{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:rgba(12,15,22,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--linie);transform:translateY(110%);transition:transform .35s var(--ease)}
     .leiste.da{transform:none}
     .leiste .btn{min-height:50px;padding:0 10px;font-size:15px}
   }
   @media(max-width:360px){
-    .logo span.u{display:none}
+    .logo .u{display:none}
     .filter button small{display:none}
   }
   @media(prefers-reduced-motion:reduce){
@@ -308,29 +323,19 @@
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs>
-    <filter id="rauh" x="-5%" y="-5%" width="110%" height="110%">
-      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/>
-      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.25" result="m"/>
-      <feComposite in="SourceGraphic" in2="m" operator="in"/>
-    </filter>
-  </defs>
-</svg>
-
 <header class="kopf">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Bistro im Zollamt – nach oben">
       <span class="schild" aria-hidden="true">ZOLL</span>
       <span><b>Bistro im Zollamt</b><span class="u">Heidenheim an der Brenz</span></span>
     </a>
-    <button class="burger" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
+    <button class="burger" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
     <nav class="nav" id="nav" aria-label="Hauptnavigation">
       <a href="#termine">Termine</a>
       <a href="#bistro">Bistro</a>
       <a href="#anfahrt">Anfahrt</a>
-      <a class="btn btn-licht" href="https://www.instagram.com/zollamt_heidenheim/" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>
+      <a class="btn btn-linie" href="https://www.instagram.com/zollamt_heidenheim/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>
         Auf Instagram folgen
       </a>
     </nav>
@@ -339,52 +344,33 @@
 
 <main id="inhalt">
   <div class="hero" id="top">
-    <div class="hero-muster" aria-hidden="true">
-      <svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 800 600">
-        <defs>
-          <pattern id="guilloche" width="60" height="30" patternUnits="userSpaceOnUse">
-            <path d="M0 15c10-14 20-14 30 0s20 14 30 0M0 22c10-14 20-14 30 0s20 14 30 0M0 8c10-14 20-14 30 0s20 14 30 0" fill="none" stroke="rgba(239,231,216,.06)" stroke-width="1"/>
-          </pattern>
-          <linearGradient id="ausblenden" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#fff" stop-opacity="1"/></linearGradient>
-          <mask id="mm"><rect width="800" height="600" fill="url(#ausblenden)"/></mask>
-        </defs>
-        <rect width="800" height="600" fill="url(#guilloche)" mask="url(#mm)"/>
-      </svg>
+    <div class="hero-foto">
+      <img src="img/zollamt_hero.jpg" alt="Bar in einem Steingewölbe bei Nacht: langer Holztresen mit Kerzen, im Hintergrund eine kleine Bühne mit Mikrofonständer" width="1344" height="756" fetchpriority="high" decoding="async">
     </div>
     <div class="wrap">
       <div class="hero-text">
         <span class="kicker">Karlstraße 40 · Heidenheim an der Brenz</span>
-        <h1>Bistro im <span>Zollamt</span></h1>
+        <h1>Bistro im <em>Zollamt</em></h1>
         <p>Konzerte und Feste im ehemaligen Zollamt. Dazwischen Bar und Bistro in der Karlstraße.</p>
         <div class="hero-btns">
           <a class="btn btn-licht" href="#termine">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
             Termine ansehen
           </a>
           <a class="btn btn-linie" href="https://www.instagram.com/zollamt_heidenheim/" target="_blank" rel="noopener noreferrer">Auf Instagram folgen</a>
         </div>
-        <p class="hero-info">Öffnungszeiten: <a href="https://www.instagram.com/zollamt_heidenheim/" target="_blank" rel="noopener noreferrer">aktuell auf Instagram</a></p>
       </div>
-      <svg class="stempel" viewBox="0 0 300 300" role="img" aria-label="Stempel: Bistro im Zollamt, Karlstraße 40, Heidenheim an der Brenz">
-        <defs><path id="ring" d="M150 150m-112 0a112 112 0 1 1 224 0a112 112 0 1 1-224 0"/></defs>
-        <g filter="url(#rauh)">
-          <circle cx="150" cy="150" r="142" fill="none" stroke="#e8a64a" stroke-width="7"/>
-          <circle cx="150" cy="150" r="128" fill="none" stroke="#e8a64a" stroke-width="2"/>
-          <circle cx="150" cy="150" r="92" fill="none" stroke="#e8a64a" stroke-width="2"/>
-          <text font-size="19.5" letter-spacing="4.2"><textPath href="#ring">BISTRO IM ZOLLAMT ★ HEIDENHEIM AN DER BRENZ ★</textPath></text>
-          <text x="150" y="146" text-anchor="middle" font-size="62" letter-spacing="1">ZOLL</text>
-          <rect x="82" y="156" width="136" height="4" fill="#e8a64a"/>
-          <text x="150" y="206" text-anchor="middle" font-size="50" letter-spacing="10">AMT</text>
-          <text x="150" y="232" text-anchor="middle" font-size="13" letter-spacing="3.5">KARLSTR. 40</text>
-        </g>
-      </svg>
+      <p class="bildzeile">Beispielbild – hier steht Ihr Foto</p>
     </div>
   </div>
 
-  <div class="band" aria-hidden="true">
-    <div class="band-spur">
-      <ul><li>Konzerte</li><li>Feste</li><li>Bistro</li><li>Bar</li><li>Karlstraße 40</li><li>Ehemaliges Zollamt</li></ul>
-      <ul><li>Konzerte</li><li>Feste</li><li>Bistro</li><li>Bar</li><li>Karlstraße 40</li><li>Ehemaliges Zollamt</li></ul>
+  <div class="eckdaten">
+    <div class="wrap">
+      <dl>
+        <div><dt>Programm</dt><dd>Konzerte und Feste</dd></div>
+        <div><dt>Adresse</dt><dd>Karlstraße 40, Heidenheim</dd></div>
+        <div><dt>Öffnungszeiten</dt><dd><a href="https://www.instagram.com/zollamt_heidenheim/" target="_blank" rel="noopener noreferrer">aktuell auf Instagram</a></dd></div>
+      </dl>
     </div>
   </div>
 
@@ -393,29 +379,30 @@
       <div class="t-kopf">
         <div>
           <span class="kicker">Veranstaltungen</span>
-          <h2>Termine im Zollamt.</h2>
+          <h2>Termine <em>im Zollamt.</em></h2>
           <p class="lead">Konzerte und Feste mit Datum zum Mitnehmen. Ein Tipp auf „In meinen Kalender“ legt den Abend in Ihrem Kalender ab.</p>
         </div>
-        <div class="filter" role="group" aria-label="Termine filtern">
-          <button type="button" data-filter="alle" aria-pressed="true">Alle<small data-zahl="alle"></small></button>
-          <button type="button" data-filter="konzert" aria-pressed="false">Konzerte<small data-zahl="konzert"></small></button>
-          <button type="button" data-filter="fest" aria-pressed="false">Feste<small data-zahl="fest"></small></button>
-        </div>
+        <figure class="t-foto">
+          <div class="bild"><img src="img/zollamt_buehne.jpg" alt="Kleine leere Bühne mit Verstärker, Mikrofon und Lichterkette vor einer Backsteinwand" width="1024" height="768" loading="lazy" decoding="async"></div>
+          <figcaption class="bildzeile">Beispielbild – hier steht Ihr Foto</figcaption>
+        </figure>
+      </div>
+
+      <div class="filter" role="group" aria-label="Termine filtern">
+        <button type="button" data-filter="alle" aria-pressed="true">Alle<small data-zahl="alle"></small></button>
+        <button type="button" data-filter="konzert" aria-pressed="false">Konzerte<small data-zahl="konzert"></small></button>
+        <button type="button" data-filter="fest" aria-pressed="false">Feste<small data-zahl="fest"></small></button>
       </div>
 
       <div class="t-block" id="naechste">
-        <h3>Nächste Termine</h3>
+        <div class="t-rubrik"><h3>Nächste Termine</h3></div>
         <div class="t-liste" id="liste-kommend" aria-live="polite">
           <div class="leer" id="leer">
-            <svg class="leer-zeichen" viewBox="0 0 84 84" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
-              <rect x="10" y="16" width="64" height="58" rx="4"/><path d="M10 32h64M26 8v14M58 8v14"/>
-              <path d="M30 52h24M42 40v24" stroke-linecap="round"/>
-            </svg>
+            <h4 id="leer-titel">Gerade ist kein neuer Termin eingetragen.</h4>
             <div>
-              <h4 id="leer-titel">Gerade ist kein neuer Termin eingetragen.</h4>
-              <p>Neue Termine trägt das Zollamt hier selbst ein: Name, Datum, Art. Neuigkeiten finden Sie bis dahin auf <a href="https://www.instagram.com/zollamt_heidenheim/" target="_blank" rel="noopener noreferrer">Instagram</a>.</p>
+              <p>Neue Termine trägt das Zollamt hier selbst ein: Name, Datum, Art. Neuigkeiten finden Sie bis dahin auf <a class="txt" href="https://www.instagram.com/zollamt_heidenheim/" target="_blank" rel="noopener noreferrer">Instagram</a>.</p>
               <button class="btn btn-licht" type="button" id="e-auf" aria-expanded="false" aria-controls="eintragen">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
                 So einfach: Termin eintragen
               </button>
             </div>
@@ -442,8 +429,7 @@
       </div>
 
       <div class="t-block" id="rueckblick">
-        <h3>Rückblick 2026</h3>
-        <p class="unter">Zwei Abende aus diesem Jahr.</p>
+        <div class="t-rubrik"><h3>Rückblick 2026</h3><p>Zwei Abende aus diesem Jahr.</p></div>
         <div class="t-liste" id="liste-vorbei"></div>
       </div>
     </div>
@@ -451,73 +437,63 @@
 
   <section class="bistro" id="bistro">
     <div class="wrap b-grid">
-      <div>
-        <span class="kicker">Bistro &amp; Bar</span>
-        <h2>Zwischen den Terminen: das Bistro.</h2>
-        <p class="lead">Getränke und kleine Speisen im ehemaligen Zollamt. Was es gerade gibt, erfahren Sie vor Ort.</p>
+      <div class="b-links">
+        <figure class="b-foto">
+          <div class="bild"><img src="img/zollamt_tresen.jpg" alt="Zwei Gläser Bier und ein Glas Rotwein auf einem Holztresen in warmem Licht" width="1024" height="768" loading="lazy" decoding="async"></div>
+          <figcaption class="bildzeile">Bier · Wein · Beispielbild</figcaption>
+        </figure>
         <p class="zitat">Wo früher Waren angemeldet wurden, wird heute am Tresen bestellt.</p>
       </div>
-      <div class="b-karten">
-        <div class="b-karte">
-          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h20l-3 28H13z"/><path d="M11.5 15h17"/></svg>
-          <h3>Getränke</h3>
-          <p>Bier, Wein, Longdrinks und Alkoholfreies. Die aktuelle Auswahl gibt es an der Bar.</p>
+      <div class="b-rechts">
+        <div class="b-kopf">
+          <span class="kicker">Bistro &amp; Bar</span>
+          <h2>Zwischen den Terminen: <em>das Bistro.</em></h2>
+          <p class="lead">Getränke und kleine Speisen im ehemaligen Zollamt. Was es gerade gibt, erfahren Sie vor Ort.</p>
         </div>
-        <div class="b-karte">
-          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 22h30a15 12 0 0 1-30 0z"/><path d="M14 16c0-3 3-3 3-6M21 16c0-3 3-3 3-6"/></svg>
-          <h3>Kleine Speisen</h3>
-          <p>Etwas für zwischendurch und zum Teilen. Was heute auf der Karte steht, sagt Ihnen das Team.</p>
-        </div>
-        <div class="b-karte">
-          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 15a21 21 0 0 1 30 0M10 21a13 13 0 0 1 20 0M15 27a6 6 0 0 1 10 0"/><circle cx="20" cy="32" r="1.6" fill="currentColor"/></svg>
-          <h3>WLAN</h3>
-          <p>Gäste-WLAN im Haus. Fragen Sie am Tresen nach dem Zugang.</p>
-        </div>
-        <div class="b-karte b-karte--zeit">
-          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="20" cy="20" r="15"/><path d="M20 11v9l6 4"/></svg>
-          <h3>Öffnungszeiten</h3>
-          <p>Die aktuellen Zeiten veröffentlicht das Zollamt auf Instagram.</p>
-          <a class="txt" href="https://www.instagram.com/zollamt_heidenheim/" target="_blank" rel="noopener noreferrer">Aktuelle Öffnungszeiten auf Instagram <span aria-hidden="true">→</span></a>
-        </div>
+        <ol class="b-liste">
+          <li><span class="nr" aria-hidden="true">01</span><div>
+            <h3>Getränke</h3>
+            <p>Bier, Wein, Longdrinks und Alkoholfreies. Die aktuelle Auswahl gibt es an der Bar.</p>
+          </div></li>
+          <li><span class="nr" aria-hidden="true">02</span><div>
+            <h3>Kleine Speisen</h3>
+            <p>Etwas für zwischendurch und zum Teilen. Was heute auf der Karte steht, sagt Ihnen das Team.</p>
+          </div></li>
+          <li><span class="nr" aria-hidden="true">03</span><div>
+            <h3>WLAN</h3>
+            <p>Gäste-WLAN im Haus. Fragen Sie am Tresen nach dem Zugang.</p>
+          </div></li>
+          <li><span class="nr" aria-hidden="true">04</span><div>
+            <h3>Öffnungszeiten</h3>
+            <p>Die aktuellen Zeiten veröffentlicht das Zollamt auf Instagram.</p>
+            <p><a class="txt" href="https://www.instagram.com/zollamt_heidenheim/" target="_blank" rel="noopener noreferrer">Aktuelle Öffnungszeiten auf Instagram <span aria-hidden="true">→</span></a></p>
+          </div></li>
+        </ol>
       </div>
     </div>
   </section>
 
   <section class="anfahrt" id="anfahrt">
     <div class="wrap a-grid">
-      <div>
+      <div class="a-kopf">
         <span class="kicker">Anfahrt</span>
         <h2>Karlstraße 40.</h2>
-        <dl class="a-daten">
-          <div><dt>Adresse</dt><dd><span class="gross">Bistro im Zollamt</span><br>Karlstraße 40<br>89518 Heidenheim an der Brenz</dd></div>
-          <div><dt>Karte</dt><dd><a href="https://www.openstreetmap.org/?mlat=48.68333&amp;mlon=10.15433#map=18/48.68333/10.15433" target="_blank" rel="noopener noreferrer">Auf OpenStreetMap ansehen</a></dd></div>
-          <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/zollamt_heidenheim/" target="_blank" rel="noopener noreferrer">@zollamt_heidenheim</a></dd></div>
-          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/zollamtheidenheim/" target="_blank" rel="noopener noreferrer">zollamtheidenheim</a></dd></div>
-        </dl>
+      </div>
+      <dl class="a-daten">
+        <div><dt>Adresse</dt><dd><span class="gross">Bistro im Zollamt</span>Karlstraße 40<br>89518 Heidenheim an der Brenz</dd></div>
+        <div><dt>Karte</dt><dd><a href="https://www.openstreetmap.org/?mlat=48.68333&amp;mlon=10.15433#map=18/48.68333/10.15433" target="_blank" rel="noopener noreferrer">Auf OpenStreetMap ansehen</a></dd></div>
+        <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/zollamt_heidenheim/" target="_blank" rel="noopener noreferrer">@zollamt_heidenheim</a></dd></div>
+        <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/zollamtheidenheim/" target="_blank" rel="noopener noreferrer">zollamtheidenheim</a></dd></div>
+      </dl>
+      <div class="a-knopf">
         <div class="a-btns">
           <a class="btn btn-licht" href="https://www.openstreetmap.org/?mlat=48.68333&amp;mlon=10.15433#map=18/48.68333/10.15433" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
             Karte öffnen
           </a>
           <a class="btn btn-linie" href="https://www.facebook.com/zollamtheidenheim/" target="_blank" rel="noopener noreferrer">Auf Facebook</a>
         </div>
-      </div>
-      <div>
-        <svg class="zollschild" viewBox="0 0 520 300" role="img" aria-label="Schild: Zollamt, Karlstraße 40">
-          <defs>
-            <linearGradient id="email" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2d4a"/><stop offset="1" stop-color="#142037"/></linearGradient>
-            <linearGradient id="glanz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient>
-          </defs>
-          <rect x="6" y="6" width="508" height="288" rx="16" fill="url(#email)" stroke="#b8935a" stroke-width="4"/>
-          <rect x="24" y="24" width="472" height="252" rx="8" fill="none" stroke="#e8a64a" stroke-width="3"/>
-          <g fill="#b8935a"><circle cx="15" cy="15" r="4.5"/><circle cx="505" cy="15" r="4.5"/><circle cx="15" cy="285" r="4.5"/><circle cx="505" cy="285" r="4.5"/></g>
-          <text x="260" y="70" text-anchor="middle" font-size="15" letter-spacing="7" fill="#efe7d8" opacity=".7">EHEMALIGES</text>
-          <text x="260" y="164" text-anchor="middle" font-size="84" letter-spacing="5" fill="#e8a64a">ZOLLAMT</text>
-          <rect x="70" y="190" width="380" height="3" fill="#e8a64a" opacity=".7"/>
-          <text x="260" y="236" text-anchor="middle" font-size="22" letter-spacing="5" fill="#efe7d8">KARLSTRASSE 40</text>
-          <rect x="6" y="6" width="508" height="288" rx="16" fill="url(#glanz)"/>
-        </svg>
-        <p class="koord">48,68333° N · 10,15433° O</p>
+        <p class="bildzeile koord">48,68333° N · 10,15433° O</p>
       </div>
     </div>
   </section>
@@ -527,7 +503,7 @@
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Nach oben">
       <span class="schild" aria-hidden="true">ZOLL</span>
-      <span><b style="color:var(--papier)">Bistro im Zollamt</b><span class="u">Karlstraße 40 · 89518 Heidenheim</span></span>
+      <span><b>Bistro im Zollamt</b><span class="u">Karlstraße 40 · 89518 Heidenheim</span></span>
     </a>
     <nav aria-label="Weitere Links">
       <a href="https://www.instagram.com/zollamt_heidenheim/" target="_blank" rel="noopener noreferrer">Instagram</a>
@@ -537,7 +513,7 @@
     </nav>
     <div class="f-unten">
       <span>Bistro im Zollamt · Karlstraße 40 · 89518 Heidenheim an der Brenz</span>
-      <span>Entwurf von Juschkin Labs · Inhalte teilweise Beispiele</span>
+      <span>Entwurf von Juschkin Labs · Inhalte und Fotos teilweise Beispiele</span>
     </div>
   </div>
 </footer>
@@ -545,7 +521,7 @@
 <div class="leiste" id="leiste">
   <a class="btn btn-linie" href="#termine">Termine</a>
   <a class="btn btn-licht" href="https://www.instagram.com/zollamt_heidenheim/" target="_blank" rel="noopener noreferrer">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>
     Instagram
   </a>
 </div>
@@ -580,32 +556,20 @@
   function heute(){var d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 
-  var DEKO={
-    konzert:'<svg class="pl-deko" viewBox="0 0 300 300" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="150" cy="150" r="40" stroke-width="2"/><circle cx="150" cy="150" r="70" stroke-width="1.5"/><circle cx="150" cy="150" r="100" stroke-width="1.2"/><circle cx="150" cy="150" r="130" stroke-width="1"/></svg>',
-    fest:'<svg class="pl-deko" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q200 30 400 6" fill="none" stroke="currentColor" stroke-width="1.5"/><g fill="currentColor">'+
-      (function(){var s='';for(var i=0;i<12;i++){var x=10+i*34,y=6+24*(1-Math.pow((x-200)/200,2))*0.5;s+='<path d="M'+x+' '+y+'l14 0l-7 18z" opacity="'+(i%2?'.85':'.55')+'"/>'}return s})()+'</g></svg>'
-  };
-  function stempel(d){
-    var id='st'+Math.random().toString(36).slice(2,8);
-    return '<svg class="pl-stempel" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="'+id+'" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><g filter="url(#rauh)" fill="currentColor" stroke="currentColor">'+
-      '<circle cx="60" cy="60" r="56" fill="none" stroke-width="3.5"/><circle cx="60" cy="60" r="34" fill="none" stroke-width="1.5"/>'+
-      '<text font-size="10" letter-spacing="2.4" stroke="none"><textPath href="#'+id+'">RÜCKBLICK ★ ZOLLAMT ★ '+d.getFullYear()+' ★</textPath></text>'+
-      '<text x="60" y="66" text-anchor="middle" font-size="17" letter-spacing="1" stroke="none">VORBEI</text></g></svg>';
-  }
-  var KAL_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>';
+  var KAL_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>';
 
+  // Eine Plakat-Zeile: großes Datum, Art, Titel, Kalenderknopf
   function plakat(t,vorbei){
     var d=zuDatum(t.datum);
     var a=document.createElement('article');
-    a.className='plakat plakat--'+t.art+(t.demo?' plakat--demo':'');
+    a.className='plakat plakat--'+t.art+(t.demo?' plakat--demo':'')+(vorbei?' plakat--vorbei':'');
     a.dataset.art=t.art;
     a.dataset.id=t.id;
-    a.innerHTML=DEKO[t.art]+
-      '<div class="pl-kopf"><span class="pl-art">'+(t.art==='konzert'?'Konzert':'Fest')+(t.demo?' · Demo':'')+'</span><span class="pl-ort">Karlstraße 40</span></div>'+
-      (vorbei?stempel(d):'')+
-      '<div class="pl-datum"><b>'+d.getDate()+'</b><span>'+MONATE[d.getMonth()]+' '+d.getFullYear()+'<em>'+TAGE[d.getDay()]+(t.zeit?', '+esc(t.zeit)+' Uhr':'')+'</em></span></div>'+
+    a.innerHTML=
+      '<div class="pl-datum"><b>'+String(d.getDate()).padStart(2,'0')+'</b><span>'+MONATE[d.getMonth()]+' '+d.getFullYear()+'<em>'+TAGE[d.getDay()]+(t.zeit?', '+esc(t.zeit)+' Uhr':'')+'</em></span></div>'+
+      '<div class="pl-mitte"><p class="pl-art"><b>'+(t.art==='konzert'?'Konzert':'Fest')+'</b>'+(t.demo?' · Demo':'')+(vorbei?' · Vorbei':'')+'</p>'+
       '<h4 class="pl-titel">'+esc(t.titel)+'</h4>'+
-      (t.text?'<p class="pl-text">'+esc(t.text)+'</p>':'')+
+      (t.text?'<p class="pl-text">'+esc(t.text)+'</p>':'')+'</div>'+
       '<div class="pl-fuss"><button type="button" class="kal" data-kal="'+esc(t.id)+'">'+KAL_ICON+'<span>In meinen Kalender</span></button>'+
       (t.demo?'<button type="button" class="pl-weg" data-weg="'+esc(t.id)+'">Entfernen</button>':'')+'</div>';
     a.setAttribute('aria-label',(t.art==='konzert'?'Konzert':'Fest')+': '+t.titel+', '+TAGE[d.getDay()]+', '+d.getDate()+'. '+MONATE[d.getMonth()]+' '+d.getFullYear());
