@@ -298,7 +298,7 @@ document.querySelectorAll(".logo").forEach(l=>l.addEventListener("click",e=>{if(
 if(!matchMedia("(hover: hover)").matches){const h=document.getElementById("logohinweis");if(h)h.textContent="Aufs Logo tippen: unsere Nummer";}
 (function(){const z=document.getElementById("schnitt");if(!z)return;
  if(matchMedia("(prefers-reduced-motion: reduce)").matches||!("IntersectionObserver" in window)){z.classList.add("fertig");return;}
- const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();setTimeout(()=>{z.classList.add("los");setTimeout(()=>z.classList.add("fertig"),2300);},900);}},{threshold:.9,rootMargin:"0px 0px -90px 0px"});io.observe(z);})();
+ const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();setTimeout(()=>{z.classList.add("los");setTimeout(()=>z.classList.add("fertig"),2300);},900);}},{threshold:.9,rootMargin:"0px 0px -"+((document.querySelector(".leiste")||{}).offsetHeight||0)+"px 0px"});io.observe(z);})();
 const wahl={};
 document.querySelectorAll(".wahl").forEach(g=>g.querySelectorAll("button").forEach(b=>{b.setAttribute("aria-pressed","false");b.onclick=()=>{const an=b.getAttribute("aria-pressed")==="true";g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed","false"));if(an)delete wahl[g.dataset.g];else{b.setAttribute("aria-pressed","true");wahl[g.dataset.g]=b.textContent}zeigen()}}));
 function zeigen(){const z=document.getElementById("zettel"),h=document.getElementById("zettelhinweis");
