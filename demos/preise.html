@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" class="gesperrt">
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
@@ -42,8 +42,8 @@ td.empf{border-bottom-color:#3a3833}
 tbody tr:last-child td{border-bottom:1px solid var(--tinte)}
 
 .unten{display:grid;grid-template-columns:1fr;gap:16px;margin-top:16px}
-.box h2{font:600 15px/1.2 "Bricolage";display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--tinte);padding-bottom:6px;margin-bottom:2px}
-.box h2 span{font-size:20px;letter-spacing:-.02em}
+.box h2{font:600 15px/1 "Bricolage";display:flex;justify-content:space-between;align-items:flex-end;height:34px;box-sizing:border-box;border-bottom:1px solid var(--tinte);padding-bottom:6px;margin-bottom:2px}
+.box h2 span{font-size:20px;line-height:1;letter-spacing:-.02em}
 .box h2 small{font:400 11px "Archivo";color:var(--grau);margin-left:4px}
 .box ul{list-style:none}
 .box li{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:5px 0;border-bottom:1px solid var(--linie)}
@@ -61,7 +61,7 @@ tbody tr:last-child td{border-bottom:1px solid var(--tinte)}
  .unten .box:first-child{grid-column:1/-1}
  .box li{font-size:11.5px;padding:4px 0}
  .box h2{font-size:13px}
- .box h2 span{font-size:17px}
+ .box h2 span{font-size:17px;line-height:1}
  .fuer{font-size:9.5px}
 }
 @media (min-width:700px){
@@ -76,8 +76,12 @@ tbody tr:last-child td{border-bottom:1px solid var(--tinte)}
 @page{size:A4;margin:12mm}
 @media print{body{background:#fff}.blatt{padding:0;max-width:none}.empf{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
+<script defer src="https://clerk.kim-betcher.de/npm/@clerk/ui@1/dist/ui.browser.js" crossorigin="anonymous"></script><script defer crossorigin="anonymous" data-clerk-publishable-key="pk_live_Y2xlcmsua2ltLWJldGNoZXIuZGUk" src="https://clerk.kim-betcher.de/npm/@clerk/clerk-js@6/dist/clerk.browser.js"></script><script defer src="zugang.js"></script>
+<style>#zugang{display:none}.gesperrt body>*:not(#zugang){display:none!important}.gesperrt #zugang{display:flex;flex-direction:column;align-items:center;gap:18px;min-height:100vh;padding:56px 16px;background:#f6f2ea;color:#1b1a17;font:16px/1.5 system-ui,sans-serif;text-align:center}#zugang b{font-size:22px}#zugang p{color:#6b665c}</style>
 </head>
 <body>
+<div id="zugang"><b>Kim Betcher · Entwürfe</b><p>Anmeldung wird geladen …</p><div class="login"></div></div>
+
 <main class="blatt">
  <div class="kopf">
   <div><div class="rubrik">Preise</div><h1>Ihre Website. <em>Fester Preis.</em></h1></div>
