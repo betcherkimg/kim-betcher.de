@@ -31,13 +31,11 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 /* Kopf */
 .kopf{position:sticky;top:0;z-index:40;background:var(--schwarz);color:var(--weiss);border-bottom:1px solid var(--linie-d)}
 .kopf .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:14px}
-.logo{display:block;aspect-ratio:960/290;background:url(img/haircode_logo_sprite24.webp) 0 0/100% 2400% no-repeat;transition:background-position 1.1s steps(23);text-decoration:none;position:relative}
-.logo:hover,.logo:focus-visible,.logo.zahl{background-position:0 100%}
+.logo{display:block;aspect-ratio:960/290;background:url(img/haircode_logo_sprite44.webp) 0 0/100% 4400% no-repeat;text-decoration:none;position:relative}
 .logo .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .kopf .logo{height:50px}
 .titel .logo{width:min(560px,100%);margin:20px 0 6px}
 .logohinweis{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8d8a83;margin-bottom:6px}
-@media (prefers-reduced-motion:reduce){.logo{transition:none}}
 .titel .bz.titelbz{position:absolute;right:20px;top:14px;z-index:3;color:#cfccc4;margin:0;font-size:10px;max-width:none}
 .band{position:relative;height:62svh;min-height:360px;overflow:hidden;background:#111}
 .band img{width:100%;height:100%;object-fit:cover}
@@ -76,11 +74,11 @@ h1 em{text-transform:none;color:var(--akz)}
 .schnitt .schere .klinge{transform-origin:12px 12px}
 .schnitt .name{position:absolute;left:0;bottom:15px;font:600 15px/1 "Bricolage";letter-spacing:.04em;white-space:nowrap;color:var(--weiss);opacity:0;transform:translateY(6px)}
 .schnitt .name em{font-style:normal;color:var(--akz)}
-.schnitt.los .oben{animation:sOben 1.4s linear forwards}
-.schnitt.los .fall{animation:sFall 1.4s linear forwards}
-.schnitt.los .schere{animation:sSchere 1.7s linear forwards}
-.schnitt.los .schere .klinge{animation:sKlinge .18s ease-in-out 8 alternate}
-.schnitt.los .name{animation:sName .7s ease-out 1.45s forwards}
+.schnitt.los .oben{animation:sOben 1.7s linear forwards}
+.schnitt.los .fall{animation:sFall 1.7s linear forwards}
+.schnitt.los .schere{animation:sSchere 2.05s linear forwards}
+.schnitt.los .schere .klinge{animation:sKlinge .2s ease-in-out 9 alternate}
+.schnitt.los .name{animation:sName .8s ease-out 1.75s forwards}
 @keyframes sOben{to{clip-path:inset(0 0 34% 100%)}}
 @keyframes sFall{0%{clip-path:inset(0 100% 34% 0);opacity:.75;transform:translateY(0)}100%{clip-path:inset(0 0 34% 0);opacity:0;transform:translateY(16px) rotate(1.5deg)}}
 @keyframes sSchere{0%{left:0;opacity:1}82%{left:100%;opacity:1}100%{left:100%;opacity:0}}
@@ -294,11 +292,25 @@ else if(z&&h<z[0])text="Öffnet heute um "+z[0]+" Uhr";
 else{let d=w;for(let i=1;i<8;i++){d=(w+i)%7;if(Z[d])break}text="Geschlossen, wieder "+N[d]+" ab "+Z[d][0]+" Uhr"}
 s.querySelector("span").textContent=text;
 document.querySelector('#tab tr[data-t="'+w+'"]')?.classList.add("heute");
-document.querySelectorAll(".logo").forEach(l=>l.addEventListener("click",e=>{if(matchMedia("(hover: hover)").matches)return;if(!l.classList.contains("zahl")){e.preventDefault();document.querySelectorAll(".logo").forEach(x=>x.classList.add("zahl"));}}));
+document.querySelectorAll(".logo").forEach(l=>{
+ const VOR=23,ZURUECK_A=24,ZURUECK_E=43,MS=62,ruhig=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ let bild=0,ziel=0,lauf=null,ueber=false,zurueck=false;
+ const zeig=i=>{bild=i;l.style.backgroundPosition="0 "+(i/ZURUECK_E*100)+"%";};
+ const schritt=()=>{
+  if(zurueck){if(bild<ZURUECK_E){zeig(bild+1);return;}zurueck=false;zeig(0);if(ueber)ziel=VOR;else{stop();return;}}
+  if(bild<ziel)zeig(bild+1);else if(bild>ziel)zeig(bild-1);else stop();};
+ const start=()=>{if(!lauf)lauf=setInterval(schritt,MS);};
+ const stop=()=>{clearInterval(lauf);lauf=null;};
+ const hin=()=>{ueber=true;if(zurueck)return;if(ruhig){zeig(VOR);return;}ziel=VOR;start();};
+ const weg=()=>{ueber=false;if(zurueck)return;if(ruhig){zeig(0);return;}
+  if(bild===VOR){zurueck=true;zeig(ZURUECK_A);start();}else{ziel=0;start();}};
+ l.addEventListener("mouseenter",hin);l.addEventListener("mouseleave",weg);l.addEventListener("focus",hin);l.addEventListener("blur",weg);
+ l.addEventListener("click",e=>{if(matchMedia("(hover: hover)").matches)return;if(!l.classList.contains("zahl")){e.preventDefault();l.classList.add("zahl");hin();}});
+});
 if(!matchMedia("(hover: hover)").matches){const h=document.getElementById("logohinweis");if(h)h.textContent="Aufs Logo tippen: unsere Nummer";}
 (function(){const z=document.getElementById("schnitt");if(!z)return;
  if(matchMedia("(prefers-reduced-motion: reduce)").matches||!("IntersectionObserver" in window)){z.classList.add("fertig");return;}
- const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();setTimeout(()=>{z.classList.add("los");setTimeout(()=>z.classList.add("fertig"),2300);},900);}},{threshold:.9,rootMargin:"0px 0px -"+((document.querySelector(".leiste")||{}).offsetHeight||0)+"px 0px"});io.observe(z);})();
+ const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();setTimeout(()=>{z.classList.add("los");setTimeout(()=>z.classList.add("fertig"),2800);},900);}},{threshold:.9,rootMargin:"0px 0px -"+((document.querySelector(".leiste")||{}).offsetHeight||0)+"px 0px"});io.observe(z);})();
 const wahl={};
 document.querySelectorAll(".wahl").forEach(g=>g.querySelectorAll("button").forEach(b=>{b.setAttribute("aria-pressed","false");b.onclick=()=>{const an=b.getAttribute("aria-pressed")==="true";g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed","false"));if(an)delete wahl[g.dataset.g];else{b.setAttribute("aria-pressed","true");wahl[g.dataset.g]=b.textContent}zeigen()}}));
 function zeigen(){const z=document.getElementById("zettel"),h=document.getElementById("zettelhinweis");
