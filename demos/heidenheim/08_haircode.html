@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAIR.C.O.D.E · Friseur in Heidenheim · Style to impress</title>
+<meta name="description" content="HAIR.C.O.D.E, Friseur in der Wilhelmstraße 14 in Heidenheim. Termin unter 07321 9469788.">
+<style>
+@font-face{font-family:"Bricolage";src:url(fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Archivo";src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--schwarz:#0b0b0b;--kohle:#161616;--weiss:#f5f3ee;--grau:#8d8a83;--grau-d:#5f5c56;--linie:#d8d4cb;--linie-d:#2b2b2b;--akz:#c9a46a;--serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+--code:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 5px,currentColor 5px 6px,transparent 6px 10px,currentColor 10px 14px,transparent 14px 16px,currentColor 16px 17px,transparent 17px 22px,currentColor 22px 25px,transparent 25px 27px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:"Archivo",system-ui,sans-serif;background:var(--weiss);color:var(--schwarz);line-height:1.55;font-size:16px;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Bricolage";font-weight:600;letter-spacing:-.03em;line-height:1}
+em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.rubrik{display:flex;align-items:center;gap:12px;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--grau-d)}
+.rubrik::before{content:"";width:28px;height:1px;background:currentColor}
+.dunkel .rubrik{color:var(--akz)}
+.knopf{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 22px;border:1px solid currentColor;border-radius:2px;font:600 14px/1 "Archivo";letter-spacing:.02em;text-decoration:none;cursor:pointer;background:transparent;color:inherit;transition:background .15s,color .15s}
+.knopf svg{width:17px;height:17px}
+.knopf.hell{background:var(--weiss);color:var(--schwarz);border-color:var(--weiss)}
+.knopf.voll{background:var(--schwarz);color:var(--weiss);border-color:var(--schwarz)}
+.knopf:hover{background:var(--akz);border-color:var(--akz);color:var(--schwarz)}
+
+/* Kopf */
+.kopf{position:sticky;top:0;z-index:40;background:var(--schwarz);color:var(--weiss);border-bottom:1px solid var(--linie-d)}
+.kopf .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:14px}
+.logo{display:block;aspect-ratio:600/136;background:url(img/haircode_logo_seq/haircode_logo_sprite.png) 0 0/100% 1600% no-repeat;transition:background-position .55s steps(15);text-decoration:none;position:relative}
+.logo:hover,.logo:focus-visible,.logo.zahl{background-position:0 100%}
+.logo .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.kopf .logo{height:42px}
+.titel .logo{width:min(640px,100%);margin:20px 0 6px}
+.logohinweis{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8d8a83;margin-bottom:6px}
+@media (prefers-reduced-motion:reduce){.logo{transition:none}}
+.titel .bz.titelbz{position:absolute;right:20px;top:14px;z-index:3;color:#cfccc4;margin:0;font-size:10px;max-width:none}
+.band{position:relative;height:62svh;min-height:360px;overflow:hidden;background:#111}
+.band img{width:100%;height:100%;object-fit:cover}
+.band .bz{position:absolute;left:20px;bottom:14px;margin:0;color:#cfccc4}
+.team{position:relative;aspect-ratio:3/2;background:#111;color:#cfccc4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;border:1px solid #2b2b2b}
+.team svg{width:46px;height:46px;color:var(--akz)}
+.team b{font:600 22px/1.2 "Bricolage";color:var(--weiss)}
+.team span{font-size:14px;max-width:34ch;color:#9c998f}
+.kopf nav{display:none;gap:30px;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.kopf nav a{text-decoration:none;color:#cfccc4}
+.kopf nav a:hover{color:var(--akz)}
+.kopf .knopf{min-height:40px;padding:0 14px;font-size:13px}
+
+/* Titel */
+.titel{position:relative;background:var(--schwarz);color:var(--weiss);min-height:calc(100svh - 66px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.titel>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.titel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,11,.25) 0%,rgba(11,11,11,.15) 35%,rgba(11,11,11,.92) 82%,#0b0b0b 100%)}
+.titel .wrap{position:relative;z-index:2;width:100%;padding-top:40px;padding-bottom:34px}
+.titel .rubrik{color:var(--akz)}
+h1{font-size:clamp(46px,10vw,120px);margin:16px 0 18px;text-transform:uppercase;letter-spacing:-.045em;line-height:.9}
+h1 em{text-transform:none;color:var(--akz)}
+.titel p{max-width:46ch;color:#cfccc4;font-size:17px}
+.titel .knoepfe{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.status{display:inline-flex;align-items:center;gap:9px;font-size:13px;margin-top:22px;color:#cfccc4}
+.status i{width:8px;height:8px;border-radius:50%;background:#777}
+.status.auf i{background:#5fd08a;box-shadow:0 0 0 4px rgba(95,208,138,.18)}
+.strich{position:relative;z-index:2;color:var(--weiss);border-top:1px solid var(--linie-d)}
+.strich .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding-top:16px;padding-bottom:16px}
+.balkencode{flex:1;max-width:420px;height:34px;background:var(--code);opacity:.9}
+.strich span{font:500 12px/1 "Archivo";letter-spacing:.42em;white-space:nowrap}
+
+/* Abschnitte */
+.sek{padding:72px 0}
+.sek h2{font-size:clamp(34px,5.6vw,68px);margin:16px 0 18px}
+.sek h2 em{color:var(--grau-d)}
+.lead{font-size:18px;color:var(--grau-d);max-width:54ch}
+.dunkel{background:var(--schwarz);color:var(--weiss)}
+.dunkel .lead{color:#b5b2aa}
+.dunkel h2 em{color:var(--akz)}
+
+/* Leistungen */
+.leistungen{margin-top:36px;border-top:1px solid var(--schwarz)}
+.leistung{display:grid;grid-template-columns:1fr;gap:16px;padding:26px 0 30px;border-bottom:1px solid var(--linie)}
+.leistung .nr{font-size:12px;letter-spacing:.16em;color:var(--grau);font-weight:600}
+.leistung h3{font-size:30px;margin:6px 0 8px}
+.leistung p{color:var(--grau-d);max-width:44ch}
+.leistung ul{list-style:none;margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--schwarz)}
+.bild{position:relative;background:#1b1b1b;aspect-ratio:4/3;overflow:hidden}
+.bild img{width:100%;height:100%;object-fit:cover}
+.bz{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--grau);margin-top:9px}
+.hinweis{font-size:13px;color:var(--grau);margin-top:18px}
+
+/* Terminwunsch */
+.wunsch{display:grid;grid-template-columns:1fr;gap:34px;margin-top:10px}
+.gruppe{border-top:1px solid var(--linie-d);padding:18px 0 6px}
+.gruppe b{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--grau);margin-bottom:12px;font-weight:600}
+.wahl{display:flex;flex-wrap:wrap;gap:8px}
+.wahl button{font:500 14px/1 "Archivo";min-height:44px;padding:0 15px;border:1px solid #3a3a3a;border-radius:2px;background:transparent;color:var(--weiss);cursor:pointer}
+.wahl button[aria-pressed=true]{background:var(--weiss);color:var(--schwarz);border-color:var(--weiss)}
+.zettel{border:1px solid var(--linie-d);padding:22px;align-self:start}
+.zettel .code{height:26px;background:var(--code);color:var(--weiss);opacity:.85;margin-bottom:18px}
+.zettel small{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--grau)}
+.zettel p{font:500 21px/1.3 "Bricolage";margin:8px 0 20px;min-height:56px}
+.zettel .knopf{width:100%}
+.zettel span{display:block;font-size:13px;color:var(--grau);margin-top:12px}
+
+/* Salon */
+.salon{display:grid;grid-template-columns:1fr;gap:28px;align-items:center}
+.salon .bild{aspect-ratio:3/2}
+.punkte{list-style:none;margin-top:22px;border-top:1px solid var(--schwarz)}
+.punkte li{display:grid;grid-template-columns:44px 1fr;padding:14px 0;border-bottom:1px solid var(--linie)}
+.punkte li i{font-style:normal;font-size:12px;letter-spacing:.12em;color:var(--grau);font-weight:600;padding-top:3px}
+
+/* Zeiten */
+.zeiten{display:grid;grid-template-columns:1fr;gap:36px}
+.tab{width:100%;border-collapse:collapse;border-top:1px solid var(--weiss)}
+.tab td{padding:13px 0;border-bottom:1px solid var(--linie-d);font-size:16px}
+.tab td:last-child{text-align:right;font-family:"Bricolage";font-weight:500}
+.tab tr.heute td{color:var(--akz)}
+.tab tr.zu td:last-child{color:var(--grau)}
+.adr{font:500 24px/1.3 "Bricolage";margin:12px 0 20px}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.fuss{background:var(--schwarz);color:var(--grau);font-size:12.5px;border-top:1px solid var(--linie-d);padding:22px 0 96px}
+.fuss .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}
+.leiste{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:1.4fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--schwarz);border-top:1px solid var(--linie-d);color:var(--weiss)}
+.leiste .knopf{min-height:48px}
+
+@media (min-width:900px){
+ .wrap{padding:0 40px}
+ .kopf .wrap{height:84px}.kopf .logo{height:58px}.kopf nav{display:flex}
+ .band{height:78vh}
+ .titel .bz.titelbz{right:40px}
+ .titel{min-height:calc(100svh - 84px)}
+ .titel .wrap{padding-bottom:54px}
+ .sek{padding:130px 0}
+ .leistung{grid-template-columns:90px 1fr 420px;gap:40px;align-items:center;padding:38px 0}
+ .leistung h3{font-size:40px;margin-top:0}
+ .wunsch{grid-template-columns:1.25fr 1fr;gap:80px}
+ .salon{grid-template-columns:1.15fr 1fr;gap:80px}
+ .zeiten{grid-template-columns:1fr 1fr;gap:90px}
+ .leiste{display:none}
+ .fuss{padding-bottom:26px}
+}
+@media (max-width:899px){.kopf .knopf span{display:none}.kopf .knopf{width:44px;padding:0}}
+</style>
+</head>
+<body>
+
+<header class="kopf">
+ <div class="wrap">
+  <a class="logo" href="tel:+4973219469788"><span class="sr">HAIR.C.O.D.E, anrufen: 07321 9469788</span></a>
+  <nav><a href="#leistungen">Leistungen</a><a href="#termin">Termin</a><a href="#salon">Salon</a><a href="#zeiten">Zeiten &amp; Anfahrt</a></nav>
+  <a class="knopf hell" href="tel:+4973219469788" aria-label="Salon anrufen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>07321 9469788</span></a>
+ </div>
+</header>
+
+<main id="oben">
+<section class="titel">
+ <img src="img/haircode_hero.jpg" width="1344" height="756" alt="Friseursalon mit schwarzen Stühlen und großen Spiegeln" fetchpriority="high" onerror="this.remove()">
+ <p class="bz titelbz">Beispielbild – hier steht Ihr Foto</p>
+ <div class="wrap">
+  <div class="rubrik">Friseur · Heidenheim Innenstadt</div>
+  <a class="logo" href="tel:+4973219469788"><span class="sr">HAIR.C.O.D.E, anrufen: 07321 9469788</span></a>
+  <div class="logohinweis" id="logohinweis">Mit der Maus aufs Logo: unsere Nummer</div>
+  <h1>Style to <em class="s">impress.</em></h1>
+  <p>Schnitt, Farbe und Styling in der Wilhelmstraße 14. Termine vergeben wir am Telefon.</p>
+  <div class="knoepfe">
+   <a class="knopf hell" href="tel:+4973219469788"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Termin vereinbaren</a>
+   <a class="knopf" href="#termin">Terminwunsch zusammenstellen</a>
+  </div>
+  <div class="status" id="status"><i></i><span>Öffnungszeiten werden geladen</span></div>
+ </div>
+ <div class="strich"><div class="wrap"><div class="balkencode" aria-hidden="true"></div><span>07321&nbsp;&nbsp;9469788</span></div></div>
+</section>
+
+<section class="sek" id="leistungen">
+ <div class="wrap">
+  <div class="rubrik">Leistungen</div>
+  <h2>Was wir für Ihr Haar <em class="s">tun.</em></h2>
+  <p class="lead">Sagen Sie uns, was Sie sich vorstellen. Wir beraten Sie ehrlich, bevor die Schere ansetzt.</p>
+  <div class="leistungen">
+   <article class="leistung"><div class="nr">01</div><div><h3>Schnitt</h3><p>Vom Nachschneiden bis zur neuen Form, für Damen, Herren und Kinder.</p><ul><li>Damen</li><li>Herren</li><li>Kinder</li></ul></div><figure><div class="bild"><img src="img/haircode_schnitt.jpg" width="1024" height="768" alt="Friseurschere und Kamm auf schwarzer Ablage" loading="lazy" decoding="async" onerror="this.remove()"></div><figcaption class="bz">Schere · Kamm · Handwerk</figcaption></figure></article>
+   <article class="leistung"><div class="nr">02</div><div><h3>Farbe</h3><p>Farbe, die zu Ihnen passt und im Alltag hält.</p><ul><li>Coloration</li><li>Strähnen</li><li>Tönung</li></ul></div><figure><div class="bild"><img src="img/haircode_farbe.jpg" width="1024" height="768" alt="Farbschalen und Pinsel auf einem Friseurwagen" loading="lazy" decoding="async" onerror="this.remove()"></div><figcaption class="bz">Farbschale · Pinsel · Folie</figcaption></figure></article>
+   <article class="leistung"><div class="nr">03</div><div><h3>Styling</h3><p>Für den Abend, das Fest oder einfach den guten Tag.</p><ul><li>Föhnen</li><li>Hochstecken</li><li>Anlass</li></ul></div><figure><div class="bild"><img src="img/haircode_styling.jpg" width="1024" height="768" alt="Föhn und Rundbürste vor einem Spiegel" loading="lazy" decoding="async" onerror="this.remove()"></div><figcaption class="bz">Föhn · Bürste · Finish</figcaption></figure></article>
+  </div>
+  <p class="hinweis">Beispiel für den Aufbau. Hier stehen Ihre Leistungen und, wenn Sie möchten, Ihre Preise.</p>
+ </div>
+</section>
+
+<div class="band"><img src="img/haircode_salon.jpg" width="1344" height="896" alt="Bedienplätze und Waschplatz in einem dunklen Friseursalon" loading="lazy" decoding="async" onerror="this.remove()"><p class="bz">Beispielbild – hier steht Ihr Foto</p></div>
+
+<section class="sek dunkel" id="termin">
+ <div class="wrap">
+  <div class="rubrik">Termin</div>
+  <h2>Ihr Terminwunsch in <em class="s">drei Tipps.</em></h2>
+  <p class="lead">Wählen Sie aus, was Sie möchten. Beim Anruf wissen Sie dann genau, was Sie sagen.</p>
+  <div class="wunsch">
+   <div>
+    <div class="gruppe"><b>Was</b><div class="wahl" data-g="was"><button>Schnitt</button><button>Farbe</button><button>Schnitt und Farbe</button><button>Strähnen</button><button>Styling</button></div></div>
+    <div class="gruppe"><b>Wann</b><div class="wahl" data-g="tag"><button>Dienstag</button><button>Mittwoch</button><button>Donnerstag</button><button>Freitag</button><button>Samstag</button></div></div>
+    <div class="gruppe"><b>Tageszeit</b><div class="wahl" data-g="zeit"><button>vormittags</button><button>nachmittags</button><button>egal</button></div></div>
+   </div>
+   <div class="zettel">
+    <div class="code" aria-hidden="true"></div>
+    <small>Ihr Terminwunsch</small>
+    <p id="zettel">Wählen Sie links aus, was Sie möchten.</p>
+    <a class="knopf hell" href="tel:+4973219469788"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>07321 9469788 anrufen</a>
+    <span id="zettelhinweis">Wir sind Dienstag bis Samstag für Sie da.</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sek" id="salon">
+ <div class="wrap salon">
+  <figure><div class="team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><b>Hier kommt Ihr Teamfoto</b><span>Aufgenommen bei Ihnen im Salon, mit dem ganzen Team.</span></div><figcaption class="bz">Das Team von HAIR.C.O.D.E</figcaption></figure>
+  <div>
+   <div class="rubrik">Salon und Team</div>
+   <h2>Mitten in <em class="s">Heidenheim.</em></h2>
+   <p class="lead">HAIR.C.O.D.E finden Sie in der Wilhelmstraße 14, in der Innenstadt. Inhaberin ist Tanja Alkan.</p>
+   <ul class="punkte">
+    <li><i>01</i><span>Termine nach Vereinbarung am Telefon</span></li>
+    <li><i>02</i><span>Dienstag bis Samstag geöffnet</span></li>
+    <li><i>03</i><span>Neues aus dem Salon auf Instagram und Facebook</span></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="sek dunkel" id="zeiten">
+ <div class="wrap zeiten">
+  <div>
+   <div class="rubrik">Öffnungszeiten</div>
+   <h2>Wann wir <em class="s">da sind.</em></h2>
+   <table class="tab" id="tab">
+    <tr data-t="1" class="zu"><td>Montag</td><td>geschlossen</td></tr>
+    <tr data-t="2"><td>Dienstag</td><td>9 – 18 Uhr</td></tr>
+    <tr data-t="3"><td>Mittwoch</td><td>9 – 18 Uhr</td></tr>
+    <tr data-t="4"><td>Donnerstag</td><td>9 – 18 Uhr</td></tr>
+    <tr data-t="5"><td>Freitag</td><td>9 – 18 Uhr</td></tr>
+    <tr data-t="6"><td>Samstag</td><td>9 – 13 Uhr</td></tr>
+    <tr data-t="0" class="zu"><td>Sonntag</td><td>geschlossen</td></tr>
+   </table>
+  </div>
+  <div>
+   <div class="rubrik">Anfahrt</div>
+   <p class="adr">HAIR.C.O.D.E<br>Wilhelmstraße 14<br>89518 Heidenheim an der Brenz</p>
+   <div class="links">
+    <a class="knopf hell" href="https://www.google.com/maps/dir/?api=1&destination=Wilhelmstra%C3%9Fe+14%2C+89518+Heidenheim+an+der+Brenz" target="_blank" rel="noopener">Route öffnen</a>
+    <a class="knopf" href="tel:+4973219469788">07321 9469788</a>
+   </div>
+   <div class="links" style="margin-top:10px">
+    <a class="knopf" href="https://www.instagram.com/haircode_hdh/" target="_blank" rel="noopener">Instagram</a>
+    <a class="knopf" href="https://www.facebook.com/haircodehdh/" target="_blank" rel="noopener">Facebook</a>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="fuss"><div class="wrap"><span>HAIR.C.O.D.E · Wilhelmstraße 14 · 89518 Heidenheim</span><span>Entwurf von Juschkin Labs · Inhalte und Fotos teilweise Beispiele</span></div></footer>
+
+<div class="leiste">
+ <a class="knopf hell" href="tel:+4973219469788">Termin anrufen</a>
+ <a class="knopf" href="https://www.google.com/maps/dir/?api=1&destination=Wilhelmstra%C3%9Fe+14%2C+89518+Heidenheim+an+der+Brenz" target="_blank" rel="noopener">Route</a>
+</div>
+
+<script>
+(()=>{const Z={2:[9,18],3:[9,18],4:[9,18],5:[9,18],6:[9,13]},N=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"];
+const t=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Berlin",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
+const w=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(t.find(p=>p.type==="weekday").value),h=+t.find(p=>p.type==="hour").value+ +t.find(p=>p.type==="minute").value/60;
+const s=document.getElementById("status"),z=Z[w];let text;
+if(z&&h>=z[0]&&h<z[1]){s.classList.add("auf");text="Jetzt geöffnet, heute bis "+z[1]+" Uhr"}
+else if(z&&h<z[0])text="Öffnet heute um "+z[0]+" Uhr";
+else{let d=w;for(let i=1;i<8;i++){d=(w+i)%7;if(Z[d])break}text="Geschlossen, wieder "+N[d]+" ab "+Z[d][0]+" Uhr"}
+s.querySelector("span").textContent=text;
+document.querySelector('#tab tr[data-t="'+w+'"]')?.classList.add("heute");
+document.querySelectorAll(".logo").forEach(l=>l.addEventListener("click",e=>{if(matchMedia("(hover: hover)").matches)return;if(!l.classList.contains("zahl")){e.preventDefault();document.querySelectorAll(".logo").forEach(x=>x.classList.add("zahl"));}}));
+if(!matchMedia("(hover: hover)").matches){const h=document.getElementById("logohinweis");if(h)h.textContent="Aufs Logo tippen: unsere Nummer";}
+const wahl={};
+document.querySelectorAll(".wahl").forEach(g=>g.querySelectorAll("button").forEach(b=>{b.setAttribute("aria-pressed","false");b.onclick=()=>{const an=b.getAttribute("aria-pressed")==="true";g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed","false"));if(an)delete wahl[g.dataset.g];else{b.setAttribute("aria-pressed","true");wahl[g.dataset.g]=b.textContent}zeigen()}}));
+function zeigen(){const z=document.getElementById("zettel"),h=document.getElementById("zettelhinweis");
+ if(!wahl.was&&!wahl.tag&&!wahl.zeit){z.textContent="Wählen Sie links aus, was Sie möchten.";h.textContent="Wir sind Dienstag bis Samstag für Sie da.";return}
+ let s="„Ich hätte gern einen Termin"+(wahl.was?" für "+wahl.was:"");
+ if(wahl.tag)s+=", am liebsten am "+wahl.tag;
+ if(wahl.zeit&&wahl.zeit!=="egal")s+=(wahl.tag?" ":", am liebsten ")+wahl.zeit;
+ z.textContent=s+".“";
+ h.textContent=wahl.tag==="Samstag"&&wahl.zeit==="nachmittags"?"Samstags haben wir bis 13 Uhr geöffnet.":"So sagen Sie es am Telefon. Wir suchen den passenden Termin."}
+})();
+</script>
+</body>
+</html>
