@@ -111,6 +111,7 @@ tbody tr:last-child td{border-bottom:1px solid var(--tinte)}
 @media (max-width:699px){.anfr{grid-template-columns:1fr}}
 .stufe{font:600 13px "Archivo";border:none;border-bottom:1px solid var(--tinte);background:transparent;margin-left:6px;padding:1px 2px}
 @media print{.stufe{appearance:none;border:none;margin-left:2px}}
+.studiowahl{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;margin:6px 0}.studiowahl b{margin-left:auto;font-weight:600}
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:0 18px}
 @media (max-width:899px){.trio{grid-template-columns:1fr}}
 .unterschriften{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:10px}
@@ -141,6 +142,14 @@ tbody tr:last-child td{border-bottom:1px solid var(--tinte)}
  .summe{margin-top:4px}.summe .gross{font-size:15px}
  .us canvas{background:#fff;height:64px}
  .feld:placeholder-shown{display:none}
+ .v textarea.feld{height:17px;overflow:hidden}
+ .v .ortdatum{margin-top:2px!important}
+ .v h2{font-size:20px!important;margin-top:2px}
+ .v .nrz{margin-top:2px}
+ .summe div{line-height:1.25}
+ .studiowahl{margin:2px 0}.anfr{margin:3px 0}.us canvas{height:54px!important}
+ body:not(.mitstudio) #studioblatt,body:not(.mitstudio) #studio{display:none}
+ #studioblatt{break-before:page}
  .trio{grid-template-columns:repeat(3,1fr)!important}
  .trio p{text-align:left}
  .zwei-sp:not(:has(.feld:not(:placeholder-shown))){display:none}
@@ -222,6 +231,56 @@ tbody tr:last-child td{border-bottom:1px solid var(--tinte)}
  <p class="fuss"><b>Alle Preise sind Endpreise.</b> Die Rechnung kommt von Juschkin Labs; nach § 19 UStG wird keine Umsatzsteuer berechnet.</p>
 </main>
 
+<main class="blatt" id="studioblatt">
+ <style>@media print{#studioblatt th,#studioblatt td{padding-top:5px;padding-bottom:5px}#studioblatt .box li{padding:3px 0}#studioblatt .unten{margin-top:10px}}</style>
+ <div class="kopf">
+  <div><div class="rubrik">Juschkin Labs Studio</div><h1>Ihre Website. <em>Selbst bearbeiten.</em></h1></div>
+  <div class="wer"><b>Kim Betcher</b>Webdesign · Heidenheim<br><a href="tel:+4915140411184">0151 40411184</a></div>
+ </div>
+ <table>
+  <colgroup><col class="l"><col><col><col></colgroup>
+  <thead>
+   <tr>
+    <th></th>
+    <th><span class="pk">Basic</span><span class="pr">4,99 €</span><span class="ein">im Monat</span><span class="fuer">Inhalte selbst aktuell halten</span></th>
+    <th class="empf"><span class="band">Empfehlung</span><span class="pk">Plus</span><span class="pr">9,99 €</span><span class="ein">im Monat</span><span class="fuer">Auch das Aussehen frei gestalten</span></th>
+    <th><span class="pk">Pro</span><span class="pr">29,99 €</span><span class="ein">im Monat</span><span class="fuer">Viel KI, auch für größere Umbauten</span></th>
+   </tr>
+  </thead>
+  <tbody>
+   <tr><td>Texte, Bilder und Listen selbst ändern</td><td><svg class="ja" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></td><td class="empf"><svg class="ja" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></td><td><svg class="ja" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></td></tr>
+   <tr><td>KI-Assistent im Chat<br><span style="font-size:11px;color:var(--grau)">Sie schreiben, was sich ändern soll. Die KI setzt es um.</span></td><td><svg class="ja" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></td><td class="empf"><svg class="ja" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></td><td><svg class="ja" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></td></tr>
+   <tr><td>Vorschau und Verlauf, jede Änderung rückholbar</td><td><svg class="ja" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></td><td class="empf"><svg class="ja" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></td><td><svg class="ja" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></td></tr>
+   <tr><td>Veröffentlichen, so oft Sie wollen</td><td><svg class="ja" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></td><td class="empf"><svg class="ja" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></td><td><svg class="ja" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></td></tr>
+   <tr><td>Neue Abschnitte hinzufügen, Elemente verschieben</td><td><svg class="ja" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></td><td class="empf"><svg class="ja" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></td><td><svg class="ja" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></td></tr>
+   <tr><td>Akzentfarbe und Schriften aus einer Auswahl</td><td><svg class="ja" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></td><td class="empf"><svg class="ja" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></td><td><svg class="ja" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></td></tr>
+   <tr><td>Freie Gestaltung<br><span style="font-size:11px;color:var(--grau)">alle Farben, über 50 Schriften, Größen und Abstände</span></td><td><span class="nein">–</span></td><td class="empf"><svg class="ja" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></td><td><svg class="ja" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></td></tr>
+   <tr><td>Eigenes CSS für besondere Wünsche</td><td><span class="nein">–</span></td><td class="empf"><svg class="ja" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></td><td><svg class="ja" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></td></tr>
+   <tr><td>Stärkeres KI-Modell für größere Umbauten</td><td><span class="nein">–</span></td><td class="empf"><span class="nein">–</span></td><td><svg class="ja" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></td></tr>
+   <tr><td>KI-Credits pro Woche</td><td class="gr">500</td><td class="empf gr">2.500</td><td class="gr">15.000</td></tr>
+   <tr><td>Preis bei jährlicher Zahlung</td><td class="gr">49,90 €</td><td class="empf gr">99,90 €</td><td class="gr">299,90 €</td></tr>
+  </tbody>
+ </table>
+ <div class="unten">
+  <div class="box"><h2>So geht es</h2><ul>
+   <li>Anmelden unter studio.juschkinlabs.de</li>
+   <li>Von Hand ändern oder der KI schreiben</li>
+   <li>Vorschau ansehen</li>
+   <li>Veröffentlichen</li></ul></div>
+  <div class="box"><h2>Gut zu wissen</h2><ul>
+   <li>Ändern von Hand ist nie begrenzt</li>
+   <li>Credits braucht nur die KI</li>
+   <li>Credits lassen sich nachkaufen</li>
+   <li>Stufe jederzeit wechselbar</li></ul></div>
+  <div class="box"><h2>Kostenlos starten</h2><ul>
+   <li>Studio Free <b>0 €</b></li>
+   <li>KI-Credits pro Woche <b>75</b></li>
+   <li>Veröffentlichen <b>1-mal pro Woche</b></li>
+   <li>Basic testen <b>7 Tage kostenlos</b></li></ul></div>
+ </div>
+ <p class="fuss"><b>Alle Preise sind Endpreise.</b> Das Studio ist ein Zusatz zur Website und zur Pflege. Es ist monatlich oder jährlich buchbar.</p>
+</main>
+
 <main class="blatt v seite2" id="vertrag">
  <div class="kopf">
   <div><div class="rubrik">Auftrag</div><h2>Erstellung einer Website</h2><div class="nrz">Auftrag Nr. <span id="nr"></span></div></div>
@@ -280,8 +339,17 @@ tbody tr:last-child td{border-bottom:1px solid var(--tinte)}
   <div><h3><i>05</i>Pflege</h3>
  <p>Ab Onlinegang in der oben gewählten Stufe; was jede Stufe enthält, steht auf Seite 1. Monatlich zum Monatsende in Textform kündbar. Nach einer Kündigung erhält der Auftraggeber die Dateien seiner Website; die Domain wird auf Wunsch übertragen.</p></div>
  </div>
+ <section id="studio">
+ <h3><i>06</i>Juschkin Labs Studio</h3>
+ <p>Der Auftraggeber bearbeitet seine Website selbst, von Hand oder mit dem KI-Assistenten. Umfang je Stufe laut Studio-Übersicht (Teil dieses Auftrags). Beginn mit dem Onlinegang, Berechnung getrennt vom Festpreis, kündbar zum Ende des bezahlten Zeitraums, Stufe jederzeit wechselbar.</p>
+ <div class="studiowahl">
+  <span>Stufe <select data-k="studio" class="stufe"><option value="">kein Studio</option><option value="Basic|4.99|49.9">Basic</option><option value="Plus|9.99|99.9">Plus</option><option value="Pro|29.99|299.9">Pro</option></select></span>
+  <span>Zahlung <select data-k="studio_zahlung" class="stufe"><option value="m">monatlich</option><option value="j">jährlich</option></select></span>
+  <b id="studiopreis"></b>
+ </div>
+ </section>
  <section id="anfrage">
- <h3><i>06</i>Weitere Leistungen auf Anfrage</h3>
+ <h3><i>07</i>Weitere Leistungen auf Anfrage</h3>
  <p>Der Auftraggeber interessiert sich außerdem für die angekreuzten Leistungen. Dafür erhält er ein gesondertes Angebot. Diese Angabe ist noch kein Auftrag und kostet nichts.</p>
  <div class="anfr">
   <label><input type="checkbox" data-k="a_visitenkarten"> Visitenkarten</label>
@@ -293,11 +361,11 @@ tbody tr:last-child td{border-bottom:1px solid var(--tinte)}
  </div>
  <input class="feld" data-k="a_sonst" placeholder="Anderes oder Details, z. B. 500 Flyer zur Eröffnung">
  </section>
- <h3><i>07</i>Sonstiges</h3>
+ <h3><i>08</i>Sonstiges</h3>
  <textarea class="feld" data-k="sonder" rows="2" placeholder="Besondere Vereinbarungen (falls keine: leer lassen)"></textarea>
  <p style="margin-top:6px">Änderungen und Ergänzungen dieses Auftrags bedürfen der Textform. Es gilt deutsches Recht.</p>
 
- <div class="zwei-sp" style="margin-top:14px"><input class="feld" data-k="ort" value="Heidenheim" placeholder="Ort"><input class="feld" data-k="datum" placeholder="Datum"></div>
+ <div class="zwei-sp ortdatum" style="margin-top:14px"><input class="feld" data-k="ort" value="Heidenheim" placeholder="Ort"><input class="feld" data-k="datum" placeholder="Datum"></div>
  <div class="unterschriften">
   <div class="us"><canvas id="u_kunde"></canvas><div class="kl"><span>Auftraggeber</span><button data-loesch="u_kunde">löschen</button></div></div>
   <div class="us"><canvas id="u_kim"></canvas><div class="kl"><span>Juschkin Labs, Kim Betcher</span><button data-loesch="u_kim">löschen</button></div></div>
@@ -317,7 +385,7 @@ function rechnen(){const p=$('input[name=paket]:checked');const pp=+p.value;let 
  const g=pp+x,a=Math.ceil(g/2);
  $('#pname').textContent=p.dataset.n;$('#ppreis').textContent=eur(pp);$('#xpreis').textContent=eur(x);$('#gesamt').textContent=eur(g);
  $('#anz').textContent=eur(a);$('#rest').textContent=eur(g-a);
- const st=$('[data-k=pflegestufe]').value;$('#pfl').textContent=st?st.split('|')[1]+' € / Monat':'nicht gewählt'}
+ const st=$('[data-k=pflegestufe]').value;const su=$('[data-k=studio]').value.split('|'),jahr=$('[data-k=studio_zahlung]').value==='j';const geld=n=>n.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';$('#studiopreis').textContent=su[0]?'Studio '+su[0]+': '+(jahr?geld(+su[2])+' im Jahr':geld(+su[1])+' im Monat'):'';document.body.classList.toggle('mitstudio',!!su[0]);$('#pfl').textContent=st?st.split('|')[1]+' € / Monat':'nicht gewählt'}
 function neueNr(){const d=new Date(),z=n=>String(n).padStart(2,'0');return `W-${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}`}
 function heute(){return new Date().toLocaleDateString('de-DE')}
 // Unterschriftsfelder
