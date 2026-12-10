@@ -67,6 +67,27 @@ h1 em{text-transform:none;color:var(--akz)}
 .strich{position:relative;z-index:2;color:var(--weiss);border-top:1px solid var(--linie-d)}
 .strich .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding-top:16px;padding-bottom:16px}
 .balkencode{flex:1;max-width:420px;height:34px;background:var(--code);opacity:.9}
+.schnitt{position:relative;flex:1;max-width:420px;height:34px}
+.schnitt .balkencode{position:absolute;inset:0;max-width:none}
+.schnitt .rest{clip-path:inset(66% 0 0 0)}
+.schnitt .oben{clip-path:inset(0 0 34% 0)}
+.schnitt .fall{clip-path:inset(0 100% 34% 0);opacity:0}
+.schnitt .schere{position:absolute;top:66%;left:0;width:30px;height:30px;margin:-15px 0 0 -15px;color:var(--weiss);opacity:0;z-index:2;filter:drop-shadow(0 0 3px #000)}
+.schnitt .schere .klinge{transform-origin:12px 12px}
+.schnitt .name{position:absolute;left:0;bottom:15px;font:600 15px/1 "Bricolage";letter-spacing:.04em;white-space:nowrap;color:var(--weiss);opacity:0;transform:translateY(6px)}
+.schnitt .name em{font-style:normal;color:var(--akz)}
+.schnitt.los .oben{animation:sOben 1.4s linear forwards}
+.schnitt.los .fall{animation:sFall 1.4s linear forwards}
+.schnitt.los .schere{animation:sSchere 1.7s linear forwards}
+.schnitt.los .schere .klinge{animation:sKlinge .18s ease-in-out 8 alternate}
+.schnitt.los .name{animation:sName .7s ease-out 1.45s forwards}
+@keyframes sOben{to{clip-path:inset(0 0 34% 100%)}}
+@keyframes sFall{0%{clip-path:inset(0 100% 34% 0);opacity:.75;transform:translateY(0)}100%{clip-path:inset(0 0 34% 0);opacity:0;transform:translateY(16px) rotate(1.5deg)}}
+@keyframes sSchere{0%{left:0;opacity:1}82%{left:100%;opacity:1}100%{left:100%;opacity:0}}
+@keyframes sKlinge{to{transform:rotate(-16deg)}}
+@keyframes sName{to{opacity:1;transform:none}}
+.schnitt.fertig .oben,.schnitt.fertig .fall,.schnitt.fertig .schere{display:none}
+.schnitt.fertig .name{opacity:1;transform:none}
 .strich span{font:500 12px/1 "Archivo";letter-spacing:.42em;white-space:nowrap}
 
 /* Abschnitte */
@@ -168,7 +189,7 @@ h1 em{text-transform:none;color:var(--akz)}
   </div>
   <div class="status" id="status"><i></i><span>Öffnungszeiten werden geladen</span></div>
  </div>
- <div class="strich"><div class="wrap"><div class="balkencode" aria-hidden="true"></div><span>07321&nbsp;&nbsp;9469788</span></div></div>
+ <div class="strich"><div class="wrap"><div class="schnitt" id="schnitt"><div class="balkencode rest" aria-hidden="true"></div><div class="balkencode oben" aria-hidden="true"></div><div class="balkencode fall" aria-hidden="true"></div><svg class="schere" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="4.5" cy="6" r="3"/><circle cx="4.5" cy="18" r="3"/><path d="M7 16.5 22 8"/><g class="klinge"><path d="M7 7.5 22 16"/></g></svg><div class="name">Inhaberin <em>Tanja Alkan</em></div></div><span>07321&nbsp;&nbsp;9469788</span></div></div>
 </section>
 
 <section class="sek" id="leistungen">
@@ -275,6 +296,9 @@ s.querySelector("span").textContent=text;
 document.querySelector('#tab tr[data-t="'+w+'"]')?.classList.add("heute");
 document.querySelectorAll(".logo").forEach(l=>l.addEventListener("click",e=>{if(matchMedia("(hover: hover)").matches)return;if(!l.classList.contains("zahl")){e.preventDefault();document.querySelectorAll(".logo").forEach(x=>x.classList.add("zahl"));}}));
 if(!matchMedia("(hover: hover)").matches){const h=document.getElementById("logohinweis");if(h)h.textContent="Aufs Logo tippen: unsere Nummer";}
+(function(){const z=document.getElementById("schnitt");if(!z)return;
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches||!("IntersectionObserver" in window)){z.classList.add("fertig");return;}
+ const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();setTimeout(()=>{z.classList.add("los");setTimeout(()=>z.classList.add("fertig"),2300);},900);}},{threshold:.9,rootMargin:"0px 0px -90px 0px"});io.observe(z);})();
 const wahl={};
 document.querySelectorAll(".wahl").forEach(g=>g.querySelectorAll("button").forEach(b=>{b.setAttribute("aria-pressed","false");b.onclick=()=>{const an=b.getAttribute("aria-pressed")==="true";g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed","false"));if(an)delete wahl[g.dataset.g];else{b.setAttribute("aria-pressed","true");wahl[g.dataset.g]=b.textContent}zeigen()}}));
 function zeigen(){const z=document.getElementById("zettel"),h=document.getElementById("zettelhinweis");
