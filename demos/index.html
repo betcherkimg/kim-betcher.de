@@ -33,6 +33,55 @@
   .btn-old:hover{background:rgba(255,255,255,.12);color:#fff}
   .btn-new{background:#38bdf8;color:#0a0c10}
   .btn-new:hover{background:#7dd3fc}
+  .btn-new.aus{background:rgba(255,255,255,.06);color:#64748b;pointer-events:none}
+
+  /* Runde: wischen wie Tinder (10.12.2026) */
+  .runde{margin:0 0 8px}
+  .runde-kopf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+  .runde-kopf h2{font-size:18px;letter-spacing:-.015em;margin-right:auto}
+  .tab{font:inherit;font-size:12.5px;font-weight:700;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:transparent;color:#cbd5e1;cursor:pointer}
+  .tab[aria-pressed="true"]{background:#f8fafc;color:#0a0c10;border-color:#f8fafc}
+  .stapel{position:relative;height:350px;max-width:440px;margin:0 auto;touch-action:pan-y}
+  .wk{position:absolute;inset:0;background:#121620;border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px;user-select:none;-webkit-user-select:none;box-shadow:0 18px 40px rgba(0,0,0,.45);will-change:transform}
+  .wk.hinten{transform:scale(.95) translateY(14px);opacity:.55;pointer-events:none}
+  .wk.zieht{transition:none}
+  .wk.fliegt{transition:transform .32s ease,opacity .32s ease}
+  .wk .nr{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#38bdf8}
+  .wk h3{font-size:24px;line-height:1.15}
+  .wk .kaputt{font-size:14.5px;color:#cbd5e1;line-height:1.5}
+  .wk .addr{font-size:13px}
+  .wk .zeile{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
+  .wk .anruf{grid-column:1/-1}
+  .stempel{position:absolute;top:22px;padding:6px 12px;border:3px solid;border-radius:8px;font-size:20px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:0;pointer-events:none}
+  .stempel.ja{right:20px;color:#4ade80;transform:rotate(12deg)}
+  .stempel.nein{left:20px;color:#f87171;transform:rotate(-12deg)}
+  .wahl{display:flex;justify-content:center;gap:18px;margin:16px 0 6px}
+  .rund{width:64px;height:64px;border-radius:50%;border:2px solid;background:#121620;font-size:26px;font-weight:800;cursor:pointer;display:grid;place-items:center}
+  .rund.nein{color:#f87171;border-color:#f87171}
+  .rund.ja{color:#4ade80;border-color:#4ade80}
+  .hilfe{text-align:center;font-size:12.5px;color:#64748b}
+  .leer{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#94a3b8;font-size:15px;border:1px dashed rgba(255,255,255,.16);border-radius:20px;padding:24px}
+  .blatt{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#121620;border-top:1px solid rgba(255,255,255,.16);border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -20px 50px rgba(0,0,0,.6);transform:translateY(110%);transition:transform .28s ease}
+  .blatt.offen{transform:none}
+  .blatt .in{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+  .blatt .titel{font-size:17px;font-weight:800}
+  .blatt .titel b.ja{color:#4ade80}.blatt .titel b.nein{color:#f87171}
+  .blatt textarea{font:inherit;font-size:16px;min-height:96px;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:#0a0c10;color:#f8fafc;resize:vertical}
+  .blatt .knoepfe{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .blatt button{font:inherit;font-size:15px;font-weight:700;padding:13px;border-radius:12px;border:0;cursor:pointer}
+  .b-speichern{background:#38bdf8;color:#0a0c10}
+  .b-speichern:disabled{opacity:.4}
+  .b-zurueck{background:rgba(255,255,255,.07);color:#f8fafc;border:1px solid rgba(255,255,255,.18)!important}
+  .ergebnisse{margin-top:26px}
+  .ergebnisse h3{font-size:15px;margin-bottom:10px}
+  .erg{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.08);font-size:14px}
+  .erg .marke{font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:6px;align-self:start}
+  .erg .marke.ja{background:rgba(74,222,128,.15);color:#4ade80}.erg .marke.nein{background:rgba(248,113,113,.15);color:#f87171}
+  .erg .wer{font-weight:700}
+  .erg .text{grid-column:2;color:#94a3b8;white-space:pre-wrap}
+  .erg .wann{grid-column:2;font-size:12px;color:#64748b}
+  .erg button{grid-column:2;justify-self:start;font:inherit;font-size:12.5px;font-weight:700;background:none;border:0;color:#38bdf8;cursor:pointer;padding:0}
+  .export{margin-top:12px;font:inherit;font-size:13px;font-weight:700;padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:transparent;color:#cbd5e1;cursor:pointer}
 </style>
 </head>
 <body>
@@ -41,7 +90,44 @@
   <h1>8 Website-Entwürfe für Handwerksbetriebe</h1>
   <p class="sub">Direkter Vorher-/Nachher-Vergleich fürs Gespräch vor Ort – alte Seite öffnet im neuen Tab.</p>
 
-  <div class="tour-head" style="margin-top:0">
+  <section class="runde" id="runde">
+    <div class="runde-kopf">
+      <h2>Runde</h2>
+      <button class="tab" data-tour="hdh" aria-pressed="true">Heidenheim 10.12.</button>
+      <button class="tab" data-tour="t1" aria-pressed="false">Tour 1</button>
+      <button class="tab" data-tour="t2" aria-pressed="false">Tour 2</button>
+    </div>
+    <div class="stapel" id="stapel"></div>
+    <div class="wahl">
+      <button class="rund nein" id="bNein" aria-label="Verloren">✕</button>
+      <button class="rund ja" id="bJa" aria-label="Gewonnen">✓</button>
+    </div>
+    <p class="hilfe">Rechts wischen = Gewonnen · links wischen = Verloren · 2 Minuten zum Rückgängigmachen</p>
+    <div class="ergebnisse" id="ergebnisse" hidden>
+      <h3>Ergebnisse auf diesem Handy</h3>
+      <div id="ergListe"></div>
+      <button class="export" id="bExport">Ergebnisse kopieren</button>
+    </div>
+  </section>
+
+  <div class="blatt" id="blatt" role="dialog" aria-modal="true" aria-labelledby="blattTitel">
+    <div class="in">
+      <div class="titel" id="blattTitel"></div>
+      <textarea id="blattText" placeholder="Was ist das Ergebnis? Zum Beispiel: Will Angebot, Rückruf Montag 10 Uhr, Inhaberin heißt …"></textarea>
+      <div class="knoepfe">
+        <button class="b-zurueck" id="bZurueck">Rückgängig</button>
+        <button class="b-speichern" id="bSpeichern" disabled>Speichern</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tour-head">
+    <h2>Heidenheim-Runde · 10.12.2026</h2>
+    <span>7 Firmen · zu Fuß ab Am Hohlgraben</span>
+  </div>
+  <div class="grid" id="gridHdh"></div>
+
+  <div class="tour-head">
     <h2>Tour 1 · Herbrechtingen, Steinheim &amp; Hermaringen</h2>
     <span>4 Betriebe · 5–11 km</span>
   </div>
@@ -165,4 +251,141 @@
     </div>
   </div>
 </div>
+<script>
+(() => {
+  const F = [
+    {id:"h1",tour:"hdh",nr:"14:12",name:"Orientexpress",kaputt:"Syrisches Restaurant. Die Adresse zeigt fremden Inhalt mit fremder Gmail-Adresse und einen Zertifikatsfehler.",addr:"Ploucquetstraße 28",tel:"07321 3066090",alt:"https://www.orientexpress-heidenheim.de",demo:"heidenheim/01_orientexpress.html"},
+    {id:"h2",tour:"hdh",nr:"14:25",name:"Hair by Geli",kaputt:"4,9 Sterne bei Google, aber die Seite passt sich nicht ans Handy an, die E-Mail erscheint als Zeichensalat.",addr:"Am Wedelgraben 30",tel:"07321 4808155",alt:"https://www.hairbygeli.de/",demo:"heidenheim/02_hair_by_geli.html"},
+    {id:"h3",tour:"hdh",nr:"14:41",name:"Pho Bui",kaputt:"Die kostenlose Wix-Seite ist gelöscht. Speisekarte und Öffnungszeiten stehen nirgends online.",addr:"Schloßstraße 7",tel:"07321 3066458",alt:"https://buidaodieulinh.wixsite.com/pho-bui",demo:"heidenheim/03_pho_bui.html"},
+    {id:"h4",tour:"hdh",nr:"15:00",name:"Bistro im Zollamt",kaputt:"Die Seite zeigt nur den Namen, ohne https. Veranstaltungen stehen nur auf Instagram.",addr:"Karlstraße 40",tel:"",alt:"http://www.zollamt-heidenheim.de",demo:"heidenheim/04_zollamt.html"},
+    {id:"h5",tour:"hdh",nr:"15:19",name:"Dr. med. Wolfgang Eger",kaputt:"Orthopäde. Seite nicht fürs Handy, System veraltet, der Urlaubshinweis vom Sommer erscheint noch.",addr:"Hauptstraße 3",tel:"07321 24644",alt:"https://www.orthopaedie-eger.de",demo:"heidenheim/05_dr_eger.html"},
+    {id:"h6",tour:"hdh",nr:"15:30",name:"Smartphone Klinik",kaputt:"Die Domain löst nicht mehr auf. Vorher kurz schauen, ob der Laden offen hat.",addr:"Hauptstraße 17",tel:"07321 3557629",alt:"https://www.smartphoneklinik-hdh.de/",demo:"heidenheim/06_smartphone_klinik.html"},
+    {id:"h7",tour:"hdh",nr:"15:47",name:"OVM Versicherungsmakler",kaputt:"Zertifikatsfehler: Browser warnen statt die Seite zu zeigen.",addr:"Leonhardstraße 10",tel:"",alt:"https://www.ovm-makler.de",demo:"heidenheim/07_ovm.html"},
+    {id:"01",tour:"t1",nr:"5 km · Herbrechtingen",name:"Nusser Haustechnik",kaputt:"Aktuelle Seite zeigt nur den Plesk-Server-Login.",addr:"Herbrechtinger Str. 69",tel:"07324 4100796",alt:"https://nusser-haustechnik.de/",demo:"01_nusser_haustechnik.html"},
+    {id:"02",tour:"t1",nr:"6 km · Herbrechtingen",name:"M. Holz Metallverarbeitung",kaputt:"Dark Industrial mit Original-Slogan und Glasperlenstrahl-Regler.",addr:"Grundweg 23",tel:"07324 41190",alt:"http://mholz-metallverarbeitung.de/",demo:"02_mholz_metallverarbeitung.html"},
+    {id:"03",tour:"t1",nr:"6 km · Steinheim",name:"Dorfer Natursteine",kaputt:"Ersetzt den Stand von © 2008.",addr:"Königsbronner Str. 29",tel:"07329 242",alt:"http://dorfer.de/",demo:"03_dorfer_natursteine.html"},
+    {id:"04",tour:"t1",nr:"11 km · Hermaringen",name:"Klempnerei Keck",kaputt:"Zink- und Kupfer-Design mit Doppelstehfalz-Zeichnung.",addr:"Unter dem Benzenberg 1",tel:"07322 5914",alt:"http://keck.dreherweb.de",demo:"04_klempnerei_keck.html"},
+    {id:"05",tour:"t2",nr:"7 km · Königsbronn",name:"Ortwein + Sohn Fensterbau",kaputt:"Aktuelle Seite zeigt nur „Seite im Umbau“.",addr:"Schwarzer Weg 20",tel:"07328 919166",alt:"http://ortwein-fensterbau.de/",demo:"05_ortwein_fensterbau.html"},
+    {id:"06",tour:"t2",nr:"8 km · Königsbronn",name:"Elektro Esswein",kaputt:"Elektroinstallation, Wallbox und Hausgeräte-Kundendienst.",addr:"Kantstraße 4",tel:"07328 6407",alt:"https://elektro-esswein.de/",demo:"06_elektro_esswein.html"},
+    {id:"07",tour:"t2",nr:"12 km · Oberkochen",name:"BEIER + SEITZ Elektrotechnik",kaputt:"Aktuell 90er-Frameset („BEIER SETZ“).",addr:"Kapellenweg 29",tel:"07364 96220",alt:"https://beier-seitz.de/",demo:"07_beier_seitz.html"},
+    {id:"09",tour:"t2",nr:"18 km · Aalen",name:"Jaros Stuckateurmeisterbetrieb",kaputt:"Aktuell nur leere Baustellenseite.",addr:"Gartenstraße 51",tel:"07361 680975",alt:"https://stuckateur-jaros.de/",demo:"09_jaros_stuckateur.html"}
+  ];
+  const SCHLUESSEL = "kb-runde-v1", FRIST = 120000;   // 2 Minuten zum Rückgängigmachen
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  let S = {}; try { S = JSON.parse(localStorage.getItem(SCHLUESSEL)) || {}; } catch (e) { S = {}; }
+  const sichern = () => localStorage.setItem(SCHLUESSEL, JSON.stringify(S));
+  let tour = "hdh", offen = null, uhr = null;
+  const fehlt = new Set();
+
+  const telLink = t => t ? `<a class="btn btn-old anruf" href="tel:${t.replace(/\D/g, "").replace(/^0/, "+49")}">Anrufen · ${esc(t)}</a>` : "";
+  const demoLink = f => `<a class="btn btn-new${fehlt.has(f.id) ? " aus" : ""}" data-demo="${f.id}" href="${esc(f.demo)}">${fehlt.has(f.id) ? "Demo folgt" : "Neue Demo →"}</a>`;
+
+  function karte(f, hinten) {
+    return `<div class="wk${hinten ? " hinten" : ""}" data-id="${f.id}">
+      <span class="stempel ja">Gewonnen</span><span class="stempel nein">Verloren</span>
+      <div class="nr">${esc(f.nr)}</div><h3>${esc(f.name)}</h3>
+      <p class="kaputt">${esc(f.kaputt)}</p><div class="addr">${esc(f.addr)}</div>
+      <div class="zeile"><a class="btn btn-old" href="${esc(f.alt)}" target="_blank" rel="noopener">Alte Seite ↗</a>${demoLink(f)}${telLink(f.tel)}</div>
+    </div>`;
+  }
+
+  function zeichnen() {
+    document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.tour === tour)));
+    const rest = F.filter(f => f.tour === tour && !S[f.id]);
+    $("stapel").innerHTML = rest.length
+      ? rest.slice(0, 2).reverse().map((f, i, a) => karte(f, a.length === 2 && i === 0)).join("")
+      : `<div class="leer">Alle Firmen dieser Runde sind entschieden.</div>`;
+    $("bJa").disabled = $("bNein").disabled = !rest.length;
+    const oben = $("stapel").querySelector(".wk:not(.hinten)");
+    if (oben) ziehbar(oben);
+    liste();
+  }
+
+  function liste() {
+    const e = F.filter(f => S[f.id]).sort((a, b) => S[b.id].t - S[a.id].t);
+    $("ergebnisse").hidden = !e.length;
+    $("ergListe").innerHTML = e.map(f => {
+      const s = S[f.id], ja = s.e === "ja";
+      return `<div class="erg"><span class="marke ${ja ? "ja" : "nein"}">${ja ? "Gewonnen" : "Verloren"}</span>
+        <span class="wer">${esc(f.name)}</span>
+        <span class="text">${s.text ? esc(s.text) : "<i>noch kein Ergebnis eingetragen</i>"}</span>
+        <span class="wann">${new Date(s.t).toLocaleString("de-DE", {weekday:"short", day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"})}</span>
+        <button data-bearbeiten="${f.id}">${Date.now() - s.t < FRIST ? "Ändern oder rückgängig" : "Text ändern"}</button></div>`;
+    }).join("");
+  }
+
+  function ziehbar(el) {
+    let x0 = null, dx = 0, id = null;
+    el.addEventListener("pointerdown", e => {
+      if (e.target.closest("a,button")) return;
+      x0 = e.clientX; dx = 0; id = e.pointerId; el.setPointerCapture(id); el.classList.add("zieht");
+    });
+    el.addEventListener("pointermove", e => {
+      if (x0 === null || e.pointerId !== id) return;
+      dx = e.clientX - x0;
+      el.style.transform = `translateX(${dx}px) rotate(${dx / 18}deg)`;
+      el.querySelector(".stempel.ja").style.opacity = Math.max(0, Math.min(1, dx / 100));
+      el.querySelector(".stempel.nein").style.opacity = Math.max(0, Math.min(1, -dx / 100));
+    });
+    const los = () => {
+      if (x0 === null) return;
+      x0 = null; el.classList.remove("zieht");
+      if (Math.abs(dx) > 100) entscheiden(el.dataset.id, dx > 0 ? "ja" : "nein", el);
+      else { el.classList.add("fliegt"); el.style.transform = ""; el.querySelectorAll(".stempel").forEach(s => s.style.opacity = 0); setTimeout(() => el.classList.remove("fliegt"), 330); }
+    };
+    el.addEventListener("pointerup", los); el.addEventListener("pointercancel", los);
+  }
+
+  function entscheiden(id, e, el) {
+    if (!el) el = $("stapel").querySelector(`.wk[data-id="${id}"]`);
+    if (el) { el.classList.add("fliegt"); el.style.transform = `translateX(${e === "ja" ? 140 : -140}%) rotate(${e === "ja" ? 24 : -24}deg)`; el.style.opacity = 0; }
+    S[id] = {e, t: Date.now(), text: ""}; sichern();
+    setTimeout(() => { zeichnen(); blattAuf(id); }, el ? 300 : 0);
+  }
+
+  function blattAuf(id) {
+    offen = id; const f = F.find(x => x.id === id), s = S[id];
+    $("blattTitel").innerHTML = `<b class="${s.e === "ja" ? "ja" : "nein"}">${s.e === "ja" ? "Gewonnen" : "Verloren"}</b> · ${esc(f.name)}`;
+    $("blattText").value = s.text || ""; $("bSpeichern").disabled = !$("blattText").value.trim();
+    $("blatt").classList.add("offen"); uhrStellen(); clearInterval(uhr); uhr = setInterval(uhrStellen, 1000);
+  }
+  function blattZu() { $("blatt").classList.remove("offen"); clearInterval(uhr); offen = null; }
+  function uhrStellen() {
+    if (!offen || !S[offen]) return;
+    const rest = FRIST - (Date.now() - S[offen].t), b = $("bZurueck");
+    if (rest > 0) { const s = Math.ceil(rest / 1000); b.disabled = false; b.textContent = `Rückgängig (${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")})`; }
+    else { b.disabled = true; b.textContent = "Rückgängig vorbei"; }
+  }
+
+  $("blattText").addEventListener("input", () => $("bSpeichern").disabled = !$("blattText").value.trim());
+  $("bSpeichern").addEventListener("click", () => { if (!offen) return; S[offen].text = $("blattText").value.trim(); sichern(); blattZu(); zeichnen(); });
+  $("bZurueck").addEventListener("click", () => { if (!offen || Date.now() - S[offen].t >= FRIST) return; delete S[offen]; sichern(); blattZu(); zeichnen(); });
+  $("bJa").addEventListener("click", () => { const o = $("stapel").querySelector(".wk:not(.hinten)"); if (o) entscheiden(o.dataset.id, "ja", o); });
+  $("bNein").addEventListener("click", () => { const o = $("stapel").querySelector(".wk:not(.hinten)"); if (o) entscheiden(o.dataset.id, "nein", o); });
+  document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => { tour = b.dataset.tour; zeichnen(); }));
+  $("ergListe").addEventListener("click", e => { const b = e.target.closest("[data-bearbeiten]"); if (b) blattAuf(b.dataset.bearbeiten); });
+  $("bExport").addEventListener("click", async () => {
+    const t = F.filter(f => S[f.id]).map(f => `${S[f.id].e === "ja" ? "GEWONNEN" : "VERLOREN"} · ${f.name} (${new Date(S[f.id].t).toLocaleString("de-DE")}): ${S[f.id].text || "-"}`).join("\n");
+    try { await navigator.clipboard.writeText(t); $("bExport").textContent = "Kopiert"; }
+    catch (e) { if (navigator.share) navigator.share({text: t}).catch(() => {}); else prompt("Ergebnisse", t); }
+    setTimeout(() => $("bExport").textContent = "Ergebnisse kopieren", 2000);
+  });
+
+  // Übersicht der Heidenheim-Runde im selben Kartenstil wie die Touren
+  $("gridHdh").innerHTML = F.filter(f => f.tour === "hdh").map(f => `<div class="card"><div class="body">
+    <div class="meta">${esc(f.nr)} Uhr · Heidenheim</div><h3>${esc(f.name)}</h3><p>${esc(f.kaputt)}</p>
+    <div class="addr">${esc(f.addr)}${f.tel ? " · " + esc(f.tel) : ""}</div>
+    <div class="actions"><a class="btn btn-old" href="${esc(f.alt)}" target="_blank" rel="noopener">Alte Seite ↗</a>${demoLink(f)}</div></div></div>`).join("");
+
+  // Demos, die noch nicht hochgeladen sind, zeigen „Demo folgt“ statt eines toten Links
+  Promise.all(F.filter(f => f.tour === "hdh").map(f => fetch(f.demo, {method: "HEAD"}).then(r => { if (!r.ok) fehlt.add(f.id); }).catch(() => fehlt.add(f.id))))
+    .then(() => { document.querySelectorAll("[data-demo]").forEach(a => { if (fehlt.has(a.dataset.demo)) { a.classList.add("aus"); a.textContent = "Demo folgt"; } }); });
+
+  zeichnen();
+  // Entscheidung ohne Ergebnistext (z. B. Handy weggesteckt): Frage beim nächsten Öffnen wieder stellen
+  const ohne = F.filter(f => S[f.id] && !S[f.id].text).sort((a, b) => S[b.id].t - S[a.id].t)[0];
+  if (ohne) blattAuf(ohne.id);
+})();
+</script>
 </body></html>
