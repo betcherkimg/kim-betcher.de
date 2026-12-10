@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orientexpress – Syrische Küche in Heidenheim an der Brenz</title>
+<meta name="description" content="Orientexpress, Restaurant mit syrischer Küche in der Ploucquetstraße 28, Heidenheim an der Brenz. Mezze, Gegrilltes und Süßes. Reservieren und bestellen unter 07321 3066090.">
+<meta name="theme-color" content="#3b2318">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Cpath d='M8 8h22v22H8zM19 3.4L34.6 19 19 34.6 3.4 19z' fill='%23e2a628'/%3E%3Ccircle cx='19' cy='19' r='6.5' fill='%239b2f26'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  @font-face{font-family:"Bricolage";src:url(fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+  @font-face{font-family:"Archivo";src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+  :root{
+    --creme:#f6ecdb;
+    --papier:#fbf5ea;
+    --sand:#efdfc3;
+    --linie:#e3cfad;
+    --zimt:#3b2318;
+    --zimt-2:#4a2c1e;
+    --zimt-3:#5e3a27;
+    --safran:#e2a628;
+    --safran-hell:#f2c75c;
+    --safran-d:#a8740c;
+    --sumach:#9b2f26;
+    --sumach-d:#7a2119;
+    --pistazie:#93a65a;
+    --pistazie-d:#55692a;
+    --text:#2f1d14;
+    --text-2:#6b5343;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --wrap:1180px;
+    --pad:22px;
+    --ease:cubic-bezier(.2,.7,.2,1);
+    --muster-hell:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M19 19h26v26H19zM32 13.6L50.4 32 32 50.4 13.6 32zM32 0v13.6M32 50.4V64M0 32h13.6M50.4 32H64M0 0l19 19M64 0L45 19M0 64l19-19M64 64L45 45' fill='none' stroke='%233b2318' stroke-opacity='.07'/%3E%3C/svg%3E");
+    --muster-dunkel:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M19 19h26v26H19zM32 13.6L50.4 32 32 50.4 13.6 32zM32 0v13.6M32 50.4V64M0 32h13.6M50.4 32H64M0 0l19 19M64 0L45 19M0 64l19-19M64 64L45 45' fill='none' stroke='%23e2a628' stroke-opacity='.14'/%3E%3C/svg%3E");
+    --borte:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Cpath d='M7 1l6 6-6 6-6-6z' fill='%23e2a628'/%3E%3Ccircle cx='21' cy='7' r='2' fill='%23c4553f'/%3E%3C/svg%3E");
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:74px}
+  body{font-family:"Archivo",-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--creme);color:var(--text);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:"Bricolage","Archivo",sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+  p{text-wrap:pretty}
+  a{color:inherit;text-decoration:none}
+  svg{display:block;max-width:100%}
+  button{font:inherit;color:inherit}
+  ul,ol{list-style:none}
+  :focus-visible{outline:2px solid var(--safran-d);outline-offset:3px;border-radius:3px}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+  .skip{position:absolute;left:-999px;top:8px;background:var(--zimt);color:#fff;padding:10px 14px;z-index:100}
+  .skip:focus{left:8px}
+
+  .kicker{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--sumach)}
+  .kicker::before{content:"";width:9px;height:9px;background:currentColor;transform:rotate(45deg);flex:none}
+  .dunkel .kicker{color:var(--safran-hell)}
+  h2{font-size:clamp(32px,4.6vw,52px);margin-top:14px}
+  h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--sumach)}
+  .dunkel h2 em{color:var(--safran-hell)}
+  .lead{color:var(--text-2);margin-top:14px;max-width:56ch;font-size:17px}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;font-weight:600;font-size:15.5px;border:1.5px solid transparent;border-radius:999px;cursor:pointer;transition:background .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease);white-space:nowrap}
+  .btn:active{transform:translateY(1px)}
+  .btn svg{width:18px;height:18px;flex:none}
+  .btn-safran{background:var(--safran);color:var(--zimt)}
+  .btn-safran:hover{background:var(--safran-hell)}
+  .btn-sumach{background:var(--sumach);color:#fff}
+  .btn-sumach:hover{background:var(--sumach-d)}
+  .btn-linie{border-color:rgba(246,236,219,.45);color:var(--creme)}
+  .btn-linie:hover{background:var(--creme);color:var(--zimt);border-color:var(--creme)}
+  .btn-zimt{background:var(--zimt);color:var(--creme)}
+  .btn-zimt:hover{background:var(--zimt-3)}
+
+  /* Kopf */
+  .kopf{position:sticky;top:0;z-index:50;background:rgba(246,236,219,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linie)}
+  .kopf .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+  .logo{display:flex;align-items:center;gap:11px;min-width:0}
+  .logo svg{width:38px;height:38px;flex:none}
+  .logo b{display:block;font-family:"Bricolage",sans-serif;font-weight:700;font-size:21px;letter-spacing:-.02em;line-height:1.05;white-space:nowrap}
+  .logo span i{font-style:normal}
+  .logo span{display:block;font-size:10.5px;font-weight:600;letter-spacing:.17em;text-transform:uppercase;color:var(--text-2);margin-top:3px;white-space:nowrap}
+  .nav{display:flex;align-items:center;gap:30px}
+  .nav a:not(.btn){font-size:15px;font-weight:500;position:relative;padding:6px 0}
+  .nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--safran);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
+  .nav a:not(.btn):hover::after{transform:scaleX(1)}
+  .nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+
+  /* Hero */
+  .hero{position:relative;background:var(--zimt) var(--muster-dunkel);color:var(--creme);overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1fr 1.02fr;min-height:min(680px,calc(100vh - 68px))}
+  .hero-text{display:flex;flex-direction:column;justify-content:center;padding:72px 56px 72px max(var(--pad),calc((100vw - var(--wrap))/2 + var(--pad)))}
+  .hero .kicker{color:var(--safran-hell)}
+  h1{font-size:clamp(46px,6.4vw,86px);font-weight:700;margin-top:18px;letter-spacing:-.035em;line-height:.98}
+  h1 em{display:block;font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em;color:var(--safran-hell);margin-top:6px}
+  .hero-text>p{margin-top:22px;font-size:18px;color:rgba(246,236,219,.84);max-width:44ch}
+  .hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+
+  .status{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;margin-top:26px;padding:9px 16px 9px 13px;border-radius:999px;background:rgba(246,236,219,.09);border:1px solid rgba(246,236,219,.18);font-size:15px;font-weight:600;color:var(--creme);transition:background .3s}
+  .status i{width:10px;height:10px;border-radius:50%;background:var(--safran);flex:none;position:relative}
+  .status small{font-weight:400;color:rgba(246,236,219,.7);font-size:14px}
+  .status[data-zustand="offen"] i{background:#a9c46a;box-shadow:0 0 0 0 rgba(169,196,106,.6);animation:puls 2.2s infinite}
+  .status[data-zustand="zu"] i{background:#e0705f}
+  @keyframes puls{0%{box-shadow:0 0 0 0 rgba(169,196,106,.55)}70%{box-shadow:0 0 0 9px rgba(169,196,106,0)}100%{box-shadow:0 0 0 0 rgba(169,196,106,0)}}
+
+  /* Fotofläche: Illustration als Grund, Foto (img/orientexpress_hero.jpg) legt sich darüber */
+  .hero-foto{position:relative;background:radial-gradient(120% 90% at 50% 45%,#6a3f26 0%,#4a2b1c 60%,#3b2318 100%);isolation:isolate}
+  .hero-foto svg{position:absolute;inset:0;width:100%;height:100%}
+  .hero-foto::after{content:"";position:absolute;inset:0;background:url(img/orientexpress_hero.jpg) center/cover no-repeat;z-index:1}
+  .borte{height:14px;background:var(--zimt) var(--borte) repeat-x center;border-top:1px solid #2a180f}
+
+  section{padding:96px 0}
+
+  /* Speisekarte */
+  .karte{background:var(--creme) var(--muster-hell)}
+  .karte-kopf{display:flex;justify-content:space-between;align-items:end;gap:20px 50px;flex-wrap:wrap}
+  .legende{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;color:var(--text-2)}
+  .legende span{display:inline-flex;align-items:center;gap:7px}
+  .steuer{display:flex;justify-content:space-between;align-items:center;gap:16px 24px;margin-top:38px;padding-bottom:18px;border-bottom:1px solid var(--linie);flex-wrap:wrap}
+  .reiter{display:flex;gap:8px;flex-wrap:wrap}
+  .reiter button{background:var(--papier);border:1px solid var(--linie);border-radius:999px;padding:9px 17px;font-size:14.5px;font-weight:600;color:var(--text-2);cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+  .reiter button:hover{border-color:var(--zimt-3);color:var(--text)}
+  .reiter button[aria-selected="true"]{background:var(--zimt);border-color:var(--zimt);color:var(--creme)}
+  .schalter{display:inline-flex;align-items:center;gap:12px;background:none;border:0;cursor:pointer;font-size:15px;font-weight:600;padding:6px 0;white-space:nowrap}
+  .schalter .bahn{width:46px;height:27px;border-radius:999px;background:#d8c5a4;position:relative;transition:background .2s;flex:none}
+  .schalter .bahn::after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .22s var(--ease)}
+  .schalter[aria-checked="true"] .bahn{background:var(--pistazie-d)}
+  .schalter[aria-checked="true"] .bahn::after{transform:translateX(19px)}
+  .zaehler{font-size:14px;color:var(--text-2);margin-top:16px}
+
+  .gerichte{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}
+  .gericht{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:start;background:var(--papier);border:1px solid var(--linie);border-radius:14px;padding:20px 20px 18px;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+  .gericht[hidden]{display:none}
+  .js .gericht.neu{animation:rein .4s var(--ease) both}
+  @keyframes rein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media(hover:hover){.gericht:hover{transform:translateY(-2px);box-shadow:0 14px 30px -20px rgba(59,35,24,.45)}}
+  .gericht svg{width:64px;height:64px}
+  .gericht .kopfzeile{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .gericht h3{font-family:var(--serif);font-weight:600;font-size:21px;letter-spacing:-.005em;line-height:1.2}
+  .gericht .ar{font-family:"Noto Naskh Arabic","Geeza Pro","Segoe UI",serif;font-size:17px;color:var(--sumach);line-height:1.2;white-space:nowrap}
+  .gericht p{font-size:14.5px;color:var(--text-2);margin-top:6px;line-height:1.5}
+  .marken{display:flex;gap:6px;margin-top:10px}
+  .marke{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px 3px 7px;border-radius:999px;line-height:1.4}
+  .marke::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+  .marke.vegan{background:#e3e9cc;color:#43551d}
+  .marke.veg{background:#f1e5c4;color:#7a5608}
+  .leer{margin-top:20px;padding:22px;border:1px dashed var(--linie);border-radius:14px;color:var(--text-2);text-align:center}
+  .leer[hidden]{display:none}
+  .karte-fuss{margin-top:26px;font-size:14px;color:var(--text-2);max-width:70ch}
+  .karte-fuss a{color:var(--sumach);font-weight:600;border-bottom:1px solid currentColor}
+
+  /* Tafel-Band (spätere Fotofläche) */
+  .tafel{height:clamp(200px,28vw,380px);background:linear-gradient(180deg,#6a3f26,#4a2b1c);position:relative;overflow:hidden}
+  .tafel svg{position:absolute;inset:0;width:100%;height:100%}
+
+  /* Reservieren */
+  .dunkel{background:var(--zimt) var(--muster-dunkel);color:var(--creme)}
+  .dunkel .lead{color:rgba(246,236,219,.76)}
+  .res-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:70px;align-items:center}
+  .res-tel{display:block;margin-top:30px;font-family:"Bricolage",sans-serif;font-size:clamp(34px,4.4vw,52px);font-weight:700;letter-spacing:-.02em;color:var(--safran-hell);line-height:1}
+  .res-tel:hover{color:#fff}
+  .res-mail{display:inline-block;margin-top:14px;font-size:16px;border-bottom:1px solid rgba(246,236,219,.4);color:rgba(246,236,219,.85)}
+  .res-mail:hover{color:#fff;border-color:#fff}
+  .karten{display:grid;gap:14px}
+  .karten li{display:grid;grid-template-columns:48px 1fr;gap:16px;padding:22px 24px;background:var(--zimt-2);border:1px solid var(--zimt-3);border-radius:14px}
+  .karten svg{width:48px;height:48px}
+  .karten h3{font-size:21px;font-weight:650}
+  .karten p{font-size:15px;color:rgba(246,236,219,.76);margin-top:5px}
+
+  /* Zeiten + Anfahrt */
+  .ort{background:var(--papier)}
+  .ort-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:60px;align-items:start}
+  .zeiten{margin-top:30px;border-top:2px solid var(--zimt)}
+  .zeiten li{display:grid;grid-template-columns:120px 1fr;gap:14px;padding:13px 14px;border-bottom:1px solid var(--linie);font-size:16px;align-items:baseline;border-radius:0;transition:background .3s}
+  .zeiten li b{font-weight:600}
+  .zeiten li span{font-variant-numeric:tabular-nums}
+  .zeiten li.ruhe span{color:var(--text-2);font-style:italic}
+  .zeiten li.heute{background:#f7e3b4;border-bottom-color:#e8c779}
+  .zeiten li.heute b::after{content:"heute";display:block;margin-top:1px;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sumach);vertical-align:2px}
+  .zeiten-hinweis{margin-top:14px;font-size:14px;color:var(--text-2)}
+  .status-gross{display:flex;align-items:center;gap:12px;margin-top:24px;padding:16px 18px;border-radius:12px;background:var(--creme);border:1px solid var(--linie);font-size:17px;font-weight:600}
+  .status-gross i{width:12px;height:12px;border-radius:50%;background:var(--safran);flex:none}
+  .status-gross small{display:block;font-size:14px;font-weight:400;color:var(--text-2)}
+  .status-gross[data-zustand="offen"] i{background:var(--pistazie-d);animation:puls2 2.2s infinite}
+  .status-gross[data-zustand="zu"] i{background:var(--sumach)}
+  @keyframes puls2{0%{box-shadow:0 0 0 0 rgba(85,105,42,.5)}70%{box-shadow:0 0 0 9px rgba(85,105,42,0)}100%{box-shadow:0 0 0 0 rgba(85,105,42,0)}}
+
+  .adresse{position:relative;background:var(--zimt) var(--muster-dunkel);color:var(--creme);border-radius:18px;padding:38px 34px 34px;overflow:hidden}
+  .adresse .stern{position:absolute;right:-60px;top:-60px;width:240px;height:240px;opacity:.9}
+  .adresse .kicker{color:var(--safran-hell)}
+  .adresse address{font-style:normal;font-family:"Bricolage",sans-serif;font-size:clamp(26px,3vw,34px);font-weight:600;line-height:1.15;letter-spacing:-.02em;margin-top:14px;position:relative}
+  .adresse address span{display:block;font-family:"Archivo",sans-serif;font-size:16px;font-weight:400;letter-spacing:0;color:rgba(246,236,219,.75);margin-top:8px}
+  .adresse .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .adresse dl{margin-top:28px;border-top:1px solid var(--zimt-3)}
+  .adresse dl div{display:grid;grid-template-columns:84px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--zimt-3);font-size:15.5px}
+  .adresse dt{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--safran-hell);padding-top:3px}
+  .adresse dd a{border-bottom:1px solid rgba(246,236,219,.35)}
+  .adresse dd a:hover{border-color:var(--safran-hell)}
+  .adresse .lief{margin-top:20px;font-size:14.5px;color:rgba(246,236,219,.78);padding-left:14px;border-left:2px solid var(--safran)}
+
+  /* Fuß */
+  footer{background:#2a180f;color:rgba(246,236,219,.7);padding:46px 0 34px;font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px 40px;flex-wrap:wrap}
+  footer .logo b{color:var(--creme)}
+  footer .logo span{color:rgba(246,236,219,.55)}
+  footer .f-daten{line-height:1.7}
+  footer a:hover{color:#fff}
+  .f-unten{width:100%;padding-top:18px;border-top:1px solid rgba(246,236,219,.12);font-size:12.5px;display:flex;justify-content:space-between;gap:8px 30px;flex-wrap:wrap;color:rgba(246,236,219,.55)}
+  .f-unten a{text-decoration:underline;text-underline-offset:3px}
+
+  /* Aktionsbalken Handy */
+  .ruf{display:none}
+
+  /* Einblenden */
+  .js .rv{opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .js .rv.da{opacity:1;transform:none}
+
+  @media(max-width:1060px){
+    .gerichte{grid-template-columns:repeat(2,1fr)}
+  }
+  @media(max-width:900px){
+    section{padding:52px 0}
+    .nav a:not(.btn){display:none}
+    .nav .btn{min-height:42px;padding:0 15px;font-size:14.5px}
+    .kopf .wrap{height:62px}
+    html{scroll-padding-top:68px}
+    .logo svg{width:34px;height:34px}
+    .logo b{font-size:19px}
+
+    .hero-grid{grid-template-columns:1fr;min-height:0}
+    .hero-foto{order:-1;height:270px}
+    .hero-text{padding:30px var(--pad) 40px}
+    h1{font-size:clamp(42px,12vw,58px);margin-top:14px}
+    .hero-text>p{font-size:16.5px;margin-top:16px}
+    .status{margin-top:20px;font-size:14.5px}
+    .status small{font-size:13px}
+    .hero-btns{margin-top:22px}
+    .hero-btns .btn{flex:1 1 100%}
+
+    .steuer{margin-top:26px;flex-direction:column;flex-wrap:nowrap;align-items:stretch;padding-bottom:14px}
+    .reiter{min-width:0;max-width:none}
+    .reiter{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(var(--pad) * -1);padding:2px var(--pad) 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .reiter::-webkit-scrollbar{display:none}
+    .reiter button{padding:9px 15px;font-size:14px}
+    .schalter{align-self:flex-start}
+    .gerichte{grid-template-columns:1fr;gap:12px;margin-top:14px}
+    .gericht{grid-template-columns:52px 1fr;gap:14px;padding:16px 16px 15px;border-radius:12px}
+    .gericht svg{width:52px;height:52px}
+    .gericht h3{font-size:19.5px}
+    .gericht .ar{font-size:16px}
+    .gericht p{font-size:14px}
+
+    .res-grid,.ort-grid{grid-template-columns:1fr;gap:30px}
+    .karten li{padding:18px;grid-template-columns:40px 1fr;gap:14px}
+    .karten svg{width:40px;height:40px}
+    .karten h3{font-size:19px}
+    .karten p{font-size:14.5px}
+
+    .zeiten li{grid-template-columns:104px 1fr;padding:12px 10px;font-size:15.5px}
+    .adresse{padding:28px 22px 24px;border-radius:14px}
+    .adresse .stern{width:180px;height:180px;right:-50px;top:-50px}
+    .adresse .btns .btn{flex:1 1 100%}
+    .adresse dl div{grid-template-columns:72px 1fr;font-size:15px}
+
+    footer{padding:36px 0 100px}
+    .ruf{display:grid;grid-template-columns:1.6fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:rgba(246,236,219,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--linie);transform:translateY(110%);transition:transform .35s var(--ease)}
+    .ruf.da{transform:none}
+    .ruf .btn{min-height:50px;padding:0 10px;font-size:15.5px}
+  }
+  @media(max-width:520px){
+    .logo span i{display:none}
+  }
+  @media(max-width:350px){
+    .logo span{display:none}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .js .rv{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="teller" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="31" fill="#f3e4c6" stroke="#d9c29a"/>
+      <circle cx="32" cy="32" r="26.5" fill="none" stroke="#9b2f26" stroke-width="1.6" stroke-dasharray="1.5 4" stroke-linecap="round"/>
+      <circle cx="32" cy="32" r="22" fill="currentColor"/>
+      <circle cx="32" cy="32" r="14" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="1.6"/>
+      <circle cx="32" cy="32" r="6" fill="#000" fill-opacity=".1"/>
+      <circle cx="21" cy="24" r="1.6" fill="#fff" fill-opacity=".3"/>
+      <circle cx="43" cy="27" r="1.3" fill="#000" fill-opacity=".16"/>
+      <circle cx="39" cy="44" r="1.7" fill="#fff" fill-opacity=".26"/>
+      <circle cx="20" cy="39" r="1.2" fill="#000" fill-opacity=".16"/>
+    </symbol>
+    <symbol id="stern8" viewBox="0 0 100 100">
+      <path d="M29 29h42v42H29zM50 20.3L79.7 50 50 79.7 20.3 50z" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="50" cy="50" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="kopf">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Orientexpress – zum Seitenanfang">
+      <svg viewBox="0 0 38 38" aria-hidden="true">
+        <path d="M8 8h22v22H8zM19 3.4L34.6 19 19 34.6 3.4 19z" fill="#e2a628"/>
+        <circle cx="19" cy="19" r="6.5" fill="#9b2f26"/>
+        <circle cx="19" cy="19" r="2.4" fill="#f6ecdb"/>
+      </svg>
+      <div><b>Orientexpress</b><span>Syrische Küche<i> · Heidenheim</i></span></div>
+    </a>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="#speisekarte">Speisekarte</a>
+      <a href="#reservieren">Reservieren</a>
+      <a href="#zeiten">Öffnungszeiten</a>
+      <a href="#anfahrt">Anfahrt</a>
+      <a class="btn btn-sumach" href="tel:+4973213066090" aria-label="Anrufen: 07321 3066090">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+        Anrufen
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="inhalt">
+  <div class="hero" id="top">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <span class="kicker">Restaurant Orientexpress</span>
+        <h1>Syrische Küche <em>in Heidenheim.</em></h1>
+        <p>Mezze zum Teilen und Gegrilltes vom Spieß. Reservieren Sie Ihren Tisch telefonisch oder fragen Sie nach Abholung und Lieferung.</p>
+        <p class="status" data-zustand="" role="status" aria-live="polite"><i aria-hidden="true"></i><span class="status-text">Öffnungszeiten werden geladen</span></p>
+        <div class="hero-btns">
+          <a class="btn btn-safran" href="tel:+4973213066090">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+            07321 3066090
+          </a>
+          <a class="btn btn-linie" href="#speisekarte">Speisekarte ansehen</a>
+        </div>
+      </div>
+
+      <div class="hero-foto" role="img" aria-label="Tablett mit Hummus, Taboulé, Muhammara, Falafel, Oliven und Fladenbrot (Illustration)">
+        <svg viewBox="0 0 640 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <radialGradient id="messing" cx="45%" cy="40%" r="65%">
+              <stop offset="0" stop-color="#e2b660"/><stop offset=".7" stop-color="#b98634"/><stop offset="1" stop-color="#8e6221"/>
+            </radialGradient>
+            <radialGradient id="schale" cx="40%" cy="35%" r="70%">
+              <stop offset="0" stop-color="#fbf2df"/><stop offset="1" stop-color="#e7d3ad"/>
+            </radialGradient>
+            <filter id="schatten" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#1e0f07" flood-opacity=".45"/></filter>
+          </defs>
+          <!-- Tablett -->
+          <circle cx="320" cy="320" r="296" fill="url(#messing)" filter="url(#schatten)"/>
+          <circle cx="320" cy="320" r="282" fill="none" stroke="#7d541b" stroke-opacity=".55" stroke-width="2"/>
+          <circle cx="320" cy="320" r="270" fill="none" stroke="#7d541b" stroke-opacity=".6" stroke-width="4" stroke-dasharray="1 13" stroke-linecap="round"/>
+          <circle cx="320" cy="320" r="258" fill="none" stroke="#f1cf80" stroke-opacity=".35" stroke-width="1.5"/>
+
+          <!-- Fladenbrot -->
+          <g filter="url(#schatten)">
+            <circle cx="548" cy="318" r="56" fill="#e7c486"/>
+            <circle cx="548" cy="318" r="56" fill="none" stroke="#c99a52" stroke-width="3"/>
+            <g fill="#b47b37" fill-opacity=".5"><ellipse cx="524" cy="296" rx="5" ry="3" transform="rotate(-20 524 296)"/><ellipse cx="557" cy="290" rx="3" ry="2"/><ellipse cx="540" cy="318" rx="7" ry="3.5" transform="rotate(30 540 318)"/><ellipse cx="571" cy="328" rx="4" ry="2.5"/><ellipse cx="520" cy="334" rx="3" ry="2"/><ellipse cx="553" cy="350" rx="6" ry="3" transform="rotate(-15 553 350)"/><ellipse cx="578" cy="306" rx="2.5" ry="2"/><ellipse cx="533" cy="356" rx="2.5" ry="1.8"/></g>
+            <path d="M502 330c14 14 34 20 58 14" fill="none" stroke="#c99a52" stroke-width="2" stroke-opacity=".6" stroke-linecap="round"/>
+          </g>
+
+          <!-- Taboulé -->
+          <g filter="url(#schatten)">
+            <circle cx="152" cy="166" r="80" fill="url(#schale)"/>
+            <circle cx="152" cy="166" r="72" fill="none" stroke="#9b2f26" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/>
+          </g>
+          <circle cx="152" cy="166" r="62" fill="#5f7f2c"/>
+          <g fill="#7f9e3c"><circle cx="130" cy="150" r="9"/><circle cx="170" cy="140" r="8"/><circle cx="150" cy="190" r="10"/><circle cx="182" cy="178" r="7"/><circle cx="122" cy="182" r="7"/><circle cx="155" cy="160" r="6"/></g>
+          <g fill="#c4452f"><rect x="138" y="130" width="7" height="7" rx="1.5"/><rect x="171" y="160" width="7" height="7" rx="1.5"/><rect x="128" y="166" width="6" height="6" rx="1.5"/><rect x="158" y="198" width="7" height="7" rx="1.5"/><rect x="190" y="152" width="6" height="6" rx="1.5"/><rect x="113" y="148" width="6" height="6" rx="1.5"/></g>
+          <g fill="#e3cf8a"><circle cx="148" cy="145" r="2"/><circle cx="165" cy="185" r="2"/><circle cx="135" cy="200" r="2"/><circle cx="185" cy="195" r="2"/><circle cx="118" cy="165" r="2"/><circle cx="160" cy="125" r="2"/></g>
+          <path d="M196 118a30 30 0 0 1 8 34l-26-12z" fill="#f2d96a" stroke="#d7b93c" stroke-width="2"/>
+
+          <!-- Muhammara -->
+          <g filter="url(#schatten)">
+            <circle cx="482" cy="160" r="68" fill="url(#schale)"/>
+            <circle cx="482" cy="160" r="61" fill="none" stroke="#55692a" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/>
+          </g>
+          <circle cx="482" cy="160" r="52" fill="#b4432a"/>
+          <path d="M452 158c10-14 40-16 58 2" fill="none" stroke="#d98a3d" stroke-width="5" stroke-linecap="round" stroke-opacity=".7"/>
+          <g fill="#7a4a2a"><path d="M470 140l7-3 3 6-6 4z"/><path d="M495 170l7-2 2 7-7 3z"/><path d="M468 178l6-3 4 5-6 3z"/><path d="M500 140l5-1 2 5-6 2z"/></g>
+          <g fill="#8e1f2d"><circle cx="484" cy="150" r="3.5"/><circle cx="478" cy="168" r="3"/><circle cx="490" cy="182" r="3"/></g>
+
+          <!-- Hummus -->
+          <g filter="url(#schatten)">
+            <circle cx="300" cy="332" r="120" fill="url(#schale)"/>
+            <circle cx="300" cy="332" r="110" fill="none" stroke="#9b2f26" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+            <circle cx="300" cy="332" r="102" fill="none" stroke="#e2a628" stroke-width="1.5"/>
+          </g>
+          <circle cx="300" cy="332" r="94" fill="#e8cb94"/>
+          <path d="M300 332m-70 0a70 70 0 1 1 140 0a56 56 0 1 1-112 0a42 42 0 1 1 84 0" fill="none" stroke="#d2ad6c" stroke-width="9" stroke-linecap="round"/>
+          <ellipse cx="300" cy="334" rx="34" ry="28" fill="#c9a83a" fill-opacity=".85"/>
+          <ellipse cx="292" cy="326" rx="12" ry="7" fill="#e6cf6a" fill-opacity=".7"/>
+          <g fill="#dcb26a" stroke="#b5893f" stroke-width="1.5"><circle cx="300" cy="334" r="7"/><circle cx="314" cy="340" r="7"/><circle cx="288" cy="342" r="7"/><circle cx="306" cy="322" r="7"/></g>
+          <g fill="#b5402a"><circle cx="252" cy="300" r="3"/><circle cx="262" cy="290" r="2.5"/><circle cx="345" cy="370" r="3"/><circle cx="352" cy="358" r="2.5"/><circle cx="246" cy="360" r="2.5"/><circle cx="356" cy="296" r="2.5"/></g>
+          <g fill="#5f7f2c"><path d="M268 376c4-8 12-10 16-6-4 6-10 8-16 6z"/><path d="M338 286c4-8 12-10 16-6-4 6-10 8-16 6z"/></g>
+
+          <!-- Falafel -->
+          <g filter="url(#schatten)">
+            <circle cx="150" cy="482" r="86" fill="url(#schale)"/>
+            <circle cx="150" cy="482" r="78" fill="none" stroke="#e2a628" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/>
+          </g>
+          <g>
+            <circle cx="122" cy="460" r="22" fill="#7d4f24"/><circle cx="168" cy="452" r="22" fill="#86562a"/><circle cx="182" cy="496" r="22" fill="#7a4c22"/><circle cx="138" cy="510" r="22" fill="#835428"/><circle cx="104" cy="498" r="19" fill="#7d4f24"/>
+            <g fill="#a87038" fill-opacity=".8"><circle cx="116" cy="453" r="6"/><circle cx="162" cy="445" r="6"/><circle cx="176" cy="489" r="6"/><circle cx="132" cy="503" r="6"/><circle cx="99" cy="492" r="5"/></g>
+            <g fill="#4e7a2a" fill-opacity=".6"><circle cx="128" cy="466" r="1.6"/><circle cx="173" cy="458" r="1.6"/><circle cx="188" cy="502" r="1.6"/><circle cx="144" cy="516" r="1.6"/></g>
+          </g>
+          <path d="M100 470c20 10 50-8 80 10s20 30 0 36" fill="none" stroke="#f4ead2" stroke-width="5" stroke-linecap="round" stroke-opacity=".9"/>
+
+          <!-- Oliven -->
+          <g filter="url(#schatten)">
+            <circle cx="472" cy="458" r="58" fill="url(#schale)"/>
+            <circle cx="472" cy="458" r="51" fill="none" stroke="#9b2f26" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/>
+          </g>
+          <circle cx="472" cy="458" r="44" fill="#ead8b0"/>
+          <g><ellipse cx="456" cy="444" rx="12" ry="9" fill="#3c4a1d" transform="rotate(-25 456 444)"/><ellipse cx="484" cy="440" rx="12" ry="9" fill="#5b6b28" transform="rotate(20 484 440)"/><ellipse cx="470" cy="466" rx="12" ry="9" fill="#2e2416" transform="rotate(10 470 466)"/><ellipse cx="494" cy="468" rx="11" ry="8" fill="#4a5a22" transform="rotate(-30 494 468)"/><ellipse cx="450" cy="472" rx="11" ry="8" fill="#5b6b28" transform="rotate(35 450 472)"/></g>
+          <g fill="#fff" fill-opacity=".35"><circle cx="452" cy="441" r="2.5"/><circle cx="480" cy="437" r="2.5"/><circle cx="466" cy="463" r="2.5"/></g>
+
+          <!-- Granatapfelkerne und Minze auf dem Tablett -->
+          <g fill="#a3172f"><ellipse cx="372" cy="512" rx="5" ry="6.5"/><ellipse cx="384" cy="522" rx="5" ry="6.5" transform="rotate(30 384 522)"/><ellipse cx="364" cy="528" rx="5" ry="6.5" transform="rotate(-20 364 528)"/><ellipse cx="300" cy="510" rx="4.5" ry="6" transform="rotate(15 300 510)"/><ellipse cx="236" cy="210" rx="4.5" ry="6"/><ellipse cx="248" cy="198" rx="4.5" ry="6" transform="rotate(40 248 198)"/></g>
+          <g fill="#ef5d6e" fill-opacity=".6"><circle cx="370" cy="510" r="1.6"/><circle cx="382" cy="520" r="1.6"/><circle cx="362" cy="526" r="1.6"/></g>
+          <g fill="#6f9a35"><path d="M392 120c10-18 30-20 36-12-8 12-22 16-36 12z"/><path d="M380 110c2-16 14-26 24-22-2 12-12 20-24 22z"/><path d="M560 420c8-14 24-16 30-10-7 10-18 13-30 10z"/></g>
+          <g fill="none" stroke="#4d6d22" stroke-width="1.4"><path d="M392 120l30-10"/><path d="M380 110l20-18"/></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="borte" aria-hidden="true"></div>
+
+  <section class="karte" id="speisekarte">
+    <div class="wrap">
+      <div class="karte-kopf rv">
+        <div>
+          <span class="kicker">Speisekarte</span>
+          <h2>Was bei uns <em>auf den Tisch kommt.</em></h2>
+          <p class="lead">Typische Gerichte der syrischen Küche. Die aktuelle Auswahl und die Preise erfahren Sie im Restaurant oder am Telefon.</p>
+        </div>
+        <div class="legende" aria-label="Kennzeichnung">
+          <span><b class="marke vegan">vegan</b></span>
+          <span><b class="marke veg">vegetarisch</b></span>
+        </div>
+      </div>
+
+      <div class="steuer rv">
+        <div class="reiter" role="tablist" aria-label="Kategorien der Speisekarte">
+          <button type="button" role="tab" aria-selected="true" data-kat="alle" aria-controls="gerichte">Alle</button>
+          <button type="button" role="tab" aria-selected="false" data-kat="kalt" aria-controls="gerichte" tabindex="-1">Kalte Mezze</button>
+          <button type="button" role="tab" aria-selected="false" data-kat="warm" aria-controls="gerichte" tabindex="-1">Warme Mezze</button>
+          <button type="button" role="tab" aria-selected="false" data-kat="salat" aria-controls="gerichte" tabindex="-1">Salate</button>
+          <button type="button" role="tab" aria-selected="false" data-kat="grill" aria-controls="gerichte" tabindex="-1">Vom Grill</button>
+          <button type="button" role="tab" aria-selected="false" data-kat="suess" aria-controls="gerichte" tabindex="-1">Süßes</button>
+        </div>
+        <button type="button" class="schalter" role="switch" aria-checked="false" id="nurveg">
+          <span class="bahn" aria-hidden="true"></span>Nur vegetarisch
+        </button>
+      </div>
+      <p class="zaehler" id="zaehler" aria-live="polite">16 Gerichte</p>
+
+      <ul class="gerichte" id="gerichte" role="tabpanel" aria-label="Gerichte">
+        <li class="gericht" data-kat="kalt" data-diaet="vegan">
+          <svg aria-hidden="true" style="color:#e6c88f"><use href="#teller"/></svg>
+          <div><div class="kopfzeile"><h3>Hummus</h3><span class="ar" lang="ar" dir="rtl">حمص</span></div>
+          <p>Kichererbsenpüree mit Tahini, Zitrone und Olivenöl.</p>
+          <div class="marken"><b class="marke vegan">vegan</b></div></div>
+        </li>
+        <li class="gericht" data-kat="kalt" data-diaet="veg">
+          <svg aria-hidden="true" style="color:#b9a07c"><use href="#teller"/></svg>
+          <div><div class="kopfzeile"><h3>Mutabbal</h3><span class="ar" lang="ar" dir="rtl">متبل</span></div>
+          <p>Über der Flamme gegrillte Aubergine, verrührt mit Tahini, Joghurt und Knoblauch.</p>
+          <div class="marken"><b class="marke veg">vegetarisch</b></div></div>
+        </li>
+        <li class="gericht" data-kat="kalt" data-diaet="veg">
+          <svg aria-hidden="true" style="color:#b4432a"><use href="#teller"/></svg>
+          <div><div class="kopfzeile"><h3>Muhammara</h3><span class="ar" lang="ar" dir="rtl">محمرة</span></div>
+          <p>Paste aus gerösteter Paprika und Walnüssen mit Granatapfelsirup.</p>
+          <div class="marken"><b class="marke veg">vegetarisch</b></div></div>
+        </li>
+        <li class="gericht" data-kat="kalt" data-diaet="veg">
+          <svg aria-hidden="true" style="color:#6b7a34"><use href="#teller"/></svg>
+          <div><div class="kopfzeile"><h3>Gefüllte Weinblätter</h3><span class="ar" lang="ar" dir="rtl">يالنجي</span></div>
+          <p>Weinblätter mit Reis, Tomate, Petersilie und Minze, kalt serviert mit Zitrone.</p>
+          <div class="marken"><b class="marke veg">vegetarisch</b></div></div>
+        </li>
+        <li class="gericht" data-kat="warm" data-diaet="vegan">
+          <svg aria-hidden="true" style="color:#86562a"><use href="#teller"/></svg>
+          <div><div class="kopfzeile"><h3>Falafel</h3><span class="ar" lang="ar" dir="rtl">فلافل</span></div>
+          <p>Frittierte Bällchen aus Kichererbsen und frischen Kräutern, dazu Tahinisauce.</p>
+          <div class="marken"><b class="marke vegan">vegan</b></div></div>
+        </li>
+        <li class="gericht" data-kat="warm" data-diaet="vegan">
+          <svg aria-hidden="true" style="color:#9a6b3c"><use href="#teller"/></svg>
+          <div><div class="kopfzeile"><h3>Ful</h3><span class="ar" lang="ar" dir="rtl">فول</span></div>
+          <p>Warme Saubohnen mit Knoblauch, Zitrone, Kreuzkümmel und Olivenöl.</p>
+          <div class="marken"><b class="marke vegan">vegan</b></div></div>
+        </li>
+        <li class="gericht" data-kat="warm" data-diaet="">
+          <svg aria-hidden="true" style="color:#7a4c22"><use href="#teller"/></svg>
+          <div><div class="kopfzeile"><h3>Kibbeh</h3><span class="ar" lang="ar" dir="rtl">كبة</span></div>
+          <p>Knusprige Bulgurhülle mit einer Füllung aus gewürztem Hackfleisch und Pinienkernen.</p></div>
+        </li>
+        <li class="gericht" data-kat="salat" data-diaet="vegan">
+          <svg aria-hidden="true" style="color:#7f9e3c"><use href="#teller"/></svg>
+          <div><div class="kopfzeile"><h3>Fattoush</h3><span class="ar" lang="ar" dir="rtl">فتوش</span></div>
+          <p>Blattsalat mit Gurke, Tomate, Radieschen und geröstetem Fladenbrot, gewürzt mit Sumach.</p>
+          <div class="marken"><b class="marke vegan">vegan</b></div></div>
+        </li>
+        <li class="gericht" data-kat="salat" data-diaet="vegan">
+          <svg aria-hidden="true" style="color:#5f7f2c"><use href="#teller"/></svg>
+          <div><div class="kopfzeile"><h3>Tabouleh</h3><span class="ar" lang="ar" dir="rtl">تبولة</span></div>
+          <p>Viel glatte Petersilie mit feinem Bulgur, Tomate, Minze, Zitrone und Olivenöl.</p>
+          <div class="marken"><b class="marke vegan">vegan</b></div></div>
+        </li>
+        <li class="gericht" data-kat="grill" data-diaet="">
+          <svg aria-hidden="true" style="color:#a86a3a"><use href="#teller"/></svg>
+          <div><div class="kopfzeile"><h3>Schawarma</h3><span class="ar" lang="ar" dir="rtl">شاورما</span></div>
+          <p>Mariniertes Fleisch, dünn vom Spieß geschnitten. Als Teller oder im Fladenbrot gerollt.</p></div>
+        </li>
+        <li class="gericht" data-kat="grill" data-diaet="">
+          <svg aria-hidden="true" style="color:#8f4a2a"><use href="#teller"/></svg>
+          <div><div class="kopfzeile"><h3>Kebab-Teller</h3><span class="ar" lang="ar" dir="rtl">كباب</span></div>
+          <p>Spieße aus gewürztem Hackfleisch vom Grill, mit Reis, Salat und gegrillter Tomate.</p></div>
+        </li>
+        <li class="gericht" data-kat="grill" data-diaet="">
+          <svg aria-hidden="true" style="color:#d49a4c"><use href="#teller"/></svg>
+          <div><div class="kopfzeile"><h3>Schisch Tawuk</h3><span class="ar" lang="ar" dir="rtl">شيش طاووق</span></div>
+          <p>Hähnchenspieße in Joghurt-Knoblauch-Marinade, dazu Knoblauchcreme.</p></div>
+        </li>
+        <li class="gericht" data-kat="grill" data-diaet="veg">
+          <svg aria-hidden="true" style="color:#7d4f24"><use href="#teller"/></svg>
+          <div><div class="kopfzeile"><h3>Falafel-Teller</h3><span class="ar" lang="ar" dir="rtl">صحن فلافل</span></div>
+          <p>Falafel mit Hummus, Salat, eingelegtem Gemüse und Fladenbrot.</p>
+          <div class="marken"><b class="marke veg">vegetarisch</b></div></div>
+        </li>
+        <li class="gericht" data-kat="suess" data-diaet="veg">
+          <svg aria-hidden="true" style="color:#c99a3e"><use href="#teller"/></svg>
+          <div><div class="kopfzeile"><h3>Baklava</h3><span class="ar" lang="ar" dir="rtl">بقلاوة</span></div>
+          <p>Hauchdünner Teig in Schichten, gefüllt mit Pistazien und mit Sirup getränkt.</p>
+          <div class="marken"><b class="marke veg">vegetarisch</b></div></div>
+        </li>
+        <li class="gericht" data-kat="suess" data-diaet="veg">
+          <svg aria-hidden="true" style="color:#efe2c8"><use href="#teller"/></svg>
+          <div><div class="kopfzeile"><h3>Muhallabiya</h3><span class="ar" lang="ar" dir="rtl">مهلبية</span></div>
+          <p>Milchpudding mit Rosenwasser, bestreut mit gehackten Pistazien.</p>
+          <div class="marken"><b class="marke veg">vegetarisch</b></div></div>
+        </li>
+        <li class="gericht" data-kat="suess" data-diaet="vegan">
+          <svg aria-hidden="true" style="color:#5a3a24"><use href="#teller"/></svg>
+          <div><div class="kopfzeile"><h3>Arabischer Kaffee</h3><span class="ar" lang="ar" dir="rtl">قهوة</span></div>
+          <p>Kräftig, mit Kardamom aufgekocht. Passt zu allem Süßen.</p>
+          <div class="marken"><b class="marke vegan">vegan</b></div></div>
+        </li>
+      </ul>
+      <p class="leer" id="leer" hidden>In dieser Kategorie ist nichts als vegetarisch gekennzeichnet. Fragen Sie uns gern nach Alternativen.</p>
+      <p class="karte-fuss">Fragen zu Zutaten und Allergenen beantworten wir Ihnen gern im Restaurant oder unter <a href="tel:+4973213066090">07321 3066090</a>.</p>
+    </div>
+  </section>
+
+  <div class="tafel" aria-hidden="true">
+    <!-- Fläche für ein späteres Foto vom gedeckten Tisch -->
+    <svg viewBox="0 0 1440 380" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <pattern id="tisch" width="64" height="64" patternUnits="userSpaceOnUse">
+          <path d="M19 19h26v26H19zM32 13.6L50.4 32 32 50.4 13.6 32zM32 0v13.6M32 50.4V64M0 32h13.6M50.4 32H64M0 0l19 19M64 0L45 19M0 64l19-19M64 64L45 45" fill="none" stroke="#e2a628" stroke-opacity=".13"/>
+        </pattern>
+        <radialGradient id="tschale" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fbf2df"/><stop offset="1" stop-color="#e2cca2"/></radialGradient>
+        <filter id="tschatten" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#1e0f07" flood-opacity=".5"/></filter>
+      </defs>
+      <rect width="1440" height="380" fill="url(#tisch)"/>
+      <g filter="url(#tschatten)">
+        <circle cx="140" cy="230" r="110" fill="url(#tschale)"/>
+        <circle cx="400" cy="150" r="86" fill="url(#tschale)"/>
+        <circle cx="640" cy="250" r="124" fill="url(#tschale)"/>
+        <circle cx="900" cy="140" r="90" fill="url(#tschale)"/>
+        <circle cx="1130" cy="250" r="112" fill="url(#tschale)"/>
+        <circle cx="1350" cy="130" r="84" fill="url(#tschale)"/>
+      </g>
+      <circle cx="140" cy="230" r="88" fill="#5f7f2c"/><circle cx="400" cy="150" r="68" fill="#b4432a"/><circle cx="640" cy="250" r="100" fill="#e8cb94"/><circle cx="900" cy="140" r="72" fill="#86562a"/><circle cx="1130" cy="250" r="90" fill="#c99a3e"/><circle cx="1350" cy="130" r="66" fill="#efe2c8"/>
+      <g fill="none" stroke-dasharray="2 9" stroke-linecap="round" stroke-width="3">
+        <circle cx="140" cy="230" r="99" stroke="#9b2f26"/><circle cx="400" cy="150" r="77" stroke="#55692a"/><circle cx="640" cy="250" r="112" stroke="#9b2f26"/><circle cx="900" cy="140" r="81" stroke="#e2a628"/><circle cx="1130" cy="250" r="101" stroke="#9b2f26"/><circle cx="1350" cy="130" r="75" stroke="#55692a"/>
+      </g>
+      <path d="M640 250m-62 0a62 62 0 1 1 124 0a48 48 0 1 1-96 0a34 34 0 1 1 68 0" fill="none" stroke="#d2ad6c" stroke-width="8" stroke-linecap="round"/>
+      <ellipse cx="640" cy="252" rx="26" ry="21" fill="#c9a83a" fill-opacity=".85"/>
+      <g fill="#7f9e3c"><circle cx="120" cy="210" r="12"/><circle cx="160" cy="250" r="12"/><circle cx="150" cy="200" r="9"/><circle cx="110" cy="250" r="9"/></g>
+      <g fill="#c4452f"><rect x="132" y="228" width="8" height="8" rx="2"/><rect x="170" y="216" width="8" height="8" rx="2"/><rect x="104" y="226" width="7" height="7" rx="2"/></g>
+      <g fill="#7d4f24"><circle cx="880" cy="125" r="20"/><circle cx="920" cy="130" r="20"/><circle cx="895" cy="165" r="20"/></g>
+      <g fill="#a87038" fill-opacity=".8"><circle cx="874" cy="119" r="5"/><circle cx="914" cy="124" r="5"/><circle cx="889" cy="159" r="5"/></g>
+      <g fill="#6f8a33"><circle cx="1110" cy="232" r="5"/><circle cx="1128" cy="244" r="4"/><circle cx="1146" cy="230" r="5"/><circle cx="1120" cy="262" r="4"/><circle cx="1150" cy="258" r="5"/><circle cx="1136" cy="272" r="3.5"/><circle cx="1104" cy="252" r="3"/></g>
+      <g fill="none" stroke="#a8740c" stroke-opacity=".55" stroke-width="2"><path d="M1060 210l140 80M1060 290l140-80"/></g>
+      <g fill="#9b2f26" fill-opacity=".85"><circle cx="1350" cy="130" r="8"/></g>
+      <g fill="#6f9a35"><path d="M1350 118c6-10 16-12 20-7-5 7-12 9-20 7z"/></g>
+    </svg>
+  </div>
+
+  <section class="dunkel" id="reservieren">
+    <div class="wrap res-grid">
+      <div class="rv">
+        <span class="kicker">Reservieren &amp; bestellen</span>
+        <h2>Ein Anruf genügt.</h2>
+        <p class="lead">Reservierungen und Bestellungen nehmen wir telefonisch an. Nennen Sie uns Tag, Uhrzeit und die Zahl der Gäste.</p>
+        <a class="res-tel" href="tel:+4973213066090">07321 3066090</a>
+        <a class="res-mail" href="mailto:info@orientexpress-heidenheim.de">info@orientexpress-heidenheim.de</a>
+      </div>
+      <ul class="karten rv">
+        <li>
+          <svg viewBox="0 0 48 48" fill="none" stroke="#f2c75c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="13"/><circle cx="24" cy="24" r="7" stroke-opacity=".5"/><path d="M5 12v9a3 3 0 0 0 3 3v14M8 12v8M11 12v9a3 3 0 0 1-3 3M43 12c-3 0-4 4-4 9h4v17"/></svg>
+          <div><h3>Tisch reservieren</h3><p>Rufen Sie während der Öffnungszeiten an. Wir notieren Ihren Wunschtermin direkt.</p></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 48 48" fill="none" stroke="#f2c75c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h30l-3 20H12z"/><path d="M17 18a7 7 0 0 1 14 0"/><path d="M18 26v6M24 26v6M30 26v6" stroke-opacity=".6"/></svg>
+          <div><h3>Abholung und Lieferung</h3><p>Sie möchten zu Hause essen? Fragen Sie telefonisch, ob wir liefern oder Ihre Bestellung zur Abholung vorbereiten.</p></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 48 48" fill="none" stroke="#f2c75c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="11" width="36" height="26" rx="3"/><path d="M7 13l17 13 17-13"/></svg>
+          <div><h3>Lieber schriftlich</h3><p>Für Anfragen mit etwas Vorlauf erreichen Sie uns per E-Mail.</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="ort" id="zeiten">
+    <div class="wrap ort-grid">
+      <div class="rv">
+        <span class="kicker">Öffnungszeiten</span>
+        <h2>Dienstag bis Sonntag <em>geöffnet.</em></h2>
+        <div class="status-gross" data-zustand="" aria-hidden="true"><i></i><div><span class="status-text">Öffnungszeiten werden geladen</span><small class="status-zusatz"></small></div></div>
+        <ul class="zeiten" id="zeitenliste">
+          <li class="ruhe" data-tag="1"><b>Montag</b><span>Ruhetag</span></li>
+          <li data-tag="2"><b>Dienstag</b><span>11:00–14:30 · 17:30–22:00</span></li>
+          <li data-tag="3"><b>Mittwoch</b><span>11:00–14:30 · 17:30–22:00</span></li>
+          <li data-tag="4"><b>Donnerstag</b><span>11:00–14:30 · 17:30–22:00</span></li>
+          <li data-tag="5"><b>Freitag</b><span>11:00–14:30 · 17:30–22:00</span></li>
+          <li data-tag="6"><b>Samstag</b><span>12:00–23:30</span></li>
+          <li data-tag="0"><b>Sonntag</b><span>12:00–23:30</span></li>
+        </ul>
+        <p class="zeiten-hinweis" id="zeitenhinweis">An Feiertagen: 12:00–23:30.</p>
+      </div>
+
+      <div class="adresse rv" id="anfahrt">
+        <svg class="stern" style="color:#e2a628" aria-hidden="true"><use href="#stern8"/></svg>
+        <span class="kicker">Anfahrt</span>
+        <address>Ploucquetstraße 28<span>89522 Heidenheim an der Brenz</span></address>
+        <div class="btns">
+          <a class="btn btn-safran" href="https://www.openstreetmap.org/?mlat=48.67501&amp;mlon=10.15549#map=18/48.67501/10.15549" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            In Karten öffnen
+          </a>
+          <a class="btn btn-linie" href="tel:+4973213066090">Anrufen</a>
+        </div>
+        <dl>
+          <div><dt>Telefon</dt><dd><a href="tel:+4973213066090">07321 3066090</a></dd></div>
+          <div><dt>E-Mail</dt><dd><a href="mailto:info@orientexpress-heidenheim.de">info@orientexpress-heidenheim.de</a></dd></div>
+        </dl>
+        <p class="lief">Lieferung und Abholung – fragen Sie telefonisch.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Nach oben">
+      <svg viewBox="0 0 38 38" aria-hidden="true">
+        <path d="M8 8h22v22H8zM19 3.4L34.6 19 19 34.6 3.4 19z" fill="#e2a628"/>
+        <circle cx="19" cy="19" r="6.5" fill="#9b2f26"/>
+        <circle cx="19" cy="19" r="2.4" fill="#2a180f"/>
+      </svg>
+      <div><b>Orientexpress</b><span>Syrische Küche<i> · Heidenheim</i></span></div>
+    </a>
+    <div class="f-daten">
+      Ploucquetstraße 28 · 89522 Heidenheim an der Brenz<br>
+      <a href="tel:+4973213066090">07321 3066090</a> · <a href="mailto:info@orientexpress-heidenheim.de">info@orientexpress-heidenheim.de</a>
+    </div>
+    <div class="f-unten">
+      <span>Entwurf von Juschkin Labs · Inhalte teilweise Beispiele</span>
+      <a href="#">Impressum</a>
+    </div>
+  </div>
+</footer>
+
+<div class="ruf" id="ruf">
+  <a class="btn btn-sumach" href="tel:+4973213066090">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+    07321 3066090
+  </a>
+  <a class="btn btn-zimt" href="#speisekarte">Speisekarte</a>
+</div>
+
+<script>
+(function(){
+  var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+
+  /* ---------- Live-Status aus den Öffnungszeiten (Europe/Berlin) ---------- */
+  var TAGE=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+  var WOCHE=[[[720,1410]],[],[[660,870],[1050,1320]],[[660,870],[1050,1320]],[[660,870],[1050,1320]],[[660,870],[1050,1320]],[[720,1410]]];
+  var FEIERTAG=[[720,1410]];
+
+  function berlin(d){
+    var f=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+    var p={};f.formatToParts(d).forEach(function(x){p[x.type]=x.value});
+    var y=+p.year,m=+p.month,t=+p.day;
+    return {y:y,m:m,d:t,wt:new Date(Date.UTC(y,m-1,t)).getUTCDay(),min:(+p.hour%24)*60+(+p.minute)};
+  }
+  function ostern(y){
+    var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),
+        h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),
+        mo=Math.floor((h+l-7*m+114)/31),ta=((h+l-7*m+114)%31)+1;
+    return Date.UTC(y,mo-1,ta);
+  }
+  /* Gesetzliche Feiertage in Baden-Württemberg */
+  function feiertag(y,m,d){
+    var fest=['1-1','1-6','5-1','10-3','11-1','12-25','12-26'];
+    if(fest.indexOf(m+'-'+d)>-1)return true;
+    var diff=Math.round((Date.UTC(y,m-1,d)-ostern(y))/864e5);
+    return [-2,1,39,50,60].indexOf(diff)>-1;
+  }
+  function plus(b,n){
+    var u=new Date(Date.UTC(b.y,b.m-1,b.d+n));
+    return {y:u.getUTCFullYear(),m:u.getUTCMonth()+1,d:u.getUTCDate(),wt:u.getUTCDay()};
+  }
+  function zeiten(t){return feiertag(t.y,t.m,t.d)?FEIERTAG:WOCHE[t.wt]}
+  function hm(min){var h=Math.floor(min/60),m=min%60;return (h<10?'0':'')+h+':'+(m<10?'0':'')+m}
+
+  function lage(){
+    var j=berlin(new Date()), heute=zeiten(j), ft=feiertag(j.y,j.m,j.d), i;
+    for(i=0;i<heute.length;i++){
+      if(j.min>=heute[i][0]&&j.min<heute[i][1]){
+        var rest=heute[i][1]-j.min;
+        return {z:'offen',t:'Jetzt geöffnet · bis '+hm(heute[i][1]),zu:rest<=30?'Schließt in '+rest+' Minuten':(ft?'Heute Feiertag':''),j:j,ft:ft};
+      }
+    }
+    for(i=0;i<heute.length;i++){
+      if(j.min<heute[i][0])return {z:'spaeter',t:'Öffnet heute um '+hm(heute[i][0]),zu:i>0?'Mittagspause':(ft?'Heute Feiertag':''),j:j,ft:ft};
+    }
+    var n,naechste='';
+    for(n=1;n<=7;n++){
+      var t=plus(j,n), z=zeiten(t);
+      if(z.length){naechste=(n===1?'morgen':'am '+TAGE[t.wt])+' um '+hm(z[0][0]);break}
+    }
+    if(!heute.length&&j.wt===1)return {z:'zu',t:'Montag Ruhetag',zu:'Wieder geöffnet '+naechste,j:j,ft:ft};
+    return {z:'zu',t:'Heute geschlossen',zu:'Öffnet '+naechste,j:j,ft:ft};
+  }
+
+  var klein=$('.status'), gross=$('.status-gross');
+  function zeigeStatus(){
+    var s=lage();
+    klein.dataset.zustand=s.z; gross.dataset.zustand=s.z;
+    $('.status-text',klein).innerHTML=s.t+(s.zu?' <small>· '+s.zu+'</small>':'');
+    $('.status-text',gross).textContent=s.t;
+    $('.status-zusatz',gross).textContent=s.zu;
+    $$('#zeitenliste li').forEach(function(li){li.classList.toggle('heute',+li.dataset.tag===s.j.wt)});
+    $('#zeitenhinweis').textContent=s.ft?'Heute ist Feiertag: geöffnet 12:00–23:30.':'An Feiertagen: 12:00–23:30.';
+  }
+  zeigeStatus();
+  setInterval(zeigeStatus,30000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)zeigeStatus()});
+
+  /* ---------- Speisekarte: Reiter und Schalter ---------- */
+  var reiter=$$('.reiter [role="tab"]'), schalter=$('#nurveg'), gerichte=$$('.gericht'), zaehler=$('#zaehler'), leer=$('#leer');
+  var kat='alle', nurVeg=false;
+  function filtern(){
+    var n=0;
+    gerichte.forEach(function(g){
+      var an=(kat==='alle'||g.dataset.kat===kat)&&(!nurVeg||g.dataset.diaet!=='');
+      if(an&&g.hidden){g.classList.remove('neu');void g.offsetWidth;g.classList.add('neu')}
+      g.hidden=!an; if(an)n++;
+    });
+    leer.hidden=n>0;
+    zaehler.textContent=n+(n===1?' Gericht':' Gerichte')+(nurVeg?' · vegetarisch oder vegan':'');
+  }
+  function waehle(tab,fokus){
+    reiter.forEach(function(t){var an=t===tab;t.setAttribute('aria-selected',an);t.tabIndex=an?0:-1});
+    kat=tab.dataset.kat; filtern();
+    if(fokus)tab.focus();
+    tab.scrollIntoView({block:'nearest',inline:'nearest'});
+  }
+  reiter.forEach(function(t,i){
+    t.addEventListener('click',function(){waehle(t)});
+    t.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+        e.preventDefault();
+        waehle(reiter[(i+(e.key==='ArrowRight'?1:reiter.length-1))%reiter.length],true);
+      }
+    });
+  });
+  schalter.addEventListener('click',function(){
+    nurVeg=!nurVeg; schalter.setAttribute('aria-checked',nurVeg); filtern();
+  });
+  filtern();
+
+  /* ---------- Aktionsbalken (Handy) ---------- */
+  var ruf=$('#ruf'), anfahrt=$('#anfahrt'), tick=false;
+  function rufCheck(){
+    var a=anfahrt.getBoundingClientRect();
+    ruf.classList.toggle('da',window.scrollY>360&&a.top>window.innerHeight*.5);
+    tick=false;
+  }
+  window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(rufCheck)}},{passive:true});
+  rufCheck();
+
+  /* ---------- Einblenden ---------- */
+  var rv=$$('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('da');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    rv.forEach(function(el){io.observe(el)});
+  }else rv.forEach(function(el){el.classList.add('da')});
+})();
+</script>
+</body>
+</html>

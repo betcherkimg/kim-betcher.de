@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smartphone Klinik – Handy-Reparatur in Heidenheim, Hauptstraße 17</title>
+<meta name="description" content="Smartphone Klinik in Heidenheim an der Brenz: Handy-Reparatur für Display, Akku, Ladebuchse, Kamera, Lautsprecher, Wasserschaden und Rückglas. Hauptstraße 17, Telefon 07321 3557629.">
+<meta name="theme-color" content="#0b7f6c">
+<style>
+  @font-face{font-family:"Bricolage";src:url(fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+  @font-face{font-family:"Archivo";src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+  :root{
+    --grund:#f4f8f7;
+    --papier:#ffffff;
+    --mint:#e2f3ee;
+    --mint-2:#cdeae2;
+    --linie:#d5e4df;
+    --gruen:#0b7f6c;
+    --gruen-hell:#13a68c;
+    --gruen-dunkel:#075c4e;
+    --tinte:#0f2b27;
+    --text:#132f2b;
+    --text-2:#4b625d;
+    --pause:#c98a12;
+    --zu:#b5503a;
+    --wrap:1160px;
+    --pad:22px;
+    --r:14px;
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+  body{font-family:"Archivo",-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--grund);color:var(--text);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:"Bricolage","Archivo",sans-serif;font-weight:650;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;color:var(--tinte)}
+  p{text-wrap:pretty}
+  a{color:inherit;text-decoration:none}
+  svg{display:block;max-width:100%}
+  button,input{font:inherit;color:inherit}
+  ul,ol{list-style:none}
+  :focus-visible{outline:2px solid var(--gruen);outline-offset:3px;border-radius:4px}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+  .skip{position:absolute;left:-999px;top:8px;background:var(--tinte);color:#fff;padding:10px 14px;z-index:100}
+  .skip:focus{left:8px}
+  .ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+  .kicker{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--gruen)}
+  .kicker::before{content:"";width:10px;height:10px;flex:none;background:
+    linear-gradient(currentColor,currentColor) center/10px 2px no-repeat,
+    linear-gradient(currentColor,currentColor) center/2px 10px no-repeat}
+  h2{font-size:clamp(30px,4.2vw,46px);margin-top:12px}
+  .lead{color:var(--text-2);margin-top:14px;max-width:54ch;font-size:17px}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;font-weight:600;font-size:15.5px;border:1px solid transparent;border-radius:999px;cursor:pointer;transition:background .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease),transform .15s var(--ease);white-space:nowrap}
+  .btn:active{transform:translateY(1px)}
+  .btn .ico{width:19px;height:19px;stroke-width:1.9}
+  .btn-gruen{background:var(--gruen);color:#fff}
+  .btn-gruen:hover{background:var(--gruen-dunkel)}
+  .btn-linie{border-color:var(--mint-2);background:var(--papier);color:var(--tinte)}
+  .btn-linie:hover{border-color:var(--gruen);color:var(--gruen-dunkel)}
+  .btn[disabled]{opacity:.45;cursor:not-allowed}
+
+  /* Kopf */
+  .kopf{position:sticky;top:0;z-index:50;background:rgba(244,248,247,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linie)}
+  .kopf .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+  .logo{display:flex;align-items:center;gap:11px}
+  .logo svg{width:38px;height:38px;flex:none}
+  .logo b{display:block;font-family:"Bricolage",sans-serif;font-weight:700;font-size:19px;letter-spacing:-.02em;line-height:1.05;white-space:nowrap;color:var(--tinte)}
+  .logo span{display:block;font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--text-2);margin-top:3px;white-space:nowrap}
+  .nav{display:flex;align-items:center;gap:28px}
+  .nav a{font-size:14.5px;font-weight:500;position:relative;padding:6px 0}
+  .nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--gruen);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
+  .nav a:not(.btn):hover::after{transform:scaleX(1)}
+  .nav .btn{min-height:42px;padding:0 16px;font-size:14.5px}
+  .burger{display:none;width:44px;height:44px;margin-right:-8px;background:none;border:0;cursor:pointer;position:relative}
+  .burger i{position:absolute;left:11px;right:11px;height:2px;border-radius:2px;background:var(--tinte);transition:transform .25s var(--ease),opacity .2s}
+  .burger i:nth-child(1){top:15px}.burger i:nth-child(2){top:21px}.burger i:nth-child(3){top:27px}
+  .burger[aria-expanded="true"] i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .burger[aria-expanded="true"] i:nth-child(2){opacity:0}
+  .burger[aria-expanded="true"] i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+  /* Status-Pille */
+  .status{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 11px;border-radius:999px;background:var(--papier);border:1px solid var(--linie);font-size:14px;font-weight:500;color:var(--text)}
+  .status b{font-weight:700}
+  .punkt{width:10px;height:10px;border-radius:50%;background:#9aa9a5;flex:none;position:relative}
+  [data-zustand="offen"] .punkt{background:var(--gruen-hell)}
+  [data-zustand="offen"] .punkt::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--gruen-hell);opacity:0;animation:puls 2s var(--ease) infinite}
+  [data-zustand="pause"] .punkt{background:var(--pause)}
+  [data-zustand="zu"] .punkt{background:var(--zu)}
+  @keyframes puls{0%{opacity:.7;transform:scale(.6)}100%{opacity:0;transform:scale(1.5)}}
+
+  /* Hero */
+  .hero{position:relative;overflow:hidden;background:
+      linear-gradient(180deg,rgba(244,248,247,0) 60%,var(--grund) 100%),
+      linear-gradient(rgba(11,127,108,.06) 1px,transparent 1px) 0 0/28px 28px,
+      linear-gradient(90deg,rgba(11,127,108,.06) 1px,transparent 1px) 0 0/28px 28px,
+      var(--grund)}
+  .hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center;padding-top:64px;padding-bottom:72px}
+  .hero h1{font-size:clamp(40px,5.6vw,72px);margin-top:22px;letter-spacing:-.03em;line-height:1.02}
+  .hero h1 em{font-style:normal;color:var(--gruen);display:block}
+  .hero-text>p{margin-top:20px;font-size:18px;color:var(--text-2);max-width:46ch}
+  .hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .hero-notiz{margin-top:18px;font-size:14px;color:var(--text-2);display:flex;align-items:flex-start;gap:8px;line-height:1.45}
+  .hero-notiz .ico{width:18px;height:18px;color:var(--gruen)}
+
+  .hero-foto{position:relative;min-height:470px;border-radius:24px;overflow:hidden;isolation:isolate;
+    background:
+      radial-gradient(120% 80% at 80% 0%,rgba(255,255,255,.18),rgba(255,255,255,0) 60%),
+      linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px) 0 0/24px 24px,
+      linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px) 0 0/24px 24px,
+      linear-gradient(160deg,#13a68c 0%,#0b7f6c 55%,#075c4e 100%);
+    box-shadow:0 30px 60px -30px rgba(7,92,78,.55)}
+  .hero-foto>svg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+  .hero-foto::after{content:"";position:absolute;inset:0;z-index:1;background:url(img/smartphoneklinik_hero.jpg) center/cover no-repeat}
+  .hero-schild{position:absolute;left:18px;bottom:18px;z-index:2;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.94);color:var(--tinte);font-size:14px;font-weight:600;box-shadow:0 10px 24px -12px rgba(0,0,0,.35)}
+  .hero-schild .ico{width:20px;height:20px;color:var(--gruen)}
+
+  section{padding:96px 0}
+
+  /* Reparaturen */
+  .kopfzeile{display:flex;justify-content:space-between;align-items:end;gap:20px 40px;flex-wrap:wrap}
+  .befunde{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+  .befund{background:var(--papier);border:1px solid var(--linie);border-radius:var(--r);padding:22px 22px 24px;transition:border-color .2s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease)}
+  @media(hover:hover){.befund:hover{border-color:var(--mint-2);transform:translateY(-2px);box-shadow:0 18px 30px -22px rgba(7,92,78,.45)}}
+  .befund-kopf{display:flex;align-items:center;justify-content:space-between}
+  .befund .bild{width:48px;height:48px;border-radius:12px;background:var(--mint);color:var(--gruen-dunkel);display:grid;place-items:center}
+  .befund .bild .ico{width:26px;height:26px}
+  .befund .nr{font-size:12px;font-weight:600;letter-spacing:.12em;color:#7f938e;font-variant-numeric:tabular-nums}
+  .befund h3{font-size:21px;margin-top:18px}
+  .befund p{color:var(--text-2);font-size:15px;margin-top:6px;line-height:1.5}
+  .befund.hinweis{background:var(--tinte);border-color:var(--tinte);color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+  .befund.hinweis h3{color:#fff;margin-top:0}
+  .befund.hinweis p{color:rgba(255,255,255,.76)}
+  .befund.hinweis a{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:#7fe0c9}
+  .befund.hinweis a .ico{width:18px;height:18px}
+
+  /* Wegweiser */
+  .weg{background:var(--papier);border-top:1px solid var(--linie);border-bottom:1px solid var(--linie)}
+  .weg-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
+  .weg-info{position:sticky;top:110px}
+  .weg-notiz{margin-top:28px;padding:16px 18px;border-radius:12px;background:var(--mint);font-size:14.5px;color:var(--text);line-height:1.5;display:flex;gap:12px}
+  .weg-notiz .ico{color:var(--gruen-dunkel);margin-top:1px}
+  .bogen{border:1px solid var(--linie);border-radius:20px;background:var(--grund);padding:30px}
+  .schritt{border:0;padding:0 0 26px;margin:0 0 26px;border-bottom:1px dashed var(--mint-2)}
+  .schritt legend{display:flex;align-items:center;gap:12px;font-family:"Bricolage",sans-serif;font-weight:650;font-size:19px;color:var(--tinte);padding:0;margin-bottom:14px}
+  .schritt legend .n{width:28px;height:28px;border-radius:50%;background:var(--papier);border:1.5px solid var(--gruen);color:var(--gruen-dunkel);display:grid;place-items:center;font-family:"Archivo",sans-serif;font-size:13px;font-weight:700;flex:none;transition:background .2s,color .2s}
+  .schritt.erledigt legend .n{background:var(--gruen);color:#fff}
+  .schritt legend small{font-family:"Archivo",sans-serif;font-weight:500;font-size:13px;color:var(--text-2)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{position:relative}
+  .chip input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+  .chip span{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;background:var(--papier);border:1px solid var(--linie);font-size:15px;font-weight:500;cursor:pointer;transition:background .18s,color .18s,border-color .18s;user-select:none}
+  .chip span:hover{border-color:var(--gruen)}
+  .chip input:checked+span{background:var(--gruen);border-color:var(--gruen);color:#fff}
+  .chip input:focus-visible+span{outline:2px solid var(--gruen);outline-offset:2px}
+  .schaeden{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .schaeden .chip span{flex-direction:column;justify-content:center;gap:6px;min-height:86px;padding:10px 8px;border-radius:12px;text-align:center;font-size:14px;line-height:1.25}
+  .schaeden .chip .ico{width:26px;height:26px;color:var(--gruen)}
+  .schaeden .chip input:checked+span .ico{color:#fff}
+  .modell{width:100%;min-height:50px;padding:12px 16px;background:var(--papier);border:1px solid var(--linie);border-radius:12px;font-size:16px;transition:border-color .2s,box-shadow .2s}
+  .modell:focus{outline:0;border-color:var(--gruen);box-shadow:0 0 0 3px rgba(11,127,108,.16)}
+  .modell::placeholder{color:#8a9c98}
+  .ergebnis{border-radius:16px;background:var(--papier);border:1.5px solid var(--linie);padding:22px;transition:border-color .25s}
+  .ergebnis.fertig{border-color:var(--gruen)}
+  .ergebnis .erg-kopf{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--gruen)}
+  .ergebnis .ekg{flex:1;height:18px;color:var(--mint-2)}
+  .ergebnis.fertig .ekg{color:var(--gruen-hell)}
+  .ergebnis .ekg path{stroke-dasharray:200;stroke-dashoffset:0}
+  .ergebnis.fertig .ekg path{animation:ekg 1.4s var(--ease)}
+  @keyframes ekg{from{stroke-dashoffset:200}to{stroke-dashoffset:0}}
+  .ergebnis h3{font-size:24px;margin-top:12px}
+  .ergebnis .erg-text{color:var(--text-2);margin-top:6px;font-size:16px}
+  .ergebnis .erg-extra{margin-top:10px;font-size:14.5px;padding:10px 12px;border-radius:10px;background:#fbf1dc;color:#6b4a07}
+  .ergebnis .erg-extra[hidden]{display:none}
+  .erg-btns{display:grid;grid-template-columns:1.3fr 1fr;gap:10px;margin-top:18px}
+  .erg-btns .btn{padding:0 14px}
+  .demo{margin-top:14px;padding:12px 14px;border-left:3px solid var(--gruen);background:var(--mint);border-radius:0 10px 10px 0;font-size:14.5px;line-height:1.45}
+  .demo[hidden]{display:none}
+  .demo b{display:block}
+  .neu{margin-top:14px;background:none;border:0;font-size:14px;font-weight:600;color:var(--text-2);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .neu:hover{color:var(--gruen-dunkel)}
+
+  /* Ablauf */
+  .schritte{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px;counter-reset:s}
+  .schritte li{position:relative;padding:28px 26px 28px;border-radius:var(--r);background:var(--papier);border:1px solid var(--linie)}
+  .schritte .nr{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--gruen);color:#fff;font-family:"Bricolage",sans-serif;font-weight:700;font-size:20px}
+  .schritte h3{font-size:22px;margin-top:18px}
+  .schritte p{color:var(--text-2);font-size:15.5px;margin-top:8px}
+  .schritte li:not(:last-child)::after{content:"";position:absolute;top:49px;right:-17px;width:18px;height:2px;background:var(--mint-2)}
+  .vorab{margin-top:22px;display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--text-2);max-width:70ch}
+  .vorab .ico{color:var(--gruen);margin-top:1px}
+  .vorab b{color:var(--text)}
+
+  /* Sprechstunde */
+  .sprech{background:var(--tinte);color:#fff}
+  .sprech h2{color:#fff}
+  .sprech .kicker{color:#7fe0c9}
+  .sprech .lead{color:rgba(255,255,255,.72)}
+  .sp-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+  .jetzt{margin-top:30px;padding:22px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+  .jetzt .zeile{display:flex;align-items:center;gap:12px;font-family:"Bricolage",sans-serif;font-size:24px;font-weight:650;line-height:1.2}
+  .jetzt .punkt{width:12px;height:12px}
+  .jetzt p{margin-top:8px;color:rgba(255,255,255,.72);font-size:15px}
+  .jetzt .uhr{margin-top:14px;font-size:13px;color:rgba(255,255,255,.55);font-variant-numeric:tabular-nums}
+  .plan{border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);padding:22px 24px}
+  .plan-achse,.tag{display:grid;grid-template-columns:96px 1fr 150px;gap:16px;align-items:center}
+  .plan-achse{font-size:11.5px;color:rgba(255,255,255,.5);font-variant-numeric:tabular-nums;padding-bottom:8px}
+  .achse{position:relative;height:16px}
+  .achse span{position:absolute;transform:translateX(-50%)}
+  .tag{padding:11px 0;border-top:1px solid rgba(255,255,255,.08);font-size:15px}
+  .tag .name{font-weight:600}
+  .tag .zeiten{text-align:right;color:rgba(255,255,255,.78);font-variant-numeric:tabular-nums;font-size:14.5px}
+  .spur{position:relative;height:12px;border-radius:6px;background:rgba(255,255,255,.07)}
+  .spur i{position:absolute;top:0;bottom:0;border-radius:6px;background:var(--gruen-hell)}
+  .spur .jetzt-strich{position:absolute;top:-6px;bottom:-6px;width:2px;margin-left:-1px;background:#fff;border-radius:2px;box-shadow:0 0 0 3px rgba(255,255,255,.15)}
+  .tag.heute{margin:0 -12px;padding:11px 12px;border-radius:10px;background:rgba(127,224,201,.1);border-top-color:transparent}
+  .tag.heute+.tag{border-top-color:transparent}
+  .tag.heute .name::after{content:"heute";margin-left:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7fe0c9}
+  .tag.zu .zeiten{color:rgba(255,255,255,.45)}
+  .plan-fuss{margin-top:14px;font-size:13px;color:rgba(255,255,255,.55)}
+
+  /* Anfahrt */
+  .an-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+  .daten{margin-top:28px;border-top:1px solid var(--linie)}
+  .daten div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:15px 0;border-bottom:1px solid var(--linie);font-size:16px}
+  .daten dt{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gruen);padding-top:4px}
+  .daten .gross{font-family:"Bricolage",sans-serif;font-size:26px;font-weight:650;line-height:1.2;color:var(--tinte)}
+  .daten a.gross:hover{color:var(--gruen)}
+  .karte{position:relative;display:block;border-radius:22px;overflow:hidden;min-height:360px;border:1px solid var(--linie);
+    background:
+      linear-gradient(rgba(11,127,108,.07) 1px,transparent 1px) 0 0/32px 32px,
+      linear-gradient(90deg,rgba(11,127,108,.07) 1px,transparent 1px) 0 0/32px 32px,
+      var(--mint);transition:box-shadow .25s var(--ease)}
+  .karte:hover{box-shadow:0 24px 40px -28px rgba(7,92,78,.6)}
+  .karte svg.pin{position:absolute;left:50%;top:44%;width:84px;height:84px;transform:translate(-50%,-60%);color:var(--gruen)}
+  .karte .ring{position:absolute;left:50%;top:44%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:1.5px dashed rgba(11,127,108,.35)}
+  .karte .k-text{position:absolute;left:18px;right:18px;bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:14px;background:var(--papier);box-shadow:0 12px 26px -18px rgba(7,92,78,.6)}
+  .karte .k-text b{display:block;font-family:"Bricolage",sans-serif;font-size:18px;font-weight:650;color:var(--tinte)}
+  .karte .k-text span{font-size:13.5px;color:var(--text-2)}
+  .karte .k-text .pfeil{width:40px;height:40px;border-radius:50%;background:var(--gruen);color:#fff;display:grid;place-items:center;flex:none}
+  .karte .k-text .pfeil .ico{width:20px;height:20px;stroke-width:2}
+  .osm-hinweis{margin-top:12px;font-size:13px;color:var(--text-2)}
+
+  /* Fuß */
+  footer{background:#0b211e;color:rgba(255,255,255,.7);padding:46px 0 30px;font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px 40px;flex-wrap:wrap}
+  footer .logo b{color:#fff}
+  footer .logo span{color:rgba(255,255,255,.55)}
+  footer nav{display:flex;gap:22px}
+  footer a:hover{color:#fff}
+  .f-unten a{white-space:nowrap}
+  .f-unten{width:100%;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;display:flex;justify-content:space-between;gap:8px 30px;flex-wrap:wrap}
+  .entwurf{width:100%;font-size:12px;color:rgba(255,255,255,.45)}
+  .entwurf a{text-decoration:underline;text-underline-offset:2px}
+
+  .ruf{display:none}
+
+  @media(max-width:1020px){
+    .befunde{grid-template-columns:repeat(2,1fr)}
+    .plan-achse,.tag{grid-template-columns:84px 1fr 130px}
+  }
+  @media(max-width:900px){
+    section{padding:52px 0}
+    .burger{display:block}
+    .nav{position:absolute;top:66px;left:0;right:0;background:var(--grund);border-bottom:1px solid var(--linie);flex-direction:column;align-items:stretch;gap:0;padding:6px var(--pad) 20px;box-shadow:0 18px 30px -18px rgba(15,43,39,.35);visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .22s var(--ease),transform .22s var(--ease),visibility .22s}
+    .nav.offen{visibility:visible;opacity:1;transform:none}
+    .nav a:not(.btn){padding:14px 0;font-size:17px;border-bottom:1px solid var(--linie)}
+    .nav a:not(.btn)::after{display:none}
+    .nav .btn{margin-top:16px;min-height:50px}
+
+    .hero .wrap{grid-template-columns:1fr;gap:28px;padding-top:28px;padding-bottom:40px}
+    .hero h1{font-size:clamp(36px,10.4vw,50px);margin-top:18px}
+    .hero-text>p{font-size:16.5px;margin-top:14px}
+    .hero-btns{margin-top:22px}
+    .hero-btns .btn{flex:1 1 100%}
+    .hero-foto{min-height:250px;border-radius:18px}
+    .hero-schild{left:12px;bottom:12px;font-size:13px;padding:8px 12px}
+
+    .lead{font-size:16px}
+    .befunde{grid-template-columns:1fr;gap:10px;margin-top:26px}
+    .befund{display:grid;grid-template-columns:44px 1fr;column-gap:14px;padding:16px}
+    .befund-kopf{display:contents}
+    .befund .bild{width:44px;height:44px;grid-row:1/3}
+    .befund .bild .ico{width:24px;height:24px}
+    .befund .nr{display:none}
+    .befund h3{font-size:18.5px;margin-top:0;grid-column:2;align-self:end}
+    .befund p{font-size:14.5px;margin-top:2px;grid-column:2}
+    .befund.hinweis{display:flex;gap:12px}
+    .befund.hinweis h3{align-self:auto}
+
+    .weg-grid,.sp-grid,.an-grid{grid-template-columns:1fr;gap:28px}
+    .weg-info{position:static}
+    .weg-notiz{margin-top:20px}
+    .bogen{padding:20px 16px;border-radius:16px}
+    .schritt{padding-bottom:20px;margin-bottom:20px}
+    .schritt legend{font-size:17.5px}
+    .chip span{padding:0 15px;min-height:44px;font-size:14.5px}
+    .schaeden{grid-template-columns:repeat(2,1fr)}
+    .schaeden .chip span{flex-direction:row;justify-content:flex-start;min-height:52px;padding:8px 12px;text-align:left;font-size:14px}
+    .schaeden .chip .ico{width:22px;height:22px}
+    .ergebnis{padding:18px 16px}
+    .ergebnis h3{font-size:21px}
+    .erg-btns{grid-template-columns:1fr}
+
+    .schritte{grid-template-columns:1fr;gap:10px;margin-top:26px}
+    .schritte li{display:grid;grid-template-columns:40px 1fr;column-gap:14px;padding:18px 16px}
+    .schritte .nr{width:40px;height:40px;font-size:18px;grid-row:1/3}
+    .schritte h3{margin-top:0;font-size:19px;align-self:center}
+    .schritte p{grid-column:2;font-size:14.5px;margin-top:2px}
+    .schritte li:not(:last-child)::after{top:auto;bottom:-11px;right:auto;left:35px;width:2px;height:12px}
+
+    .jetzt{margin-top:22px;padding:18px}
+    .jetzt .zeile{font-size:21px}
+    .plan{padding:16px 14px}
+    .plan-achse,.tag{grid-template-columns:30px 1fr 104px;gap:10px}
+    .tag{font-size:14.5px}
+    .tag .zeiten{font-size:13px;line-height:1.35}
+    .tag .lang{display:none}
+    .tag.heute{margin:0 -8px;padding:11px 8px}
+    .tag.heute .name::after{display:none}
+
+    .daten div{grid-template-columns:86px 1fr;padding:13px 0;font-size:15.5px}
+    .daten .gross{font-size:23px}
+    .karte{min-height:250px;border-radius:18px}
+
+    footer{padding:36px 0 104px}
+    .ruf{display:grid;grid-template-columns:1.45fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:rgba(244,248,247,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--linie);transform:translateY(110%);transition:transform .35s var(--ease)}
+    .ruf.da{transform:none}
+    .ruf .btn{min-height:48px;padding:0 10px;font-size:15px}
+  }
+  @media(min-width:901px){.tag .kurz{display:none}}
+  @media(max-width:360px){
+    .logo span{display:none}
+    .schaeden .chip span{font-size:13px;padding:8px 9px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-tel" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-display" viewBox="0 0 24 24"><rect x="5.5" y="2.5" width="13" height="19" rx="2.5"/><path d="M10.5 19h3"/><path d="M9 6.5l2.6 3-1.8 2.2 3.4 3.3M11.6 9.5l2.9-1.2"/></symbol>
+    <symbol id="i-akku" viewBox="0 0 24 24"><rect x="2.5" y="7.5" width="17" height="9" rx="2"/><path d="M21.5 10.5v3"/><path d="M5.5 10.5v3" stroke-width="2.4"/></symbol>
+    <symbol id="i-buchse" viewBox="0 0 24 24"><path d="M9 2.5v4.5M15 2.5v4.5"/><path d="M7 7h10v3.5a5 5 0 0 1-10 0z"/><path d="M12 15.5v3a3 3 0 0 0 3 3h1.5"/></symbol>
+    <symbol id="i-kamera" viewBox="0 0 24 24"><path d="M4.5 7h3l1.5-2.5h6L16.5 7h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/><circle cx="12" cy="13" r="3.8"/></symbol>
+    <symbol id="i-ton" viewBox="0 0 24 24"><rect x="8" y="2.5" width="6" height="11" rx="3"/><path d="M4.5 10.5a6.5 6.5 0 0 0 13 0"/><path d="M11 17v4M8 21h6"/><path d="M20 6.5a5 5 0 0 1 0 6"/></symbol>
+    <symbol id="i-wasser" viewBox="0 0 24 24"><path d="M12 2.8s6.2 6.6 6.2 11.2a6.2 6.2 0 0 1-12.4 0C5.8 9.4 12 2.8 12 2.8z"/><path d="M9 14.5a3 3 0 0 0 3 3"/></symbol>
+    <symbol id="i-rueck" viewBox="0 0 24 24"><rect x="5.5" y="2.5" width="13" height="19" rx="2.5"/><rect x="8" y="5" width="4.5" height="4.5" rx="1.2"/><path d="M16 11l-2.2 2.6 1.8 1.8-1.6 3.1"/></symbol>
+    <symbol id="i-frage" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.5a2.6 2.6 0 0 1 5 1c0 1.8-2.5 2.2-2.5 3.8"/><path d="M12 17.2v.1" stroke-width="2.2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5s7-6.4 7-12a7 7 0 0 0-14 0c0 5.6 7 12 7 12z"/><circle cx="12" cy="9.5" r="2.6"/></symbol>
+    <symbol id="i-pfeil" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></symbol>
+    <symbol id="i-uhr" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3.2 2"/></symbol>
+    <symbol id="i-schild" viewBox="0 0 24 24"><path d="M12 2.8l7.5 3v5.6c0 4.6-3.2 8.4-7.5 9.8-4.3-1.4-7.5-5.2-7.5-9.8V5.8z"/><path d="M8.8 12l2.2 2.2 4.4-4.4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><path d="M12 7.3v.1" stroke-width="2.2"/></symbol>
+  </defs>
+</svg>
+
+<header class="kopf">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Smartphone Klinik – Startseite">
+      <svg viewBox="0 0 38 38" aria-hidden="true">
+        <rect width="38" height="38" rx="10" fill="#0b7f6c"/>
+        <rect x="12" y="6.5" width="14" height="25" rx="3" fill="none" stroke="#fff" stroke-width="2.2"/>
+        <path d="M19 13.5v8M15 17.5h8" stroke="#7fe0c9" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M17.5 27.5h3" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <div><b>Smartphone Klinik</b><span>Handy-Reparatur · Heidenheim</span></div>
+    </a>
+    <button class="burger" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
+    <nav class="nav" id="nav" aria-label="Hauptnavigation">
+      <a href="#reparaturen">Reparaturen</a>
+      <a href="#wegweiser">Diagnose</a>
+      <a href="#ablauf">Ablauf</a>
+      <a href="#sprechstunde">Sprechstunde</a>
+      <a href="#anfahrt">Anfahrt</a>
+      <a class="btn btn-gruen" href="tel:+4973213557629"><svg class="ico"><use href="#i-tel"/></svg>07321 3557629</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inhalt">
+  <div class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-text">
+        <a class="status js-status" href="#sprechstunde" data-zustand="">
+          <span class="punkt" aria-hidden="true"></span>
+          <span class="js-status-text">Sprechstunde: Mo–Fr 10–13 und 14–18 Uhr, Sa 10–14 Uhr</span>
+        </a>
+        <h1>Display gesprungen. Akku schwach. <em>Wir schauen es uns an.</em></h1>
+        <p>Die Smartphone Klinik in der Hauptstraße repariert Handys. Wir verkaufen keine Geräte, wir bringen Ihres wieder in Ordnung. Kommen Sie in der Sprechstunde vorbei oder rufen Sie vorher an.</p>
+        <div class="hero-btns">
+          <a class="btn btn-gruen" href="tel:+4973213557629"><svg class="ico"><use href="#i-tel"/></svg>Anrufen: 07321 3557629</a>
+          <a class="btn btn-linie" href="#wegweiser"><svg class="ico"><use href="#i-plus"/></svg>Reparatur-Wegweiser</a>
+        </div>
+        <p class="hero-notiz"><svg class="ico"><use href="#i-schild"/></svg>Den Preis nennen wir Ihnen, bevor wir anfangen.</p>
+      </div>
+
+      <div class="hero-foto" role="img" aria-label="Illustration: Smartphone mit gesprungenem Display und Herzschlaglinie">
+        <svg viewBox="0 0 440 470" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="148" y="52" width="144" height="292" rx="26" stroke-width="3" fill="rgba(255,255,255,.07)"/>
+            <rect x="160" y="70" width="120" height="244" rx="12" stroke-width="1.5" stroke-opacity=".55"/>
+            <path d="M206 64h28" stroke-width="3"/>
+            <path d="M212 330h16" stroke-width="2.5" stroke-opacity=".7"/>
+            <g stroke-width="1.6" stroke-opacity=".85">
+              <path d="M246 112l-18 30 14 18-22 32 10 22"/>
+              <path d="M228 142l-34 -10"/>
+              <path d="M242 160l30 6"/>
+              <path d="M220 192l-28 14"/>
+              <path d="M246 112l20-26"/>
+            </g>
+            <path d="M0 262H168l12-34 16 72 14-62 10 26 10-2H440" stroke="#7fe0c9" stroke-width="3.2"/>
+          </g>
+          <g fill="#fff" fill-opacity=".9">
+            <path d="M362 92h8v-8h6v8h8v6h-8v8h-6v-8h-8z"/>
+            <path d="M64 372h6v-6h4.5v6h6v4.5h-6v6H70v-6h-6z" fill-opacity=".6"/>
+            <path d="M378 398h5v-5h3.6v5h5v3.6h-5v5H383v-5h-5z" fill-opacity=".5"/>
+          </g>
+          <circle cx="92" cy="112" r="34" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1.5" stroke-dasharray="3 6"/>
+        </svg>
+        <span class="hero-schild"><svg class="ico"><use href="#i-pin"/></svg>Hauptstraße 17 · Heidenheim</span>
+      </div>
+    </div>
+  </div>
+
+  <section id="reparaturen">
+    <div class="wrap">
+      <div class="kopfzeile">
+        <div>
+          <span class="kicker">Behandlungen</span>
+          <h2>Reparaturen nach Schaden.</h2>
+        </div>
+        <p class="lead">Sieben häufige Befunde, kurz erklärt. Steht Ihr Problem nicht in der Liste, rufen Sie trotzdem an.</p>
+      </div>
+      <ul class="befunde">
+        <li class="befund"><div class="befund-kopf"><span class="bild"><svg class="ico"><use href="#i-display"/></svg></span><span class="nr">01</span></div><h3>Display</h3><p>Sprung im Glas, schwarze Flecken, Touch reagiert nur teilweise. Wir tauschen die Displayeinheit.</p></li>
+        <li class="befund"><div class="befund-kopf"><span class="bild"><svg class="ico"><use href="#i-akku"/></svg></span><span class="nr">02</span></div><h3>Akku</h3><p>Das Handy hält keinen Tag mehr durch, schaltet sich früh ab oder wird warm. Ein neuer Akku schafft Abhilfe.</p></li>
+        <li class="befund"><div class="befund-kopf"><span class="bild"><svg class="ico"><use href="#i-buchse"/></svg></span><span class="nr">03</span></div><h3>Ladebuchse</h3><p>Das Kabel wackelt oder lädt nur in einer bestimmten Lage. Wir prüfen die Buchse und tauschen sie bei Bedarf.</p></li>
+        <li class="befund"><div class="befund-kopf"><span class="bild"><svg class="ico"><use href="#i-kamera"/></svg></span><span class="nr">04</span></div><h3>Kamera</h3><p>Unscharfe Bilder, ein Fleck im Foto oder ein gesprungenes Kameraglas. Wir sehen uns Linse und Modul an.</p></li>
+        <li class="befund"><div class="befund-kopf"><span class="bild"><svg class="ico"><use href="#i-ton"/></svg></span><span class="nr">05</span></div><h3>Lautsprecher &amp; Mikrofon</h3><p>Sie hören Ihr Gegenüber kaum, oder man versteht Sie schlecht. Wir prüfen Hörmuschel, Lautsprecher und Mikrofon.</p></li>
+        <li class="befund"><div class="befund-kopf"><span class="bild"><svg class="ico"><use href="#i-wasser"/></svg></span><span class="nr">06</span></div><h3>Wasserschaden</h3><p>Nicht laden, nicht einschalten, bald vorbeibringen. Wir öffnen das Gerät und prüfen, was sich retten lässt.</p></li>
+        <li class="befund"><div class="befund-kopf"><span class="bild"><svg class="ico"><use href="#i-rueck"/></svg></span><span class="nr">07</span></div><h3>Rückglas</h3><p>Die gläserne Rückseite ist gesprungen. Wir ersetzen sie, damit weder Splitter noch Feuchtigkeit Schaden anrichten.</p></li>
+        <li class="befund hinweis"><h3>Anderer Fehler</h3><p>Tasten, Software, Gerät startet nicht: Beschreiben Sie den Fehler am Telefon.</p><a href="tel:+4973213557629"><svg class="ico"><use href="#i-tel"/></svg>07321 3557629</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="weg" id="wegweiser">
+    <div class="wrap weg-grid">
+      <div class="weg-info">
+        <span class="kicker">Kurz-Diagnose</span>
+        <h2>Der Reparatur-Wegweiser.</h2>
+        <p class="lead">Wählen Sie Hersteller und Schaden. Am Ende steht Ihr Anliegen in einem Satz, mit dem Sie uns anrufen können.</p>
+        <p class="weg-notiz"><svg class="ico"><use href="#i-info"/></svg><span>Die eigentliche Diagnose stellen wir am Gerät, im Laden. Der Wegweiser sortiert nur Ihr Anliegen vor.</span></p>
+      </div>
+
+      <form class="bogen" id="bogen" novalidate>
+        <fieldset class="schritt" id="s-marke">
+          <legend><span class="n">1</span>Hersteller</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="marke" value="Apple"><span>Apple</span></label>
+            <label class="chip"><input type="radio" name="marke" value="Samsung"><span>Samsung</span></label>
+            <label class="chip"><input type="radio" name="marke" value="Xiaomi"><span>Xiaomi</span></label>
+            <label class="chip"><input type="radio" name="marke" value="Google"><span>Google</span></label>
+            <label class="chip"><input type="radio" name="marke" value="andere"><span>andere</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="schritt" id="s-modell">
+          <legend><span class="n">2</span><label for="modell">Modell</label> <small>optional</small></legend>
+          <input class="modell" id="modell" name="modell" type="text" maxlength="40" autocomplete="off" placeholder="z. B. Galaxy A52 oder iPhone 12">
+        </fieldset>
+
+        <fieldset class="schritt" id="s-schaden">
+          <legend><span class="n">3</span>Was fehlt dem Gerät?</legend>
+          <div class="chips schaeden">
+            <label class="chip"><input type="radio" name="schaden" value="Display"><span><svg class="ico"><use href="#i-display"/></svg>Display</span></label>
+            <label class="chip"><input type="radio" name="schaden" value="Akku"><span><svg class="ico"><use href="#i-akku"/></svg>Akku</span></label>
+            <label class="chip"><input type="radio" name="schaden" value="Ladebuchse"><span><svg class="ico"><use href="#i-buchse"/></svg>Ladebuchse</span></label>
+            <label class="chip"><input type="radio" name="schaden" value="Kamera"><span><svg class="ico"><use href="#i-kamera"/></svg>Kamera</span></label>
+            <label class="chip"><input type="radio" name="schaden" value="Lautsprecher/Mikrofon"><span><svg class="ico"><use href="#i-ton"/></svg>Lautsprecher, Mikrofon</span></label>
+            <label class="chip"><input type="radio" name="schaden" value="Wasserschaden"><span><svg class="ico"><use href="#i-wasser"/></svg>Wasserschaden</span></label>
+            <label class="chip"><input type="radio" name="schaden" value="Rückglas"><span><svg class="ico"><use href="#i-rueck"/></svg>Rückglas</span></label>
+            <label class="chip"><input type="radio" name="schaden" value="anderer Fehler"><span><svg class="ico"><use href="#i-frage"/></svg>Etwas anderes</span></label>
+          </div>
+        </fieldset>
+
+        <div class="ergebnis" id="ergebnis" aria-live="polite">
+          <div class="erg-kopf">Befund
+            <svg class="ekg" viewBox="0 0 200 18" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10h80l6-8 8 16 7-12 5 4h94" pathLength="200" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 id="erg-titel">Noch offen: Hersteller und Schaden</h3>
+          <p class="erg-text" id="erg-text">Tippen Sie oben an, was zutrifft. Das Modell können Sie auch weglassen.</p>
+          <p class="erg-extra" id="erg-extra" hidden>Bis zum Termin bitte nicht laden und nicht einschalten.</p>
+          <div class="erg-btns">
+            <a class="btn btn-gruen" href="tel:+4973213557629"><svg class="ico"><use href="#i-tel"/></svg>07321 3557629</a>
+            <button class="btn btn-linie" type="submit" id="senden" disabled>Anfrage senden</button>
+          </div>
+          <p class="demo" id="demo" role="status" hidden></p>
+          <button class="neu" type="button" id="neu" hidden>Neu beginnen</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section id="ablauf">
+    <div class="wrap">
+      <div class="kopfzeile">
+        <div>
+          <span class="kicker">So läuft es ab</span>
+          <h2>Drei Schritte bis zur Reparatur.</h2>
+        </div>
+        <p class="lead">Sie wissen vor der Reparatur, was sie kostet. Ohne Ihr Ja fangen wir nicht an.</p>
+      </div>
+      <ol class="schritte">
+        <li><span class="nr">1</span><h3>Vorbeikommen oder anrufen</h3><p>Bringen Sie das Handy in der Sprechstunde vorbei oder schildern Sie den Schaden am Telefon.</p></li>
+        <li><span class="nr">2</span><h3>Preis vorab</h3><p>Wir sehen uns das Gerät an und nennen Ihnen den Preis. Ob repariert wird, entscheiden Sie.</p></li>
+        <li><span class="nr">3</span><h3>Reparatur</h3><p>Wir reparieren das Gerät und sagen Ihnen bei der Annahme, wann Sie es abholen können.</p></li>
+      </ol>
+      <p class="vorab"><svg class="ico"><use href="#i-info"/></svg><span><b>Vor dem Besuch:</b> Wenn das Handy noch angeht, sichern Sie vorher Fotos und Kontakte.</span></p>
+    </div>
+  </section>
+
+  <section class="sprech" id="sprechstunde">
+    <div class="wrap sp-grid">
+      <div>
+        <span class="kicker">Sprechstunde</span>
+        <h2>Öffnungszeiten.</h2>
+        <p class="lead">Montag bis Freitag mit Mittagspause von 13 bis 14 Uhr, samstags durchgehend bis 14 Uhr.</p>
+        <div class="jetzt js-status" data-zustand="">
+          <div class="zeile"><span class="punkt" aria-hidden="true"></span><span class="js-status-kurz">Sprechstunde</span></div>
+          <p class="js-status-lang">Die aktuelle Lage erscheint hier, sobald die Seite geladen ist.</p>
+          <p class="uhr" id="uhr"></p>
+        </div>
+      </div>
+      <div class="plan" id="plan">
+        <div class="plan-achse" aria-hidden="true"><span></span><div class="achse" id="achse"></div><span></span></div>
+        <!-- Zeilen kommen aus dem Skript; ohne Skript bleibt diese Liste stehen -->
+        <div id="tage">
+          <div class="tag"><span class="name">Mo–Fr</span><div class="spur"></div><span class="zeiten">10–13 · 14–18 Uhr</span></div>
+          <div class="tag"><span class="name">Sa</span><div class="spur"></div><span class="zeiten">10–14 Uhr</span></div>
+          <div class="tag zu"><span class="name">So</span><div class="spur"></div><span class="zeiten">geschlossen</span></div>
+        </div>
+        <p class="plan-fuss">Zeitzone Heidenheim. Feiertage sind in der Anzeige nicht berücksichtigt.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="anfahrt">
+    <div class="wrap an-grid">
+      <div>
+        <span class="kicker">Anfahrt &amp; Kontakt</span>
+        <h2>Hauptstraße 17 in Heidenheim.</h2>
+        <dl class="daten">
+          <div><dt>Telefon</dt><dd><a class="gross" href="tel:+4973213557629">07321 3557629</a></dd></div>
+          <div><dt>Adresse</dt><dd>Smartphone Klinik<br>Hauptstraße 17<br>89522 Heidenheim an der Brenz</dd></div>
+          <div><dt>Leistung</dt><dd>Handy-Reparatur, kein Geräteverkauf</dd></div>
+        </dl>
+      </div>
+      <div>
+        <a class="karte" href="https://www.openstreetmap.org/?mlat=48.67688&amp;mlon=10.15191#map=18/48.67688/10.15191" target="_blank" rel="noopener noreferrer">
+          <span class="ring" aria-hidden="true"></span>
+          <svg class="pin ico" aria-hidden="true" style="stroke-width:1.3"><use href="#i-pin"/></svg>
+          <span class="k-text">
+            <span><b>Karte öffnen</b><span>Hauptstraße 17 auf OpenStreetMap</span></span>
+            <span class="pfeil" aria-hidden="true"><svg class="ico"><use href="#i-pfeil"/></svg></span>
+          </span>
+        </a>
+        <p class="osm-hinweis">Der Link öffnet OpenStreetMap in einem neuen Fenster. Auf dieser Seite ist keine Karte eingebettet.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Nach oben">
+      <svg viewBox="0 0 38 38" aria-hidden="true">
+        <rect width="38" height="38" rx="10" fill="#13a68c"/>
+        <rect x="12" y="6.5" width="14" height="25" rx="3" fill="none" stroke="#fff" stroke-width="2.2"/>
+        <path d="M19 13.5v8M15 17.5h8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M17.5 27.5h3" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <div><b>Smartphone Klinik</b><span>Handy-Reparatur · Heidenheim</span></div>
+    </a>
+    <nav aria-label="Rechtliches"><a href="#">Impressum</a><a href="#">Datenschutz</a></nav>
+    <div class="f-unten">
+      <span>Hauptstraße 17 · 89522 Heidenheim an der Brenz · <a href="tel:+4973213557629">07321 3557629</a></span>
+      <span>© 2026 Smartphone Klinik</span>
+    </div>
+    <p class="entwurf">Entwurf von Juschkin Labs · Inhalte teilweise Beispiele · <a href="#">Impressum</a></p>
+  </div>
+</footer>
+
+<div class="ruf" id="ruf">
+  <a class="btn btn-gruen" href="tel:+4973213557629"><svg class="ico"><use href="#i-tel"/></svg>07321 3557629</a>
+  <a class="btn btn-linie" href="#wegweiser">Diagnose</a>
+</div>
+
+<script>
+(function(){
+  var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+
+  /* Navigation */
+  var burger=$('.burger'), nav=$('#nav');
+  function menu(auf){
+    nav.classList.toggle('offen',auf);
+    burger.setAttribute('aria-expanded',auf);
+    burger.setAttribute('aria-label',auf?'Menü schließen':'Menü öffnen');
+  }
+  burger.addEventListener('click',function(){menu(!nav.classList.contains('offen'))});
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))menu(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('offen')){menu(false);burger.focus()}});
+  document.addEventListener('click',function(e){if(nav.classList.contains('offen')&&!e.target.closest('.kopf'))menu(false)});
+
+  /* Sprechstunde mit Live-Status (Europe/Berlin) */
+  var PLAN={1:[[600,780],[840,1080]],2:[[600,780],[840,1080]],3:[[600,780],[840,1080]],4:[[600,780],[840,1080]],5:[[600,780],[840,1080]],6:[[600,840]],0:[]};
+  var TAG=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+  var KURZ=['So','Mo','Di','Mi','Do','Fr','Sa'];
+  var WT={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+  var VON=480, BIS=1200; // Achse 8 bis 20 Uhr
+
+  function berlin(){
+    var d=new Date(), t={};
+    try{
+      new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Berlin',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})
+        .formatToParts(d).forEach(function(p){t[p.type]=p.value});
+      return {tag:WT[t.weekday],min:(+t.hour%24)*60+(+t.minute),hh:t.hour,mm:t.minute};
+    }catch(e){
+      return {tag:d.getDay(),min:d.getHours()*60+d.getMinutes(),hh:('0'+d.getHours()).slice(-2),mm:('0'+d.getMinutes()).slice(-2)};
+    }
+  }
+  function uhr(m){return Math.floor(m/60)+':'+('0'+m%60).slice(-2)}
+  function kurzUhr(m){return m%60?uhr(m):String(m/60)}
+
+  function lage(j){
+    var heute=PLAN[j.tag], i, b;
+    for(i=0;i<heute.length;i++){
+      b=heute[i];
+      if(j.min>=b[0]&&j.min<b[1]){
+        var rest=b[1]-j.min, mittag=i<heute.length-1;
+        return {z:'offen',kurz:'Jetzt geöffnet',
+          pille:'<b>Jetzt geöffnet</b> · bis '+uhr(b[1])+' Uhr',
+          lang:(rest<=30?'Noch '+rest+' Minuten, dann ':'Bis '+uhr(b[1])+' Uhr, dann ')+(mittag?'Mittagspause bis '+uhr(heute[i+1][0])+' Uhr.':'ist für heute Schluss.')};
+      }
+      if(j.min<b[0]){
+        if(i>0) return {z:'pause',kurz:'Mittagspause',
+          pille:'<b>Mittagspause</b> · ab '+uhr(b[0])+' Uhr wieder da',
+          lang:'Ab '+uhr(b[0])+' Uhr sind wir wieder für Sie da, bis '+uhr(b[1])+' Uhr.'};
+        return {z:'zu',kurz:'Noch geschlossen',
+          pille:'<b>Geschlossen</b> · öffnet heute um '+uhr(b[0])+' Uhr',
+          lang:'Heute öffnen wir um '+uhr(b[0])+' Uhr.'};
+      }
+    }
+    for(var k=1;k<=7;k++){
+      var t=(j.tag+k)%7;
+      if(PLAN[t].length){
+        var wann=k===1?'morgen':'am '+TAG[t];
+        return {z:'zu',kurz:'Geschlossen',
+          pille:'<b>Geschlossen</b> · öffnet '+wann+' um '+uhr(PLAN[t][0][0])+' Uhr',
+          lang:'Wir öffnen '+wann+' um '+uhr(PLAN[t][0][0])+' Uhr.'};
+      }
+    }
+  }
+
+  function achse(){
+    var a=$('#achse'), h='';
+    [8,10,12,14,16,18,20].forEach(function(s){h+='<span style="left:'+((s*60-VON)/(BIS-VON)*100)+'%">'+s+'</span>'});
+    a.innerHTML=h;
+  }
+  function tage(j){
+    var h='', reihen=[1,2,3,4,5,6,0];
+    reihen.forEach(function(t){
+      var bl=PLAN[t], spur='', txt;
+      bl.forEach(function(b){spur+='<i style="left:'+((b[0]-VON)/(BIS-VON)*100)+'%;width:'+((b[1]-b[0])/(BIS-VON)*100)+'%"></i>'});
+      if(t===j.tag&&j.min>=VON&&j.min<=BIS)spur+='<span class="jetzt-strich" style="left:'+((j.min-VON)/(BIS-VON)*100)+'%" title="jetzt"></span>';
+      txt=bl.length?bl.map(function(b){return kurzUhr(b[0])+'–'+kurzUhr(b[1])}).join(' · ')+'<span class="lang"> Uhr</span>':'geschlossen';
+      h+='<div class="tag'+(t===j.tag?' heute':'')+(bl.length?'':' zu')+'"><span class="name"><span class="lang">'+TAG[t]+'</span><span class="kurz">'+KURZ[t]+'</span></span><div class="spur" aria-hidden="true">'+spur+'</div><span class="zeiten">'+txt+'</span></div>';
+    });
+    $('#tage').innerHTML=h;
+  }
+  function status(){
+    var j=berlin(), l=lage(j);
+    $$('.js-status').forEach(function(el){el.setAttribute('data-zustand',l.z)});
+    $$('.js-status-text').forEach(function(el){el.innerHTML=l.pille});
+    $$('.js-status-kurz').forEach(function(el){el.textContent=l.kurz});
+    $$('.js-status-lang').forEach(function(el){el.textContent=l.lang});
+    $('#uhr').textContent='Stand: '+TAG[j.tag]+', '+j.hh+':'+j.mm+' Uhr';
+    tage(j);
+  }
+  achse(); status(); setInterval(status,30000);
+
+  /* Reparatur-Wegweiser */
+  var bogen=$('#bogen'), modell=$('#modell'), senden=$('#senden'), demo=$('#demo'), neu=$('#neu'), erg=$('#ergebnis');
+  function wert(n){var r=bogen.querySelector('input[name="'+n+'"]:checked');return r?r.value:''}
+  function geraet(marke,mod){
+    if(marke==='andere') return mod||'anderer Hersteller';
+    if(!mod) return marke;
+    return mod.toLowerCase().indexOf(marke.toLowerCase())===0?mod:marke+' '+mod;
+  }
+  function wegweiser(){
+    var marke=wert('marke'), schaden=wert('schaden'), mod=modell.value.trim().replace(/\s+/g,' ');
+    $('#s-marke').classList.toggle('erledigt',!!marke);
+    $('#s-modell').classList.toggle('erledigt',!!mod);
+    $('#s-schaden').classList.toggle('erledigt',!!schaden);
+    var fertig=!!(marke&&schaden);
+    erg.classList.toggle('fertig',fertig);
+    senden.disabled=!fertig;
+    neu.hidden=!(marke||schaden||mod);
+    demo.hidden=true;
+    $('#erg-extra').hidden=schaden!=='Wasserschaden';
+    if(!fertig){
+      var offen=[];
+      if(!marke)offen.push('Hersteller');
+      if(!schaden)offen.push('Schaden');
+      $('#erg-titel').textContent='Noch offen: '+offen.join(' und ');
+      $('#erg-text').textContent='Tippen Sie oben an, was zutrifft. Das Modell können Sie auch weglassen.';
+      return;
+    }
+    $('#erg-titel').textContent='Ihr Anliegen: '+geraet(marke,mod)+', '+schaden+'.';
+    $('#erg-text').textContent='Rufen Sie an – wir nennen Ihnen den Preis vorab.';
+  }
+  bogen.addEventListener('change',wegweiser);
+  modell.addEventListener('input',wegweiser);
+  bogen.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(senden.disabled)return;
+    demo.innerHTML='<b>Demo-Ansicht – es wurde nichts versendet.</b>Auf der fertigen Website ginge Ihr Anliegen direkt an die Smartphone Klinik.';
+    demo.hidden=false;
+  });
+  neu.addEventListener('click',function(){
+    bogen.reset();
+    wegweiser();
+    $('#s-marke input').focus();
+  });
+  wegweiser();
+
+  /* Aktionsbalken unten (Handy) */
+  var ruf=$('#ruf'), fuss=$('footer'), tick=false;
+  function rufCheck(){
+    var f=fuss.getBoundingClientRect();
+    ruf.classList.toggle('da',window.scrollY>360&&f.top>window.innerHeight-20);
+    tick=false;
+  }
+  window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(rufCheck)}},{passive:true});
+  rufCheck();
+})();
+</script>
+</body>
+</html>

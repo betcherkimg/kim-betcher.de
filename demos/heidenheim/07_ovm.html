@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OVM Versicherungsmakler – Ihr Makler in Heidenheim, Leonhardstraße 10</title>
+<meta name="description" content="OVM Ostwürttembergisches Versicherungs-Makler Büro in Heidenheim an der Brenz: Beratung und Vergleich für Privat- und Firmenkunden, Betreuung im Schadenfall. Leonhardstraße 10, Rückruf anfordern.">
+<meta name="theme-color" content="#1f3047">
+<link rel="icon" href="data:,">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  @font-face{font-family:"Bricolage";src:url(fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+  @font-face{font-family:"Archivo";src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+  :root{
+    --blau:#1f3047;
+    --blau-tief:#18263a;
+    --blau-karte:#283b55;
+    --blau-linie:#3a4f6d;
+    --sand:#ece1cb;
+    --sand-hell:#f6f0e4;
+    --papier:#fbf8f2;
+    --linie:#e0d5bf;
+    --linie-2:#cfc2a8;
+    --messing:#c9a062;
+    --messing-dunkel:#8a6326;
+    --text:#1c2838;
+    --text-2:#56606d;
+    --wrap:1160px;
+    --pad:22px;
+    --serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+  body{font-family:"Archivo",-apple-system,"Segoe UI",sans-serif;background:var(--sand-hell);color:var(--text);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:"Bricolage","Archivo",sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+  p{text-wrap:pretty}
+  a{color:inherit;text-decoration:none}
+  svg{display:block;max-width:100%}
+  button,input,select,textarea{font:inherit;color:inherit}
+  ul,ol{list-style:none}
+  :focus-visible{outline:2px solid var(--messing);outline-offset:3px;border-radius:3px}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+  .skip{position:absolute;left:-999px;top:8px;background:var(--blau);color:#fff;padding:10px 14px;z-index:100}
+  .skip:focus{left:8px}
+
+  .kicker{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--messing-dunkel)}
+  .kicker::before{content:"";width:22px;height:1px;background:currentColor}
+  .dunkel .kicker,.hero .kicker{color:var(--messing)}
+  h2{font-size:clamp(30px,4.2vw,46px);margin-top:14px}
+  h2 em,h1 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+  .lead{color:var(--text-2);margin-top:14px;max-width:56ch;font-size:17px}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;font-weight:600;font-size:15.5px;border:1px solid transparent;border-radius:999px;cursor:pointer;transition:background .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease)}
+  .btn:active{transform:translateY(1px)}
+  .btn svg{width:18px;height:18px;flex:none}
+  .btn-sand{background:var(--sand);color:var(--blau)}
+  .btn-sand:hover{background:#fff}
+  .btn-blau{background:var(--blau);color:#fff}
+  .btn-blau:hover{background:var(--blau-tief)}
+  .btn-linie{border-color:rgba(236,225,203,.45);color:var(--sand)}
+  .btn-linie:hover{background:rgba(236,225,203,.1);border-color:var(--sand)}
+
+  /* Kopf */
+  .kopf{position:sticky;top:0;z-index:50;background:rgba(246,240,228,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linie)}
+  .kopf .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+  .logo{display:flex;align-items:center;gap:12px;min-width:0}
+  .logo svg{width:40px;height:40px;flex:none}
+  .logo b{display:block;font-family:"Bricolage",sans-serif;font-weight:700;font-size:21px;letter-spacing:.02em;line-height:1}
+  .logo span{display:block;font-size:10.5px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--text-2);margin-top:5px;white-space:nowrap}
+  .nav{display:flex;align-items:center;gap:28px}
+  .nav a{font-size:14.5px;font-weight:500;position:relative;padding:6px 0}
+  .nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--messing-dunkel);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
+  .nav a:not(.btn):hover::after{transform:scaleX(1)}
+  .nav .btn{min-height:42px;padding:0 18px;font-size:14.5px}
+  .burger{display:none;width:44px;height:44px;margin-right:-8px;background:none;border:0;cursor:pointer;position:relative}
+  .burger i{position:absolute;left:11px;right:11px;height:2px;background:var(--blau);transition:transform .25s var(--ease),opacity .2s}
+  .burger i:nth-child(1){top:15px}.burger i:nth-child(2){top:21px}.burger i:nth-child(3){top:27px}
+  .burger[aria-expanded="true"] i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .burger[aria-expanded="true"] i:nth-child(2){opacity:0}
+  .burger[aria-expanded="true"] i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+  /* Hero */
+  .hero{position:relative;background:var(--blau);color:#fff;overflow:hidden;isolation:isolate}
+  .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 90% at 85% 10%,rgba(201,160,98,.16),transparent 60%),radial-gradient(60% 80% at 0% 100%,rgba(15,26,40,.55),transparent 70%)}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center;padding-top:76px;padding-bottom:40px}
+  h1{font-size:clamp(46px,6.4vw,82px);margin-top:18px;letter-spacing:-.03em;line-height:1}
+  h1 em{color:var(--messing);display:inline-block}
+  .hero-text>p{margin-top:22px;font-size:18px;color:rgba(255,255,255,.82);max-width:44ch}
+  .hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .adresse{display:flex;align-items:center;gap:10px;margin-top:28px;font-size:14.5px;color:rgba(255,255,255,.7)}
+  .adresse svg{width:18px;height:18px;color:var(--messing);flex:none}
+
+  .portrait{position:relative;margin:0;aspect-ratio:4/5;max-height:540px;border-radius:18px 18px 120px 18px;overflow:hidden;background:linear-gradient(165deg,#f1e7d3 0%,#e4d5b8 100%);box-shadow:0 30px 60px -30px rgba(0,0,0,.55)}
+  .portrait .platz{position:absolute;inset:0;width:100%;height:100%}
+  .portrait .foto{position:absolute;inset:0;background:url(img/ovm_hero.jpg) center 30%/cover no-repeat}
+  .portrait figcaption{position:absolute;left:18px;right:18px;bottom:18px;padding:16px 18px;background:rgba(31,48,71,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:12px 12px 90px 12px;color:#fff}
+  .portrait figcaption b{display:block;font-family:"Bricolage",sans-serif;font-weight:600;font-size:20px;letter-spacing:-.01em}
+  .portrait figcaption span{display:block;font-size:13.5px;color:rgba(255,255,255,.72);margin-top:2px}
+
+  .huegel{display:block;width:100%;height:clamp(80px,10vw,150px);margin-top:10px}
+
+  section{padding:96px 0}
+
+  /* Makler */
+  .mk-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:start}
+  .vergleich{background:var(--papier);border:1px solid var(--linie);border-radius:16px;overflow:hidden}
+  .vg-kopf,.vg-zeile{display:grid;grid-template-columns:110px 1fr 1fr}
+  .vg-kopf div{padding:16px 18px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--text-2)}
+  .vg-kopf .wir{background:var(--blau);color:var(--sand)}
+  .vg-zeile{border-top:1px solid var(--linie)}
+  .vg-zeile>*{padding:16px 18px;font-size:15px;line-height:1.45}
+  .vg-zeile dt{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--messing-dunkel);padding-top:19px}
+  .vg-zeile .sie{color:var(--text-2)}
+  .vg-zeile .wir{background:#eef1f5;font-weight:500;color:var(--blau)}
+  .mk-punkte{margin-top:30px;display:grid;gap:0;border-top:1px solid var(--linie)}
+  .mk-punkte li{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:14px 0;border-bottom:1px solid var(--linie);font-size:15.5px}
+  .mk-punkte svg{width:20px;height:20px;color:var(--messing-dunkel);margin-top:2px}
+  .mk-punkte b{font-weight:600}
+
+  /* Sparten */
+  .sparten{background:var(--papier);border-top:1px solid var(--linie);border-bottom:1px solid var(--linie)}
+  .sp-kopf{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+  .tabs{display:inline-flex;padding:5px;background:var(--sand);border-radius:999px;gap:4px}
+  .tabs button{background:none;border:0;border-radius:999px;padding:11px 22px;font-weight:600;font-size:15px;color:var(--text-2);cursor:pointer;transition:background .2s,color .2s}
+  .tabs button[aria-selected="true"]{background:var(--blau);color:#fff}
+  .karten{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+  .karten[hidden]{display:none}
+  .js .karten{animation:rein .45s var(--ease)}
+  @keyframes rein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .karte{background:#fff;border:1px solid var(--linie);border-radius:14px;padding:22px 20px 24px;transition:border-color .2s,transform .25s var(--ease)}
+  @media(hover:hover){.karte:hover{border-color:var(--linie-2);transform:translateY(-2px)}}
+  .karte .ic{width:44px;height:44px;border-radius:50%;background:var(--sand-hell);display:grid;place-items:center;color:var(--blau)}
+  .karte .ic svg{width:22px;height:22px}
+  .karte h3{font-size:20px;margin-top:16px}
+  .karte p{color:var(--text-2);font-size:14.5px;margin-top:6px;line-height:1.5}
+  .karten-fuss{margin-top:26px;font-size:15px;color:var(--text-2)}
+  .karten-fuss a{color:var(--blau);font-weight:600;border-bottom:1px solid var(--messing)}
+
+  /* Check */
+  .dunkel{background:var(--blau);color:#fff}
+  .dunkel .lead{color:rgba(255,255,255,.74)}
+  .check-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:72px;align-items:start}
+  .hinweis-box{margin-top:30px;padding:18px 20px;border-left:2px solid var(--messing);background:rgba(255,255,255,.05);font-size:14.5px;color:rgba(255,255,255,.78);border-radius:0 10px 10px 0}
+  .hinweis-box b{display:block;color:#fff;font-family:"Bricolage",sans-serif;font-weight:600;font-size:17px;margin-bottom:4px}
+  .check{background:var(--blau-karte);border:1px solid var(--blau-linie);padding:28px;border-radius:18px}
+  .frage{padding:0 0 16px;margin:0 0 16px;border-bottom:1px solid var(--blau-linie);display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
+  .frage .q{font-size:15.5px;font-weight:500;flex:1 1 200px}
+  .frage .q small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--messing);font-weight:700;margin-bottom:2px}
+  .seg{display:flex;border:1px solid #556a88;border-radius:999px;overflow:hidden}
+  .seg label{position:relative;cursor:pointer}
+  .seg input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+  .seg span{display:block;padding:9px 16px;font-size:14px;font-weight:600;color:rgba(255,255,255,.8);border-left:1px solid #556a88;transition:background .18s,color .18s;white-space:nowrap}
+  .seg label:first-child span{border-left:0}
+  .seg input:checked+span{background:var(--sand);color:var(--blau)}
+  .seg input:focus-visible+span{outline:2px solid #fff;outline-offset:-3px}
+  .fortschritt{display:flex;gap:5px;margin-bottom:14px}
+  .fortschritt i{height:4px;flex:1;background:var(--blau-linie);border-radius:2px;transition:background .3s}
+  .fortschritt i.an{background:var(--messing)}
+  .ergebnis h3{font-size:22px}
+  .ergebnis #erg-inhalt>p{font-size:14.5px;color:rgba(255,255,255,.75);margin-top:6px}
+  .themen{margin-top:14px;display:grid;gap:8px}
+  .themen li{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:12px 14px;background:rgba(255,255,255,.05);border:1px solid var(--blau-linie);border-radius:10px;animation:rein .35s var(--ease) both}
+  .themen .tag{grid-row:1/3;align-self:start;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blau);background:var(--messing);border-radius:999px;padding:3px 9px;margin-top:2px;white-space:nowrap}
+  .themen b{font-size:15.5px;font-weight:600}
+  .themen p{font-size:14px;color:rgba(255,255,255,.74);line-height:1.45}
+  .erg-btns{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:18px}
+  .erg-btns .zurueck{background:none;border:0;color:rgba(255,255,255,.7);font-size:14px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.35);padding:2px 0}
+  .erg-btns .zurueck:hover{color:#fff}
+
+  /* Ablauf */
+  .ablauf-kopf{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+  .schritte{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px;counter-reset:s}
+  .schritte li{position:relative;padding:28px 26px 30px;background:var(--papier);border:1px solid var(--linie);border-radius:16px}
+  .schritte .nr{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--blau);color:var(--sand);font-family:var(--serif);font-style:italic;font-size:18px}
+  .schritte h3{font-size:23px;margin-top:18px}
+  .schritte p{color:var(--text-2);font-size:15px;margin-top:8px}
+  .schritte li:last-child{background:var(--blau);border-color:var(--blau);color:#fff}
+  .schritte li:last-child .nr{background:var(--messing);color:var(--blau)}
+  .schritte li:last-child p{color:rgba(255,255,255,.78)}
+
+  /* Rückruf */
+  .rueckruf{background:var(--sand)}
+  .k-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:72px;align-items:start}
+  .besuch{margin-top:30px;background:var(--papier);border:1px solid var(--linie-2);border-radius:16px;overflow:hidden}
+  .besuch .skizze{display:block;width:100%;height:auto;background:var(--blau)}
+  .besuch-text{padding:20px 22px 22px}
+  .besuch-text b{display:block;font-family:"Bricolage",sans-serif;font-weight:600;font-size:22px;letter-spacing:-.01em;line-height:1.2}
+  .besuch-text address{font-style:normal;margin-top:8px;color:var(--text-2)}
+  .besuch-text a{display:inline-block;margin-top:10px;font-weight:600;color:var(--blau);border-bottom:1px solid var(--messing)}
+  .offen{margin-top:16px;padding-top:14px;border-top:1px dashed var(--linie-2);font-size:13.5px;color:var(--text-2)}
+  .anfrage{background:var(--papier);padding:30px;border:1px solid var(--linie-2);border-radius:18px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .anfrage.blink{animation:blink 1.2s var(--ease)}
+  @keyframes blink{0%{box-shadow:0 0 0 0 rgba(201,160,98,.0)}30%{box-shadow:0 0 0 6px rgba(201,160,98,.45)}100%{box-shadow:0 0 0 0 rgba(201,160,98,0)}}
+  .anfrage h3{grid-column:1/-1;font-size:22px}
+  .feld{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .feld.voll{grid-column:1/-1}
+  .feld>label,.feld .lbl{font-size:13px;font-weight:600}
+  .feld input,.feld select,.feld textarea{width:100%;min-height:50px;padding:11px 14px;background:#fff;border:1px solid #cdbfa3;border-radius:10px;font-size:16px;transition:border-color .2s,box-shadow .2s}
+  .feld textarea{min-height:96px;resize:vertical;line-height:1.45}
+  .feld input:focus,.feld select:focus,.feld textarea:focus{outline:0;border-color:var(--blau);box-shadow:0 0 0 3px rgba(31,48,71,.15)}
+  .zeit{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .zeit label{position:relative;cursor:pointer}
+  .zeit input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+  .zeit span{display:block;text-align:center;padding:12px 4px;border:1px solid #cdbfa3;border-radius:10px;background:#fff;font-size:14.5px;font-weight:600;transition:background .18s,color .18s,border-color .18s}
+  .zeit input:checked+span{background:var(--blau);border-color:var(--blau);color:#fff}
+  .zeit input:focus-visible+span{outline:2px solid var(--messing);outline-offset:2px}
+  .anfrage .btn{grid-column:1/-1;width:100%}
+  .klein{grid-column:1/-1;font-size:12.5px;color:var(--text-2);line-height:1.5}
+  .f-hinweis{grid-column:1/-1;padding:14px 16px;background:#efe3cc;border-left:2px solid var(--messing-dunkel);border-radius:0 10px 10px 0;font-size:14.5px;line-height:1.5}
+  .f-hinweis[hidden]{display:none}
+  .f-hinweis b{display:block}
+
+  /* Fuß */
+  footer{background:var(--blau-tief);color:rgba(255,255,255,.7);padding:0 0 30px;font-size:14px}
+  .fuss-huegel{display:block;width:100%;height:clamp(50px,6vw,90px);background:var(--sand)}
+  .fuss-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:30px 48px;padding-top:36px;padding-bottom:30px}
+  footer .logo b{color:#fff}
+  footer .logo span{color:rgba(255,255,255,.58)}
+  .fuss-firma{margin-top:16px;line-height:1.55}
+  footer h4{font-size:11.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--messing);margin-bottom:10px}
+  footer address{font-style:normal;line-height:1.6}
+  footer nav{display:flex;flex-direction:column;gap:6px}
+  footer a:hover{color:#fff}
+  .f-unten{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;font-size:12.5px;display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;color:rgba(255,255,255,.55)}
+  .f-unten a{border-bottom:1px solid rgba(255,255,255,.3)}
+
+  .ruf{display:none}
+
+  .js .rv{opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .js .rv.da{opacity:1;transform:none}
+
+  @media(max-width:1020px){
+    .karten{grid-template-columns:repeat(2,1fr)}
+  }
+  @media(max-width:900px){
+    section{padding:52px 0}
+    .burger{display:block}
+    .nav{position:absolute;top:68px;left:0;right:0;background:var(--sand-hell);border-bottom:1px solid var(--linie);flex-direction:column;align-items:stretch;gap:0;padding:6px var(--pad) 20px;box-shadow:0 18px 30px -18px rgba(31,48,71,.35);visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .22s var(--ease),transform .22s var(--ease),visibility .22s}
+    .nav.offen{visibility:visible;opacity:1;transform:none}
+    .nav a:not(.btn){padding:14px 0;font-size:17px;border-bottom:1px solid var(--linie)}
+    .nav a:not(.btn)::after{display:none}
+    .nav .btn{margin-top:16px;min-height:52px}
+
+    .hero-grid{grid-template-columns:1fr;gap:30px;padding-top:40px;padding-bottom:16px}
+    h1{font-size:clamp(42px,12.4vw,58px);margin-top:14px}
+    .hero-text>p{font-size:16.5px;margin-top:16px}
+    .hero-btns{margin-top:24px}
+    .hero-btns .btn{flex:1 1 100%}
+    .adresse{margin-top:20px;font-size:14px}
+    .portrait{aspect-ratio:1/1;max-height:none;border-radius:16px 16px 90px 16px}
+    .portrait figcaption{left:12px;right:12px;bottom:12px;padding:13px 16px}
+    .portrait figcaption b{font-size:18px}
+    .huegel{margin-top:0}
+
+    .mk-grid,.check-grid,.k-grid{grid-template-columns:1fr;gap:28px}
+    .vg-kopf,.vg-zeile{grid-template-columns:1fr 1fr}
+    .vg-kopf .leer{display:none}
+    .vg-zeile dt{grid-column:1/-1;padding:12px 14px 0;background:var(--papier)}
+    .vg-zeile>*{padding:6px 14px 13px;font-size:14px}
+    .vg-zeile dt+dd{padding-top:6px}
+    .vg-kopf div{padding:12px 14px;font-size:11px}
+    .mk-punkte{margin-top:22px}
+    .mk-punkte li{font-size:15px;padding:12px 0}
+
+    .tabs{width:100%}
+    .tabs button{flex:1;padding:11px 8px}
+    .karten{grid-template-columns:1fr;gap:0;margin-top:24px;border-top:1px solid var(--linie)}
+    .karte{display:grid;grid-template-columns:40px 1fr;column-gap:14px;background:none;border:0;border-bottom:1px solid var(--linie);border-radius:0;padding:14px 0}
+    .karte .ic{width:40px;height:40px;background:var(--sand)}
+    .karte .ic svg{width:20px;height:20px}
+    .karte h3{font-size:18px;margin-top:0;align-self:center}
+    .karte p{grid-column:2;font-size:14px;margin-top:3px}
+
+    .check{padding:20px 16px}
+    .frage{padding-bottom:12px;margin-bottom:12px;gap:8px}
+    .frage .q{flex:1 1 100%;font-size:15px}
+    .seg{width:100%}
+    .seg label{flex:1}
+    .seg span{text-align:center;padding:10px 4px;font-size:13.5px}
+    .hinweis-box{margin-top:22px;padding:14px 16px}
+    .themen li{padding:11px 12px;grid-template-columns:1fr}
+    .themen .tag{grid-row:auto;justify-self:start;margin-top:0}
+    .erg-btns .btn{width:100%}
+
+    .schritte{grid-template-columns:1fr;gap:10px;margin-top:26px}
+    .schritte li{display:grid;grid-template-columns:40px 1fr;column-gap:14px;padding:18px 16px}
+    .schritte h3{font-size:19.5px;margin-top:0;align-self:center}
+    .schritte p{grid-column:2;font-size:14.5px;margin-top:4px}
+
+    .anfrage{padding:20px 16px;grid-template-columns:1fr;gap:12px}
+    .besuch{margin-top:22px}
+    .lead.opt{display:none}
+    .lead{font-size:16px}
+
+    .fuss-grid{grid-template-columns:1fr;gap:22px;padding-top:26px}
+    footer{padding-bottom:100px}
+    .ruf{display:grid;grid-template-columns:1.6fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:rgba(246,240,228,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--linie);transform:translateY(110%);transition:transform .35s var(--ease)}
+    .ruf.da{transform:none}
+    .ruf .btn{min-height:48px;padding:0 10px;font-size:15px}
+    .ruf .btn-linie{border-color:var(--linie-2);color:var(--blau)}
+  }
+  @media(max-width:360px){
+    .logo span{display:none}
+    .seg span{font-size:12.5px;padding:10px 2px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .js .rv{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="OVM Versicherungsmakler – Startseite">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="10" fill="#1f3047"/>
+        <path d="M5 27c5-4 9-6 14-5s9-4 16-3" fill="none" stroke="#c9a062" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M5 32c6-2 12-3 18-2s9 0 12-1" fill="none" stroke="#ece1cb" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>
+        <circle cx="27" cy="12" r="4" fill="#ece1cb"/>
+      </svg>
+      <div><b>OVM</b><span>Versicherungsmakler · Heidenheim</span></div>
+    </a>
+    <button class="burger" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
+    <nav class="nav" id="nav" aria-label="Hauptnavigation">
+      <a href="#makler">Warum Makler</a>
+      <a href="#sparten">Versicherungen</a>
+      <a href="#check">Check</a>
+      <a href="#ablauf">Ablauf</a>
+      <a class="btn btn-blau" href="#rueckruf">Rückruf anfordern</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inhalt">
+  <div class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <span class="kicker">Versicherungsmakler in Heidenheim</span>
+        <h1>Wir stehen auf <em>Ihrer Seite.</em></h1>
+        <p>Als Makler arbeiten wir in Ihrem Auftrag. Wir vergleichen Angebote mehrerer Versicherer, erklären die Unterschiede und helfen, wenn ein Schaden passiert.</p>
+        <div class="hero-btns">
+          <a class="btn btn-sand" href="#rueckruf">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/><path d="M15 3h6v6M21 3l-6 6"/></svg>
+            Rückruf anfordern
+          </a>
+          <a class="btn btn-linie" href="#check">Versicherungs-Check starten</a>
+        </div>
+        <p class="adresse">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          Leonhardstraße 10 · 89518 Heidenheim an der Brenz
+        </p>
+      </div>
+      <figure class="portrait">
+        <svg class="platz" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <circle cx="318" cy="112" r="30" fill="#f8f2e6"/>
+          <path d="M0 250c60-26 120-34 180-26s130-22 220-12v288H0z" fill="#e6d8bc"/>
+          <path d="M0 250c60-26 120-34 180-26s130-22 220-12" fill="none" stroke="#c9a062" stroke-width="2" opacity=".7"/>
+          <path d="M0 300c80-18 150-14 220-4s120-8 180-14v218H0z" fill="#dccaa8"/>
+          <circle cx="200" cy="250" r="62" fill="#cdb894"/>
+          <path d="M72 500c6-104 62-160 128-160s122 56 128 160z" fill="#cdb894"/>
+        </svg>
+        <div class="foto" role="img" aria-label="Foto: Ihr Ansprechpartner im Büro in der Leonhardstraße"></div>
+        <figcaption><b>Ihr Makler in Heidenheim</b><span>Persönlich im Büro in der Leonhardstraße 10</span></figcaption>
+      </figure>
+    </div>
+    <svg class="huegel" viewBox="0 0 1440 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path d="M0 92C150 66 290 70 450 80s290-44 440-34 330 36 550 12V160H0z" fill="#27395a" opacity=".55"/>
+      <path d="M0 92C150 66 290 70 450 80s290-44 440-34 330 36 550 12" fill="none" stroke="#c9a062" stroke-width="1.4" opacity=".55"/>
+      <path d="M0 122c200-22 360-16 540-20s250-32 360-30 300 26 540 18V160H0z" fill="#2c4061"/>
+      <g fill="#2c4061">
+        <rect x="846" y="56" width="72" height="20"/>
+        <rect x="840" y="44" width="12" height="32"/>
+        <rect x="904" y="40" width="12" height="36"/>
+        <path d="M838 44l8-9 8 9zM902 40l8-10 8 10z"/>
+        <rect x="866" y="49" width="30" height="8"/>
+      </g>
+      <path d="M0 146c240-14 460 6 720-4s460-16 720-6V160H0z" fill="#f6f0e4"/>
+      <path d="M210 138c120-10 260 6 420 0" fill="none" stroke="#c9a062" stroke-width="1.2" opacity=".45"/>
+    </svg>
+  </div>
+
+  <section id="makler">
+    <div class="wrap mk-grid">
+      <div class="rv">
+        <span class="kicker">Was ein Makler anders macht</span>
+        <h2>Wir arbeiten für Sie, <em>nicht für eine Gesellschaft.</em></h2>
+        <p class="lead">Viele Versicherungen werden über Vertreter verkauft, die an ein Unternehmen gebunden sind. Ein Makler ist an keinen Versicherer gebunden. Er hört zu, vergleicht und empfiehlt, was zu Ihrer Lage passt.</p>
+        <ul class="mk-punkte">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4.5 4.5L19 7"/></svg><span><b>Auswahl:</b> Tarife verschiedener Versicherer, nebeneinander erklärt.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4.5 4.5L19 7"/></svg><span><b>Überblick:</b> Ihre Verträge an einem Ort, mit einem festen Ansprechpartner.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4.5 4.5L19 7"/></svg><span><b>Nähe:</b> ein Büro in Heidenheim, in das Sie mit Ihren Unterlagen kommen können.</span></li>
+        </ul>
+      </div>
+      <div class="vergleich rv" role="table" aria-label="Vertreter und Makler im Vergleich">
+        <div class="vg-kopf" role="row">
+          <div class="leer" role="columnheader"></div>
+          <div role="columnheader">Vertreter</div>
+          <div class="wir" role="columnheader">Makler</div>
+        </div>
+        <dl class="vg-zeile" role="row">
+          <dt role="rowheader">Auftrag</dt>
+          <dd class="sie" role="cell">Arbeitet für eine Versicherungsgesellschaft</dd>
+          <dd class="wir" role="cell">Arbeitet in Ihrem Auftrag</dd>
+        </dl>
+        <dl class="vg-zeile" role="row">
+          <dt role="rowheader">Angebot</dt>
+          <dd class="sie" role="cell">Tarife dieser einen Gesellschaft</dd>
+          <dd class="wir" role="cell">Vergleich mehrerer Versicherer</dd>
+        </dl>
+        <dl class="vg-zeile" role="row">
+          <dt role="rowheader">Schadenfall</dt>
+          <dd class="sie" role="cell">Sie wenden sich an den Versicherer</dd>
+          <dd class="wir" role="cell">Wir melden mit Ihnen und vertreten Ihre Sache</dd>
+        </dl>
+        <dl class="vg-zeile" role="row">
+          <dt role="rowheader">Später</dt>
+          <dd class="sie" role="cell">Neue Angebote derselben Gesellschaft</dd>
+          <dd class="wir" role="cell">Wir prüfen Ihre Verträge erneut, wenn sich Ihr Leben ändert</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="sparten" id="sparten">
+    <div class="wrap">
+      <div class="sp-kopf rv">
+        <div>
+          <span class="kicker">Versicherungen</span>
+          <h2>Für Haushalte und Betriebe.</h2>
+          <p class="lead opt">Eine Auswahl der Themen, die wir mit Ihnen besprechen. Was Sie davon brauchen, klären wir im Gespräch.</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Kundengruppe">
+          <button type="button" role="tab" id="t-privat" aria-controls="p-privat" aria-selected="true">Privatkunden</button>
+          <button type="button" role="tab" id="t-firma" aria-controls="p-firma" aria-selected="false" tabindex="-1">Firmenkunden</button>
+        </div>
+      </div>
+
+      <ul class="karten" id="p-privat" role="tabpanel" aria-labelledby="t-privat">
+        <li class="karte"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/></svg></span><h3>Privathaftpflicht</h3><p>Wenn Sie jemandem aus Versehen einen Schaden zufügen. Für die meisten Haushalte der erste Vertrag.</p></li>
+        <li class="karte"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M3 11a2 2 0 0 1 2 2v1h14v-1a2 2 0 1 1 2 2v2H3v-2a2 2 0 0 1 0-4z"/><path d="M6 17v2M18 17v2"/></svg></span><h3>Hausrat</h3><p>Möbel, Kleidung und Technik bei Feuer, Leitungswasser, Sturm oder Einbruch.</p></li>
+        <li class="karte"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><h3>Wohngebäude</h3><p>Für das Haus selbst. Wichtig ist, ob Naturgefahren wie Starkregen eingeschlossen sind.</p></li>
+        <li class="karte"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l1.6-4.2A2 2 0 0 1 8.5 5.5h7a2 2 0 0 1 1.9 1.3L19 11"/><rect x="3" y="11" width="18" height="6" rx="2"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg></span><h3>Kfz</h3><p>Haftpflicht, Teil- oder Vollkasko. Wir vergleichen Leistung und Beitrag, beim Autokauf oder zum Vertragsende.</p></li>
+        <li class="karte"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg></span><h3>Berufsunfähigkeit</h3><p>Ein Einkommen für den Fall, dass Sie Ihren Beruf aus gesundheitlichen Gründen nicht mehr ausüben können.</p></li>
+        <li class="karte"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 14c0-3-2.5-5-6-5 0 3 2.5 5 6 5z"/></svg></span><h3>Altersvorsorge</h3><p>Private und staatlich geförderte Wege, passend zu Einkommen, Alter und Plänen.</p></li>
+        <li class="karte"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M8 12h2l1-2 2 4 1-2h2"/></svg></span><h3>Krankenversicherung</h3><p>Gesetzlich mit Zusatzschutz oder privat. Wir erklären die Unterschiede und ihre Folgen.</p></li>
+        <li class="karte"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/></svg></span><h3>Verträge prüfen</h3><p>Bringen Sie Ihre Unterlagen mit. Wir suchen nach Lücken, Doppelungen und veralteten Bedingungen.</p></li>
+      </ul>
+
+      <ul class="karten" id="p-firma" role="tabpanel" aria-labelledby="t-firma" hidden>
+        <li class="karte"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20v-9l5 3v-3l5 3V5h5v15z"/><path d="M2 20h20"/></svg></span><h3>Betriebshaftpflicht</h3><p>Schäden, die Sie, Ihre Mitarbeiter oder Ihre Arbeit bei Kunden und Dritten verursachen.</p></li>
+        <li class="karte"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg></span><h3>Inhaltsversicherung</h3><p>Maschinen, Waren und Einrichtung. Auf Wunsch mit Ertragsausfall, wenn der Betrieb nach einem Schaden stillsteht.</p></li>
+        <li class="karte"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16V7h12v9"/><path d="M14 10h4l3 3v3h-7"/><circle cx="6" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></span><h3>Fuhrpark</h3><p>Firmenwagen und Transporter übersichtlich versichert, mit einem Ansprechpartner für alle Fahrzeuge.</p></li>
+        <li class="karte"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c3 0 5 2.2 5 5"/></svg></span><h3>Betriebliche Altersvorsorge</h3><p>Vorsorge über den Betrieb. Wir begleiten die Einführung und beantworten Fragen Ihrer Mitarbeiter.</p></li>
+      </ul>
+      <p class="karten-fuss rv">Ihr Thema fehlt? <a href="#rueckruf">Fragen Sie uns.</a></p>
+    </div>
+  </section>
+
+  <section class="dunkel" id="check">
+    <div class="wrap check-grid">
+      <div class="rv">
+        <span class="kicker">Versicherungs-Check</span>
+        <h2>Fünf Fragen, <em>eine Liste fürs Gespräch.</em></h2>
+        <p class="lead">Der Check zeigt, welche Themen zu Ihrer Lage passen. Keine Preise und keine Bewertung Ihrer Verträge.</p>
+        <div class="hinweis-box">
+          <b>Ihre Antworten bleiben bei Ihnen</b>
+          Der Check läuft nur in Ihrem Browser. Es wird nichts gespeichert oder übertragen.
+        </div>
+      </div>
+      <form class="check rv" id="vcheck" onsubmit="return false">
+        <div class="frage" role="radiogroup" aria-labelledby="q1">
+          <p class="q" id="q1"><small>Wohnen</small>Wie wohnen Sie?</p>
+          <div class="seg">
+            <label><input type="radio" name="wohnen" value="miete"><span>Zur Miete</span></label>
+            <label><input type="radio" name="wohnen" value="eigentum"><span>Im Eigentum</span></label>
+          </div>
+        </div>
+        <div class="frage" role="radiogroup" aria-labelledby="q2">
+          <p class="q" id="q2"><small>Familie</small>Leben Kinder in Ihrem Haushalt?</p>
+          <div class="seg">
+            <label><input type="radio" name="kinder" value="ja"><span>Ja</span></label>
+            <label><input type="radio" name="kinder" value="nein"><span>Nein</span></label>
+          </div>
+        </div>
+        <div class="frage" role="radiogroup" aria-labelledby="q3">
+          <p class="q" id="q3"><small>Mobilität</small>Haben Sie ein Auto?</p>
+          <div class="seg">
+            <label><input type="radio" name="auto" value="ja"><span>Ja</span></label>
+            <label><input type="radio" name="auto" value="nein"><span>Nein</span></label>
+          </div>
+        </div>
+        <div class="frage" role="radiogroup" aria-labelledby="q4">
+          <p class="q" id="q4"><small>Beruf</small>Sind Sie selbstständig?</p>
+          <div class="seg">
+            <label><input type="radio" name="selbst" value="ja"><span>Ja</span></label>
+            <label><input type="radio" name="selbst" value="nein"><span>Nein</span></label>
+          </div>
+        </div>
+        <div class="frage" role="radiogroup" aria-labelledby="q5">
+          <p class="q" id="q5"><small>Alter</small>Wie alt sind Sie ungefähr?</p>
+          <div class="seg">
+            <label><input type="radio" name="alter" value="jung"><span>unter 30</span></label>
+            <label><input type="radio" name="alter" value="mitte"><span>30 bis 50</span></label>
+            <label><input type="radio" name="alter" value="reif"><span>über 50</span></label>
+          </div>
+        </div>
+        <div class="ergebnis" id="ergebnis" aria-live="polite">
+          <div class="fortschritt" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <div id="erg-inhalt">
+            <h3>Noch 5 Antworten</h3>
+            <p>Ihre Themenliste erscheint, sobald alle Fragen beantwortet sind.</p>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section id="ablauf">
+    <div class="wrap">
+      <div class="ablauf-kopf rv">
+        <div>
+          <span class="kicker">Ablauf</span>
+          <h2>Vom ersten Gespräch <em>bis zum Schadenfall.</em></h2>
+        </div>
+        <p class="lead opt" style="max-width:40ch">Sie haben einen Ansprechpartner, der Ihre Verträge kennt. Auch Jahre nach dem Abschluss.</p>
+      </div>
+      <ol class="schritte rv">
+        <li><span class="nr">1</span><h3>Gespräch</h3><p>Wir fragen, wie Sie wohnen, arbeiten und was schon versichert ist. Bringen Sie vorhandene Verträge gern mit.</p></li>
+        <li><span class="nr">2</span><h3>Vergleich</h3><p>Wir holen Angebote verschiedener Versicherer ein und erklären Leistung und Beitrag. Sie entscheiden.</p></li>
+        <li><span class="nr">3</span><h3>Betreuung im Schadenfall</h3><p>Wenn etwas passiert, melden Sie sich bei uns. Wir helfen bei der Meldung und bleiben am Fall dran.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="rueckruf" id="rueckruf">
+    <div class="wrap k-grid">
+      <div class="rv">
+        <span class="kicker">Rückruf &amp; Besuch</span>
+        <h2>Wir rufen Sie zurück.</h2>
+        <p class="lead">Sagen Sie uns, worum es geht und wann es Ihnen passt. Oder kommen Sie direkt ins Büro.</p>
+        <div class="besuch">
+          <svg class="skizze" viewBox="0 0 520 150" aria-hidden="true">
+            <path d="M0 96c70-20 140-24 210-16s150-30 310-22v92H0z" fill="#27395a"/>
+            <path d="M0 96c70-20 140-24 210-16s150-30 310-22" fill="none" stroke="#c9a062" stroke-width="1.4" opacity=".6"/>
+            <path d="M0 124c120-14 240-6 360-10s110-6 160-4v40H0z" fill="#2c4061"/>
+            <path d="M40 138c90-12 210 6 300-4s130-8 180-6" fill="none" stroke="#ece1cb" stroke-width="1.6" opacity=".35"/>
+            <circle cx="300" cy="74" r="12" fill="#c9a062"/>
+            <circle cx="300" cy="74" r="4.5" fill="#1f3047"/>
+            <path d="M300 86v14" stroke="#c9a062" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="430" cy="36" r="16" fill="#ece1cb" opacity=".85"/>
+          </svg>
+          <div class="besuch-text">
+            <b>Besuchen Sie uns in der Leonhardstraße 10</b>
+            <address>OVM Versicherungsmakler<br>Leonhardstraße 10<br>89518 Heidenheim an der Brenz</address>
+            <a href="https://www.openstreetmap.org/search?query=Leonhardstra%C3%9Fe%2010%2C%2089518%20Heidenheim%20an%20der%20Brenz" target="_blank" rel="noopener noreferrer">Route planen</a>
+            <p class="offen">Telefonnummer und Bürozeiten ergänzen wir hier.</p>
+          </div>
+        </div>
+      </div>
+      <form class="anfrage rv" id="anfrage" novalidate>
+        <h3>Rückruf anfordern</h3>
+        <div class="feld"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+        <div class="feld"><label for="f-tel">Telefon</label><input id="f-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required></div>
+        <div class="feld voll"><label for="f-thema">Thema</label>
+          <select id="f-thema" name="thema">
+            <option>Allgemeine Beratung</option>
+            <option>Ergebnis aus dem Versicherungs-Check</option>
+            <option>Verträge durchsehen lassen</option>
+            <option>Haftpflicht und Hausrat</option>
+            <option>Wohngebäude</option>
+            <option>Kfz</option>
+            <option>Berufsunfähigkeit</option>
+            <option>Altersvorsorge</option>
+            <option>Krankenversicherung</option>
+            <option>Versicherungen für meinen Betrieb</option>
+            <option>Ein Schaden ist passiert</option>
+          </select>
+        </div>
+        <div class="feld voll" role="radiogroup" aria-labelledby="l-zeit">
+          <span class="lbl" id="l-zeit">Wunschzeit für den Rückruf</span>
+          <div class="zeit">
+            <label><input type="radio" name="zeit" value="vormittags" checked><span>Vormittags</span></label>
+            <label><input type="radio" name="zeit" value="mittags"><span>Mittags</span></label>
+            <label><input type="radio" name="zeit" value="nachmittags"><span>Nachmittags</span></label>
+          </div>
+        </div>
+        <div class="feld voll"><label for="f-text">Anmerkung (freiwillig)</label><textarea id="f-text" name="anmerkung" placeholder="z. B. Hausrat nach Umzug anpassen"></textarea></div>
+        <button class="btn btn-blau" type="submit">Rückruf anfordern</button>
+        <p class="f-hinweis" id="f-hinweis" role="status" hidden></p>
+        <p class="klein">Ihre Angaben verwenden wir nur, um Sie zurückzurufen.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <svg class="fuss-huegel" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 50C180 30 330 34 500 42s300-28 460-22 300 26 480 14V90H0z" fill="#22344d"/>
+    <path d="M0 70c220-14 420-2 640-8s500-16 800-4V90H0z" fill="#18263a"/>
+  </svg>
+  <div class="wrap">
+    <div class="fuss-grid">
+      <div>
+        <a class="logo" href="#top" aria-label="Nach oben">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" rx="10" fill="#ece1cb"/>
+            <path d="M5 27c5-4 9-6 14-5s9-4 16-3" fill="none" stroke="#8a6326" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M5 32c6-2 12-3 18-2s9 0 12-1" fill="none" stroke="#1f3047" stroke-width="2.2" stroke-linecap="round" opacity=".45"/>
+            <circle cx="27" cy="12" r="4" fill="#1f3047"/>
+          </svg>
+          <div><b>OVM</b><span>Versicherungsmakler · Heidenheim</span></div>
+        </a>
+        <p class="fuss-firma">OVM Ostwürttembergisches Versicherungs-Makler Büro GmbH<br>Partner der Maklergenossenschaft VEMA</p>
+      </div>
+      <div>
+        <h4>Anschrift</h4>
+        <address>Leonhardstraße 10<br>89518 Heidenheim an der Brenz<br>HRB 660595 · Amtsgericht Ulm</address>
+      </div>
+      <div>
+        <h4>Rechtliches</h4>
+        <nav aria-label="Rechtliches">
+          <a href="#">Impressum</a>
+          <a href="#">Datenschutz</a>
+          <a href="#">Erstinformation nach § 15 VersVermV</a>
+        </nav>
+      </div>
+    </div>
+    <div class="f-unten">
+      <span>© 2026 OVM Versicherungsmakler</span>
+      <span>Entwurf von Juschkin Labs · Inhalte teilweise Beispiele · <a href="#">Impressum</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="ruf" id="ruf">
+  <a class="btn btn-blau" href="#rueckruf">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/><path d="M15 3h6v6M21 3l-6 6"/></svg>
+    Rückruf anfordern
+  </a>
+  <a class="btn btn-linie" href="#check">Check</a>
+</div>
+
+<script>
+(function(){
+  var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+
+  // Navigation (Handy)
+  var burger=$('.burger'), nav=$('#nav');
+  function menu(auf){
+    nav.classList.toggle('offen',auf);
+    burger.setAttribute('aria-expanded',auf);
+    burger.setAttribute('aria-label',auf?'Menü schließen':'Menü öffnen');
+  }
+  burger.addEventListener('click',function(){menu(!nav.classList.contains('offen'))});
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))menu(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('offen')){menu(false);burger.focus()}});
+  document.addEventListener('click',function(e){if(nav.classList.contains('offen')&&!e.target.closest('.kopf'))menu(false)});
+
+  // Privat/Firma
+  var tabs=$$('[role="tab"]');
+  function zeige(tab,fokus){
+    tabs.forEach(function(t){
+      var an=t===tab;
+      t.setAttribute('aria-selected',an);
+      t.tabIndex=an?0:-1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden=!an;
+    });
+    if(fokus)tab.focus();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){zeige(t)});
+    t.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+        e.preventDefault();
+        zeige(tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length],true);
+      }
+    });
+  });
+
+  // Versicherungs-Check
+  var vc=$('#vcheck'), erg=$('#ergebnis'), inhalt=$('#erg-inhalt'), form=$('#anfrage'), namen=['wohnen','kinder','auto','selbst','alter'], liste=[];
+  function themen(a){
+    var t=[];
+    t.push({k:'Haftung',t:'Privathaftpflicht',p:a.kinder==='ja'?'Ob Partner und Kinder mitversichert sind und die Deckungssumme noch passt.':(a.wohnen==='miete'?'Ob die Deckungssumme passt und Schäden an der Mietwohnung eingeschlossen sind.':'Ob die Deckungssumme noch zeitgemäß ist.')});
+    if(a.wohnen==='eigentum'){
+      t.push({k:'Wohnen',t:'Wohngebäude',p:'Ob der Versicherungswert stimmt und Naturgefahren wie Starkregen oder Hochwasser eingeschlossen sind.'});
+      t.push({k:'Wohnen',t:'Hausrat',p:'Ob die Versicherungssumme zu Wohnfläche und Einrichtung passt.'});
+    }else{
+      t.push({k:'Wohnen',t:'Hausrat',p:'Ob die Summe zu Ihrer Einrichtung passt, etwa nach einem Umzug oder größeren Anschaffungen.'});
+    }
+    if(a.kinder==='ja')t.push({k:'Familie',t:'Absicherung der Familie',p:'Was finanziell passiert, wenn ein Einkommen wegfällt, zum Beispiel über eine Risikolebensversicherung.'});
+    if(a.auto==='ja')t.push({k:'Mobilität',t:'Kfz-Versicherung',p:'Tarife, Fahrerkreis und Kilometer vergleichen. Ein Wechsel ist meist zum Ende der Vertragslaufzeit möglich.'});
+    if(a.selbst==='ja'){
+      t.push({k:'Beruf',t:'Betriebshaftpflicht',p:'Schäden bei der Arbeit für Kunden deckt die private Haftpflicht in der Regel nicht ab.'});
+      t.push({k:'Gesundheit',t:'Krankenversicherung',p:'Gesetzlich freiwillig oder privat. Die Entscheidung wirkt lange nach und lohnt ein ruhiges Gespräch.'});
+    }
+    if(a.alter!=='reif')t.push({k:'Einkommen',t:'Berufsunfähigkeit',p:a.selbst==='ja'?'Ihr Einkommen hängt an Ihrer Arbeitskraft. Wie es weitergeht, wenn Sie nicht mehr arbeiten können.':(a.alter==='jung'?'Wie Ihr Einkommen weiterläuft, wenn Sie Ihren Beruf nicht mehr ausüben können. In jungen Jahren sind die Gesundheitsfragen oft einfacher.':'Wie Ihr Einkommen weiterläuft, wenn Sie Ihren Beruf nicht mehr ausüben können.')});
+    t.push({k:'Vorsorge',t:'Altersvorsorge',p:a.selbst==='ja'?'Welche Wege es für Selbstständige gibt, auch staatlich gefördert.':(a.alter==='reif'?'Was im Ruhestand ankommt und welche Verträge bis dahin noch sinnvoll sind.':'Ob Ihr Arbeitgeber eine betriebliche Altersvorsorge anbietet und wie sie zu privater Vorsorge passt.')});
+    if(a.selbst!=='ja')t.push({k:'Gesundheit',t:'Zusatzversicherungen',p:a.alter==='reif'?'Zusatzschutz für Zähne, Krankenhaus oder Pflege.':'Zusatzschutz zur gesetzlichen Krankenversicherung, etwa für Zähne oder Krankenhaus.'});
+    t.push({k:'Überblick',t:'Bestehende Verträge',p:'Bringen Sie Ihre Unterlagen mit. Wir sehen gemeinsam nach Doppelungen und veralteten Bedingungen.'});
+    return t;
+  }
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function rechne(){
+    var a={}, offen=0;
+    namen.forEach(function(n){
+      var r=vc.querySelector('input[name="'+n+'"]:checked');
+      if(r)a[n]=r.value;else offen++;
+    });
+    $$('.fortschritt i',erg).forEach(function(b,i){b.classList.toggle('an',i<5-offen)});
+    if(offen){
+      liste=[];
+      inhalt.innerHTML='<h3>Noch '+offen+(offen===1?' Antwort':' Antworten')+'</h3><p>Ihre Themenliste erscheint, sobald alle Fragen beantwortet sind.</p>';
+      return;
+    }
+    liste=themen(a);
+    var html='<h3>Ihre Themen fürs Gespräch</h3><p>'+liste.length+' Punkte, die wir mit Ihnen ansehen würden. Die Reihenfolge ist kein Ranking.</p><ol class="themen">';
+    liste.forEach(function(x,i){html+='<li style="animation-delay:'+(i*45)+'ms"><span class="tag">'+esc(x.k)+'</span><b>'+esc(x.t)+'</b><p>'+esc(x.p)+'</p></li>'});
+    html+='</ol><div class="erg-btns"><button type="button" class="btn btn-sand" id="sprechen">Darüber sprechen – Rückruf anfordern</button><button type="button" class="zurueck" id="neu">Antworten zurücksetzen</button></div>';
+    inhalt.innerHTML=html;
+  }
+  vc.addEventListener('change',rechne);
+  erg.addEventListener('click',function(e){
+    if(e.target.closest('#neu')){
+      vc.reset(); rechne();
+      vc.querySelector('input').focus({preventScroll:true});
+      vc.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+    if(e.target.closest('#sprechen')){
+      $('#f-thema').value='Ergebnis aus dem Versicherungs-Check';
+      $('#f-text').value='Themen aus dem Check: '+liste.map(function(x){return x.t}).join(', ');
+      var ziel=$('#rueckruf');
+      ziel.scrollIntoView({behavior:'smooth',block:'start'});
+      form.classList.remove('blink'); void form.offsetWidth; form.classList.add('blink');
+    }
+  });
+
+  // Rückruf-Formular (Demo)
+  var hinweis=$('#f-hinweis');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=$('#f-name'), tel=$('#f-tel');
+    if(!name.value.trim()||!tel.value.trim()){
+      hinweis.innerHTML='<b>Bitte Name und Telefonnummer angeben.</b>Dann können wir Sie zurückrufen.';
+      hinweis.hidden=false;
+      (name.value.trim()?tel:name).focus();
+      return;
+    }
+    hinweis.innerHTML='<b>Demo-Ansicht – es wurde nichts versendet.</b>Auf der fertigen Website geht Ihre Rückrufbitte direkt ans Büro.';
+    hinweis.hidden=false;
+  });
+
+  // Aktionsleiste (Handy)
+  var ruf=$('#ruf'), rr=$('#rueckruf'), tick=false;
+  function rufCheck(){
+    var k=rr.getBoundingClientRect();
+    ruf.classList.toggle('da',window.scrollY>360&&k.top>window.innerHeight*.6);
+    tick=false;
+  }
+  window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(rufCheck)}},{passive:true});
+  rufCheck();
+
+  // Einblenden
+  var rv=$$('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('da');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    rv.forEach(function(el){io.observe(el)});
+  }else rv.forEach(function(el){el.classList.add('da')});
+})();
+</script>
+</body>
+</html>
