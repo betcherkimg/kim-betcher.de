@@ -107,6 +107,10 @@ tbody tr:last-child td{border-bottom:1px solid var(--tinte)}
 .summe div:nth-child(even){text-align:right;font-weight:600;white-space:nowrap}
 .summe .gross{font:600 18px "Bricolage";border-top:1px solid var(--tinte);padding-top:4px}
 .zwei-sp{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px}
+.anfr{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 14px;margin:6px 0}.anfr label{display:flex;gap:6px;align-items:center;cursor:pointer}
+@media (max-width:699px){.anfr{grid-template-columns:1fr}}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:0 18px}
+@media (max-width:899px){.trio{grid-template-columns:1fr}}
 .unterschriften{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:10px}
 .us canvas{display:block;width:100%;height:110px;border-bottom:1px solid var(--tinte);background:#fffdf8;touch-action:none;cursor:crosshair}
 .us .kl{display:flex;justify-content:space-between;font-size:11px;color:var(--grau);margin-top:4px}
@@ -120,8 +124,12 @@ tbody tr:last-child td{border-bottom:1px solid var(--tinte)}
  .pakete label:has(input:checked){-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .pakete label:not(:has(input:checked)){color:#bbb}
  .zeile:not(.an){display:none}
- .v{font-size:10.5px;line-height:1.4}
- .v h3{margin:9px 0 4px;padding-bottom:3px;font-size:12.5px}
+ .v{font-size:10px;line-height:1.35}
+ .v h2{font-size:24px}
+ .v .kopf{padding-bottom:8px}
+ .v h3{margin:7px 0 3px;padding-bottom:2px;font-size:12px}
+ .summe{grid-template-columns:1fr auto;max-width:360px;gap:0 16px}
+ .unterschriften{margin-top:4px;break-inside:avoid}
  .v p{margin:2px 0}
  .v .feld{font-size:11.5px;padding:2px 0}
  .v .fest{padding:2px 0}
@@ -129,7 +137,15 @@ tbody tr:last-child td{border-bottom:1px solid var(--tinte)}
  .pakete{margin:4px 0}.pakete label{padding:5px 8px}
  .zeile{padding:2px 0}
  .summe{margin-top:4px}.summe .gross{font-size:15px}
- .us canvas{background:#fff;height:80px}
+ .us canvas{background:#fff;height:64px}
+ .feld:placeholder-shown{display:none}
+ .trio{grid-template-columns:repeat(3,1fr)!important}
+ .trio p{text-align:left}
+ .zwei-sp:not(:has(.feld:not(:placeholder-shown))){display:none}
+ .extrahinweis{display:none}
+ #anfrage:not(:has(.anfr input:checked)):has(input[data-k=a_sonst]:placeholder-shown){display:none}
+ .anfr label:not(:has(input:checked)){display:none}
+ .anfr{gap:2px 14px}
  .seite2{padding-top:0}
 }
 </style>
@@ -235,7 +251,7 @@ tbody tr:last-child td{border-bottom:1px solid var(--tinte)}
   <input class="feld" data-k="funktionen" placeholder="Zusatzfunktion(en), z. B. Speisekarte mit Filter">
   <input class="feld" data-k="domain" placeholder="Wunschadresse, z. B. www.ihre-firma.de">
  </div>
- <p style="margin-top:8px"><b>Extras</b> (Anzahl eintragen)</p>
+ <p style="margin-top:8px" class="extrahinweis"><b>Extras</b> (Anzahl eintragen)</p>
  <div id="extras">
   <div class="zeile" data-p="150"><span></span><span>Fotos vor Ort</span><input type="number" min="0" max="9" value="0" data-k="x_fotos"><span class="b">150 €</span></div>
   <div class="zeile" data-p="120"><span></span><span>Weitere Unterseite</span><input type="number" min="0" max="20" value="0" data-k="x_seite"><span class="b">je 120 €</span></div>
@@ -254,16 +270,28 @@ tbody tr:last-child td{border-bottom:1px solid var(--tinte)}
  </div>
  <p>Alle Preise sind Endpreise. Die Rechnung stellt Juschkin Labs; nach § 19 UStG wird keine Umsatzsteuer berechnet. Rechnungen sind innerhalb von 7 Tagen zahlbar.</p>
 
- <h3><i>03</i>Ablauf und Mitwirkung</h3>
- <p>Der Auftraggeber liefert Fotos, Logo, Texte bzw. Stichpunkte sowie die Angaben für Impressum und Datenschutz. Die Website geht etwa zwei Wochen, nachdem alles vorliegt, online. Vor dem Onlinegang sieht der Auftraggeber die fertige Seite und kann Änderungen nennen (Abstimmungsrunden je Paket laut Seite 1). Die Seite geht online, sobald der Auftraggeber sie freigibt; damit gilt sie als abgenommen.</p>
-
- <h3><i>04</i>Inhalte und Nutzungsrechte</h3>
- <p>Der Auftraggeber versichert, die Rechte an den gelieferten Inhalten zu haben, und ist für deren Richtigkeit verantwortlich. Beispielbilder aus dem Entwurf werden durch eigene Fotos oder lizenzfreie Bilder ersetzt. Nach vollständiger Zahlung darf der Auftraggeber die Website zeitlich und räumlich unbegrenzt nutzen.</p>
-
- <h3><i>05</i>Pflege</h3>
- <p>Wenn oben angekreuzt: Hosting, Domain, sichere Verbindung, tägliche Sicherung und kleine Änderungen (z. B. Öffnungszeiten, Urlaub, ein neues Foto) für 29 € im Monat ab Onlinegang. Die Pflege ist monatlich zum Monatsende in Textform kündbar. Nach einer Kündigung erhält der Auftraggeber die Dateien seiner Website; die Domain wird auf Wunsch übertragen.</p>
-
- <h3><i>06</i>Sonstiges</h3>
+ <div class="trio">
+  <div><h3><i>03</i>Ablauf und Mitwirkung</h3>
+ <p>Der Auftraggeber liefert Fotos, Logo, Texte bzw. Stichpunkte sowie die Angaben für Impressum und Datenschutz. Die Website geht etwa zwei Wochen, nachdem alles vorliegt, online. Vor dem Onlinegang sieht der Auftraggeber die fertige Seite und kann Änderungen nennen (Abstimmungsrunden je Paket laut Seite 1). Die Seite geht online, sobald der Auftraggeber sie freigibt; damit gilt sie als abgenommen.</p></div>
+  <div><h3><i>04</i>Inhalte und Nutzungsrechte</h3>
+ <p>Der Auftraggeber versichert, die Rechte an den gelieferten Inhalten zu haben, und ist für deren Richtigkeit verantwortlich. Beispielbilder aus dem Entwurf werden durch eigene Fotos oder lizenzfreie Bilder ersetzt. Nach vollständiger Zahlung darf der Auftraggeber die Website zeitlich und räumlich unbegrenzt nutzen.</p></div>
+  <div><h3><i>05</i>Pflege</h3>
+ <p>Wenn oben angekreuzt: Hosting, Domain, sichere Verbindung, tägliche Sicherung und kleine Änderungen (z. B. Öffnungszeiten, Urlaub, ein neues Foto) für 29 € im Monat ab Onlinegang. Die Pflege ist monatlich zum Monatsende in Textform kündbar. Nach einer Kündigung erhält der Auftraggeber die Dateien seiner Website; die Domain wird auf Wunsch übertragen.</p></div>
+ </div>
+ <section id="anfrage">
+ <h3><i>06</i>Weitere Leistungen auf Anfrage</h3>
+ <p>Der Auftraggeber interessiert sich außerdem für die angekreuzten Leistungen. Dafür erhält er ein gesondertes Angebot. Diese Angabe ist noch kein Auftrag und kostet nichts.</p>
+ <div class="anfr">
+  <label><input type="checkbox" data-k="a_visitenkarten"> Visitenkarten</label>
+  <label><input type="checkbox" data-k="a_flyer"> Flyer</label>
+  <label><input type="checkbox" data-k="a_speisekarte"> Gedruckte Speise- oder Preiskarten</label>
+  <label><input type="checkbox" data-k="a_banner"> Banner und Plakate</label>
+  <label><input type="checkbox" data-k="a_online"> Onlinewerbung (Google, Instagram, Facebook)</label>
+  <label><input type="checkbox" data-k="a_logo"> Logo und Erscheinungsbild</label>
+ </div>
+ <input class="feld" data-k="a_sonst" placeholder="Anderes oder Details, z. B. 500 Flyer zur Eröffnung">
+ </section>
+ <h3><i>07</i>Sonstiges</h3>
  <textarea class="feld" data-k="sonder" rows="2" placeholder="Besondere Vereinbarungen (falls keine: leer lassen)"></textarea>
  <p style="margin-top:6px">Änderungen und Ergänzungen dieses Auftrags bedürfen der Textform. Es gilt deutsches Recht.</p>
 
