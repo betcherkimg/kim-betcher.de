@@ -31,11 +31,11 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-
 /* Kopf */
 .kopf{position:sticky;top:0;z-index:40;background:var(--schwarz);color:var(--weiss);border-bottom:1px solid var(--linie-d)}
 .kopf .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:14px}
-.logo{display:block;aspect-ratio:600/136;background:url(img/haircode_logo_seq/haircode_logo_sprite.png) 0 0/100% 1600% no-repeat;transition:background-position .55s steps(15);text-decoration:none;position:relative}
+.logo{display:block;aspect-ratio:960/290;background:url(img/haircode_logo_sprite24.webp) 0 0/100% 2400% no-repeat;transition:background-position 1.1s steps(23);text-decoration:none;position:relative}
 .logo:hover,.logo:focus-visible,.logo.zahl{background-position:0 100%}
 .logo .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.kopf .logo{height:42px}
-.titel .logo{width:min(640px,100%);margin:20px 0 6px}
+.kopf .logo{height:44px}
+.titel .logo{width:min(560px,100%);margin:20px 0 6px}
 .logohinweis{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8d8a83;margin-bottom:6px}
 @media (prefers-reduced-motion:reduce){.logo{transition:none}}
 .titel .bz.titelbz{position:absolute;right:20px;top:14px;z-index:3;color:#cfccc4;margin:0;font-size:10px;max-width:none}
@@ -127,7 +127,7 @@ h1 em{text-transform:none;color:var(--akz)}
 
 @media (min-width:900px){
  .wrap{padding:0 40px}
- .kopf .wrap{height:84px}.kopf .logo{height:58px}.kopf nav{display:flex}
+ .kopf .wrap{height:84px}.kopf .logo{height:60px}.kopf nav{display:flex}
  .band{height:78vh}
  .titel .bz.titelbz{right:40px}
  .titel{min-height:calc(100svh - 84px)}
