@@ -7,6 +7,8 @@
 <meta name="description" content="Entwurf: Schuhmacherei Mayer, Badergasse 3 im Felgerhof, Stuttgart-Bad Cannstatt. Geöffnet Donnerstag bis Samstag.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0e2226">
+<link rel="preload" href="schrift-fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="schrift-karla.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="zeichen.png">
 <link rel="apple-touch-icon" href="zeichen.png">
 <style>
@@ -25,32 +27,40 @@ h1,h2,h3,p{margin:0}
 .sprung:focus{top:12px}
 .unsichtbar{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .entwurf-leiste{background:#081619;color:var(--sand);font-size:.82rem;line-height:1.35;padding:8px 20px}
+.entwurf-leiste{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.entwurf-leiste span{display:none}
 .entwurf-leiste b{background:var(--gold);color:#1c1600;padding:1px 9px;border-radius:999px;margin-right:8px}
 
 /* Bühne: Kopfzeile mit Logo und der Einstieg auf einer Fläche */
 .buehne{background:radial-gradient(120% 90% at 85% 8%,#33636c 0,#24484f 42%,#18353b 100%);color:var(--sand)}
 .kopf{position:relative;background:linear-gradient(180deg,var(--nacht),rgba(14,34,38,.72));border-bottom:1px solid rgba(201,162,74,.6)}
 .kopf::after{content:"";position:absolute;left:0;right:0;bottom:-5px;border-bottom:1px solid rgba(201,162,74,.28)}
-.kopf .huelle{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:80px}
+.kopf .huelle{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px}
 .marke{flex:none;position:relative;line-height:0}
-.marke img{height:56px;width:auto}
+.marke img{height:50px;width:auto}
 .marke-glanz{position:absolute;inset:0;overflow:hidden;pointer-events:none;-webkit-mask:url("logo-kopf.png") center/100% 100% no-repeat;mask:url("logo-kopf.png") center/100% 100% no-repeat}
-.marke-glanz i{position:absolute;left:38%;top:-60%;width:24%;height:220%;background:linear-gradient(90deg,rgba(255,251,230,0),rgba(255,251,230,.7) 50%,rgba(255,251,230,0));transform:rotate(20deg);will-change:transform}
+.marke-glanz i{position:absolute;left:40%;top:-65%;width:20%;height:230%;background:linear-gradient(90deg,transparent 0%,rgba(255,235,173,.22) 28%,rgba(255,251,225,.93) 46%,rgba(255,250,222,.78) 51%,rgba(255,233,165,.16) 66%,transparent 100%);transform:translateX(var(--reflex,0%)) rotate(20deg);transition:transform 130ms ease-out}
+.glanz-freigabe{font:inherit;font-size:.84rem;color:var(--sand);background:transparent;border:1px solid var(--gold);border-radius:1em;padding:8px 12px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.marke-glanz,.glanz-freigabe{display:none}}
+/* Die Neigung gibt es nur an Handy und Tablet: mit Maus bleibt die Taste weg. */
+@media (hover:hover) and (pointer:fine){.glanz-freigabe{display:none}}
+@media (min-width:760px) and (max-width:979px){.kopf-nav a:not(.knopf){display:none}}
 .kopf-nav{display:none;align-items:center;gap:28px;font-weight:700;font-size:1rem}
 .kopf-nav a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent;transition:border-color .16s,color .16s}
 .kopf-nav a:hover{border-color:var(--gold);color:#fff}
 .kopf-nav a.knopf{padding:0 18px;min-height:44px;border-bottom:0}
-.einstieg{display:grid;gap:30px;padding-top:clamp(34px,6vw,76px);padding-bottom:clamp(40px,7vw,88px)}
-.ober{font-size:.84rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-hell)}
-.einstieg h1{font-family:var(--zier);font-size:clamp(2.3rem,6.8vw,3.7rem);font-weight:560;line-height:1.05;letter-spacing:-.012em;margin-top:14px;text-wrap:balance}
-.einstieg .lead{margin-top:16px;font-size:clamp(1.08rem,2.2vw,1.22rem);line-height:1.45;max-width:40ch;color:#f8ecd3}
+.einstieg{display:flex;flex-direction:column;padding-bottom:34px}
+.einstieg-text{display:flex;flex-direction:column;align-items:flex-start;padding-top:22px}
+.ober{font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-hell)}
+.einstieg h1{font-family:var(--zier);font-size:clamp(2.05rem,9.4vw,2.6rem);font-weight:560;line-height:1.04;letter-spacing:-.012em;margin-top:10px;text-wrap:balance}
+.einstieg .lead{order:3;margin-top:16px;font-size:1.1rem;line-height:1.45;max-width:40ch;color:#f8ecd3}
+.einstieg .status{order:2;margin-top:16px}
 .status{display:inline-flex;align-items:center;gap:9px;margin-top:22px;padding:9px 18px;font-size:1rem;line-height:1.3;border:1px solid rgba(243,226,194,.38);border-radius:999px;font-weight:700;background:rgba(243,226,194,.08)}
 .status::before{content:"";width:10px;height:10px;border-radius:50%;background:#e0916f;flex:none}
 .status.ist-offen::before{background:#8fd18a;box-shadow:0 0 0 4px rgba(143,209,138,.18)}
-.kopfbild{position:relative;margin:0}
-.kopfbild{padding:8px;background:linear-gradient(135deg,#f0d792,#a87a22 38%,#e7bd55 62%,#8a6418);border-radius:6px;box-shadow:0 24px 54px rgba(5,18,20,.5)}
-.kopfbild img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:2px;outline:1px solid rgba(26,16,2,.55)}
-.kopfbild .bsp{right:18px;top:18px}
+.kopfbild{position:relative;order:-1;margin:0 -20px;border-bottom:3px solid;border-image:linear-gradient(90deg,#8a6418,#f0d792 30%,#c9a24a 60%,#8a6418) 1}
+.kopfbild img{display:block;width:100%;height:clamp(190px,35vh,300px);object-fit:cover;object-position:50% 23%}
+.kopfbild .bsp{right:12px;top:auto;bottom:12px}
 
 /* Knöpfe: ein Maß, zwei Stufen */
 .knoepfe{display:none;flex-wrap:wrap;gap:12px;margin-top:26px}
@@ -83,7 +93,8 @@ h3{font-family:var(--zier)}
 .zwei{display:grid;gap:24px;margin-top:24px}
 .bild{position:relative;margin:0}
 .bild img{width:100%;border-radius:4px}
-.finden .bild img{aspect-ratio:4/5;object-fit:cover;object-position:30% 22%;box-shadow:var(--schatten)}
+#reparatur .bild img{aspect-ratio:3/2;object-fit:cover;box-shadow:var(--schatten)}
+#reparatur .preise{margin-top:14px}
 .bild figcaption{font-size:.8rem;color:var(--tinte-2);margin-top:8px}
 .bsp{position:absolute;right:10px;top:10px;background:rgba(14,34,38,.8);color:#fff;font-size:.76rem;line-height:1.5;padding:2px 10px;border-radius:999px}
 .liste{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -104,6 +115,12 @@ h3{font-family:var(--zier)}
 .finden .knopf:hover{background:rgba(36,72,79,.08);border-color:var(--petrol)}
 .finden .knopf.voll{background:var(--petrol);border-color:var(--petrol);color:var(--sand);box-shadow:0 8px 20px rgba(23,41,45,.22)}
 .finden .knopf.voll:hover{background:var(--petrol-tief)}
+.zeitkarte{background:var(--karte);border:1px solid var(--linie);border-radius:8px;padding:20px;box-shadow:var(--schatten),inset 0 0 0 4px var(--karte),inset 0 0 0 5px rgba(201,162,74,.45)}
+.zeitkarte .status{margin-top:0;color:var(--petrol-tief);border-color:rgba(36,72,79,.3);background:rgba(36,72,79,.06)}
+.zeitkarte dl{margin:14px 0 0;display:grid;grid-template-columns:1fr auto;gap:0}
+.zeitkarte dt,.zeitkarte dd{margin:0;padding:11px 0;border-top:1px solid var(--linie)}
+.zeitkarte dt{font-family:var(--zier);font-weight:600;font-size:1.15rem}
+.zeitkarte dd{text-align:right;line-height:1.4;padding-left:14px}
 
 .platz{background:var(--petrol-tief);color:var(--sand);padding:clamp(44px,7vw,84px) 0}
 .platz .nur{display:inline-block;background:var(--gold);color:#1c1600;font-size:.82rem;font-weight:700;padding:3px 11px;border-radius:999px;margin-bottom:16px}
@@ -202,7 +219,7 @@ h3{font-family:var(--zier)}
 
 .handleiste{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(248,243,233,.97);border-top:1px solid var(--linie);box-shadow:0 -8px 24px rgba(23,41,45,.08)}
 .handleiste a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;border-radius:8px;text-decoration:none;font-weight:800;font-size:.98rem;border:1.5px solid rgba(36,72,79,.35);background:#fff;color:var(--petrol-tief)}
-.handleiste a.haupt{background:var(--petrol);border-color:var(--petrol);color:var(--sand);box-shadow:0 6px 16px rgba(23,41,45,.22)}
+.handleiste a.haupt{background:linear-gradient(180deg,#f3dc9c,#d2ab52);border-color:#c9a24a;color:#231a03;box-shadow:0 6px 16px rgba(23,41,45,.2),inset 0 1px 0 rgba(255,250,224,.7)}
 .handleiste svg{width:1.15em;height:1.15em;flex:none}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
@@ -210,21 +227,30 @@ h3{font-family:var(--zier)}
 body{padding-bottom:0}
 .huelle{padding-left:32px;padding-right:32px}
 .entwurf-leiste{padding:8px 32px}
+.entwurf-leiste span{display:inline}
 .handleiste{display:none}
-.kopf .huelle{min-height:100px}
-.marke img{height:70px}
+.kopf .huelle{min-height:clamp(78px,12vh,100px)}
+.marke img{height:clamp(54px,8.6vh,70px)}
 .kopf-nav{display:flex}
 .knoepfe{display:flex}
-.einstieg{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:64px;align-items:center}
-.kopfbild{padding:10px}
-.kopfbild img{aspect-ratio:5/4}
+.einstieg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,clamp(300px,34vw,410px));gap:clamp(36px,5vw,72px);align-items:center;padding-top:clamp(26px,6vh,72px);padding-bottom:clamp(32px,7vh,84px)}
+.einstieg-text{padding-top:0}
+.einstieg h1{font-size:clamp(2.4rem,min(5.2vw,8.4vh),3.9rem);margin-top:14px}
+.einstieg .lead{order:0;font-size:clamp(1.1rem,1.6vw,1.24rem);margin-top:18px}
+.einstieg .status{order:0;margin-top:22px}
+.kopfbild{order:0;margin:0;padding:10px;border:0;background:linear-gradient(135deg,#f0d792,#a87a22 38%,#e7bd55 62%,#8a6418);border-radius:6px;box-shadow:0 24px 54px rgba(5,18,20,.5)}
+.kopfbild img{height:min(500px,62vh);object-position:30% 22%;border-radius:2px;outline:1px solid rgba(26,16,2,.55)}
+.kopfbild .bsp{right:20px;bottom:20px}
+#reparatur .zwei{align-items:stretch}
+#reparatur .zwei>.bild{min-height:300px}
+#reparatur .zwei>.bild img{position:absolute;inset:0;height:100%;aspect-ratio:auto}
 .tage{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .tag{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:20px 22px;min-height:124px}
 .tag b{display:block;font-size:1.35rem}
 .tag span{display:block;text-align:left;margin-top:3px}
 .zwei{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
 #anfrage .zwei{align-items:center}
-.finden .zwei{grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:56px;align-items:center}
+.finden .zwei{grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:56px;align-items:center}
 .stimmen{grid-template-columns:1fr 1fr;gap:24px}
 .plaetze{grid-template-columns:repeat(2,minmax(0,1fr))}
 .waren{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
@@ -237,7 +263,7 @@ body{padding-bottom:0}
 </head>
 <body>
 <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
-<div class="entwurf-leiste"><b>Entwurf</b>Vorschau für die Schuhmacherei Mayer, mit fünf Vorschlägen zum Auswählen</div>
+<div class="entwurf-leiste"><b>Entwurf</b>Vorschau<span> für die Schuhmacherei Mayer,</span> mit fünf Vorschlägen zum Auswählen</div>
 
 <div class="buehne">
   <header class="kopf">
@@ -245,6 +271,7 @@ body{padding-bottom:0}
       <div class="marke">
         <img src="logo-kopf.png" alt="Schuhmacherei Mayer" width="1069" height="280"><span class="marke-glanz" aria-hidden="true"><i id="glanz"></i></span>
       </div>
+      <button class="glanz-freigabe" type="button" hidden>Glanz aktivieren</button>
       <nav class="kopf-nav" aria-label="Seite">
         <a href="#zeiten">Zeiten</a>
         <a href="#reparatur">Reparatur</a>
@@ -256,7 +283,7 @@ body{padding-bottom:0}
 
   <main id="inhalt">
   <section class="huelle einstieg" aria-labelledby="titel">
-    <div>
+    <div class="einstieg-text">
       <p class="ober">Badergasse 3 · im Felgerhof</p>
       <h1 id="titel"><span class="unsichtbar">Schuhmacherei Mayer, </span>Familienbetrieb in der Cannstatter Altstadt</h1>
       <p class="lead">Wir sehen uns jedes Stück an und sagen Ihnen vorher, ob sich die Reparatur lohnt und was sie kostet.</p>
@@ -266,7 +293,7 @@ body{padding-bottom:0}
         <a class="knopf" href="https://www.google.com/maps/dir/?api=1&amp;destination=Schuhmacherei+Mayer%2C+Badergasse+3%2C+70372+Stuttgart"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5c-1.4 0-2.5-1.1-2.5-2.5S10.6 6.5 12 6.5s2.5 1.1 2.5 2.5-1.1 2.5-2.5 2.5z"/></svg>Route planen</a>
       </div>
     </div>
-    <figure class="kopfbild"><img src="werkzeug.jpg" alt="Schuhmacherwerkzeug auf einer Holzplatte: Halbmondmesser, Hammer, Ahle, Garn" width="1280" height="850" fetchpriority="high"><span class="bsp">Beispielfoto</span></figure>
+    <figure class="kopfbild"><img src="schild.jpg" alt="Schmiedeeiserner Ausleger mit goldenem Stiefel an der Hauswand der Schuhmacherei Mayer" width="700" height="1250" fetchpriority="high"><span class="bsp">Foto von 2014</span></figure>
   </section>
 </div>
 
@@ -293,6 +320,8 @@ body{padding-bottom:0}
     <div class="huelle">
       <h2 id="r-titel">Was wir reparieren</h2>
       <div class="zwei">
+        <figure class="bild"><img src="werkzeug.jpg" alt="Schuhmacherwerkzeug auf einer Holzplatte: Halbmondmesser, Hammer, Ahle, Garn" width="1280" height="850" loading="lazy"><span class="bsp">Beispielfoto</span></figure>
+        <div>
         <ul class="liste">
           <li>Absätze und Sohlen<small>an Damen- und Herrenschuhen, auch an Sneakern</small></li>
           <li>Nähte und Leder<small>nachnähen, kleben, ein Stück Leder einsetzen</small></li>
@@ -309,6 +338,7 @@ body{padding-bottom:0}
             </dl>
             <p class="an-sie"><b>An Familie Mayer</b>Die Zahlen sind ausgedacht, ich trage Ihre ein. Wer die Preise vorher kennt, fragt am Telefon seltener danach.</p>
           </div>
+        </div>
         </div>
       </div>
     </div>
@@ -402,7 +432,6 @@ body{padding-bottom:0}
     <div class="huelle">
       <h2 id="f-titel">So finden Sie uns</h2>
       <div class="zwei">
-        <figure class="bild"><img src="schild.jpg" alt="Schmiedeeiserner Ausleger mit goldenem Stiefel an der Hauswand der Schuhmacherei Mayer" width="700" height="1250" loading="lazy"><figcaption>Foto von 2014</figcaption></figure>
         <div>
           <p class="adresse">Badergasse 3<span>im Felgerhof, 70372 Stuttgart-Bad Cannstatt</span></p>
           <p>Über der Tür hängt der goldene Stiefel. Vom Wilhelmsplatz sind es wenige Minuten zu Fuß.</p>
@@ -410,6 +439,14 @@ body{padding-bottom:0}
             <a class="knopf voll" href="tel:+49711562976"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>0711 562976</a>
             <a class="knopf" href="https://www.google.com/maps/dir/?api=1&amp;destination=Schuhmacherei+Mayer%2C+Badergasse+3%2C+70372+Stuttgart"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5c-1.4 0-2.5-1.1-2.5-2.5S10.6 6.5 12 6.5s2.5 1.1 2.5 2.5-1.1 2.5-2.5 2.5z"/></svg>Route planen</a>
           </div>
+        </div>
+        <div class="zeitkarte">
+          <p class="status" data-status>Geöffnet Donnerstag bis Samstag</p>
+          <dl>
+            <dt>Donnerstag</dt><dd>9 bis 13 Uhr<br>14:30 bis 19 Uhr</dd>
+            <dt>Freitag</dt><dd>9 bis 13 Uhr<br>14:30 bis 19 Uhr</dd>
+            <dt>Samstag</dt><dd>9 bis 13 Uhr</dd>
+          </dl>
         </div>
       </div>
     </div>
@@ -514,54 +551,58 @@ window.OEFFNUNG = [[],[],[],[],[[540,780],[870,1140]],[[540,780],[870,1140]],[[5
 })();
 </script>
 <script>
-/* Goldglanz im Logo: ein Lichtstreifen wandert über Stiefel und Schrift, mit Maus, Neigung des Handys und dem Rollen der Seite.
-   Alle Quellen werden addiert und zweifach geglättet, bewegt wird nur ein transform-Wert. Ohne Bewegung zieht der Glanz langsam von selbst. */
+// Die Schwerkraftrichtung liefert eine stetige Neigung auch beim Wechsel der Euler-Winkel.
 (function () {
-  var marke = document.querySelector('.marke'), glanz = document.getElementById('glanz');
-  if (!marke || !glanz) return;
-  var ruhig = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var W = 0;
-  function masse() { W = marke.offsetWidth; }
-  masse(); addEventListener('resize', masse); addEventListener('load', masse);
-  var mausX = 0, kippX = 0, roll = 0, frei = 0;
-  var og = null, zuletzt = -1e9, vorher = 0, sichtbar = true, laeuft = false;
-  var ax = 0, x = 0;
-  function grenze(v, g) { return Math.max(-g, Math.min(g, v)); }
-  function wach() { zuletzt = performance.now(); los(); }
-  addEventListener('pointermove', function (e) {
-    if (e.pointerType === 'touch') return;
-    mausX = grenze((e.clientX - innerWidth / 2) / (innerWidth / 2), 1);
-    wach();
-  }, {passive: true});
-  /* Neigung: nur die Änderung zählt, sie klingt von selbst ab. Sprünge des Sensors (Umklappen bei steilem Handy) fallen weg. */
-  addEventListener('deviceorientation', function (e) {
-    if (e.gamma == null || e.beta == null) return;
-    if (og !== null) {
-      var dg = e.gamma - og;
-      if (dg > 90) dg -= 180; if (dg < -90) dg += 180;
-      var steil = Math.max(0, Math.min(1, (82 - Math.abs(e.beta)) / 25));
-      if (Math.abs(dg) < 12) kippX = grenze(kippX + dg * steil / 26, 1.3);
-    }
-    og = e.gamma; wach();
-  }, {passive: true});
-  addEventListener('scroll', function () { roll = Math.min(1, scrollY / 420) * 0.6; los(); }, {passive: true});
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (z) { sichtbar = z[0].isIntersecting; los(); }).observe(marke);
-  function zeichne() { glanz.style.transform = 'translate3d(' + (x * 0.62 * W).toFixed(2) + 'px,0,0) rotate(20deg)'; }
-  function schritt(jetzt) {
-    var dt = Math.max(0.001, Math.min(0.05, (jetzt - vorher) / 1000)); vorher = jetzt;
-    var ruht = jetzt - zuletzt > 2600 && !ruhig;
-    frei += ((ruht ? 1 : 0) - frei) * (1 - Math.exp(-dt / (ruht ? 1.5 : 0.3)));
-    kippX *= Math.exp(-dt / 3.2);
-    var tx = Math.tanh(mausX * (1 - frei) + kippX + roll + Math.sin(jetzt / 1000 * 0.45) * 0.9 * frei);
-    var k = 1 - Math.exp(-dt / 0.14);
-    ax += (tx - ax) * k; x += (ax - x) * k;
-    zeichne();
-    var still = ruhig && Math.abs(tx - x) < 0.001 && Math.abs(kippX) < 0.002;
-    if (sichtbar && !document.hidden && !still) requestAnimationFrame(schritt); else laeuft = false;
+  const glanz = document.getElementById('glanz');
+  const taste = document.querySelector('.glanz-freigabe');
+  const ruhe = matchMedia('(prefers-reduced-motion: reduce)');
+  const sensor = window.DeviceOrientationEvent;
+  const brauchtFreigabe = typeof sensor?.requestPermission === 'function';
+  let nullpunkt = null;
+  let letzteDrehung;
+  let angefragt = false;
+  function reflex(position) {
+    if (!ruhe.matches) glanz.style.setProperty('--reflex', (Math.max(-1, Math.min(1, position)) * 245).toFixed(2) + '%');
   }
-  function los() { if (!laeuft && sichtbar && !document.hidden) { laeuft = true; vorher = performance.now(); requestAnimationFrame(schritt); } }
-  document.addEventListener('visibilitychange', los);
-  zeichne(); los();
+  function kippen(event) {
+    if (ruhe.matches || !Number.isFinite(event.beta) || !Number.isFinite(event.gamma)) return;
+    angefragt = true;
+    taste.hidden = true;
+    const rad = Math.PI / 180;
+    const b = event.beta * rad, g = event.gamma * rad;
+    const winkel = (window.screen.orientation?.angle ?? window.orientation ?? 0) * rad;
+    const quer = Math.sin(g) * Math.cos(b) * Math.cos(winkel) + Math.sin(b) * Math.sin(winkel);
+    const tiefe = Math.cos(b) * Math.cos(g);
+    const wert = quer + .32 * tiefe;
+    if (nullpunkt === null || winkel !== letzteDrehung) nullpunkt = wert;
+    letzteDrehung = winkel;
+    reflex((wert - nullpunkt) * 2.8);
+  }
+  function lauschen() { window.addEventListener('deviceorientation', kippen, {passive:true}); }
+  lauschen();
+  function zustand() {
+    nullpunkt = null;
+    glanz.style.removeProperty('--reflex');
+    taste.hidden = !brauchtFreigabe || !window.isSecureContext || ruhe.matches || angefragt;
+  }
+  taste.addEventListener('click', async () => {
+    taste.disabled = true;
+    try {
+      if (await sensor.requestPermission() === 'granted') lauschen();
+      angefragt = true;
+    } catch { /* Bei unterbrochener Freigabe ist ein weiterer Versuch möglich. */ }
+    taste.disabled = false;
+    zustand();
+  });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) nullpunkt = null; });
+  window.addEventListener('pointermove', e => {
+    if (e.pointerType === 'mouse') reflex(2 * e.clientX / innerWidth - 1);
+  }, {passive:true});
+  window.addEventListener('scroll', () => {
+    if (nullpunkt === null) reflex(Math.min(scrollY / 200, 1));
+  }, {passive:true});
+  ruhe.addEventListener('change', zustand);
+  zustand();
 })();
 </script>
 <script>
