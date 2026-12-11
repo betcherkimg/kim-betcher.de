@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Schuhmacherei Mayer · Bad Cannstatt (Entwurf)</title>
+<meta name="description" content="Entwurf: Schuhmacherei Mayer, Badergasse 3 im Felgerhof, Stuttgart-Bad Cannstatt. Geöffnet Donnerstag bis Samstag.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0e2226">
+<link rel="icon" href="zeichen.png">
+<link rel="apple-touch-icon" href="zeichen.png">
+<style>
+@font-face{font-family:"Karla";src:url("schrift-karla.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Fraunces";src:url("schrift-fraunces.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--petrol:#24484f;--petrol-tief:#18353b;--nacht:#0e2226;--sand:#f3e2c2;--papier:#f8f3e9;--papier-2:#efe5d1;--karte:#fffdf8;--tinte:#17292d;--tinte-2:#4b5f63;--gold:#c9a24a;--gold-hell:#f0d792;--gold-tief:#7a5c14;--linie:rgba(23,41,45,.14);--linie-hell:rgba(243,226,194,.2);--zier:"Fraunces","Iowan Old Style","Palatino Linotype",Georgia,serif;--korn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .27 0 0 0 0 .1 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");--schatten:0 1px 2px rgba(23,41,45,.06),0 10px 28px rgba(23,41,45,.08)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Karla",system-ui,sans-serif;font-size:1.08rem;line-height:1.5;background:var(--papier) var(--korn);color:var(--tinte);overflow-x:hidden;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+img,svg{max-width:100%;display:block}
+img{height:auto}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+.huelle{width:min(1120px,100%);margin:0 auto;padding-left:20px;padding-right:20px}
+.sprung{position:absolute;left:12px;top:-60px;z-index:50;background:#fff;color:#111;padding:10px 14px;border-radius:6px;font-weight:700}
+.sprung:focus{top:12px}
+.unsichtbar{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.entwurf-leiste{background:#081619;color:var(--sand);font-size:.82rem;line-height:1.35;padding:8px 20px}
+.entwurf-leiste b{background:var(--gold);color:#1c1600;padding:1px 9px;border-radius:999px;margin-right:8px}
+
+/* Bühne: Kopfzeile mit Logo und der Einstieg auf einer Fläche */
+.buehne{background:radial-gradient(120% 90% at 85% 8%,#33636c 0,#24484f 42%,#18353b 100%);color:var(--sand)}
+.kopf{position:relative;background:linear-gradient(180deg,var(--nacht),rgba(14,34,38,.72));border-bottom:1px solid rgba(201,162,74,.6)}
+.kopf::after{content:"";position:absolute;left:0;right:0;bottom:-5px;border-bottom:1px solid rgba(201,162,74,.28)}
+.kopf .huelle{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:80px}
+.marke{flex:none;position:relative;line-height:0}
+.marke img{height:56px;width:auto}
+.marke-glanz{position:absolute;inset:0;overflow:hidden;pointer-events:none;-webkit-mask:url("logo-kopf.png") center/100% 100% no-repeat;mask:url("logo-kopf.png") center/100% 100% no-repeat}
+.marke-glanz i{position:absolute;left:38%;top:-60%;width:24%;height:220%;background:linear-gradient(90deg,rgba(255,251,230,0),rgba(255,251,230,.7) 50%,rgba(255,251,230,0));transform:rotate(20deg);will-change:transform}
+.kopf-nav{display:none;align-items:center;gap:28px;font-weight:700;font-size:1rem}
+.kopf-nav a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent;transition:border-color .16s,color .16s}
+.kopf-nav a:hover{border-color:var(--gold);color:#fff}
+.kopf-nav a.knopf{padding:0 18px;min-height:44px;border-bottom:0}
+.einstieg{display:grid;gap:30px;padding-top:clamp(34px,6vw,76px);padding-bottom:clamp(40px,7vw,88px)}
+.ober{font-size:.84rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-hell)}
+.einstieg h1{font-family:var(--zier);font-size:clamp(2.3rem,6.8vw,3.7rem);font-weight:560;line-height:1.05;letter-spacing:-.012em;margin-top:14px;text-wrap:balance}
+.einstieg .lead{margin-top:16px;font-size:clamp(1.08rem,2.2vw,1.22rem);line-height:1.45;max-width:40ch;color:#f8ecd3}
+.status{display:inline-flex;align-items:center;gap:9px;margin-top:22px;padding:9px 18px;font-size:1rem;line-height:1.3;border:1px solid rgba(243,226,194,.38);border-radius:999px;font-weight:700;background:rgba(243,226,194,.08)}
+.status::before{content:"";width:10px;height:10px;border-radius:50%;background:#e0916f;flex:none}
+.status.ist-offen::before{background:#8fd18a;box-shadow:0 0 0 4px rgba(143,209,138,.18)}
+.kopfbild{position:relative;margin:0}
+.kopfbild{padding:8px;background:linear-gradient(135deg,#f0d792,#a87a22 38%,#e7bd55 62%,#8a6418);border-radius:6px;box-shadow:0 24px 54px rgba(5,18,20,.5)}
+.kopfbild img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:2px;outline:1px solid rgba(26,16,2,.55)}
+.kopfbild .bsp{right:18px;top:18px}
+
+/* Knöpfe: ein Maß, zwei Stufen */
+.knoepfe{display:none;flex-wrap:wrap;gap:12px;margin-top:26px}
+.knopf{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;min-width:190px;padding:0 22px;white-space:nowrap;border-radius:8px;font-weight:800;font-size:1.02rem;text-decoration:none;color:var(--sand);border:1.5px solid rgba(243,226,194,.6);transition:background-color .16s,border-color .16s,transform .16s,box-shadow .16s}
+.knopf:hover{background:rgba(243,226,194,.12);border-color:var(--sand);transform:translateY(-1px)}
+.knopf:active{transform:translateY(0)}
+.knopf svg{width:1.15em;height:1.15em;flex:none}
+.knopf.voll{background:linear-gradient(180deg,#f3dc9c,#d2ab52);border-color:#d8b35c;color:#231a03;box-shadow:0 8px 22px rgba(5,18,20,.32),inset 0 1px 0 rgba(255,250,224,.7)}
+.knopf.voll:hover{background:linear-gradient(180deg,#f8e6b0,#dab660);box-shadow:0 12px 26px rgba(5,18,20,.36),inset 0 1px 0 rgba(255,250,224,.7)}
+.knopf.klein{min-width:0}
+
+.block{padding:clamp(44px,7vw,84px) 0}
+.block+.block{border-top:1px solid var(--linie)}
+.block.ton{background:var(--papier-2) var(--korn)}
+.block.dunkel{background:radial-gradient(110% 120% at 15% 0,#2f5c65 0,#24484f 50%,#1c3d44 100%);color:var(--sand);border-top:0}
+.block.dunkel+.block{border-top:0}
+h2{font-family:var(--zier);font-size:clamp(1.85rem,5vw,2.55rem);font-weight:560;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+h2::before{content:"";display:block;width:76px;height:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 76 10'%3E%3Cpath d='M0 5h29M47 5h29' stroke='%23c9a24a' stroke-width='1.4'/%3E%3Cpath d='M38 .5l4.5 4.5-4.5 4.5-4.5-4.5z' fill='%23c9a24a'/%3E%3C/svg%3E") left center/contain no-repeat;margin-bottom:16px}
+h3{font-family:var(--zier)}
+.unter{margin-top:10px;color:var(--tinte-2);max-width:48ch}
+
+.tage{display:grid;gap:10px;margin-top:24px}
+.tag{background:var(--karte);border:1.5px solid rgba(36,72,79,.2);border-radius:8px;padding:14px 18px;display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:center;box-shadow:0 1px 2px rgba(23,41,45,.05)}
+.tag b{font-family:var(--zier);font-weight:600;font-size:1.2rem;grid-row:span 2}
+.tag span{font-size:1rem;line-height:1.4;white-space:nowrap;text-align:right;grid-column:2}
+.tag.heute{background:var(--petrol);border-color:var(--petrol);color:var(--sand);box-shadow:0 10px 24px rgba(23,41,45,.22),inset 0 3px 0 var(--gold)}
+.tag.heute b::after{content:" · heute";font-family:"Karla",sans-serif;font-weight:400;font-size:1rem;color:var(--gold-hell)}
+.zu{margin-top:16px;color:var(--tinte-2)}
+
+.zwei{display:grid;gap:24px;margin-top:24px}
+.bild{position:relative;margin:0}
+.bild img{width:100%;border-radius:4px}
+.finden .bild img{aspect-ratio:4/5;object-fit:cover;object-position:30% 22%;box-shadow:var(--schatten)}
+.bild figcaption{font-size:.8rem;color:var(--tinte-2);margin-top:8px}
+.bsp{position:absolute;right:10px;top:10px;background:rgba(14,34,38,.8);color:#fff;font-size:.76rem;line-height:1.5;padding:2px 10px;border-radius:999px}
+.liste{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.liste li{background:var(--karte);border:1px solid var(--linie);border-left:3px solid var(--gold);border-radius:2px 8px 8px 2px;padding:14px 18px;font-family:var(--zier);font-weight:600;font-size:1.2rem;line-height:1.3}
+.liste li small{display:block;font-family:"Karla",sans-serif;font-weight:400;font-size:.97rem;color:var(--tinte-2);margin-top:2px}
+
+.stimmen{display:grid;gap:16px;margin-top:26px}
+.stimmen blockquote{margin:0;padding:22px 22px 20px;border:1px solid rgba(201,162,74,.45);border-radius:8px;background:rgba(243,226,194,.05)}
+.stimmen blockquote::before{content:"";display:block;width:34px;height:26px;margin-bottom:12px;background:var(--gold-hell);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 26'%3E%3Cpath d='M0 26V15C0 6 4 1 12 0v5c-4 1-6 4-6 8h6v13zm19 0V15C19 6 23 1 31 0v5c-4 1-6 4-6 8h6v13z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 26'%3E%3Cpath d='M0 26V15C0 6 4 1 12 0v5c-4 1-6 4-6 8h6v13zm19 0V15C19 6 23 1 31 0v5c-4 1-6 4-6 8h6v13z'/%3E%3C/svg%3E") center/contain no-repeat}
+.stimmen p{font-family:var(--zier);font-weight:400;font-size:1.28rem;line-height:1.4}
+.stimmen footer{margin-top:12px;font-size:.92rem;color:var(--gold-hell)}
+
+.finden .adresse{font-family:var(--zier);font-size:1.7rem;font-weight:600;line-height:1.2}
+.finden .adresse span{display:block;font-family:"Karla",sans-serif;font-weight:400;font-size:1.05rem;margin-top:4px;color:var(--tinte-2)}
+.finden p+p{margin-top:14px;max-width:38ch}
+.finden .knoepfe{display:flex}
+.finden .knopf{flex:1 1 190px;color:var(--petrol-tief);border-color:rgba(36,72,79,.45)}
+.finden .knopf:hover{background:rgba(36,72,79,.08);border-color:var(--petrol)}
+.finden .knopf.voll{background:var(--petrol);border-color:var(--petrol);color:var(--sand);box-shadow:0 8px 20px rgba(23,41,45,.22)}
+.finden .knopf.voll:hover{background:var(--petrol-tief)}
+
+.platz{background:var(--petrol-tief);color:var(--sand);padding:clamp(44px,7vw,84px) 0}
+.platz .nur{display:inline-block;background:var(--gold);color:#1c1600;font-size:.82rem;font-weight:700;padding:3px 11px;border-radius:999px;margin-bottom:16px}
+.platz .unter{color:var(--sand);opacity:.88}
+.plaetze{display:grid;gap:12px;margin-top:20px}
+.frei{border:1.5px dashed rgba(243,226,194,.5);border-radius:8px;padding:16px 18px 18px}
+.frei b{display:block;font-family:var(--zier);font-weight:600;font-size:1.2rem}
+.frei span{display:block;margin-top:4px;opacity:.88}
+.platz .schluss{margin-top:24px;max-width:60ch;opacity:.92}
+
+/* Vorschläge: Marke links, Linie, Knopf rechts */
+.wahl-kopf{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.wahl-kopf span{flex:1;display:flex;align-items:center;gap:10px;font-size:.92rem;color:var(--tinte-2);line-height:1.25;min-width:0}
+.wahl-kopf span::after{content:"";flex:1;min-width:12px;border-top:1.5px dashed rgba(122,92,20,.4)}
+.wahl-kopf span b{background:var(--gold);color:#1c1600;font-size:.8rem;padding:3px 11px;border-radius:999px;flex:none}
+.wahl-kopf i{font-style:normal;display:none}
+.wahl-knopf{font:inherit;font-size:.9rem;font-weight:700;background:var(--karte);border:1.5px solid rgba(36,72,79,.35);color:var(--petrol-tief);border-radius:999px;min-height:40px;padding:0 16px;cursor:pointer;flex:none;transition:background-color .16s,border-color .16s,color .16s}
+.wahl-knopf:hover{background:var(--petrol);border-color:var(--petrol);color:var(--sand)}
+.wahl.aus .wahl-inhalt{display:none}
+.wahl.aus .wahl-kopf{margin-bottom:0}
+.wahl.aus .wahl-kopf i{display:inline}
+.block.wahl.aus{padding:16px 0}
+.an-sie{margin-top:20px;padding:12px 16px;background:#f3e8cf;border-left:3px solid var(--gold);border-radius:2px 8px 8px 2px;font-size:.95rem;max-width:62ch}
+.an-sie b{display:block;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:var(--gold-tief)}
+
+.meldung{margin-top:26px}
+.meldung .an-sie{max-width:none}
+.meldung p.text{background:var(--sand);border-radius:8px;padding:14px 18px;font-weight:700;line-height:1.35}
+
+.preise{background:var(--karte);border:1px solid var(--linie);border-radius:8px;padding:18px 20px 20px;box-shadow:var(--schatten),inset 0 0 0 4px var(--karte),inset 0 0 0 5px rgba(201,162,74,.45)}
+.preise h3{font-size:1.35rem;font-weight:600}
+.preise dl{margin:10px 0 0;display:grid;grid-template-columns:1fr auto;gap:0 8px}
+.preise dt,.preise dd{margin:0;padding:9px 0}
+.preise dt{display:flex;align-items:baseline;gap:8px}
+.preise dt::after{content:"";flex:1;border-bottom:2px dotted rgba(122,92,20,.5);transform:translateY(-3px)}
+.preise dd{font-family:var(--zier);font-weight:600;font-size:1.12rem;white-space:nowrap;text-align:right}
+.preise.aus{padding:12px 16px}
+
+.anfrage{display:grid;gap:20px;background:var(--karte);border-radius:10px;padding:20px;box-shadow:var(--schatten);border:1px solid var(--linie)}
+.schritt{display:grid;gap:10px}
+.frage{font-weight:800;font-size:1.04rem}
+.fotofeld{position:relative;display:flex;align-items:center;gap:14px;border:2px dashed rgba(36,72,79,.4);border-radius:12px;padding:16px;background:#f8f4ea;cursor:pointer}
+.fotofeld:hover{border-color:var(--petrol);background:#f3eddd}
+.fotofeld:focus-within{outline:3px solid var(--gold);outline-offset:3px}
+.fotofeld input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.fotofeld .kreis{flex:none;width:54px;height:54px;border-radius:50%;background:var(--petrol);color:var(--sand);display:grid;place-items:center}
+.fotofeld .kreis svg{width:26px;height:26px}
+.fotofeld img{flex:none;width:68px;height:68px;border-radius:10px;object-fit:cover;display:none}
+.fotofeld.hat{border-style:solid;border-color:var(--petrol)}
+.fotofeld.hat img{display:block}
+.fotofeld.hat .kreis{display:none}
+.fotofeld b{display:block;font-size:1.06rem;line-height:1.25}
+.fotofeld small{display:block;font-size:.92rem;color:var(--tinte-2);margin-top:2px}
+.marken{display:flex;flex-wrap:wrap;gap:8px}
+.marken button{font:inherit;font-size:.98rem;font-weight:700;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(36,72,79,.35);background:#fff;color:var(--petrol-tief);cursor:pointer;transition:background-color .16s,border-color .16s,color .16s}
+.marken button:hover{border-color:var(--petrol)}
+.marken button[aria-pressed=true]{background:var(--petrol);border-color:var(--petrol);color:var(--sand)}
+.anfrage input[type=text]{font:inherit;width:100%;border:1.5px solid rgba(36,72,79,.3);border-radius:10px;background:#fff;color:var(--tinte);padding:13px 14px}
+.anfrage input[type=text]::placeholder{color:#7d8d90}
+.anfrage input[type=text]:focus{outline:none;border-color:var(--petrol);box-shadow:0 0 0 3px rgba(201,162,74,.45)}
+.senden{font:inherit;font-weight:800;font-size:1.04rem;min-height:52px;width:100%;border:0;border-radius:8px;background:var(--petrol);color:var(--sand);cursor:pointer;box-shadow:0 8px 20px rgba(23,41,45,.22);transition:background-color .16s,transform .16s}
+.senden:hover{background:var(--petrol-tief);transform:translateY(-1px)}
+.senden:active{transform:translateY(0)}
+.rueck{font-size:.95rem;color:var(--tinte-2)}
+.rueck:empty{display:none}
+
+.waren{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.ware{margin:0;display:flex;flex-direction:column;background:var(--karte);border:1px solid var(--linie);border-radius:8px;padding:10px 10px 12px;box-shadow:0 1px 2px rgba(23,41,45,.05)}
+.ware .bildrahmen{position:relative}
+.ware img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:3px;background:#e6dfd0}
+.ware .bsp{right:6px;top:6px;font-size:.7rem}
+.ware b{margin:10px 2px 0;font-family:var(--zier);font-weight:600;font-size:1.08rem;line-height:1.25}
+.ware span.preis{margin:2px 2px 10px;color:var(--gold-tief);font-weight:800;font-size:1rem}
+.ware button{font:inherit;font-weight:800;font-size:.95rem;margin-top:auto;min-height:46px;border-radius:8px;border:1.5px solid rgba(36,72,79,.4);background:#fff;color:var(--petrol-tief);cursor:pointer;transition:background-color .16s,border-color .16s,color .16s}
+.ware button:hover{border-color:var(--petrol);background:rgba(36,72,79,.07)}
+.ware button[aria-pressed=true]{background:var(--petrol);border-color:var(--petrol);color:var(--sand)}
+.korb{margin-top:18px;font-weight:700}
+
+.fenster{display:grid;gap:22px;margin-top:24px}
+.fenster img{aspect-ratio:5/4;object-fit:cover;box-shadow:var(--schatten)}
+.fenster figcaption{font-size:1rem;color:var(--tinte);margin-top:12px}
+.fenster figcaption b{display:block;font-family:var(--zier);font-weight:600;font-size:1.2rem}
+
+.auswahl{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:10px}
+.auswahl label{display:flex;gap:12px;align-items:flex-start;height:100%;border:1.5px solid rgba(243,226,194,.4);border-radius:8px;padding:13px 15px;cursor:pointer;transition:background-color .16s,border-color .16s}
+.auswahl label:hover{background:rgba(243,226,194,.08);border-color:var(--sand)}
+.auswahl input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--gold);flex:none}
+.auswahl b{display:block;font-size:1.08rem}
+.auswahl small{display:block;font-size:.93rem;opacity:.88}
+.gewaehlt{margin-top:16px;font-weight:700;max-width:60ch}
+.platz h3{font-size:1.45rem;font-weight:600;margin-top:36px}
+
+.fuss{background:var(--nacht);color:var(--sand);padding:28px 0 32px;font-size:.92rem}
+.fuss p+p{margin-top:10px}
+.fuss small{display:block;font-size:.78rem;opacity:.75;line-height:1.5;max-width:96ch}
+
+.handleiste{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(248,243,233,.97);border-top:1px solid var(--linie);box-shadow:0 -8px 24px rgba(23,41,45,.08)}
+.handleiste a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;border-radius:8px;text-decoration:none;font-weight:800;font-size:.98rem;border:1.5px solid rgba(36,72,79,.35);background:#fff;color:var(--petrol-tief)}
+.handleiste a.haupt{background:var(--petrol);border-color:var(--petrol);color:var(--sand);box-shadow:0 6px 16px rgba(23,41,45,.22)}
+.handleiste svg{width:1.15em;height:1.15em;flex:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+@media (min-width:760px){
+body{padding-bottom:0}
+.huelle{padding-left:32px;padding-right:32px}
+.entwurf-leiste{padding:8px 32px}
+.handleiste{display:none}
+.kopf .huelle{min-height:100px}
+.marke img{height:70px}
+.kopf-nav{display:flex}
+.knoepfe{display:flex}
+.einstieg{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:64px;align-items:center}
+.kopfbild{padding:10px}
+.kopfbild img{aspect-ratio:5/4}
+.tage{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tag{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:20px 22px;min-height:124px}
+.tag b{display:block;font-size:1.35rem}
+.tag span{display:block;text-align:left;margin-top:3px}
+.zwei{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+#anfrage .zwei{align-items:center}
+.finden .zwei{grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:56px;align-items:center}
+.stimmen{grid-template-columns:1fr 1fr;gap:24px}
+.plaetze{grid-template-columns:repeat(2,minmax(0,1fr))}
+.waren{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.fenster{grid-template-columns:1fr 1fr;gap:32px}
+.auswahl{grid-template-columns:repeat(3,minmax(0,1fr))}
+.meldung{max-width:760px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.knopf,.senden,.ware button,.wahl-knopf,.kopf-nav a,.marken button{transition:none}.knopf:hover,.senden:hover{transform:none}}
+</style>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<div class="entwurf-leiste"><b>Entwurf</b>Vorschau für die Schuhmacherei Mayer, mit fünf Vorschlägen zum Auswählen</div>
+
+<div class="buehne">
+  <header class="kopf">
+    <div class="huelle">
+      <div class="marke">
+        <img src="logo-kopf.png" alt="Schuhmacherei Mayer" width="1069" height="280"><span class="marke-glanz" aria-hidden="true"><i id="glanz"></i></span>
+      </div>
+      <nav class="kopf-nav" aria-label="Seite">
+        <a href="#zeiten">Zeiten</a>
+        <a href="#reparatur">Reparatur</a>
+        <a href="#anfahrt">Anfahrt</a>
+        <a class="knopf voll klein" href="tel:+49711562976"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>0711 562976</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inhalt">
+  <section class="huelle einstieg" aria-labelledby="titel">
+    <div>
+      <p class="ober">Badergasse 3 · im Felgerhof</p>
+      <h1 id="titel"><span class="unsichtbar">Schuhmacherei Mayer, </span>Familienbetrieb in der Cannstatter Altstadt</h1>
+      <p class="lead">Wir sehen uns jedes Stück an und sagen Ihnen vorher, ob sich die Reparatur lohnt und was sie kostet.</p>
+      <p class="status" data-status aria-live="polite">Geöffnet Donnerstag bis Samstag</p>
+      <div class="knoepfe">
+        <a class="knopf voll" href="tel:+49711562976"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>0711 562976</a>
+        <a class="knopf" href="https://www.google.com/maps/dir/?api=1&amp;destination=Schuhmacherei+Mayer%2C+Badergasse+3%2C+70372+Stuttgart"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5c-1.4 0-2.5-1.1-2.5-2.5S10.6 6.5 12 6.5s2.5 1.1 2.5 2.5-1.1 2.5-2.5 2.5z"/></svg>Route planen</a>
+      </div>
+    </div>
+    <figure class="kopfbild"><img src="werkzeug.jpg" alt="Schuhmacherwerkzeug auf einer Holzplatte: Halbmondmesser, Hammer, Ahle, Garn" width="1280" height="850" fetchpriority="high"><span class="bsp">Beispielfoto</span></figure>
+  </section>
+</div>
+
+  <section class="block" id="zeiten" aria-labelledby="z-titel">
+    <div class="huelle">
+      <h2 id="z-titel">Wann wir da sind</h2>
+      <div class="tage">
+        <div class="tag" data-tag="4"><b>Donnerstag</b><span>9 bis 13 Uhr</span><span>14:30 bis 19 Uhr</span></div>
+        <div class="tag" data-tag="5"><b>Freitag</b><span>9 bis 13 Uhr</span><span>14:30 bis 19 Uhr</span></div>
+        <div class="tag" data-tag="6"><b>Samstag</b><span>9 bis 13 Uhr</span></div>
+      </div>
+      <p class="zu">Von Sonntag bis Mittwoch ist der Laden geschlossen.</p>
+      <div class="wahl meldung" data-wahl="hinweis" data-name="Hinweis">
+        <div class="wahl-kopf"><span><b>Vorschlag</b><i>Der Hinweis ist herausgenommen</i></span><button type="button" class="wahl-knopf">Herausnehmen</button></div>
+        <div class="wahl-inhalt">
+          <p class="text">Vom 24. Dezember bis 6. Januar machen wir Betriebsferien.</p>
+          <p class="an-sie"><b>An Familie Mayer</b>Das Datum ist ein Beispiel. Ein Hinweis steht hier nur, wenn Sie einen brauchen. Sie tragen ihn im Baukasten selbst ein, oder Sie rufen mich an.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block ton" id="reparatur" aria-labelledby="r-titel">
+    <div class="huelle">
+      <h2 id="r-titel">Was wir reparieren</h2>
+      <div class="zwei">
+        <ul class="liste">
+          <li>Absätze und Sohlen<small>an Damen- und Herrenschuhen, auch an Sneakern</small></li>
+          <li>Nähte und Leder<small>nachnähen, kleben, ein Stück Leder einsetzen</small></li>
+          <li>Taschen und Lederwaren<small>Riemen, Nähte, Verschlüsse</small></li>
+        </ul>
+        <div class="wahl preise" data-wahl="preise" data-name="Preise">
+          <div class="wahl-kopf"><span><b>Vorschlag</b><i>Die Preisliste ist herausgenommen</i></span><button type="button" class="wahl-knopf">Herausnehmen</button></div>
+          <div class="wahl-inhalt">
+            <h3>Preise zur Orientierung</h3>
+            <dl>
+              <dt>Absätze erneuern</dt><dd>ab 15 €</dd>
+              <dt>Halbsohlen</dt><dd>ab 38 €</dd>
+              <dt>Naht nachnähen</dt><dd>ab 9 €</dd>
+            </dl>
+            <p class="an-sie"><b>An Familie Mayer</b>Die Zahlen sind ausgedacht, ich trage Ihre ein. Wer die Preise vorher kennt, fragt am Telefon seltener danach.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wahl" id="anfrage" data-wahl="anfrage" data-name="Anfrage mit Foto" aria-labelledby="a-titel">
+    <div class="huelle">
+      <div class="wahl-kopf"><span><b>Vorschlag</b><i>Die Anfrage mit Foto ist herausgenommen</i></span><button type="button" class="wahl-knopf">Herausnehmen</button></div>
+      <div class="wahl-inhalt">
+        <div class="zwei">
+          <div>
+            <h2 id="a-titel">Vorab fragen, ob es sich lohnt</h2>
+            <p class="unter">Schicken Sie uns ein Foto vom Schuh. Wir melden uns mit einer Einschätzung und einem ungefähren Preis.</p>
+            <p class="an-sie"><b>An Familie Mayer</b>Die Anfrage kommt als Mail bei Ihnen an, und Sie antworten, wann es Ihnen passt. Im Entwurf wird nichts gesendet.</p>
+          </div>
+        <div class="anfrage">
+          <div class="schritt">
+            <label class="fotofeld" id="fotofeld">
+              <input type="file" accept="image/*" id="foto-wahl" aria-label="Foto vom Schuh aufnehmen oder auswählen">
+              <span class="kreis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h3l1.6-2.5h6.8L17 8.5h3a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.4"/></svg></span>
+              <img alt="" id="foto-vorschau" width="68" height="68">
+              <span><b id="foto-titel">Foto aufnehmen oder auswählen</b><small id="foto-unter">Ein Bild von der kaputten Stelle reicht.</small></span>
+            </label>
+          </div>
+          <div class="schritt">
+            <span class="frage" id="was-frage">Was ist kaputt?</span>
+            <div class="marken" role="group" aria-labelledby="was-frage">
+              <button type="button" aria-pressed="false">Absatz</button>
+              <button type="button" aria-pressed="false">Sohle</button>
+              <button type="button" aria-pressed="false">Naht</button>
+              <button type="button" aria-pressed="false">Reißverschluss</button>
+              <button type="button" aria-pressed="false">Etwas anderes</button>
+            </div>
+            <input type="text" placeholder="Möchten Sie etwas dazuschreiben?" aria-label="Anmerkung zur Reparatur">
+          </div>
+          <div class="schritt">
+            <label class="frage" for="rueckweg">Wie erreichen wir Sie?</label>
+            <input type="text" id="rueckweg" placeholder="Telefonnummer oder Mailadresse" autocomplete="off">
+          </div>
+          <button type="button" class="senden" id="anfrage-senden">Anfrage senden</button>
+          <p class="rueck" id="anfrage-rueck" aria-live="polite"></p>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wahl" id="laden" data-wahl="laden" data-name="Kleiner Laden" aria-labelledby="l-titel">
+    <div class="huelle">
+      <div class="wahl-kopf"><span><b>Vorschlag</b><i>Der kleine Laden ist herausgenommen</i></span><button type="button" class="wahl-knopf">Herausnehmen</button></div>
+      <div class="wahl-inhalt">
+        <h2 id="l-titel">Schuhpflege aus unserem Laden</h2>
+        <p class="unter">Reservieren Sie hier und holen Sie die Sachen bei uns ab.</p>
+        <div class="waren">
+          <figure class="ware"><div class="bildrahmen"><img src="ware-creme.jpg" alt="Offene Dose Schuhcreme mit Auftragbürste" width="600" height="600" loading="lazy"><span class="bsp">Beispielfoto</span></div><b>Schuhcreme, dunkelbraun</b><span class="preis">6,50 €</span><button type="button" aria-pressed="false">Reservieren</button></figure>
+          <figure class="ware"><div class="bildrahmen"><img src="ware-buerste.jpg" alt="Schuhbürste aus Holz mit dunklen Borsten" width="600" height="600" loading="lazy"><span class="bsp">Beispielfoto</span></div><b>Bürste aus Rosshaar</b><span class="preis">12,00 €</span><button type="button" aria-pressed="false">Reservieren</button></figure>
+          <figure class="ware"><div class="bildrahmen"><img src="ware-senkel.jpg" alt="Ein Bund brauner Schnürsenkel" width="600" height="600" loading="lazy"><span class="bsp">Beispielfoto</span></div><b>Schnürsenkel, 120 cm</b><span class="preis">4,00 €</span><button type="button" aria-pressed="false">Reservieren</button></figure>
+          <figure class="ware"><div class="bildrahmen"><img src="ware-spanner.jpg" alt="Ein Paar Schuhspanner aus Zedernholz" width="600" height="600" loading="lazy"><span class="bsp">Beispielfoto</span></div><b>Schuhspanner aus Zedernholz</b><span class="preis">29,00 €</span><button type="button" aria-pressed="false">Reservieren</button></figure>
+        </div>
+        <p class="korb" id="korb" aria-live="polite">Noch nichts reserviert.</p>
+        <p class="an-sie"><b>An Familie Mayer</b>Waren und Preise sind Beispiele, tippen Sie ruhig auf „Reservieren“. Sie bekommen jede Reservierung als Mail und legen die Sachen zurück. Verschicken geht auch, das macht Ihnen aber mehr Arbeit.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block dunkel" id="stimmen" aria-labelledby="s-titel">
+    <div class="huelle">
+      <h2 id="s-titel">Das sagen unsere Kunden</h2>
+      <div class="stimmen">
+        <blockquote><p>„Wir gehen schon seit Generationen zur Schuhmacherei Mayer. Jeder Auftrag wird erstmal durchdacht und eine Lösung besprochen.“</p><footer>Heiko K. bei Google</footer></blockquote>
+        <blockquote><p>„Ich bin froh und dankbar, dass es diese Schuhmacherfamilie in Bad Cannstatt gibt.“</p><footer>Bernhard R. bei Google</footer></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wahl" id="schaufenster" data-wahl="fenster" data-name="Schaufenster" aria-labelledby="w-titel">
+    <div class="huelle">
+      <div class="wahl-kopf"><span><b>Vorschlag</b><i>Das Schaufenster ist herausgenommen</i></span><button type="button" class="wahl-knopf">Herausnehmen</button></div>
+      <div class="wahl-inhalt">
+        <h2 id="w-titel">Aus unserem Schaufenster</h2>
+        <div class="fenster">
+          <figure class="bild"><img src="fenster-schuhe.jpg" alt="Ein Paar alte genagelte Bergschuhe auf einem Holzschemel" width="800" height="640" loading="lazy"><span class="bsp">Beispielfoto</span><figcaption><b>Genagelte Bergschuhe</b>Ein Satz von Ihnen zu diesem Stück.</figcaption></figure>
+          <figure class="bild"><img src="fenster-spanner.jpg" alt="Alter Schuhspanner aus rotbraunem Holz in Form einer Stiefelette" width="800" height="640" loading="lazy"><span class="bsp">Beispielfoto</span><figcaption><b>Schuhspanner aus Holz, um 1915</b>Ein Satz von Ihnen zu diesem Stück.</figcaption></figure>
+        </div>
+        <p class="an-sie"><b>An Familie Mayer</b>Hier stehen später Ihre eigenen alten Stücke. Ich fotografiere sie bei Ihnen im Laden, und Sie sagen mir zu jedem einen Satz.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block ton finden" id="anfahrt" aria-labelledby="f-titel">
+    <div class="huelle">
+      <h2 id="f-titel">So finden Sie uns</h2>
+      <div class="zwei">
+        <figure class="bild"><img src="schild.jpg" alt="Schmiedeeiserner Ausleger mit goldenem Stiefel an der Hauswand der Schuhmacherei Mayer" width="700" height="1250" loading="lazy"><figcaption>Foto von 2014</figcaption></figure>
+        <div>
+          <p class="adresse">Badergasse 3<span>im Felgerhof, 70372 Stuttgart-Bad Cannstatt</span></p>
+          <p>Über der Tür hängt der goldene Stiefel. Vom Wilhelmsplatz sind es wenige Minuten zu Fuß.</p>
+          <div class="knoepfe">
+            <a class="knopf voll" href="tel:+49711562976"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>0711 562976</a>
+            <a class="knopf" href="https://www.google.com/maps/dir/?api=1&amp;destination=Schuhmacherei+Mayer%2C+Badergasse+3%2C+70372+Stuttgart"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5c-1.4 0-2.5-1.1-2.5-2.5S10.6 6.5 12 6.5s2.5 1.1 2.5 2.5-1.1 2.5-2.5 2.5z"/></svg>Route planen</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="platz" aria-labelledby="p-titel">
+    <div class="huelle">
+      <span class="nur">Nur im Entwurf sichtbar</span>
+      <h2 id="p-titel">Ihre Auswahl</h2>
+      <p class="unter">Fünf Bausteine sind Vorschläge. Nehmen Sie heraus, was Sie nicht brauchen.</p>
+      <ul class="auswahl">
+        <li><label><input type="checkbox" checked data-fuer="hinweis"><span><b>Hinweis</b><small>Betriebsferien oder geänderte Zeiten, oben bei den Öffnungszeiten</small></span></label></li>
+        <li><label><input type="checkbox" checked data-fuer="preise"><span><b>Preise</b><small>Drei bis fünf Preise zur Orientierung</small></span></label></li>
+        <li><label><input type="checkbox" checked data-fuer="anfrage"><span><b>Anfrage mit Foto</b><small>Kunden fragen vorab, ob sich die Reparatur lohnt</small></span></label></li>
+        <li><label><input type="checkbox" checked data-fuer="laden"><span><b>Kleiner Laden</b><small>Schuhpflege reservieren und bei Ihnen abholen</small></span></label></li>
+        <li><label><input type="checkbox" checked data-fuer="fenster"><span><b>Schaufenster</b><small>Ihre alten Stücke mit Foto und einem Satz</small></span></label></li>
+      </ul>
+      <p class="gewaehlt" id="gewaehlt" aria-live="polite"></p>
+      <h3>Das können nur Sie beisteuern</h3>
+      <div class="plaetze">
+        <div class="frei"><b>Die Familie</b><span>Ein Foto von Ihnen in der Werkstatt oder am Ladentisch, mit Ihren Namen.</span></div>
+        <div class="frei"><b>Seit wann es Sie gibt</b><span>Das Gründungsjahr und ein paar Sätze zur Geschichte.</span></div>
+      </div>
+      <p class="schluss">Farben, Schrift und der goldene Stiefel stammen von Ihrer Visitenkarte. Die Sätze in Wir-Form sind Vorschläge. Ändern Sie, was nicht nach Ihnen klingt.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="fuss">
+  <div class="huelle">
+    <p>Schuhmacherei Mayer · Badergasse 3 · 70372 Stuttgart-Bad Cannstatt · <a href="tel:+49711562976">0711 562976</a></p>
+    <p><small>Entwurf von Juschkin Labs, Stand 11.12.2026. Impressum und Datenschutz kommen mit der fertigen Seite. Zeiten und Zitate aus dem öffentlichen Google-Eintrag, Zitate gekürzt.</small></p>
+    <p><small>Fotos von Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Bad_Cannstatt_Badergasse3_Ausleger_Schuhmacherei_Mayer.jpg">Ausleger Schuhmacherei Mayer</a>, Andreas Praefcke · <a href="https://commons.wikimedia.org/wiki/File:Leather_working_tools_(DSC08329).jpg">Leather working tools</a>, Trougnouf (Benoit Brummer) · beide <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>, zugeschnitten. Beispielfotos: <a href="https://commons.wikimedia.org/wiki/File:Kenkavoide.JPG">Schuhcreme</a>, Jylöstalo, gemeinfrei · <a href="https://commons.wikimedia.org/wiki/File:Bootlaces.JPG">Schnürsenkel</a>, Simon Speed, CC0 · <a href="https://commons.wikimedia.org/wiki/File:SplitToeShoeTree.jpg">Schuhspanner</a>, Jimba the hut, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Twee_schoenborstels,_objectnr_66255-1-2(1).JPG">Bürste</a>, Museum Rotterdam, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.de">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Bad_Goisern_Heimatmuseum_-_Schuhmacherwerkstatt_4_Goiserer.jpg">Bergschuhe</a>, Wolfgang Sauber, CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Shoe_trees_MET_53.267.14c-d.jpg">Schuhspanner von Pierre Yantorny</a>, Metropolitan Museum of Art, CC0 · alle zugeschnitten. Schriften Karla und Fraunces, SIL Open Font License 1.1.</small></p>
+  </div>
+</footer>
+
+<nav class="handleiste" aria-label="Schnellzugriff">
+  <a class="haupt" href="tel:+49711562976"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Anrufen</a>
+  <a href="#zeiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 18c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8zm.5-13H11v6l5.2 3.2.8-1.3-4.5-2.7V7z"/></svg>Zeiten</a>
+  <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Schuhmacherei+Mayer%2C+Badergasse+3%2C+70372+Stuttgart"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5c-1.4 0-2.5-1.1-2.5-2.5S10.6 6.5 12 6.5s2.5 1.1 2.5 2.5-1.1 2.5-2.5 2.5z"/></svg>Route</a>
+</nav>
+
+<script>
+window.OEFFNUNG = [[],[],[],[],[[540,780],[870,1140]],[[540,780],[870,1140]],[[540,780]]];
+</script>
+<script>/* Öffnungsstatus nach Stuttgarter Zeit. plan[0..6] = Sonntag..Samstag, je Liste von [von, bis] in Minuten.
+   bis über 1440 heißt: nach Mitternacht. Schreibt den Status in [data-status] und markiert die heutige Zeile. */
+(function () {
+  var plan = window.OEFFNUNG;
+  if (!plan) return;
+  var TAGE = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+  var KURZ = {Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6};
+  function jetzt() {
+    var teile = {};
+    new Intl.DateTimeFormat('en-US', {timeZone: 'Europe/Berlin', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'})
+      .formatToParts(new Date()).forEach(function (t) { teile[t.type] = t.value; });
+    var probe = new URLSearchParams(location.search).get('zeit');   // zum Prüfen: ?zeit=6-02:30 (Tag-HH:MM)
+    if (probe && /^[0-6]-\d\d:\d\d$/.test(probe)) {
+      return {tag: +probe[0], min: +probe.slice(2, 4) * 60 + +probe.slice(5, 7)};
+    }
+    return {tag: KURZ[teile.weekday], min: (+teile.hour % 24) * 60 + +teile.minute};
+  }
+  function uhr(min) {
+    min = min % 1440;
+    return String(Math.floor(min / 60)).padStart(2, '0') + ':' + String(min % 60).padStart(2, '0');
+  }
+  var j = jetzt();
+  var offenBis = null, heuteSchon = false;
+  (plan[j.tag] || []).forEach(function (s) {
+    if (s[0] <= j.min && j.min < s[1]) offenBis = s[1];
+    if (s[1] <= j.min) heuteSchon = true;
+  });
+  (plan[(j.tag + 6) % 7] || []).forEach(function (s) {
+    if (s[1] > 1440 && j.min < s[1] - 1440) offenBis = s[1] - 1440;
+  });
+  var text, offen = offenBis !== null;
+  if (offen) {
+    text = 'Jetzt geöffnet · bis ' + uhr(offenBis) + ' Uhr';
+  } else {
+    var naechste = null;
+    for (var k = 0; k < 8 && !naechste; k++) {
+      var tag = (j.tag + k) % 7;
+      (plan[tag] || []).forEach(function (s) {
+        if (naechste) return;
+        if (k > 0 || s[0] > j.min) naechste = {k: k, tag: tag, von: s[0]};
+      });
+    }
+    if (!naechste) text = 'Zurzeit geschlossen';
+    else if (naechste.k === 0) text = (heuteSchon ? 'Pause · wieder ab ' : 'Geschlossen · öffnet heute um ') + uhr(naechste.von) + ' Uhr';
+    else if (naechste.k === 1) text = 'Geschlossen · öffnet morgen um ' + uhr(naechste.von) + ' Uhr';
+    else text = 'Geschlossen · öffnet ' + TAGE[naechste.tag] + ' um ' + uhr(naechste.von) + ' Uhr';
+  }
+  document.querySelectorAll('[data-status]').forEach(function (el) {
+    el.textContent = text;
+    el.classList.toggle('ist-offen', offen);
+    el.classList.toggle('ist-zu', !offen);
+  });
+  document.querySelectorAll('[data-tag]').forEach(function (el) {
+    var tage = el.getAttribute('data-tag').split(',').map(Number);
+    if (tage.indexOf(j.tag) >= 0) el.classList.add('heute');
+  });
+})();
+</script>
+<script>
+/* Goldglanz im Logo: ein Lichtstreifen wandert über Stiefel und Schrift, mit Maus, Neigung des Handys und dem Rollen der Seite.
+   Alle Quellen werden addiert und zweifach geglättet, bewegt wird nur ein transform-Wert. Ohne Bewegung zieht der Glanz langsam von selbst. */
+(function () {
+  var marke = document.querySelector('.marke'), glanz = document.getElementById('glanz');
+  if (!marke || !glanz) return;
+  var ruhig = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W = 0;
+  function masse() { W = marke.offsetWidth; }
+  masse(); addEventListener('resize', masse); addEventListener('load', masse);
+  var mausX = 0, kippX = 0, roll = 0, frei = 0;
+  var og = null, zuletzt = -1e9, vorher = 0, sichtbar = true, laeuft = false;
+  var ax = 0, x = 0;
+  function grenze(v, g) { return Math.max(-g, Math.min(g, v)); }
+  function wach() { zuletzt = performance.now(); los(); }
+  addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'touch') return;
+    mausX = grenze((e.clientX - innerWidth / 2) / (innerWidth / 2), 1);
+    wach();
+  }, {passive: true});
+  /* Neigung: nur die Änderung zählt, sie klingt von selbst ab. Sprünge des Sensors (Umklappen bei steilem Handy) fallen weg. */
+  addEventListener('deviceorientation', function (e) {
+    if (e.gamma == null || e.beta == null) return;
+    if (og !== null) {
+      var dg = e.gamma - og;
+      if (dg > 90) dg -= 180; if (dg < -90) dg += 180;
+      var steil = Math.max(0, Math.min(1, (82 - Math.abs(e.beta)) / 25));
+      if (Math.abs(dg) < 12) kippX = grenze(kippX + dg * steil / 26, 1.3);
+    }
+    og = e.gamma; wach();
+  }, {passive: true});
+  addEventListener('scroll', function () { roll = Math.min(1, scrollY / 420) * 0.6; los(); }, {passive: true});
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (z) { sichtbar = z[0].isIntersecting; los(); }).observe(marke);
+  function zeichne() { glanz.style.transform = 'translate3d(' + (x * 0.62 * W).toFixed(2) + 'px,0,0) rotate(20deg)'; }
+  function schritt(jetzt) {
+    var dt = Math.max(0.001, Math.min(0.05, (jetzt - vorher) / 1000)); vorher = jetzt;
+    var ruht = jetzt - zuletzt > 2600 && !ruhig;
+    frei += ((ruht ? 1 : 0) - frei) * (1 - Math.exp(-dt / (ruht ? 1.5 : 0.3)));
+    kippX *= Math.exp(-dt / 3.2);
+    var tx = Math.tanh(mausX * (1 - frei) + kippX + roll + Math.sin(jetzt / 1000 * 0.45) * 0.9 * frei);
+    var k = 1 - Math.exp(-dt / 0.14);
+    ax += (tx - ax) * k; x += (ax - x) * k;
+    zeichne();
+    var still = ruhig && Math.abs(tx - x) < 0.001 && Math.abs(kippX) < 0.002;
+    if (sichtbar && !document.hidden && !still) requestAnimationFrame(schritt); else laeuft = false;
+  }
+  function los() { if (!laeuft && sichtbar && !document.hidden) { laeuft = true; vorher = performance.now(); requestAnimationFrame(schritt); } }
+  document.addEventListener('visibilitychange', los);
+  zeichne(); los();
+})();
+</script>
+<script>
+/* Vorschläge: jeder Baustein lässt sich an Ort und Stelle und in „Ihre Auswahl“ herausnehmen. Nichts wird gespeichert oder gesendet. */
+(function () {
+  var teile = [].slice.call(document.querySelectorAll('[data-wahl]')), zeile = document.getElementById('gewaehlt');
+  function setze(schluessel, an) {
+    teile.forEach(function (t) {
+      if (t.getAttribute('data-wahl') !== schluessel) return;
+      t.classList.toggle('aus', !an);
+      t.querySelector('.wahl-knopf').textContent = an ? 'Herausnehmen' : 'Wieder zeigen';
+    });
+    var k = document.querySelector('input[data-fuer="' + schluessel + '"]');
+    if (k) k.checked = an;
+    var drin = [], raus = [];
+    teile.forEach(function (t) { (t.classList.contains('aus') ? raus : drin).push(t.getAttribute('data-name')); });
+    if (zeile) zeile.textContent = (drin.length ? 'Auf der Seite: ' + drin.join(', ') + '.' : 'Kein Vorschlag ist auf der Seite.') + (raus.length ? ' Herausgenommen: ' + raus.join(', ') + '.' : '');
+  }
+  teile.forEach(function (t) {
+    t.querySelector('.wahl-knopf').addEventListener('click', function () { setze(t.getAttribute('data-wahl'), t.classList.contains('aus')); });
+  });
+  [].forEach.call(document.querySelectorAll('input[data-fuer]'), function (k) {
+    k.addEventListener('change', function () { setze(k.getAttribute('data-fuer'), k.checked); });
+  });
+  if (teile[0]) setze(teile[0].getAttribute('data-wahl'), true);
+
+  var korb = document.getElementById('korb'), knoepfe = [].slice.call(document.querySelectorAll('.ware button'));
+  knoepfe.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var an = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', an ? 'true' : 'false');
+      b.textContent = an ? 'Reserviert' : 'Reservieren';
+      var n = knoepfe.filter(function (x) { return x.getAttribute('aria-pressed') === 'true'; }).length;
+      korb.textContent = n === 0 ? 'Noch nichts reserviert.' : (n === 1 ? 'Ein Artikel liegt' : n + ' Artikel liegen') + ' für Sie bereit. Abholen können Sie donnerstags bis samstags.';
+    });
+  });
+  [].forEach.call(document.querySelectorAll('.marken button'), function (b) {
+    b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); });
+  });
+  /* Das gewählte Foto wird nur im Browser angezeigt (als data:-Adresse), nichts verlässt das Gerät. */
+  var wahl = document.getElementById('foto-wahl');
+  if (wahl && window.FileReader) wahl.addEventListener('change', function () {
+    var f = wahl.files && wahl.files[0];
+    if (!f) return;
+    var leser = new FileReader();
+    leser.onload = function () {
+      document.getElementById('foto-vorschau').src = leser.result;
+      document.getElementById('fotofeld').classList.add('hat');
+      document.getElementById('foto-titel').textContent = 'Foto ausgewählt';
+      document.getElementById('foto-unter').textContent = 'Tippen Sie hier für ein anderes Foto.';
+    };
+    leser.readAsDataURL(f);
+  });
+  var senden = document.getElementById('anfrage-senden');
+  if (senden) senden.addEventListener('click', function () {
+    document.getElementById('anfrage-rueck').textContent = 'Im Entwurf wird nichts gesendet. Auf der fertigen Seite bekommen Sie hier eine Bestätigung.';
+  });
+})();
+</script>
+</body>
+</html>
