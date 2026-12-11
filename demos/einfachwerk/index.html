@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de"><head>
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1F2624">
+  <meta name="color-scheme" content="light dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>Anmelden · einFachwerk</title>
+  
+  
+  <link rel="stylesheet" crossorigin="" href="assets/bibliotheken-DIsDzbRZ.css">
+  <link rel="stylesheet" crossorigin="" href="assets/index-CBJxC8bj.css">
+
+<style id="demo-stil">
+.demo-band{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;display:flex;gap:12px;align-items:center;
+  background:#25282a;color:#f1eee6;font:500 13px/1.3 "IBM Plex Sans",system-ui,sans-serif;padding:9px 14px;border-radius:999px;
+  box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 24px)}
+.demo-band b{color:#d7c791;font-weight:600}
+.demo-band a{color:#f1eee6;text-decoration:underline;white-space:nowrap}
+.demo-toast{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:10000;background:#fff;color:#25282a;
+  font:500 14px/1.3 "IBM Plex Sans",system-ui,sans-serif;padding:10px 16px;border-radius:10px;border:1px solid #d8d2c2;
+  box-shadow:0 6px 24px rgba(0,0,0,.18);opacity:0;transition:opacity .2s;pointer-events:none}
+.demo-toast.an{opacity:1}
+tr[data-demo-ziel]{cursor:pointer}
+</style>
+</head>
+<body>
+  <div id="app"><main class="ef-login"><section class="ef-motiv"><img src="werkbank/marke/first-dunkel.svg" alt="einFachwerk" width="172" height="41"><div class="ef-botschaft"><h1>Vom Aufmaß bis zur Rechnung.</h1><p>Eine App für Büro und Baustelle.</p><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="i"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>Zeiten per App</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="i"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>Angebote &amp; E-Rechnung</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="i"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M16 2v3"></path><path d="M3 9h18"></path><path d="M8 2v3"></path><path d="M17 13h-6"></path><path d="M13 17H7"></path><path d="M7 13h.01"></path><path d="M17 17h.01"></path></svg>Plantafel</li></ul></div><small>Server in Deutschland · ohne US-Dienste</small></section><section class="ef-panel"><form class="ef-form"><fieldset><h2>Anmelden</h2><p class="leise">Willkommen zurück</p><div aria-live="polite"></div><label class="ef-feld" for="ef-email">E-Mail<input name="email" id="ef-email" type="email" class="eingabe" required="" aria-label="E-Mail" autocomplete="username"></label><label class="ef-feld" for="ef-passwort">Passwort<input name="passwort" id="ef-passwort" type="password" class="eingabe" required="" aria-label="Passwort" autocomplete="current-password" minlength="1"><button type="button" class="knopf ef-auge "><span>Anzeigen</span></button></label><div class="ef-optionen"><label><input type="checkbox" name="bleiben"> Angemeldet bleiben</label><button type="button" class="knopf still "><span>Passwort vergessen?</span></button></div><button type="submit" class="knopf haupt "><span>Anmelden</span></button><button type="button" class="knopf  "><span>Mitarbeiter? Mit Gerätecode anmelden</span></button></fieldset></form><div><div class="ef-demo"><small>Vorführung – Rolle wählen</small><button type="button" class="knopf still "><span>Chef</span></button><button type="button" class="knopf still "><span>Büro</span></button><button type="button" class="knopf still "><span>Polier</span></button><button type="button" class="knopf still "><span>Zimmerer</span></button></div></div><footer class="ef-fuss"><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><span>Version 0.3.0</span></footer></section></main></div>
+  <noscript>Bitte JavaScript einschalten.</noscript>
+
+
+<div class="demo-band"><span><b>Demo</b> · Zugangsdaten sind eingetragen, einfach auf „Anmelden“ klicken</span></div>
+<script>
+(function(){
+  var m=document.querySelector('input[type=email]'),p=document.querySelector('input[type=password]');
+  if(m)m.value='chef@demo.test';if(p)p.value='demo1234';
+  var f=document.querySelector('form');
+  if(f)f.addEventListener('submit',function(e){e.preventDefault();location.href='uebersicht.html'});
+  document.querySelectorAll('button').forEach(function(b){
+    var s=b.textContent.trim();
+    if(s==='Chef'||s==='Büro')b.addEventListener('click',function(){location.href='uebersicht.html'});
+    else if(s==='Polier'||s==='Zimmerer')b.addEventListener('click',function(){location.href='handy.html'});
+    else if(s==='Anzeigen'||s==='Verbergen')b.addEventListener('click',function(){var v=p.type==='password';p.type=v?'text':'password';b.querySelector('span').textContent=v?'Verbergen':'Anzeigen'});
+    else if(b.type!=='submit')b.addEventListener('click',function(e){e.preventDefault()});
+  });
+  var a=document.querySelector('button[type=button] span');
+})();
+</script>
+</body></html>
