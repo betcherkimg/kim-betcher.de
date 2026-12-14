@@ -4,25 +4,61 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Website-Entwürfe · Handwerker-Touren Heidenheim &amp; Ostalb</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<title>Website-Entwürfe · Juschkin Labs</title>
+<link rel="preload" href="/assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  @font-face{font-family:Source;src:url(/assets/fonts/source-sans-3-latin-wght-normal.woff2) format("woff2");font-weight:200 900;font-display:swap}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Plus Jakarta Sans',-apple-system,sans-serif;background:#0a0c10;color:#f8fafc;padding:34px 18px 64px}
-  .wrap{max-width:1020px;margin:0 auto}
-  .kicker{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#38bdf8;font-weight:700;margin-bottom:8px}
-  h1{font-size:clamp(26px,4vw,38px);letter-spacing:-.03em;margin-bottom:8px}
-  .sub{color:#94a3b8;font-size:15px;margin-bottom:32px}
-  .preislink{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 26px;padding:14px 16px;border:1px solid #38bdf8;border-radius:12px;background:rgba(56,189,248,.08);color:#f8fafc;text-decoration:none}
-  .preislink span{font-size:13.5px;color:#cbd5e1}
-  .preislink b{display:block;font-size:17px;color:#f8fafc;margin-bottom:2px}
-  .preislink i{font-style:normal;font-weight:700;font-size:13px;color:#0a0c10;background:#38bdf8;padding:9px 12px;border-radius:9px;white-space:nowrap}
-  .preislink:hover{background:rgba(56,189,248,.16)}
-  .tour-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:34px 0 16px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.1)}
+  [hidden]{display:none!important}
+  body{font:16px/1.4 Source,system-ui,sans-serif;background:#0a0c10;color:#f8fafc;padding:30px 20px 64px}
+  .wrap{max-width:1160px;margin:0 auto}
+  .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#38bdf8;font-weight:700}
+  .top,.controls,.tools,.fresh .links,summary{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .top,.controls,summary{justify-content:space-between}
+  h1{font-size:clamp(32px,4vw,47px);letter-spacing:-.04em;line-height:1.04;margin-top:8px}
+  .tools a{border-radius:8px;border:1px solid #343943;padding:10px 16px;font-weight:650;font-size:15px;text-decoration:none;color:#f8fafc}
+  .tools a:last-child{background:#e2f4ff;color:#0a1119;border-color:transparent}
+  .tools a:hover{background:#38bdf8;color:#101419}
+  .fresh{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:16px;margin-block:30px}
+  .fresh article{display:flex;flex-direction:column;border:1px solid #2b3039;border-radius:16px;overflow:hidden;background:#141821}
+  .fresh .photo{display:block;position:relative;overflow:hidden;height:196px;background:#1f2624}
+  .photo img{width:100%;height:100%;object-fit:cover;object-position:72% 54%;display:block;transition:transform .35s}
+  .photo:hover img{transform:scale(1.04)}
+  .photo.app img{object-fit:contain;padding:22% 14%}
+  .fresh .info{display:flex;flex-direction:column;align-items:flex-start;flex:1;padding:20px;gap:6px}
+  .fresh h2{line-height:1.1;font-size:24px;letter-spacing:-.03em}
+  .fresh a{text-decoration:none;color:inherit}
+  .fresh .links{margin-top:auto;padding-top:12px}
+  .fresh .links a{font-weight:650;font-size:15px;color:#c3ceda}
+  .fresh .links a:first-child{color:#47c2ff}
+  .fresh .links a:hover{text-decoration:underline}
+  details.tours{background:#121620;border-radius:12px;border:1px solid #2b3039;margin:0 0 34px}
+  .tours summary{padding:14px 20px;font-weight:700;font-size:18px;cursor:pointer;list-style:none}
+  .tours summary::-webkit-details-marker{display:none}
+  .tours summary:after{content:"+";color:#38bdf8;font-size:24px;line-height:1}
+  .tours[open] summary:after{content:"−"}
+  .tours .runde{padding:8px 18px 16px}
+  .controls h2{font-size:26px;letter-spacing:-.025em}
+  .controls input{background:#151922;border:1px solid #343943;color:#fff;border-radius:9px;min-width:260px;padding:10px 14px;font:inherit}
+  .controls input::placeholder{color:#aab8c7}
+  #empty{padding:25px 0}
+  @media(max-width:900px){
+   .fresh{grid-template-columns:1fr 1fr}.fresh article:first-child{grid-column:1/-1}
+   .fresh article:first-child .photo{height:auto;aspect-ratio:2.2}
+  }
+  @media(max-width:620px){
+   body{padding:20px 14px 50px}.tools{gap:7px}.tools a{padding:9px 13px}.top{gap:20px}
+   .fresh{grid-template-columns:1fr;gap:12px;margin:22px 0}.fresh article+article{display:grid;grid-template-columns:31% 1fr}
+   .fresh article+article .photo{height:100%;min-height:110px}.fresh h2{font-size:21px}
+   .fresh .info{padding:15px;gap:4px}.fresh .links{padding-top:7px}
+   .photo.app img{padding:8%}.controls input{width:100%;min-width:0}.tours summary{font-size:16px;padding:13px 15px}
+   .tours .wk{padding:16px;gap:6px}.tours .wk h3{font-size:20px}.tours .wk .kaputt{font-size:13px}
+   .tours .runde{padding:5px 10px 14px}.tours .tab{padding:7px 8px}
+  }
+  .tour-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:24px 0 16px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.1)}
   .tour-head h2{font-size:18px;letter-spacing:-.015em;color:#f8fafc}
-  .tour-head span{font-size:12.5px;color:#64748b;font-weight:600}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+  .tour-head span{font-size:12.5px;color:#93a5b9;font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,276px),1fr));gap:20px}
   .card{background:#121620;border:1px solid rgba(255,255,255,.1);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,border-color .18s}
   .card:hover{transform:translateY(-3px);border-color:rgba(56,189,248,.45)}
   .thumb-link{display:block}
@@ -31,14 +67,14 @@
   .meta{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#38bdf8}
   h3{font-size:18.5px;letter-spacing:-.02em}
   p{font-size:13.5px;color:#94a3b8;line-height:1.5}
-  .addr{font-size:12px;color:#64748b;margin-top:2px}
+  .addr{font-size:12px;color:#93a5b9;margin-top:2px}
   .actions{margin-top:auto;padding-top:14px;border-top:1px solid rgba(255,255,255,.08);display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 12px;border-radius:10px;font-size:13px;font-weight:700;text-decoration:none;transition:background .15s,border-color .15s}
   .btn-old{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);color:#cbd5e1}
   .btn-old:hover{background:rgba(255,255,255,.12);color:#fff}
   .btn-new{background:#38bdf8;color:#0a0c10}
   .btn-new:hover{background:#7dd3fc}
-  .btn-new.aus{background:rgba(255,255,255,.06);color:#64748b;pointer-events:none}
+  .btn-new.aus{background:rgba(255,255,255,.06);color:#93a5b9;pointer-events:none}
 
   /* Runde: wischen wie Tinder (10.12.2026) */
   .runde{margin:0 0 8px}
@@ -64,7 +100,7 @@
   .rund{width:64px;height:64px;border-radius:50%;border:2px solid;background:#121620;font-size:26px;font-weight:800;cursor:pointer;display:grid;place-items:center}
   .rund.nein{color:#f87171;border-color:#f87171}
   .rund.ja{color:#4ade80;border-color:#4ade80}
-  .hilfe{text-align:center;font-size:12.5px;color:#64748b}
+  .hilfe{text-align:center;font-size:12.5px;color:#93a5b9}
   .leer{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#94a3b8;font-size:15px;border:1px dashed rgba(255,255,255,.16);border-radius:20px;padding:24px}
   .blatt{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#121620;border-top:1px solid rgba(255,255,255,.16);border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -20px 50px rgba(0,0,0,.6);transform:translateY(110%);transition:transform .28s ease}
   .blatt.offen{transform:none}
@@ -84,7 +120,7 @@
   .erg .marke.ja{background:rgba(74,222,128,.15);color:#4ade80}.erg .marke.nein{background:rgba(248,113,113,.15);color:#f87171}
   .erg .wer{font-weight:700}
   .erg .text{grid-column:2;color:#94a3b8;white-space:pre-wrap}
-  .erg .wann{grid-column:2;font-size:12px;color:#64748b}
+  .erg .wann{grid-column:2;font-size:12px;color:#93a5b9}
   .erg button{grid-column:2;justify-self:start;font:inherit;font-size:12.5px;font-weight:700;background:none;border:0;color:#38bdf8;cursor:pointer;padding:0}
   .export{margin-top:12px;font:inherit;font-size:13px;font-weight:700;padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:transparent;color:#cbd5e1;cursor:pointer}
 </style>
@@ -95,13 +131,29 @@
 <div id="zugang"><b>Kim Betcher · Entwürfe</b><p>Anmeldung wird geladen …</p><div class="login"></div></div>
 
 <div class="wrap">
-  <a class="preislink" href="preise.html"><span><b>Preise</b>Start 690 € · Plus 890 € · Pro 1.290 €</span><i>Ansehen →</i></a>
-  <a class="preislink" href="studio.html"><span><b>Studio-Tarife</b>Basic 4,99 € · Plus 9,99 € · Pro 29,99 € im Monat</span><i>Ansehen →</i></a>
-  <a class="preislink" href="auftrag.html"><span><b>Auftrag</b>Tableau, Vertrag, Unterschrift am Laptop</span><i>Öffnen →</i></a>
-  <div class="kicker">Juschkin Labs · Kim Betcher (Heidenheim)</div>
-  <h1>8 Website-Entwürfe für Handwerksbetriebe</h1>
-  <p class="sub">Direkter Vorher-/Nachher-Vergleich fürs Gespräch vor Ort – alte Seite öffnet im neuen Tab.</p>
-
+  <header class="top">
+    <div><div class="kicker">Juschkin Labs · Kim Betcher</div><h1>Website-Entwürfe</h1></div>
+    <nav class="tools" aria-label="Vertrieb"><a href="preise.html">Preise</a><a href="studio.html">Studio-Tarife</a><a href="auftrag.html">Auftrag öffnen →</a></nav>
+  </header>
+  <section class="fresh" aria-label="Aktuelle Demos">
+    <article>
+      <a class="photo" href="fahrschule-mehlhorn/"><img src="fahrschule-mehlhorn/q2.webp" alt="Fahrschule Mehlhorn"></a>
+      <div class="info"><span class="meta">Heidenheim</span><h2><a href="fahrschule-mehlhorn/">Fahrschule Mehlhorn</a></h2>
+      <div class="links"><a href="fahrschule-mehlhorn/">Demo öffnen →</a><a href="http://www.hdh-ww4.de/" target="_blank" rel="noopener">Originalseite ↗</a></div></div>
+    </article>
+    <article>
+      <a class="photo" href="schuhmacherei-mayer/"><img src="schuhmacherei-mayer/werkzeug.jpg" alt="Schuhmacherei Mayer"></a>
+      <div class="info"><span class="meta">Bad Cannstatt</span><h2><a href="schuhmacherei-mayer/">Schuhmacherei Mayer</a></h2>
+      <div class="links"><a href="schuhmacherei-mayer/">Demo öffnen →</a></div></div>
+    </article>
+    <article>
+      <a class="photo app" href="einfachwerk/"><img src="einfachwerk/werkbank/marke/first-dunkel.svg" alt="einFachwerk"></a>
+      <div class="info"><span class="meta">Büro und Baustelle</span><h2><a href="einfachwerk/">einFachwerk</a></h2>
+      <div class="links"><a href="einfachwerk/">App testen →</a></div></div>
+    </article>
+  </section>
+  <details class="tours" id="touren">
+  <summary>Vertriebsrunden und Ergebnisse</summary>
   <section class="runde" id="runde">
     <div class="runde-kopf">
       <h2>Runde</h2>
@@ -121,6 +173,7 @@
       <button class="export" id="bExport">Ergebnisse kopieren</button>
     </div>
   </section>
+  </details>
 
   <div class="blatt" id="blatt" role="dialog" aria-modal="true" aria-labelledby="blattTitel">
     <div class="in">
@@ -133,6 +186,10 @@
     </div>
   </div>
 
+  <div class="controls"><h2>Weitere Entwürfe</h2>
+    <input type="search" id="suche" placeholder="Firma oder Ort suchen" aria-label="Weitere Entwürfe nach Firma oder Ort durchsuchen">
+  </div>
+  <p id="empty" role="status" hidden>Keine passenden Entwürfe gefunden.</p>
   <div class="tour-head">
     <h2>Heidenheim-Runde · 10.12.2026</h2>
     <span>7 Firmen · zu Fuß ab Am Hohlgraben</span>
@@ -145,7 +202,7 @@
   </div>
   <div class="grid">
     <div class="card">
-      <a class="thumb-link" href="01_nusser_haustechnik.html"><img class="thumb" src="img/hero_nusser.jpg" alt="Nusser Haustechnik"></a>
+      <a class="thumb-link" href="01_nusser_haustechnik.html"><img class="thumb" loading="lazy" src="img/hero_nusser.jpg" alt="Nusser Haustechnik"></a>
       <div class="body">
         <div class="meta">5 km · Herbrechtingen</div>
         <h3>1. Nusser Haustechnik</h3>
@@ -159,7 +216,7 @@
     </div>
 
     <div class="card">
-      <a class="thumb-link" href="02_mholz_metallverarbeitung.html"><img class="thumb" src="img/hero_mholz.jpg" alt="M. Holz Metallverarbeitung"></a>
+      <a class="thumb-link" href="02_mholz_metallverarbeitung.html"><img class="thumb" loading="lazy" src="img/hero_mholz.jpg" alt="M. Holz Metallverarbeitung"></a>
       <div class="body">
         <div class="meta">6 km · Herbrechtingen</div>
         <h3>2. M. Holz Metallverarbeitung</h3>
@@ -173,7 +230,7 @@
     </div>
 
     <div class="card">
-      <a class="thumb-link" href="03_dorfer_natursteine.html"><img class="thumb" src="img/hero_dorfer.jpg" alt="Dorfer Natursteine"></a>
+      <a class="thumb-link" href="03_dorfer_natursteine.html"><img class="thumb" loading="lazy" src="img/hero_dorfer.jpg" alt="Dorfer Natursteine"></a>
       <div class="body">
         <div class="meta">6 km · Steinheim</div>
         <h3>3. Dorfer Natursteine</h3>
@@ -187,7 +244,7 @@
     </div>
 
     <div class="card">
-      <a class="thumb-link" href="04_klempnerei_keck.html"><img class="thumb" src="img/hero_keck.jpg" alt="Klempnerei Keck"></a>
+      <a class="thumb-link" href="04_klempnerei_keck.html"><img class="thumb" loading="lazy" src="img/hero_keck.jpg" alt="Klempnerei Keck"></a>
       <div class="body">
         <div class="meta">11 km · Hermaringen</div>
         <h3>4. Klempnerei Keck</h3>
@@ -207,7 +264,7 @@
   </div>
   <div class="grid">
     <div class="card">
-      <a class="thumb-link" href="05_ortwein_fensterbau.html"><img class="thumb" src="img/hero_ortwein.jpg" alt="Ortwein+Sohn Fensterbau"></a>
+      <a class="thumb-link" href="05_ortwein_fensterbau.html"><img class="thumb" loading="lazy" src="img/hero_ortwein.jpg" alt="Ortwein+Sohn Fensterbau"></a>
       <div class="body">
         <div class="meta">7 km · Königsbronn</div>
         <h3>5. Ortwein + Sohn Fensterbau</h3>
@@ -221,7 +278,7 @@
     </div>
 
     <div class="card">
-      <a class="thumb-link" href="06_elektro_esswein.html"><img class="thumb" src="img/hero_esswein.jpg" alt="Elektro Esswein"></a>
+      <a class="thumb-link" href="06_elektro_esswein.html"><img class="thumb" loading="lazy" src="img/hero_esswein.jpg" alt="Elektro Esswein"></a>
       <div class="body">
         <div class="meta">8 km · Königsbronn</div>
         <h3>6. Elektro Esswein</h3>
@@ -235,7 +292,7 @@
     </div>
 
     <div class="card">
-      <a class="thumb-link" href="07_beier_seitz.html"><img class="thumb" src="img/hero_beier_seitz.jpg" alt="BEIER+SEITZ Elektrotechnik GmbH"></a>
+      <a class="thumb-link" href="07_beier_seitz.html"><img class="thumb" loading="lazy" src="img/hero_beier_seitz.jpg" alt="BEIER+SEITZ Elektrotechnik GmbH"></a>
       <div class="body">
         <div class="meta">12 km · Oberkochen</div>
         <h3>7. BEIER + SEITZ Elektrotechnik</h3>
@@ -249,7 +306,7 @@
     </div>
 
     <div class="card">
-      <a class="thumb-link" href="09_jaros_stuckateur.html"><img class="thumb" src="img/hero_jaros.jpg" alt="Manfred Jaros Stuckateurmeisterbetrieb"></a>
+      <a class="thumb-link" href="09_jaros_stuckateur.html"><img class="thumb" loading="lazy" src="img/hero_jaros.jpg" alt="Manfred Jaros Stuckateurmeisterbetrieb"></a>
       <div class="body">
         <div class="meta">18 km · Aalen</div>
         <h3>8. Jaros Stuckateurmeisterbetrieb</h3>
@@ -386,10 +443,33 @@
   });
 
   // Übersicht der Heidenheim-Runde im selben Kartenstil wie die Touren
-  $("gridHdh").innerHTML = F.filter(f => f.tour === "hdh").map(f => `<div class="card"><div class="body">
+  const fotos = {h1:"orientexpress", h3:"phobui", h4:"zollamt", h5:"eger", h6:"smartphoneklinik", h7:"ovm", h8:"haircode"};
+  $("gridHdh").innerHTML = F.filter(f => f.tour === "hdh").map(f => `<div class="card">
+    <a class="thumb-link" href="${esc(f.demo)}"><img class="thumb" loading="lazy" src="heidenheim/img/${fotos[f.id]}_hero.jpg" alt="${esc(f.name)}"></a>
+    <div class="body">
     <div class="meta">${esc(f.nr)} Uhr · Heidenheim</div><h3>${esc(f.name)}</h3><p>${esc(f.kaputt)}</p>
     <div class="addr">${esc(f.addr)}${f.tel ? " · " + esc(f.tel) : ""}</div>
     <div class="actions"><a class="btn btn-old" href="${esc(f.alt)}" target="_blank" rel="noopener">Alte Seite ↗</a>${demoLink(f)}</div></div></div>`).join("");
+
+  const normal = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ß/g,"ss");
+  function filtern() {
+    const suchtext = normal($("suche").value.trim());
+    let anzahl = 0;
+    document.querySelectorAll(".grid").forEach(grid => {
+      const kopf = grid.previousElementSibling;
+      const karten = [...grid.querySelectorAll(".card")];
+      karten.forEach(karte => {
+        karte.hidden = !normal(karte.textContent).includes(suchtext);
+        if (!karte.hidden) anzahl++;
+      });
+      kopf.hidden = grid.hidden = karten.every(karte => karte.hidden);
+      kopf.querySelector("span").hidden = !!suchtext;
+    });
+    $("empty").hidden = anzahl > 0;
+  }
+  $("suche").addEventListener("input", filtern);
+  filtern();
+  if (location.hash === "#runde" || location.hash === "#touren") $("touren").open = true;
 
   // Demos, die noch nicht hochgeladen sind, zeigen „Demo folgt“ statt eines toten Links
   Promise.all(F.filter(f => f.tour === "hdh").map(f => fetch(f.demo, {method: "HEAD"}).then(r => { if (!r.ok) fehlt.add(f.id); }).catch(() => fehlt.add(f.id))))
@@ -398,7 +478,7 @@
   zeichnen();
   // Entscheidung ohne Ergebnistext (z. B. Handy weggesteckt): Frage beim nächsten Öffnen wieder stellen
   const ohne = F.filter(f => S[f.id] && !S[f.id].text).sort((a, b) => S[b.id].t - S[a.id].t)[0];
-  if (ohne) blattAuf(ohne.id);
+  if (ohne) { $("touren").open = true; blattAuf(ohne.id); }
 })();
 </script>
 </body></html>
