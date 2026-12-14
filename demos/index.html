@@ -19,12 +19,12 @@
   .tools a{border-radius:8px;border:1px solid #343943;padding:10px 16px;font-weight:650;font-size:15px;text-decoration:none;color:#f8fafc}
   .tools a:last-child{background:#e2f4ff;color:#0a1119;border-color:transparent}
   .tools a:hover{background:#38bdf8;color:#101419}
-  .fresh{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-block:30px}
+  .fresh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-block:30px}
   .fresh article{display:flex;flex-direction:column;border:1px solid #2b3039;border-radius:16px;overflow:hidden;background:#141821}
-  .fresh .photo{display:block;position:relative;overflow:hidden;height:clamp(132px,12vw,160px);background:#1f2624}
+  .fresh .photo{display:block;position:relative;overflow:hidden;height:clamp(144px,14vw,184px);background:#1f2624}
   .photo img{width:100%;height:100%;object-fit:cover;object-position:72% 54%;display:block;transition:transform .35s}
   .photo:hover img{transform:scale(1.04)}
-  .photo.app img{object-fit:contain;padding:22% 14%}
+  .photo.app img{object-fit:contain;padding:8% 14%}
   .fresh .info{display:flex;flex-direction:column;align-items:flex-start;flex:1;padding:20px;gap:6px}
   .fresh h2{line-height:1.1;font-size:24px;letter-spacing:-.03em}
   .fresh a{text-decoration:none;color:inherit}
@@ -42,8 +42,9 @@
   .controls input{background:#151922;border:1px solid #343943;color:#fff;border-radius:9px;min-width:260px;padding:10px 14px;font:inherit}
   .controls input::placeholder{color:#aab8c7}
   #empty{padding:25px 0}
-  @media(max-width:1100px){
+  @media(max-width:900px){
    .fresh{grid-template-columns:1fr 1fr}
+   .fresh article:first-child{grid-column:1/-1}
    .fresh .photo{height:auto;aspect-ratio:2.2}
   }
   @media(max-width:620px){
@@ -145,11 +146,6 @@
       <a class="photo" href="fahrschule-mehlhorn/"><img src="fahrschule-mehlhorn/q2.webp" alt="Fahrschule Mehlhorn"></a>
       <div class="info"><span class="meta">Heidenheim</span><h2><a href="fahrschule-mehlhorn/">Fahrschule Mehlhorn</a></h2>
       <div class="links"><a href="fahrschule-mehlhorn/">Demo öffnen →</a><a href="http://www.hdh-ww4.de/" target="_blank" rel="noopener">Originalseite ↗</a></div></div>
-    </article>
-    <article>
-      <a class="photo" href="schuhmacherei-mayer/"><img src="schuhmacherei-mayer/werkzeug.jpg" alt="Schuhmacherei Mayer"></a>
-      <div class="info"><span class="meta">Bad Cannstatt</span><h2><a href="schuhmacherei-mayer/">Schuhmacherei Mayer</a></h2>
-      <div class="links"><a href="schuhmacherei-mayer/">Demo öffnen →</a></div></div>
     </article>
     <article>
       <a class="photo app" href="einfachwerk/"><img src="einfachwerk/werkbank/marke/first-dunkel.svg" alt="einFachwerk"></a>
