@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fahrschule Maihofer · Heidenheim und Steinheim</title>
+<meta name="description" content="Lerne das Fahrlehrerteam von Maihofer kennen. Finde dein Fahrschulauto oder Motorrad und die Theoriezeiten der vier Filialen in Heidenheim und Steinheim.">
+<link rel="icon" href="img/maihofer.svg">
+<link rel="stylesheet" href="stil.css">
+<script defer src="seite.js"></script>
+</head>
+<body id="start">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<filter id="scharf" color-interpolation-filters="sRGB">
+<feGaussianBlur stdDeviation="1.15" result="soft"/>
+<feComposite in="SourceGraphic" in2="soft" operator="arithmetic" k2="1.86" k3="-.86"/>
+</filter>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-6 10-8 12-2-2-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><path d="M5 3h3l2 5-2.6 2A15 15 0 0 0 14 16.6l2-2.6 5 2v3c0 1.4-1 2.2-2.4 2.2A17 17 0 0 1 2.8 5.4C2.8 4 3.6 3 5 3Z"/></symbol>
+<symbol id="group" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v1M16 4a4 4 0 0 1 0 8m2 3a5 5 0 0 1 4 5v1"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="bars" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></symbol>
+</defs></svg>
+<header><div class="wrap bar">
+<a href="#start" class="brand"><img src="img/maihofer.svg" alt="Fahrschule Maihofer" width="360" height="130"></a>
+<nav id="menu" aria-label="Hauptmenü">
+<a href="#team">Fahrlehrer</a><a href="#fahrzeuge">Fahrzeuge</a><a href="#theorie">Theorie &amp; Standorte</a><a href="#iquest">iQuest</a><a href="#kontakt">Kontakt</a>
+</nav>
+<a class="button call" href="tel:+49732154680"><svg><use href="#phone"/></svg>07321 54680</a>
+<button id="toggle" aria-expanded="false" aria-controls="menu" aria-label="Menü öffnen"><svg><use href="#bars"/></svg></button>
+</div></header>
+<main>
+<section class="hero" aria-label="Fahrschule Maihofer" aria-roledescription="Bildergalerie">
+<div class="land">
+<img src="img/q2.webp" alt="Weißer Audi Q2 mit Maihofer-Schriftzug bei Sonnenuntergang" fetchpriority="high" aria-hidden="false" data-name="Audi Q2">
+<img src="img/a3.webp" alt="Weißer Audi A3 von Maihofer in der Altstadt" aria-hidden="true" data-name="Audi A3 Sportback">
+<img src="img/bike.webp" alt="Orangefarbene KTM 790 Duke am Aussichtspunkt" aria-hidden="true" data-name="KTM 790 Duke">
+</div>
+<div class="wrap stage">
+<div class="copy">
+<p class="eyebrow"><span class="stripes"></span>Heidenheim &amp; Steinheim</p>
+<h1>Endlich selbst<br>am Steuer<span>.</span></h1>
+<p class="lead">Mach deinen Führerschein für Auto oder Motorrad an einem unserer vier Standorte.</p>
+<div class="actions"><a class="button" href="#kontakt">Jetzt anmelden <svg><use href="#arrow"/></svg></a><a class="ghost" href="#team"><span class="long">Team kennenlernen</span><span class="short">Zum Team</span> <svg class="down"><use href="#arrow"/></svg></a></div>
+</div>
+<div class="controls">
+<button class="round prev" aria-label="Vorheriges Fahrzeug"><svg><use href="#arrow"/></svg></button>
+<button class="round next" aria-label="Nächstes Fahrzeug"><svg><use href="#arrow"/></svg></button>
+<span id="count">01</span><span class="progress"></span><span class="total">03</span>
+<a id="model" href="#fahrzeuge" aria-live="polite"><span>Audi Q2</span><svg class="diagonal"><use href="#arrow"/></svg></a>
+</div>
+</div></section>
+<section class="wrap space" id="team">
+<div class="row"><div><p class="eyebrow"><span class="stripes"></span>Unser Team</p><h2>Deine Fahrlehrer<span>.</span></h2></div>
+<button class="link" id="all"><svg><use href="#group"/></svg>Gruppenfoto ansehen</button></div>
+<div class="people"></div>
+</section>
+<section id="fahrzeuge" class="tint space"><div class="wrap">
+<div class="row"><div><p class="eyebrow"><span class="stripes"></span>Führerscheinklassen</p><h2>Womit willst du fahren?</h2></div>
+<div class="switch" role="group" aria-label="Fahrzeugart"><button aria-pressed="true">Auto</button><button aria-pressed="false">Motorrad &amp; Roller</button></div></div>
+<div class="garage"></div>
+<div class="sub"><span id="extra"></span><a class="link" href="https://www.maihofer.de/index.php/mein-fuehrerschein/fuehrerscheinklassen" target="_blank" rel="noopener">Alle Klassen ansehen <svg class="diagonal"><use href="#arrow"/></svg></a></div>
+</div></section>
+<section id="theorie" class="space wrap split">
+<div><p class="eyebrow"><span class="stripes"></span>Theorie &amp; Standorte</p><h2>Wann passt es dir?</h2>
+<p class="body">Tippe auf eine Filiale, um die Route zu öffnen. In der Oststadt kannst du dich donnerstags ab 18:30 Uhr auf die Prüfung vorbereiten.</p>
+<a class="course" href="https://www.maihofer.de/index.php/mein-fuehrerschein/kompaktkurse" target="_blank" rel="noopener"><b>In den Ferien zur Theorie</b><span>Termine der Kompaktkurse</span><svg class="diagonal"><use href="#arrow"/></svg></a></div>
+<div class="branches"></div>
+</section>
+<section id="iquest" class="night space"><div class="wrap split">
+<div><p class="eyebrow"><span class="stripes"></span>Lernpartner im Entwurf</p>
+<img class="iq" src="img/iquest.webp" alt="iQuest" loading="lazy">
+<h2>Schon fit für die Theorie?</h2><p class="body">Probier eine Frage aus. Bei iQuest kannst du für die Klasse B weiterüben.</p>
+<a class="button" href="https://drive.iquest34.de/" target="_blank" rel="noopener">iQuest entdecken <svg class="diagonal"><use href="#arrow"/></svg></a></div>
+<div class="quiz">
+<p class="eyebrow">Probefrage · Klasse B</p>
+<h3>Welches Pedal fehlt im Automatikauto?</h3>
+<div id="choices"><button>Gaspedal</button><button>Kupplungspedal</button><button>Bremspedal</button></div>
+<p id="answer" role="status">Wähle eine Antwort.</p>
+</div></div></section>
+<section class="wrap space split" id="kontakt">
+<div><p class="eyebrow"><span class="stripes"></span>Anmeldung &amp; Kontakt</p><h2>So meldest du dich an<span>.</span></h2><p class="body">Melde dich in deiner Filiale an oder vereinbare vorab einen Termin. Du erreichst uns montags bis freitags von 9 bis 18 Uhr.</p>
+<div class="actions"><a class="button" href="https://www.maihofer.de/index.php/kontakt" target="_blank" rel="noopener">Anmeldung anfragen <svg class="diagonal"><use href="#arrow"/></svg></a><a class="link" href="tel:+49732154680"><svg><use href="#phone"/></svg>07321 54680</a></div></div>
+<div class="info">
+<details open><summary>Was bringe ich zur Anmeldung mit?</summary><p>Für deinen ersten Führerschein bringst du am besten deinen Ausweis oder Reisepass, die Sehtestbescheinigung und den Nachweis über den Erste-Hilfe-Kurs mit.</p><a class="link" href="https://www.maihofer.de/index.php/mein-fuehrerschein/wie-melde-ich-mich-an" target="_blank" rel="noopener">Zur Checkliste <svg class="diagonal"><use href="#arrow"/></svg></a></details>
+<details><summary>Kann ich mit 17 schon Auto fahren?</summary><p>Bei Maihofer kannst du dich für begleitetes Fahren ab 17 anmelden.</p><a class="link" href="https://www.maihofer.de/index.php/mein-fuehrerschein/fahren-mit-17" target="_blank" rel="noopener">Mehr zum begleiteten Fahren <svg class="diagonal"><use href="#arrow"/></svg></a></details>
+<details><summary>Kann ich Schaltung und Automatik kombinieren?</summary><p>Mit B197 übst du das Fahren mit Schaltung und Automatik.</p><a class="link" href="https://www.maihofer.de/index.php/mein-fuehrerschein/automatikregelung-die-neue-schluesselzahl-b197" target="_blank" rel="noopener">Mehr zu B197 <svg class="diagonal"><use href="#arrow"/></svg></a></details>
+</div></section>
+</main>
+<footer class="tint"><div class="wrap"><div class="row"><a class="brand" href="#start"><img src="img/maihofer.svg" alt="Fahrschule Maihofer" width="360" height="130"></a><a href="https://www.maihofer.de/index.php/impressum">Impressum</a><a href="https://www.maihofer.de/index.php/datenschutzerklaerung">Datenschutz</a><a class="link" href="#start">Nach oben ↑</a></div>
+<p>Entwurf von Juschkin Labs für die Fahrschule Maihofer. Die Titelbilder sind KI-Visualisierungen. Teamfotos und Fahrzeugfotos im Fuhrpark stammen von Maihofer. iQuest ist ein Vorschlag.</p></div></footer>
+<dialog aria-labelledby="modalTitle"><div class="top"><h3 id="modalTitle"></h3><button class="round close" aria-label="Schließen" autofocus><svg><use href="#plus"/></svg></button></div><div id="detail"></div></dialog>
+</body></html>
