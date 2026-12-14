@@ -37,22 +37,22 @@ function show(title,html){
 $('.close').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
 const team=[
-  ['Adrian','adrian_portrait.jpg',15,'Adrian spielt in seiner Freizeit Volleyball und fährt Motorrad.'],
-  ['Oliver','oli_portrait_3133.jpg',35,'Oliver ist Fan des VfB Stuttgart. Außerdem segelt er und fährt Motorrad.'],
-  ['Gülnur','guelnur_portrait3133.jpg',25,'Gülnur liest und kocht gerne.'],
-  ['Jürgen','juergen_portrait3133.jpg',45,'Jürgen ist auch in seiner Freizeit gern unterwegs, auf dem Motorrad oder beim Segeln.']
+  ['Adrian','adrian.webp',15,'Adrian spielt in seiner Freizeit Volleyball und fährt Motorrad.'],
+  ['Oliver','oliver.webp',35,'Oliver ist Fan des VfB Stuttgart. Außerdem segelt er und fährt Motorrad.'],
+  ['Gülnur','guelnur.webp',25,'Gülnur liest und kocht gerne.'],
+  ['Jürgen','juergen.webp',45,'Jürgen ist auch in seiner Freizeit gern unterwegs, auf dem Motorrad oder beim Segeln.']
 ];
 team.forEach(([name,src,years,about],i)=>{
   const button=document.createElement('button');
   const role=i===2?'Fahrlehrerin':'Fahrlehrer';
-  const picture='<img class="sharp" src="img/'+src+'" alt="'+name+'">';
+  const picture='<img width="880" height="880" src="img/'+src+'" alt="'+name+'">';
   button.className='person';
   button.innerHTML='<span class="portrait">'+picture+'</span><span class="caption"><b>'+name+'</b><small>'+role+'</small><span class="round">'+icon('plus')+'</span></span>';
   button.setAttribute('aria-label','Über '+name);
   button.onclick=()=>show(name,'<div class="profile">'+picture+'<div><b>Seit über '+years+' Jahren '+role+'</b><p>'+about+'</p></div></div>');
   $('.people').append(button);
 });
-$('#all').onclick=()=>show('Das Maihofer-Team','<img class="sharp group" src="img/maihofer_lehrerteamNeu.jpg" alt="Jürgen, Gülnur, Oliver und Adrian">');
+$('#all').onclick=()=>show('Das Maihofer-Team','<img class="group" width="1536" height="1024" src="img/team.webp" alt="Adrian, Oliver, Gülnur und Jürgen von links nach rechts">');
 const cars=[
   ['Audi Q2','Audi_Q2.jpg','S line quattro · S tronic','150 PS'],
   ['Audi A3 Sportback','Audi_A33.jpg','Schaltung oder Automatik','150 PS']

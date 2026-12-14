@@ -64,8 +64,7 @@ h3{font-size:clamp(25px,2.1vw,39px);letter-spacing:-.04em}
 .sharp{filter:url(#scharf)}
 .person,.garage button{text-align:left}
 .portrait,.vehicle{display:flex;overflow:hidden;position:relative;align-items:flex-end;justify-content:center;background:linear-gradient(130deg,#f1f5fb,#dce7f5);border-radius:16px}
-.portrait{height:clamp(196px,16.75vw,295px)}
-.portrait img{height:94%;width:100%;object-fit:contain;object-position:50% 100%;mix-blend-mode:multiply;transition:transform .4s;transform-origin:center bottom}
+.portrait img{height:100%;width:100%;object-fit:cover;transition:transform .4s;transform-origin:center bottom}
 .person:hover img,.garage button:hover img{transform:scale(1.045)}
 .caption{position:relative;display:block;padding-top:16px}
 .caption b,.garage b{font-size:clamp(23px,1.85vw,33px);letter-spacing:-.04em;line-height:1.25}
@@ -120,6 +119,8 @@ footer .brand{margin-right:auto;width:125px}
 footer .row{align-items:center;gap:28px}
 footer p{font-size:14px;margin-top:24px}
 dialog{border:none;border-radius:20px;padding:0;color:var(--ink);width:min(630px,91vw)}
+dialog:has(.group){width:min(980px,94vw)}
+#detail>img.group{width:100%;height:auto;max-height:calc(90dvh - 138px);border-radius:10px}
 dialog::backdrop{background:#03102bcc;backdrop-filter:blur(5px)}
 body:has(dialog[open]){overflow:hidden}
 .top{padding:22px 26px;border-bottom:1px solid var(--border)}
@@ -129,7 +130,7 @@ body:has(dialog[open]){overflow:hidden}
 #detail>img{max-height:56vh;margin:auto;object-fit:contain}
 #detail p{color:var(--soft);margin-top:12px}
 .profile{display:flex;align-items:center;gap:24px}
-.profile img{width:35%;border-radius:12px}
+.profile img{width:45%;border-radius:12px}
 @media(max-width:1180px){
  .wrap{width:90%}.stage{min-height:475px}.land img{object-position:65% center}h1{font-size:5.95vw}
  .lead{max-width:35vw}.hero .actions{gap:17px}.hero .button{padding:14px 18px;font-size:16px}.ghost{font-size:15px}
@@ -143,7 +144,7 @@ body:has(dialog[open]){overflow:hidden}
  .stage{min-height:428px;padding:40px 0 90px}.land img{object-position:58% center}.land:after{background:linear-gradient(90deg,#031129ea,#01112a9e 36%,transparent 62%),linear-gradient(0deg,#020a1ad9,transparent 25%)}
  .hero .actions{gap:12px}.hero .button{font-size:15px;gap:10px;padding:13px 14px}.ghost{font-size:14px;gap:3px}
  .lead{font-size:17px}.eyebrow{font-size:12px}.hero .eyebrow{font-size:11px}
- .people{grid-template-columns:repeat(2,1fr);row-gap:30px}.portrait{height:248px}
+ .people{grid-template-columns:repeat(2,1fr);row-gap:30px}
  .split{grid-template-columns:1fr;gap:38px}.body{max-width:62ch}.garage.bikes{grid-template-columns:1fr 1fr}
  #fahrzeuge .row{align-items:flex-start;flex-direction:column}
  .branches a{gap:20px}.branches small{font-size:16px}
@@ -160,7 +161,7 @@ body:has(dialog[open]){overflow:hidden}
  .space{padding-block:48px}#team{padding-top:38px}h2{font-size:clamp(32px,8.7vw,44px);margin-top:9px}
  .row,.sub{align-items:flex-start;flex-direction:column;gap:16px}
  #team{display:grid}#team .row{display:contents}#all{grid-row:3;justify-self:center;margin-top:24px;padding-bottom:0}
- .people{gap:22px 14px}.portrait{height:min(48vw,248px);border-radius:11px}
+ .people{gap:22px 14px}
  .caption{padding-top:10px}.caption b{font-size:22px}.caption small{font-size:14px;margin:0}
  .caption .round,.vehicle .round{width:30px;height:30px;top:15px}
  .caption svg,.vehicle svg{width:17px}
@@ -170,7 +171,7 @@ body:has(dialog[open]){overflow:hidden}
  .body{font-size:17px}.split{gap:30px}summary{font-size:18px}
  footer .row{display:flex;flex-direction:row;gap:16px;flex-wrap:wrap;font-size:14px}
  footer .brand{width:100%}footer .brand img{width:114px}footer .link{font-size:14px;margin-left:auto}
- .profile{flex-direction:column;gap:16px}.profile img{width:150px}.top,#detail{padding:20px}
+ .profile{flex-direction:column;gap:16px}.profile img{width:min(65vw,260px)}.top,#detail{padding:20px}
 }
 @media(max-width:400px){
  .hero .actions{gap:12px}.hero .button{font-size:14px;padding:13px 12px;gap:8px}.ghost{font-size:14px;gap:2px}.ghost svg{width:16px}
@@ -202,9 +203,7 @@ body:has(dialog[open]){overflow:hidden}
  .ghost svg{width:15px}.hero .eyebrow{font-size:10px}.lead{max-width:31vw}
 }
 .person{text-align:center;position:relative}
-.portrait{width:min(86%,232px);height:auto;aspect-ratio:1;margin:auto;overflow:visible;border-radius:50%;background:linear-gradient(140deg,#f3f6fb,#d2e0f3)}
-.portrait img{height:100%;object-fit:cover;object-position:50% 0;border-radius:50%;transform-origin:50% 55%}
-.person:first-child .portrait img{object-fit:contain;object-position:center bottom;clip-path:circle(50% at 50% 50%)}
+.portrait{width:min(86%,232px);aspect-ratio:1;margin:auto;border-radius:50%;background:linear-gradient(140deg,#f3f6fb,#d2e0f3)}
 .person:hover img{transform:scale(1.015)}
 .caption{position:static}
 .caption .round{top:auto;right:max(9%,calc(50% - 104px));bottom:calc(95px + 1vw);box-shadow:0 3px 14px #152b5317;border:none;color:var(--blue)}
@@ -213,8 +212,5 @@ body:has(dialog[open]){overflow:hidden}
  .caption .round{right:7%;bottom:88px}
 }
 @media(max-width:760px){.portrait{width:min(96%,222px)}.caption .round{bottom:calc(62px + 2.3vw);right:max(3%,calc(50% - 104px))}}
-.portrait{overflow:hidden}
-.portrait img,.person:first-child .portrait img{width:91%;border-radius:0;clip-path:none;object-fit:cover;object-position:center top}
-.person:first-child .portrait img{width:84%;height:97%}
 @media(min-width:1271px) and (max-width:1360px){.hero .button{padding-inline:19px}.hero .actions{gap:20px}}
 @media(min-width:1700px){.hero .stage{width:87%;max-width:1810px}}
