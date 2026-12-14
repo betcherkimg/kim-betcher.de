@@ -1359,6 +1359,8 @@ body.final-modus #poolBox { display: none !important; }
 .minor-row label { display: block; font-size: 12.5px; color: var(--ink-soft); margin-bottom: 4px; }
 .pi-fields { display: flex; gap: 12px; flex-wrap: wrap; margin: 0 0 12px; }
 .pi-fields .field { margin: 0; flex: 1 1 240px; max-width: 360px; }
+.pi-selection { margin-bottom: 10px; }
+.pi-selection .btn { min-height: 38px; }
 .pool-owner { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-soft); }
 .pool-owner select { padding: 4px 28px 4px 10px; min-height: 32px; font-size: 13px; border-radius: 10px; width: auto; }
 .pi-rows { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
@@ -3304,6 +3306,10 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
               <label for="poolImportPlace">Filiale für Zeilen ohne passende Filiale</label>
               <select id="poolImportPlace"></select>
             </div>
+          </div>
+          <div class="btn-row pi-selection" id="poolImportSelection" hidden>
+            <button type="button" class="btn quiet small" id="poolImportAll">Alle auswählen</button>
+            <button type="button" class="btn quiet small" id="poolImportNone">Alle abwählen</button>
           </div>
           <div id="poolImportRows" class="pi-rows"></div>
         </div>
@@ -9429,7 +9435,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
       const key = poolImportKey(row), twin = seen.get(key);
       if (twin) {
         row.on = false;
-        row.notes.push(["warn", `Identische Importzeile für ${twin.name} – abgewählt`]);
+        row.notes.push(["warn", `Identische Importzeile für ${twin.name}`]);
       } else {
         seen.set(key, row);
         const shared = poolPhoneKeys(row.phones).map(n => numbers.get(n)).find(Boolean);
@@ -9569,10 +9575,6 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
 
   function renderImportPreview() {
     const rows = poolImportRows;
-    const fallback = $("poolImportPlace").value;
-    const chosen = rows.filter(r => r.on && !r.errors.length);
-    const packs = new Map();
-    chosen.forEach(r => { const place = r.place ?? fallback; packs.set(place, (packs.get(place) || 0) + 1); });
     $("poolImportPlaceField").hidden = !rows.some(r => r.place === null && !r.errors.length);
     $("poolImportRows").innerHTML = rows.length
       ? '<div class="pi-row is-head"><span></span><span>Kunde</span><span>Telefon</span><span>Themen</span><span>Rückholung</span><span>Prüfung</span></div>'
@@ -9594,12 +9596,37 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
           </div>`;
         }).join("")
       : "";
+    updateImportSelection();
+  }
+
+  function updateImportSelection() {
+    const rows = poolImportRows;
+    const fallback = $("poolImportPlace").value;
+    const eligible = rows.filter(r => !r.errors.length);
+    const chosen = eligible.filter(r => r.on);
+    $("poolImportSelection").hidden = !rows.length;
+    $("poolImportAll").disabled = chosen.length === eligible.length;
+    $("poolImportNone").disabled = !chosen.length;
+    const packs = new Map();
+    chosen.forEach(r => { const place = r.place ?? fallback; packs.set(place, (packs.get(place) || 0) + 1); });
     const owner = $("poolImportOwner").value;
     $("poolImportCount").textContent = chosen.length
       ? `${kontakte(chosen.length)} → ${[...packs].map(([place, n]) => `${placeName(place)} (${n})`).join(" · ")} · ${owner ? `für ${employeeName(findEmployee(owner))}` : "für alle Mitarbeiter"}`
       : rows.length ? "Keine Kontakte ausgewählt." : "";
     $("poolImportGo").disabled = !chosen.length;
     $("poolImportGo").textContent = chosen.length ? `${kontakte(chosen.length)} ins Paket legen` : "Importieren";
+  }
+
+  function setImportChecked(box, checked) {
+    const row = poolImportRows[Number(box.dataset.pi)];
+    row.on = checked && !row.errors.length;
+    box.checked = row.on;
+    box.closest(".pi-row").classList.toggle("is-off", !row.on);
+  }
+
+  function selectAllImportRows(checked) {
+    $("poolImportRows").querySelectorAll("[data-pi]").forEach(box => setImportChecked(box, checked));
+    updateImportSelection();
   }
 
   function openPoolImport() {
@@ -9653,11 +9680,14 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
         const matches = officeImportMatches(r);
         r.officeHistory = matches.history;
         if (r.errors.length) { r.on = false; return; }
+        // Die Vorauswahl gilt nur beim Einlesen der Datei.
+        if (!bestand || r.sales.length || matches.identical.length || matches.possible.length) r.on = false;
         if (matches.identical.length) {
-          r.on = false;
           r.notes.push(["warn", `Identischer Kontakt schon in Office: ${matches.identical.join(", ")}`]);
         } else if (matches.possible.length) {
           r.notes.push(["warn", `Ähnlicher Kontakt in Office: ${matches.possible.join(", ")} – bitte prüfen`]);
+        } else if (!bestand) {
+          r.notes.push(["warn", "Sales nicht geprüft"]);
         }
       });
 
@@ -9665,10 +9695,10 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
       const ohneEinwilligung = poolImportRows.filter(gesperrt).length;
       const ohneNummer = poolImportRows.filter(r => r.noPhone && !gesperrt(r)).length;
       const fehler = poolImportRows.filter(r => r.errors.length && !r.noPhone && !gesperrt(r)).length;
-      const doppelt = poolImportRows.filter(r => !r.errors.length && !r.on).length;
       const sales = poolImportRows.filter(r => r.sales.length).length;
       importStatus([
-        ["", `${rows.length} Zeilen gelesen · Personen bleiben getrennt${ohneEinwilligung ? ` · ${ohneEinwilligung} ohne Einverständnis zum Telefonmarketing (gesperrt)` : ""}${ohneNummer ? ` · ${ohneNummer} noch ohne Nummer (bleiben draußen)` : ""}${fehler ? ` · ${fehler} mit Fehlern` : ""}${doppelt ? ` · ${doppelt} identisch vorhanden (abgewählt)` : ""}.`],
+        ["", `${rows.length} Zeilen gelesen · Personen bleiben getrennt${ohneEinwilligung ? ` · ${ohneEinwilligung} ohne Einverständnis zum Telefonmarketing (gesperrt)` : ""}${ohneNummer ? ` · ${ohneNummer} noch ohne Nummer (bleiben draußen)` : ""}${fehler ? ` · ${fehler} mit Fehlern` : ""}.`],
+        ["", bestand ? "Nur neue Kontakte ohne Treffer in Office oder Sales sind vorausgewählt." : "Ohne Sales-Abgleich ist keine Zeile vorausgewählt. Du kannst Kontakte manuell auswählen."],
         bestand
           ? [sales ? "warn" : "", sales ? `${sales} ${sales === 1 ? "Kunde hatte" : "Kunden hatten"} schon Kontakt in Sales (${esc(bestand.quelle)}) – unten lila markiert.` : `Kein Kunde der Liste taucht in Sales auf (${esc(bestand.quelle)}).`]
           : ["warn", "Sales-Abgleich nicht möglich – auf diesem Gerät sind keine Sales-Daten erreichbar."]
@@ -9704,14 +9734,15 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
     const file = $("poolImportFile").files[0];
     if (file) readPoolImport(file);
   });
-  $("poolImportPlace").addEventListener("change", renderImportPreview);
-  $("poolImportOwner").addEventListener("change", renderImportPreview);
+  $("poolImportPlace").addEventListener("change", updateImportSelection);
+  $("poolImportOwner").addEventListener("change", updateImportSelection);
+  $("poolImportAll").addEventListener("click", () => selectAllImportRows(true));
+  $("poolImportNone").addEventListener("click", () => selectAllImportRows(false));
   $("poolImportRows").addEventListener("change", event => {
     const box = event.target.closest("[data-pi]");
-    const row = box && poolImportRows.find(r => String(r.index) === box.dataset.pi);
-    if (!row) return;
-    row.on = box.checked;
-    renderImportPreview();
+    if (!box) return;
+    setImportChecked(box, box.checked);
+    updateImportSelection();
   });
 
   $("poolImportGo").addEventListener("click", event => {
@@ -9725,6 +9756,8 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
       if (!groups.has(place)) groups.set(place, []);
       groups.get(place).push(r);
     });
+    const form = $("poolImport").querySelector(".form-dialog-body");
+    form.inert = true;
     withBusy(event.currentTarget, async () => {
       let added = 0;
       const failed = [];
@@ -9750,6 +9783,9 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
       } else {
         closeDialog($("poolImport"));
       }
+    }).finally(() => {
+      form.inert = false;
+      updateImportSelection();
     });
   });
 

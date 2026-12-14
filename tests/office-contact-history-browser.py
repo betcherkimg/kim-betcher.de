@@ -7,9 +7,13 @@ source=source.replace('xlsxLib};','xlsxLib,openPoolImport,readPoolImport,renderA
 exec(compile(source,scope['__file__'],'exec'),scope)
 API=scope['API'];expect=scope['expect']
 class HistoryAPI(API):
- def __init__(self):super().__init__();self.fail_history=False;self.history_pages=[]
+ def __init__(self):super().__init__();self.fail_history=False;self.history_pages=[];self.fail_sales=False;self.imports=[]
  def route(self,route):
   req=route.request;p=scope['urlparse'](req.url).path
+  if p=='/admin/pool' and req.method=='POST':
+   self.imports.extend(req.post_data_json['contacts'])
+   return route.fulfill(content_type='application/json',body=json.dumps({'added':len(self.imports)}))
+  if p=='/s5/pull' and self.fail_sales:return route.fulfill(status=503,content_type='application/json',body='{"error":"Sales nicht erreichbar"}')
   contact={'id':42,'customer_name':'Muster, Lena','salutation':'Frau','phones':['07361 123456'],'topics':['zuteilung'],'branch_id':None,'teams':False,'briefing':'','attempts':2,'attempt_log':['2026-10-24 08:00:00'],'round_log':[],'rounds':1,'status':'R_TA_oT','protocol':'Altes Office-Gespräch: Rückruf gewünscht.','archived_at':'2026-10-24 09:00:00'}
   if p=='/admin/contact-history':
    if self.fail_history:return route.fulfill(status=503,content_type='application/json',body='{"error":"Verlauf nicht erreichbar"}')
@@ -33,6 +37,57 @@ with scope['sync_playwright']() as pw:
   history=page.locator('#poolImportRows .contact-history:not(.sales-history)');history.locator('summary').click();expect(history).to_contain_text('Altes Office-Gespräch');expect(history).to_contain_text('Neuer Office-Vermerk');expect(box).not_to_be_checked()
   assert api.history_pages[-2:]==['after=0','after=1'];scope['check_width'](page)
   page.screenshot(path=f'/tmp/office-contact-history-{width}.png',full_page=True)
+  # Sales only, similar Office history, new, duplicate, blocked, missing phone.
+  def preview():
+   page.evaluate('''async()=>{
+    const x=await __t.xlsxLib(),book=x.utils.book_new();
+    const rows=[
+     ['Anrede','Vorname','Nachname','Telefon','Telefonmarketing'],
+     ['Frau','Lena Marie','Muster','0176 1111111','erlaubt'],
+     ['Herr','Tim','Test','07361 123456','erlaubt'],
+     ['Frau','Eva','Neu','0176 2222222','erlaubt'],
+     ['Frau','Eva','Neu','0176 2222222','erlaubt'],
+     ['Herr','Jan','Test','0176 3333333','abgelehnt'],
+     ['Frau','Mia','Test','','erlaubt']
+    ];
+    x.utils.book_append_sheet(book,x.utils.aoa_to_sheet(rows),'Kontakte');
+    await __t.readPoolImport(new File([x.write(book,{type:'array',bookType:'xlsx'})],'auswahl.xlsx'));
+   }''')
+  def selected():
+   return page.locator('[data-pi]:checked').evaluate_all('boxes=>boxes.map(b=>Number(b.dataset.pi))')
+  preview()
+  choose=page.get_by_role('button',name='Alle auswählen',exact=True)
+  clear=page.get_by_role('button',name='Alle abwählen',exact=True)
+  go=page.locator('#poolImportGo')
+  assert selected()==[2]
+  expect(page.locator('.pi-row').filter(has_text='Lena Marie')).not_to_contain_text('Ähnlicher Kontakt')
+  expect(page.locator('[data-pi]:disabled')).to_have_count(2)
+  expect(page.locator('#poolImportRows')).to_contain_text('Ähnlicher Kontakt')
+  page.locator('.sales-history summary').click()
+  choose.click()
+  assert selected()==[0,1,2,3]
+  expect(go).to_contain_text('4 Kontakte')
+  expect(page.locator('.sales-history')).to_have_attribute('open','')
+  clear.click()
+  assert selected()==[]
+  expect(go).to_be_disabled()
+  page.locator('[data-pi="1"]').check()
+  page.locator('#poolImportOwner').dispatch_event('change')
+  assert selected()==[1]
+  expect(go).to_contain_text('1 Kontakt')
+  scope['check_width'](page)
+  go.click()
+  expect(page.locator('#poolImport')).not_to_be_visible()
+  assert [row['customer_name'] for row in api.imports]==['Test, Tim']
+  page.evaluate('__t.openPoolImport()')
+  expect(choose).not_to_be_visible()
+  api.fail_sales=True
+  preview()
+  assert selected()==[]
+  expect(go).to_be_disabled()
+  choose.click()
+  assert selected()==[0,1,2,3]
+  api.fail_sales=False
   api.fail_history=True
   page.evaluate('async()=>{await __t.readPoolImport(new File([new Uint8Array([1])],"test.xlsx"))}')
   expect(page.locator('#poolImportGo')).to_be_disabled();assert page.locator('[data-pi]').count()==0
