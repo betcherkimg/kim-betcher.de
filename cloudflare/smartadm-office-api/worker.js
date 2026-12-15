@@ -3026,7 +3026,8 @@ async function listPool({ env, userId }) {
      FROM office_call_pool p
      LEFT JOIN office_branches b ON b.id = p.branch_id
      LEFT JOIN office_members m ON m.clerk_user_id = p.assigned_to
-     ${boss ? "WHERE p.archived_at IS NULL" : "WHERE p.archived_at IS NULL AND (p.assigned_to IS NULL OR p.assigned_to = ?)"}
+     WHERE p.archived_at IS NULL
+       ${boss ? "" : userId === TEST_LEAVE_USER_ID ? "AND p.assigned_to = ?" : "AND (p.assigned_to IS NULL OR p.assigned_to = ?)"}
      GROUP BY p.branch_id, p.teams, p.assigned_to
      ORDER BY p.teams, b.name COLLATE NOCASE, (p.assigned_to IS NOT NULL), m.display_name COLLATE NOCASE`,
     ...(boss ? [] : [userId]));
@@ -3056,6 +3057,7 @@ async function takeFromPool({ request, env, userId, exec }) {
   }
 
   const body = (await readJson(request)) || {};
+  if (userId === TEST_LEAVE_USER_ID && !body.mine) return err("Im Testkonto sind nur eigene Pakete verfügbar.", 403);
   const [where, args] = poolWhere(body.place, body.mine ? userId : "");
   const ids = (await all(env,
     `SELECT id FROM office_call_pool WHERE ${where} ${POOL_ORDER} LIMIT ?`, ...args, POOL_TAKE))
@@ -5967,7 +5969,7 @@ async function soSession(env,id,now){
  const row=await first(env,"SELECT a.email,a.owner,d.expires,m.display_name FROM so6_devices d JOIN so6_accounts a ON a.owner=d.owner JOIN office_members m ON a.owner=m.clerk_user_id WHERE d.id=? AND d.expires>? AND a.verified IS NOT NULL",id,now);
  if(!row||!await officeAllowed(env,row.owner))return err("Bitte erneut anmelden.",401);
  await run(env,"INSERT INTO so6_tokens VALUES(?,?,?)",await soHash(token),id,expires);
- return json({token,expires:Math.min(row.expires,expires),user:{id:row.owner,name:row.display_name,email:row.email,sales:s5Allowed(env,row.owner)}});
+ return json({token,expires:Math.min(row.expires,expires),user:{id:row.owner,name:row.display_name,email:row.email,test:row.owner===TEST_LEAVE_USER_ID,sales:s5Allowed(env,row.owner)}});
 }
 async function soAuth(request,env,path){
  if(request.method!=="POST"||request.headers.get("Origin")!==APP_ORIGIN||request.headers.get("Content-Type")!=="application/json")return err("Nicht zugelassen.",403);
