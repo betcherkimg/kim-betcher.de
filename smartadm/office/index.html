@@ -3245,7 +3245,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
           <button class="picker-close" type="button" id="poolImportClose" aria-label="Schließen">Schließen <span aria-hidden="true">×</span></button>
         </div>
         <div class="form-dialog-body">
-          <p class="form-dialog-hint">Spalten: Anrede, Vorname, Nachname, Ansprachegrund, Telnr. 1, Telnr. 2, Termin bei, Rückholung – optional Alter (unter 18 = Eltern anrufen) und Bausparnummer. Nummern in jedem Format (0151/12345678, +49 151 …). Zeilen ohne Nummer bleiben draußen. Personen mit gemeinsamer Telefonnummer bleiben getrennt. Die Kontakte landen im Paket ihrer Filiale, nicht direkt in einer Telefonliste. Office prüft Namen, Telefonnummern und hinterlegte Bausparnummern. Bei Treffern kannst du den Verlauf oder das Terminprotokoll aufklappen.</p>
+          <p class="form-dialog-hint">Spalten: Anrede, Vorname, Nachname, Ansprachegrund, Telnr. 1, Telnr. 2, Termin bei, Rückholung – optional Alter (unter 18 = Eltern anrufen) und Bausparnummer. Nummern in jedem Format (0151/12345678, +49 151 …). Zeilen ohne Nummer bleiben draußen. Personen mit gemeinsamer Telefonnummer bleiben getrennt. Die Kontakte landen im Paket ihrer Filiale, nicht direkt in einer Telefonliste. Office prüft Namen, Telefonnummern und hinterlegte Bausparnummern der letzten zwölf Monate. Bei Treffern kannst du den Verlauf oder das Terminprotokoll aufklappen.</p>
           <label class="pi-file"><input type="file" id="poolImportFile" accept=".xlsx,.xls,.csv"><span class="plus" aria-hidden="true">+</span><span id="poolImportFileLabel">Excel-Datei auswählen</span></label>
           <div id="poolImportStatus" class="pi-status" aria-live="polite"></div>
           <div class="pi-fields">
@@ -4081,7 +4081,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
    guide.innerHTML=`<h1>So funktioniert’s</h1>
    <details class="card" open><summary>Deine Übersicht</summary><p>Wähle die Person oben aus. Arbeitszeit, gesetzte Termine und Brutto beziehen sich auf den angezeigten Monat. Mit Strg + K findest du Funktionen auch bei geschlossenem Menü.</p><button class="btn" data-page="boss-dashboard">Zur Übersicht</button></details>
    <details class="card shHelp"><summary>Filiale und Bookings-Link hinterlegen</summary><p>Öffne in Microsoft Bookings die passende Buchungsseite. Wähle den Termin oder Dienst, kopiere über „Teilen“ den Buchungslink und teste ihn in einem privaten Browserfenster. Öffne „Vertrieb“ und dann „Banken &amp; Bookings“. Bei der passenden Bank kannst du den Buchungslink und deine Anwesenheitstage anlegen oder ändern. Wähle bei Bedarf unter „Zuordnung“ eine vorhandene Filiale. Videocalls verwaltest du darunter. Nach einer Änderung in Bookings kopiere den Link erneut und aktualisiere ihn hier.</p><button class="btn" data-module="banken">Banken &amp; Bookings öffnen</button></details>
-   <details class="card shHelp"><summary>Kontakte als Paket importieren</summary><p>Kopiere deine Excel-Datei und arbeite in der Kopie. Verwende Anrede, Vorname, Nachname, Ansprachegrund, Telnr. 1, Telnr. 2, Termin bei und Rückholung als Spalten. Formatiere Telefonnummern als Text mit Vorwahl. „Termin bei“ muss zum angelegten Ort passen.</p><p>Öffne „Kontakte &amp; Pakete“ und „Excel importieren“. Wähle eine XLSX- oder CSV-Datei. Office prüft bestehende Pakete, Telefonliste, Kundenarchiv sowie laufende und archivierte Terminprotokolle. Adressabstimmung und Provisionen bleiben außen vor. Prüfe Treffer vor der Freigabe, besonders bei gemeinsam genutzten Telefonnummern. Skripte und Anlässe lassen sich beim einzelnen Kontakt bearbeiten.</p><button class="btn" data-page="telefon">Kontakte &amp; Pakete öffnen</button></details>
+   <details class="card shHelp"><summary>Kontakte als Paket importieren</summary><p>Kopiere deine Excel-Datei und arbeite in der Kopie. Verwende Anrede, Vorname, Nachname, Ansprachegrund, Telnr. 1, Telnr. 2, Termin bei und Rückholung als Spalten. Formatiere Telefonnummern als Text mit Vorwahl. „Termin bei“ muss zum angelegten Ort passen.</p><p>Öffne „Kontakte &amp; Pakete“ und „Excel importieren“. Wähle eine XLSX- oder CSV-Datei. Office prüft bestehende Pakete, Telefonliste, Kundenarchiv sowie laufende und archivierte Terminprotokolle und Abschlüsse im Provisionsrechner. Abschlüsse werden über den Kundennamen erkannt. Ab dem ersten Jahrestag zählt der Eintrag nicht mehr. Eine neuere Aktivität zählt für sich. Bei alten Abschlüssen ohne Tagesdatum gilt das Monatsende. Prüfe bei Namensgleichheit, ob es dieselbe Person ist. Die Adressabstimmung bleibt außen vor. Prüfe Treffer vor der Freigabe, besonders bei gemeinsam genutzten Telefonnummern. Skripte und Anlässe lassen sich beim einzelnen Kontakt bearbeiten.</p><button class="btn" data-page="telefon">Kontakte &amp; Pakete öffnen</button></details>
    <details class="card shHelp"><summary>Aus einem Termin ein Protokoll erstellen</summary><p>Filtere die Rückläufer oder das Archiv nach „Mit Termin“. Klappe die Person auf und wähle „Protokoll schreiben“. Bestätige erst nach dem Gespräch. Prüfe Namen und Datum und ergänze Ort, Beteiligte und Ergebnis. Die Auswertung wird beim Speichern aktualisiert.</p></details>
    <details class="card shHelp"><summary>Vertrieb und Kundenansicht</summary><p>Unter „Vertrieb“ findest du Banken, Bankmitarbeiter, Terminprotokolle, Adressabstimmung, Mail-Generator und Auswertung. Unter „Rechner“ liegen alle drei Werkzeuge.</p><p>Beim Öffnen wählst du den Modus. Über den Monitor startest du jederzeit deine Beratung. Von deiner Vorstellung erreichst du den Synergie-Rechner und das SH-Tariftool. „Neue Beratung“ setzt die Eingaben zurück. „Beenden“ führt zur Moduswahl. Beende die Bildschirmspiegelung, bevor du den geschäftlichen Modus öffnest.</p></details>
    <details class="card"><summary>Arbeitszeit, Personal und Lohn</summary><p>Prüfe unter „Arbeitszeiten“ die Nachweise. „Mitarbeiter“ enthält die Stammdaten und Dokumente. Wähle vor der Abrechnung die richtige Person und den Monat. Abgeschlossene Monate findest du im Monatsarchiv.</p></details>`;
@@ -9388,7 +9388,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
       place: importBranch(ort),
       due: importDate(raw("rueckholung")),
       bsnr: text("bsnr").slice(0, 40),
-      errors: [], notes: [], appointments: [], on: true, noPhone: !phones.length && !badPhones.length
+      errors: [], notes: [], appointments: [], commissions: [], on: true, noPhone: !phones.length && !badPhones.length
     };
     // Ohne Einverständnis zum Telefonmarketing kommt niemand in ein Paket.
     const einwilligung = String(raw("einwilligung") ?? "").trim().toLowerCase();
@@ -9489,7 +9489,45 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
     return candidates.filter(s => !/^\d{1,2}\.\d{1,2}\.\d{4}$/.test(s) && phoneNorm(s));
   }
 
-  function officeImportIndex(source = state) {
+  const acquisitionDayFormat = new Intl.DateTimeFormat("sv-SE",{
+    timeZone:"Europe/Berlin",year:"numeric",month:"2-digit",day:"2-digit"
+  });
+  function acquisitionDay(value) {
+    if (!value) return "";
+    if (/^\d{4}-\d\d-\d\d$/.test(value)) return value;
+    const date = parseTimestamp(String(value));
+    return Number.isFinite(date.getTime()) ? acquisitionDayFormat.format(date) : "";
+  }
+
+  function acquisitionYear(today) {
+    // Freigabe am Jahrestag, bei Schaltjahren am letzten gültigen Februartag.
+    const cutoff = String(Number(today.slice(0,4))-1)+today.slice(4);
+    const include = day => !day || (day > cutoff && !(today.endsWith("-02-28") && day===cutoff.slice(0,5)+"02-29"));
+    const cache = new Map();
+    function day(value) {
+      if (!cache.has(value)) cache.set(value,acquisitionDay(value));
+      return cache.get(value);
+    }
+    function contact(c,kind,recorded) {
+      if (!c) return null;
+      const rounds = asArray(c.round_log), attempts = asArray(c.attempt_log);
+      const dates = kind === "pool" ? [c.created_at] :
+        [c.created_at,c.closed_at,...attempts,...rounds.map(r=>r.archived_at)];
+      // Archivierung, spätere Bearbeitung und Fälligkeit beginnen kein neues Jahr.
+      const last = dates.map(day).filter(Boolean).sort().at(-1) || day(c.kk_archived_at || c.archived_at || recorded);
+      if (!include(last)) return null;
+      return {...c,round_log:rounds.filter(r=>include(day(r.archived_at))),attempt_log:attempts.filter(t=>include(day(t)))};
+    }
+    function commission(c) {
+      if (c.datum) return include(day(c.datum));
+      if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(c.monat)) return true;
+      const [y,m] = c.monat.split("-").map(Number);
+      return include(new Date(Date.UTC(y,m,0)).toISOString().slice(0,10));
+    }
+    return {today,day,include,contact,commission};
+  }
+
+  function officeImportIndex(source = state, period = acquisitionYear(acquisitionDay(new Date().toISOString()))) {
     const index = new Map(), histories = new Map(), labels = new Map();
     function add(contact, label, id) {
       if (!contact) return;
@@ -9514,15 +9552,17 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
     function current(contact, label, kind) {
       const id = kind+":"+contact.id;
       labels.set(id,label);
-      add(contact,label,id);
+      add(period.contact(contact,kind),label,id);
     }
     ADMIN_SCOPES.forEach(([scope,label]) => asArray(source.adminCalls[scope]).forEach(c => current(c,label,"call")));
     asArray(source.adminPool).forEach(c => current(c,"Paket","pool"));
     const history = asArray(source.contactHistory).filter(h => h.source === "call" || h.source === "pool");
     for (const h of history) {
+      const contact = period.contact(h.contact,h.source,h.recorded_at);
+      if (!contact) continue;
       const id = h.source+":"+h.source_id;
       if (!histories.has(id)) histories.set(id,[]);
-      histories.get(id).push(h);
+      histories.get(id).push({...h,contact});
     }
     for (const [id,entries] of histories) {
       const last = entries.at(-1);
@@ -9548,16 +9588,23 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
       history:[...ids].flatMap(id=>histories.get(id)||[]), ids:[...ids]};
   }
 
-  // Aktuelle Termine und deren Archiv. Keine anderen Vertriebsbereiche als Ersatz verwenden.
-  async function appointmentIndex() {
-    const data = await api("/s5/pull?since=0&scope=appointments");
-    if (!Array.isArray(data?.items)) throw new Error("Terminprotokolle nicht erreichbar.");
+  // Der Import erhält neben den Terminen nur Kundennamen und Abschlussdaten.
+  async function acquisitionIndex() {
+    const data = await api("/s5/pull?since=0&scope=acquisition");
+    if (!Array.isArray(data?.items) || !Array.isArray(data.commissions) || !/^\d{4}-\d\d-\d\d$/.test(data.today)) {
+      throw new Error("Terminprotokolle oder Abschlüsse konnten nicht geprüft werden.");
+    }
+    const period = acquisitionYear(data.today);
     const entries = new Map();
     for (const item of data.items) {
       if ((item.s !== "termine" && item.s !== "auswertung") || item.x) continue;
       const t = item.d;
       if (!t || typeof t !== "object") continue;
       const archived = item.s === "auswertung";
+      const dated = period.day(t.datum);
+      const followups = asArray(t.folgetermine).filter(f=>f && (f.datum || f.am) && period.include(period.day(f.datum || f.am)));
+      const original = dated ? period.include(dated) : !followups.length;
+      if (!original && !followups.length) continue;
       const names = [t.kunde,t.gespraechPerson];
       const phones = [], contracts = [];
       const people = [...asArray(t.personen), ...asArray(t.gespraechPersonen)];
@@ -9570,26 +9617,35 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
         }
         contracts.push(...contractKeys(person.bsnr || person.bausparnummer));
       }
-      const protokoll = String(t.protokoll || "");
+      const protokoll = [original ? String(t.protokoll || "") : "",
+        ...followups.map(f=> "Folgetermin "+deDate(period.day(f.datum || f.am))+" · "+String(f.ergebnis || ""))].filter(Boolean).join("\n");
       phones.push(...poolPhoneKeys(protocolPhones(protokoll)));
-      const datum = deDate(String(t.datum || "").slice(0,10));
+      const datum = deDate(original ? dated : period.day(followups.at(-1).datum || followups.at(-1).am));
       const text = (archived ? "Terminprotokoll · Archiv" : "Terminprotokoll") + (t.kunde ? " · "+t.kunde : "") + (datum ? " · "+datum : "") + (t.status ? " · "+t.status : "");
       const id = t.id || JSON.stringify([t.datum,names,protokoll,phones,contracts]);
       // Der laufende Termin liegt meist auch im Archiv. Dieselbe ID nur einmal anzeigen.
-      if (!archived || !entries.has(id)) entries.set(id,{id, archived, text, protokoll, phones, contracts, names:names.filter(Boolean).map(nameTokens)});
+      if (!entries.has(id) || followups.length || (!archived && !entries.get(id).hasFollowups)) {
+        entries.set(id,{id,archived,text,protokoll,phones,contracts,names:names.filter(Boolean).map(nameTokens),hasFollowups:!!followups.length});
+      }
     }
-    return {eintraege:[...entries.values()]};
+    const commissions = data.commissions.filter(c=>typeof c?.kunde === "string" && c.kunde.trim() && period.commission(c))
+      .map(({kunde,monat,datum})=>({kunde,monat,datum:period.day(datum),tokens:nameTokens(kunde)}));
+    return {eintraege:[...entries.values()],commissions,period};
+  }
+
+  function matchesImportName(row) {
+    const nach = nameTokens(row.nachname);
+    const vornamen = row.vorname.split(/\s+und\s+|\s*&\s*|\s*\/\s*/i).map(v => nameTokens(v)[0]).filter(Boolean);
+    return tokens => nach.length > 0 && nach.every(t=>tokens.includes(t)) && vornamen.some(v=>tokens.includes(v));
   }
 
   function appointmentMatches(row, bestand) {
-    if (!bestand) return [];
-    const nach = nameTokens(row.nachname);
-    const vornamen = row.vorname.split(/\s+und\s+|\s*&\s*|\s*\/\s*/i).map(v => nameTokens(v)[0]).filter(Boolean);
+    const matchesName = matchesImportName(row);
     const numbers = poolPhoneKeys(row.phones), contracts = contractKeys(row.bsnr);
     const out = [];
     for (const e of bestand.eintraege) {
       const reasons = [];
-      if (nach.length && e.names.some(tokens=>nach.every(t=>tokens.includes(t)) && vornamen.some(v=>tokens.includes(v)))) reasons.push("Name");
+      if (e.names.some(matchesName)) reasons.push("Name");
       if (numbers.some(n=>e.phones.includes(n))) reasons.push("Telefon");
       if (contracts.some(n=>e.contracts.includes(n))) reasons.push("Bausparnummer");
       if (reasons.length && !out.some(t=>t.id===e.id)) out.push({id:e.id, archived:e.archived, text:e.text, protokoll:e.protokoll||"", reasons});
@@ -9598,21 +9654,24 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
   }
 
   async function importSnapshot() {
-    const [appointments,pool,history,...calls] = await Promise.all([
-      appointmentIndex(), api("/admin/pool"), loadContactHistory(),
+    const [acquisition,pool,history,...calls] = await Promise.all([
+      acquisitionIndex(), api("/admin/pool"), loadContactHistory(),
       ...ADMIN_SCOPES.map(([scope])=>api("/admin/calls?scope="+scope))
     ]);
     if (![pool,...calls].every(Array.isArray)) throw new Error("Telefonliste oder Pakete unvollständig.");
     const adminCalls=Object.fromEntries(ADMIN_SCOPES.map(([scope],i)=>[scope,calls[i]]));
-    const office=officeImportIndex({adminCalls,adminPool:pool,contactHistory:history});
-    return {appointments,office};
+    const office=officeImportIndex({adminCalls,adminPool:pool,contactHistory:history},acquisition.period);
+    return {acquisition,office};
   }
 
   function checkImportRow(row,snapshot) {
     const matches=officeImportMatches(row,snapshot.office);
-    const appointments=appointmentMatches(row,snapshot.appointments);
-    const sources=[...matches.ids,...appointments.map(a=>"termin:"+a.id)].sort();
-    return {matches,appointments,signature:JSON.stringify(sources)};
+    const appointments=appointmentMatches(row,snapshot.acquisition);
+    const matchesName=matchesImportName(row);
+    const commissions=snapshot.acquisition.commissions.filter(c=>matchesName(c.tokens));
+    const sources=[...matches.ids,...appointments.map(a=>"termin:"+a.id),
+      ...commissions.map(c=>"abschluss:"+JSON.stringify([c.kunde,c.monat,c.datum]))].sort();
+    return {matches,appointments,commissions,signature:JSON.stringify(sources)};
   }
 
   function importStatus(lines) {
@@ -9627,6 +9686,14 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
     return `<details class="contact-history sales-history"><summary>${source} · ${esc(reasons)} (${hits.length})</summary>${articles.join("")}</details>`;
   }
 
+  function commissionDetails(hits) {
+    const entries=hits.map(({kunde,monat,datum})=>{
+      const period=datum ? deDate(datum) : monat==null ? "Laufender Monat" : /^\d{4}-(0[1-9]|1[0-2])$/.test(monat) ? fmtMonth(monat) : "Monatsarchiv";
+      return '<article><b>'+esc(kunde)+'</b><small>Abschluss · '+esc(period)+'</small></article>';
+    });
+    return '<details class="contact-history commission-history"><summary>Provisionsrechner · Name ('+hits.length+')</summary>'+entries.join("")+'</details>';
+  }
+
   function renderImportPreview() {
     const rows = poolImportRows;
     $("poolImportPlaceField").hidden = !rows.some(r => r.place === null && !r.errors.length);
@@ -9637,6 +9704,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
           const notes = [
             ...r.errors.map(e => `<span class="chip ${e === "Noch keine Nummer" ? "" : "high"}">${esc(e)}</span>`),
             ...r.notes.map(([cls, text]) => `<span class="chip ${cls}">${esc(text)}</span>`),
+            ...(r.commissions.length ? [commissionDetails(r.commissions)] : []),
             ...(r.appointments.length ? [appointmentDetails(r.appointments)] : []),
             ...(r.officeHistory?.length ? [contactHistoryHtml(r.officeHistory)] : [])
           ];
@@ -9646,7 +9714,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
             <span>${esc(r.phones.join(", ") || "–")}</span>
             <span class="chips">${r.topics.map(key => `<span class="chip from">${esc(key === "neuterminierung" && r.termArt === "folge" ? `Folgetermin${r.termDatum ? ` ${r.termDatum}` : ""}` : CALL_TOPICS[key].label)}</span>`).join("") || '<span class="chip warn">Thema fehlt</span>'}${r.skript ? '<span class="chip data">Eigenes Skript</span>' : ""}</span>
             <span>${r.due ? esc(deDate(r.due)) : "–"}</span>
-            <div class="pi-notes">${notes.join("") || '<span class="chip good">Neu</span>'}</div>
+            <div class="pi-notes">${notes.join("") || '<span class="chip good">Kein Treffer im letzten Jahr</span>'}</div>
           </div>`;
         }).join("")
       : "";
@@ -9704,7 +9772,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
     setText("poolImportFileLabel", file.name);
     poolImportRows = [];
     renderImportPreview();
-    importStatus([["", "Datei wird mit Paketen, Telefonliste, Kundenarchiv und Terminprotokollen abgeglichen …"]]);
+    importStatus([["", "Datei wird mit Paketen, Telefonliste, Kundenarchiv, Terminprotokollen und Abschlüssen abgeglichen …"]]);
     try {
       const [XLSX, snapshot, buffer] = await Promise.all([xlsxLib(),importSnapshot(),file.arrayBuffer()]);
       if (sequence !== importSequence) return;
@@ -9730,11 +9798,12 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
       const rows = table.slice(head + 1).filter(r => r.some(c => String(c).trim())).map((cells, i) => importRow(cells, map, i));
       poolImportRows = preparePoolImportRows(rows);
       poolImportRows.forEach(r => {
-        const {matches,appointments,signature}=checkImportRow(r,snapshot);
+        const {matches,appointments,commissions,signature}=checkImportRow(r,snapshot);
+        r.commissions=commissions;
         r.appointments=appointments;
         r.signature=signature;
         r.officeHistory=matches.history;
-        r.hasMatch=!!(matches.ids.length || appointments.length);
+        r.hasMatch=!!(matches.ids.length || appointments.length || commissions.length);
         if (r.errors.length || r.hasMatch) r.on=false;
         if (matches.ids.length) {
           const label = matches.identical.length ? "Identischer Kontakt" : "Ähnlicher Kontakt";
@@ -9747,7 +9816,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
       const blocked = poolImportRows.filter(r=>r.errors.length).length;
       importStatus([
         ["", rows.length+(rows.length===1?" Zeile gelesen":" Zeilen gelesen")+" · "+hits+" mit Treffer · "+blocked+" gesperrt"],
-        [hits?"warn":"", "Geprüft wurden Pakete, Telefonliste, Kundenarchiv sowie aktuelle und archivierte Terminprotokolle. Treffer bleiben abgewählt und können einzeln geprüft werden."]
+        [hits?"warn":"", "Geprüft wurden die letzten zwölf Monate in Paketen, Telefonliste, Kundenarchiv, Terminprotokollen und Provisionsrechner. Treffer sind zunächst abgewählt."]
       ]);
     } catch (error) {
       if (sequence !== importSequence) return;

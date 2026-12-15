@@ -24,8 +24,8 @@ class HistoryAPI(API):
    if after=='after=0':out={'items':[{'id':1,'source':'call','source_id':42,'event':'existing','recorded_at':'2026-10-24 09:00:00','contact':contact}],'next':1}
    else:out={'items':[{'id':2,'source':'call','source_id':42,'event':'updated','recorded_at':'2026-10-25 09:00:00','contact':dict(contact,protocol='Neuer Office-Vermerk: E-Mail folgt.')}],'next':None}
    return route.fulfill(content_type='application/json',body=json.dumps(out))
-  if p=='/s5/pull':assert 'scope=appointments' in req.url
-  if p=='/s5/pull':return route.fulfill(content_type='application/json',body=json.dumps({'items':[{'s':'auswertung','d':{'kunde':'Lena Muster','datum':'2026-10-20','status':'erledigt','protokoll':'Förderung ausführlich besprochen.\n<img src=x onerror=alert(1)>\nRückruf im November.'}},{'s':'termine','d':{'kunde':'Lena Muster','datum':'2026-11-01','status':'geplant','protokoll':''}}]}))
+  if p=='/s5/pull':assert 'scope=acquisition' in req.url
+  if p=='/s5/pull':return route.fulfill(content_type='application/json',body=json.dumps({'today':'2026-12-15','commissions':[],'items':[{'s':'auswertung','d':{'kunde':'Lena Muster','datum':'2026-10-20','status':'erledigt','protokoll':'Förderung ausführlich besprochen.\n<img src=x onerror=alert(1)>\nRückruf im November.'}},{'s':'termine','d':{'kunde':'Lena Muster','datum':'2026-11-01','status':'geplant','protokoll':''}}]}))
   return super().route(route)
 with scope['sync_playwright']() as pw:
  browser=pw.chromium.launch(executable_path=shutil.which('chromium') or shutil.which('google-chrome'),headless=True,args=['--no-sandbox'])

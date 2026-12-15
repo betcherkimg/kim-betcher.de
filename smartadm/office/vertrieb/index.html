@@ -6706,6 +6706,13 @@ document.getElementById("prov-speichern").addEventListener("click", function(){
   // Die Kennung bleibt beim Bearbeiten erhalten
   e.id = (provBearbeite !== null && PROVISIONEN[provBearbeite].id) || neueKennung("p");
 
+  // Den ersten Erfassungstag beim Bearbeiten und beim Monatsabschluss erhalten.
+  if(e.art === "abschluss"){
+    var bisher = provBearbeite !== null ? PROVISIONEN[provBearbeite] : null;
+    if(!bisher || bisher.art !== "abschluss") e.abschlussDatum = new Date().toISOString();
+    else if(bisher.abschlussDatum) e.abschlussDatum = bisher.abschlussDatum;
+  }
+
   if(provBearbeite !== null) PROVISIONEN[provBearbeite] = e;
   else PROVISIONEN.push(e);
 
