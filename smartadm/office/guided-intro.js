@@ -7,20 +7,20 @@ function create(b){
  let index=0,required=false,busy=false,rendering=false,returnPage='dashboard',raf=0;
 
  const steps=[
- {page:"dashboard",target:".so6Title",title:"Was ist neu?",text:"Hallo Saskia! Deine Pakete, Kunden und Buchungslinks erreichst du jetzt direkt auf der Startseite. Dein Auftrag heißt „Kundenakquise für Kim“.",example:"Tippe auf die markierten Bereiche zum Üben. Dabei wird nichts gebucht oder verschoben."},
+ {page:"dashboard",target:".so6Title",title:"Was ist neu?",text:"Dein Auftrag „Kundenakquise für Kim“ steht ganz oben. Deine Pakete, Kunden und Buchungslinks sind weiterhin da.",example:"Tippe auf die markierten Bereiche zum Üben. Dabei wird nichts gebucht oder verschoben."},
  {page:"dashboard",target:"#soPack",title:"Kontakte aus einem Paket holen",text:"Wähle die Filiale und tippe auf „ziehen“. Du bekommst bis zu zehn Kontakte. Ist der Knopf grau, rufe zuerst einige deiner offenen Kunden an.",example:"Tippe zum Üben auf „Pakete“."},
  {page:"dashboard",target:"#soCalls",title:"Beim Kunden weitermachen",text:"Hier öffnest du deine bisherige Telefonliste. Deine Kontakte, Anrufversuche und Notizen bleiben erhalten.",example:"Tippe auf „Kunden“. Ich zeige dir, wo du beim nächsten Gespräch weitermachst."},
  {page:"telefon",target:"#callList",title:"Deine Telefonliste",text:"Öffne den Kunden, prüfe die Notizen und tippe für den Anruf auf die Nummer. Halte anschließend das Ergebnis wie gewohnt fest.",example:"Mit „An Kim“ kannst du mir einen Hinweis oder korrigierte Kontaktdaten schicken."},
  {page:"dashboard",target:"#soBookings",title:"Eine Filiale auswählen",text:"Unter „Bookings“ findest du die hinterlegten Links für die Filialen und den Videocall. Die Auswahl gibt es auch in der Telefonliste unter „Termin buchen“.",example:"Tippe zum Üben auf „Bookings“. Die Links werden erst nach dem Rundgang geöffnet."},
  {page:"telefon",target:"#bookingPickerBtn",title:"Einen Termin buchen",text:"Wähle hier den passenden Buchungsort. Nach der Buchung wechselst du zurück zum Kunden und trägst den Termin ein.",example:"Dein aktuelles Paket bleibt in der Telefonliste."},
  {page:"zeiten",target:"#regularWeekCard",title:"Deine Arbeitszeit",text:"Erfasse hier wie bisher Beginn, Ende und Termine. Bereits erfasste Stunden musst du nicht erneut eintragen."},
- {page:"dashboard",target:"#myEditBtn",title:"Dein persönliches Dashboard",text:"Deine bisherigen Einstellungen bleiben erhalten. Mit „Anpassen“ änderst du Karten, Reihenfolge und Farben. „Was ist neu?“ öffnet diesen Rundgang erneut."}
+ {page:"dashboard",target:"#myEditBtn",title:"Dein persönliches Dashboard",text:"Über „Anpassen“ wählst du Karten, Reihenfolge und Farben. Mond und Sonne oben wechseln zwischen Hell und Dunkel. Mit „Was ist neu?“ startest du den Rundgang erneut."}
  ];
  // Gerüst einmalig aufbauen: Spotlight, Fortschritt, Zurück-Knopf.
  const spot=document.createElement('button');spot.type='button';spot.className='gi-spot';spot.setAttribute('aria-label','Markierten Bereich ausprobieren');dialog.prepend(spot);
  const head=document.createElement('div');head.className='gi-head';
  head.innerHTML='<div class="gi-dots" aria-hidden="true"></div><small id="introProgress"></small>';body.prepend(head);
- const hero=document.createElement("div");hero.className="gi-hero";hero.innerHTML='<svg><use href="login/icons.svg#PhoneCall"/></svg>Neu – SmartOffice 6';head.after(hero);
+ const hero=document.createElement("div");hero.className="gi-hero";hero.innerHTML='<img src="login/icon-128.png" width="36" height="36" alt="">Neu – SmartOffice 6';head.after(hero);
  const nav=document.createElement('div');nav.className='gi-nav';
  const back=document.createElement('button');back.type='button';back.id='introBack';back.className='btn ghost';back.textContent='Zurück';
  $('whatsNewOk').before(nav);nav.append(back,$('whatsNewOk'));
@@ -72,7 +72,7 @@ function create(b){
 
  async function open(mustConfirm){
   required=Boolean(mustConfirm);index=0;returnPage=document.querySelector('.page.active')?.id||'dashboard';
-  dialog.classList.add('guided-intro');dialog.setAttribute('aria-label','Was ist neu in Office');
+  dialog.classList.add('guided-intro');dialog.setAttribute('aria-label','Was ist neu in SmartOffice 6');
   if(!dialog.open)b.openDialog(dialog);
   await render();
  }
@@ -95,7 +95,9 @@ function create(b){
  back.addEventListener('click',async()=>{if(!busy&&!rendering&&index>0){index--;await render();}});
  $('whatsNewCheck').addEventListener('change',()=>{if(index===steps.length-1)$('whatsNewOk').disabled=busy||(required&&!$('whatsNewCheck').checked);});
  dialog.addEventListener('cancel',e=>e.preventDefault());
- new ResizeObserver(place).observe(body);
+ const layoutObserver=new ResizeObserver(()=>{if(dialog.open)place()});
+ layoutObserver.observe(body);
+ layoutObserver.observe(document.querySelector("#officeApp .content"));
  window.addEventListener('resize',place);window.addEventListener('scroll',place,true);
  return {open,position:place,get step(){return index},count:steps.length};
 }

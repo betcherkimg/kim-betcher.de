@@ -96,7 +96,7 @@ async function restore(){
   return live=next;
  }catch(e){if(e.status===401)return null;throw e}
 }
-async function signOut(options={}){
+async function signOut(){
  leaving=true;
  try{
  const id=deviceId();
@@ -108,7 +108,7 @@ async function signOut(options={}){
  localStorage.removeItem(keyName);sessionStorage.removeItem(keyName);live=null;
  sessionStorage.removeItem("so6.dest");
  channel?.postMessage("exit");
- location.replace(options.customer===true?base+"kundenansicht/"+(document.documentElement.dataset.theme==="dark"?"?design=dunkel":""):signin);
+ location.replace(signin);
  }catch(error){leaving=false;throw error}
 }
 async function enter(email,password,secret,stay){
@@ -184,7 +184,7 @@ window.OfficeIdentity={
    if(!await restore()){goLogin();return new Promise(()=>{})}
    if(target()===sales&&!live.user.sales){location.replace(base);return new Promise(()=>{})}
    const {id,email,name}=live.user;
-   this.user={id,firstName:name.split(" ")[0],lastName:name.split(" ").slice(1).join(" "),fullName:name,primaryEmailAddress:{emailAddress:email}};
+   this.user={id,sales:live.user.sales===true,test:live.user.test===true,firstName:name.split(" ")[0],lastName:name.split(" ").slice(1).join(" "),fullName:name,primaryEmailAddress:{emailAddress:email}};
    this.session={getToken:async()=>{
      if(leaving)return null;
      if(live&&live.expires>Date.now()+60000)return live.token;

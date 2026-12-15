@@ -24,8 +24,8 @@ for name in ("index.html", "private-einblicke.html"):
         target = ROOT / path.replace("%20", " ").replace("%26", "&").replace("%28", "(").replace("%29", ")").replace("&amp;", "&")
         assert target.exists(), f"Missing {path} in {name}"
 advisory = (ROOT / "beratung.html").read_text()
-assert "private-einblicke" not in advisory and 'href="index.html' not in advisory, "Advisory page must stand alone"
-assert "Vom Dach in die Bank" in advisory
+assert 'content="0;url=/smartadm/office/"' in advisory
+assert all(x not in advisory for x in ("Vom Dach in die Bank", "finanzprofi", "bookingFlow", "mailto:"))
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -312,7 +312,7 @@ try:
         still.close()
         browser.close()
     assert not errors, errors
-    print("PASS: start page with lab and editor (Kim only), no employer material, private insights with galleries, separated imprint, privacy note, standalone advisory page.")
+    print("PASS: start page with lab and editor (Kim only), no employer material, private insights with galleries, separated imprint, privacy note, Office redirect.")
 finally:
     server.shutdown()
     server.server_close()

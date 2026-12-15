@@ -21,7 +21,6 @@ body:has(#seite-dashboard) .wrap{max-width:1320px}
 body:has(#seite-dashboard) .soAccount{margin:0}
 body:has(#seite-dashboard) .soAccount summary{font-size:13px}
 body:has(#seite-dashboard) .btn{border-radius:8px}
-#deskHero>.figur,aside>.figur{display:none}
 @media(max-width:760px){.deskTools{gap:4px 16px}.deskTools a{min-height:44px;font-size:13px}.deskTools a:last-child{display:none}#deskSales iframe{height:calc(100dvh - 75px)}}
 html[data-theme=dark],html[data-theme=dark] body,html[data-theme=dark] #officeApp{
  color-scheme:dark;--ground:var(--jl-graphit)!important;--surface:var(--jl-oberflaeche)!important;--ink:var(--jl-kreide)!important;--ink-soft:var(--jl-stein)!important;--ink-faint:#aaa99f!important;--line:var(--jl-linie)!important;--accent:var(--jl-messing)!important;--accent-hi:#efe0af!important;--accent-wash:#484637!important;--office:var(--jl-messing);--officeSoft:#484637;--blue:var(--jl-messing)!important;--brand:var(--jl-messing)!important;--nav-active:#464336!important;
@@ -43,10 +42,10 @@ html[data-theme=dark] #content :is(p,small,.foot,summary),html[data-theme=dark] 
 html[data-theme=dark] #content :is(h1,h2,label){color:var(--jl-kreide)}
 html[data-theme=dark] #content input,html[data-theme=dark] #content .secondary,html[data-theme=dark] body:has(#seite-dashboard) :is(input,textarea,select,.btn-quiet,.schloss){background:var(--surface);border-color:var(--line);color:var(--ink)}
 html[data-theme=dark] #content :is(a,.secret button){color:var(--jl-messing)}
-html[data-theme=dark] aside>svg{display:none}
+html[data-theme=dark] aside>svg{opacity:.68}
+html[data-theme=dark] aside>svg path[stroke]{stroke:#d7c791}
+html[data-theme=dark] aside>svg g[stroke]{stroke:#d7c791;fill:#282b2d}
 html[data-theme=dark] #loginView .logo:before{filter:grayscale(1) brightness(3)}
-@media(min-width:781px){html[data-theme=dark] aside>.figur{display:block;border-radius:12px}}
-@media(min-width:1290px){html[data-theme=dark] #deskHero>.figur{display:block;width:130px;flex-shrink:0;border-radius:9px}html[data-theme=dark] #deskHero>div:first-of-type{margin-right:auto}}
 
 html[data-theme=dark] body[data-office-role] #officeApp #deskHero *,html[data-theme=dark] body[data-office-role] #officeApp :is(h1,h2,h3,.btn,.top-title strong,.card-head strong,.field label,.widget-titel strong){font-family:"JL Grotesk",sans-serif!important}
 
@@ -68,3 +67,81 @@ html[data-theme=dark] .syn-hinweise{color:var(--gelb)}
 #deskHelp summary{cursor:pointer;font-size:16px;font-weight:600;line-height:1.45}
 #deskHelp p{line-height:1.65;color:var(--ink-soft);margin:14px 0}
 html[data-retired] #deskHelp .shHelp{display:none}
+
+/* Gruppierte Bereiche im Büro */
+#deskNav{gap:12px}
+#deskNav .deskGroups{border-top:1px solid #ffffff24;padding-top:12px}
+#deskNav .deskGroups details{margin:0 0 2px}
+#deskNav details[open] summary{font-weight:600;color:white}
+#deskNav details :is(a,button){border-radius:0 8px 8px 0;margin:1px 0 1px 20px;width:calc(100% - 20px);padding:8px 6px 8px 15px;min-height:36px;font-size:13px;font-weight:450;gap:10px;border-left:1px solid #ffffff35}
+#deskNav details [aria-current]{background:#28434e;color:#fff;font-weight:600}
+#mobileMenu .deskGroups summary{display:flex;align-items:center;gap:11px;cursor:pointer;min-height:46px;padding:8px 12px;font-weight:600}
+#mobileMenu .deskGroups summary::-webkit-details-marker{display:none}
+#mobileMenu details[open] summary svg:last-child{transform:rotate(180deg)}
+#mobileMenu .deskGroups details :is(a,button){padding-left:34px;display:flex;align-items:center;gap:10px;min-height:44px;width:100%;text-decoration:none;color:var(--ink)}
+#mobileMenu .deskGroups details [aria-current]{background:var(--accent-wash);color:var(--accent)}
+html[data-retired] :is([data-group="Vertrieb"],[data-group="Rechner"]),body[data-office-role=boss] #officeApp .soSales{display:none!important}
+#employeeDemo{font-weight:600;color:var(--ink);font-size:13px;text-align:center;padding:8px 10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-bottom:12px}
+
+/* Provision und Abzüge */
+#seite-prov{font-variant-numeric:tabular-nums}
+#seite-prov .block-head{align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:20px}
+#seite-prov .head-tools{flex-wrap:wrap;gap:8px}
+#seite-prov .prov-titel{margin:0 0 3px;font-size:24px;letter-spacing:-.03em;color:var(--ink);font-weight:650}
+#seite-prov #prov-monat{color:var(--ink-soft);font-size:14px}
+#seite-prov .prov-steuer-chip{border-radius:9px;background:var(--surface);color:var(--ink-soft);border-color:var(--line);min-height:38px}
+#seite-prov .prov-steuer-chip:hover{border-color:var(--accent)}
+#seite-prov #prov-summe{display:grid;grid-template-columns:minmax(265px,2fr) minmax(0,3fr);gap:clamp(16px,3vw,40px);padding:16px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:none}
+#prov-summe .prov-zeile-rechnung{padding:10px 0;font-size:14px;gap:12px;line-height:1.35;border-color:var(--line);margin:0}
+#prov-summe .prov-zeile-rechnung span{color:var(--ink-soft)}
+#prov-summe .zwischen span{color:var(--ink);font-weight:600}
+#prov-summe .abzug b{color:var(--rot)}
+#prov-summe .prov-rechnung{padding-right:clamp(4px,1vw,18px)}
+#prov-summe .ergebnis{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;padding:clamp(18px,2.4vw,36px);border:0;border-radius:12px;background:#def1ea;color:#07584b}
+#prov-summe .ergebnis span{color:inherit;font-size:15px;font-weight:550}
+#prov-summe .ergebnis b{color:inherit;font-size:clamp(24px,3vw,44px);line-height:1.15;letter-spacing:-.04em;white-space:normal;overflow-wrap:anywhere}
+html[data-theme=dark] #prov-summe .ergebnis{background:#242729;color:var(--jl-messing)}
+html[data-theme=dark] :is(.syn-vorteil:not(.negativ),.prov-aw:not(.storno,.art-aus,.art-ein)){background:#454237;color:var(--jl-messing)}
+#seite-prov .prov-subheading{font-size:17px;font-weight:600;margin:26px 0 12px;color:var(--ink);letter-spacing:-.02em}
+#prov-liste .prov-zeile{border:1px solid var(--line);box-shadow:none}
+#prov-liste .prov-netto:not(.minus){color:var(--accent)}
+@media(max-width:740px){
+ #seite-prov #prov-summe{grid-template-columns:1fr;padding:12px;gap:6px}
+ #prov-summe .prov-rechnung{padding:0 6px}
+ #prov-summe .prov-zeile-rechnung{font-size:13px}
+ #seite-prov .head-tools{justify-content:flex-start}
+ #seite-prov .prov-steuer-chip{white-space:normal}
+ #seite-prov .prov-kopf{flex-wrap:wrap}
+}
+
+/* Ein Eintrag für Bankdaten, Mitarbeiter und den Buchungsort */
+#seite-banken .block-head{margin:0 0 16px}
+#seite-banken h1{font-size:25px;margin:0 0 3px;color:var(--ink);letter-spacing:-.03em}
+#seite-banken h2{font-size:18px;color:var(--ink);margin:16px 0 4px}
+#seite-banken .bankActions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#seite-banken .block>.bankActions{margin:0 0 20px}
+#seite-banken .btn{text-decoration:none;min-height:38px;white-space:normal}
+#banken .officeBank{border-radius:16px;border:1px solid var(--line);background:var(--surface);padding:0 20px;color:var(--ink);overflow-wrap:anywhere}
+#banken .bankMain,#banken .place{display:flex;align-items:center;text-align:left;gap:16px;padding:17px 0;justify-content:space-between}
+#banken .bankMain{background:none;border:none;color:var(--ink);width:100%;border-bottom:1px solid var(--line)}
+#banken .bankMain>span:nth-child(2){flex:1}
+#banken .bankMain>span:last-child{font-size:24px;color:var(--ink-soft)}
+#banken .bankMain:hover strong{color:var(--accent)}
+#banken .bankMark{background:var(--accent-wash);color:var(--accent);min-width:42px;height:42px;display:grid;place-items:center;border-radius:12px;font-weight:600}
+#banken .officeBank strong{font-size:17px;font-weight:600}
+#banken .officeBank small{display:block;color:var(--ink-soft);margin-top:4px;font-size:13px}
+#banken .place strong{font-size:15px}
+#banken .place{padding:14px 0;flex-wrap:wrap}
+#banken .bankExtra{display:flex;gap:10px 24px;flex-wrap:wrap}
+#banken details{font-size:14px;color:var(--ink-soft);padding-bottom:10px;max-width:100%}
+#banken summary{padding:8px 0;cursor:pointer;color:var(--accent);font-weight:550}
+#banken details .btn{font-size:13px;margin:3px 4px 3px 0}
+#banken details [data-place-action=delete]{color:var(--rot)}
+#banken details select{display:block;padding:9px 10px;margin:5px 0;width:100%;border:1px solid var(--line);border-radius:9px;background:var(--ground);color:var(--ink);font:inherit}
+@media(max-width:620px){
+ #banken .officeBank{padding:0 14px}
+ #banken .bankMain,#banken .place{gap:10px}
+ #banken .bankExtra{gap:0 14px}
+ #seite-banken .btn{font-size:13px;padding:9px 11px;min-height:44px}
+ #banken summary{min-height:40px}
+}

@@ -15,7 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="/smartadm/office/manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="/smartadm/office/login/icon-180.png">
-<meta name="theme-color" content="#F3F5F6">
+<meta name="theme-color" content="#16363c">
 <script>try{if(localStorage.getItem("smartadm.office.theme")==="dark"){document.documentElement.dataset.theme="dark";document.querySelector('meta[name="theme-color"]').content="#12161B";}}catch(e){}</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -87,7 +87,7 @@ body[data-my-accent]:not([data-my-accent="weiss"]) .logo::after {
 /* ================= Auth-Zustände & Rollen ================= */
 body.auth-pending #officeApp,
 body:not(.signed-in) #officeApp,
-body.signed-in #loginView { display: none; }
+body.signed-in:not(.auth-pending) #loginView { display: none; }
 
 body:not([data-office-role]) [data-role] { display: none !important; }
 body[data-office-role="employee"] [data-role="boss"],
@@ -2251,9 +2251,9 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
 @media (max-width:640px){.mf-step{flex-wrap:wrap}.mf-act{width:100%;justify-content:flex-start;padding-left:38px}}
 </style>
 <link rel="stylesheet" href="../date-inputs.css">
-<link rel="stylesheet" href="transition6.css?v=6"><link rel="stylesheet" href="workspace6.css?v=62"><link rel="stylesheet" href="kaertchen/kaertchen.css"><link rel="stylesheet" href="labs6.css?v=64"><script defer src="kaertchen/kaertchen.js"></script></head>
+<link rel="stylesheet" href="transition6.css?v=6"><link rel="stylesheet" href="workspace6.css?v=62"><link rel="stylesheet" href="kaertchen/kaertchen.css"><link rel="stylesheet" href="labs6.css?v=70"><link rel="stylesheet" href="presentation.css?v=70"><link rel="stylesheet" href="team6.css?v=70"><script defer src="presentation.js?v=70"></script></head>
 
-<body class="auth-pending"><div hidden><figure id="deskFigure" class="figur" data-figur="gefuege" role="img" aria-label="Sieben Formen ergeben das Zeichen von Juschkin Labs."><img class="figur-gross" src="kaertchen/stills/gefuege-gross.webp" width="1440" height="960" alt="" loading="lazy" decoding="async"><img class="figur-klein" src="kaertchen/stills/gefuege-klein.webp" width="680" height="453" alt="" loading="lazy" decoding="async"></figure></div>
+<body class="auth-pending">
 
 <!-- ================= Login ================= -->
 <div id="loginView">
@@ -2340,18 +2340,26 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
       <section class="page active" id="dashboard" data-role="employee">
         <div class="my-head">
           <div>
-            <h1 class="my-greet">Guten Tag, <span id="heroUserName"></span></h1>
+            <h1 class="my-greet">Hallo <span id="heroUserName"></span></h1>
             <p class="my-date" id="myDate"></p>
           </div>
           <button class="btn ghost" type="button" id="myEditBtn">Anpassen</button>
         </div>
 <section class="card so6Desk">
-<div class="so6Title"><small>Dein Auftrag</small><strong>Kundenakquise für Kim</strong></div>
+<div class="so6Title">
+ <small>Dein Auftrag</small>
+ <strong>Kundenakquise für Kim</strong>
+ <svg class="teamArt" viewBox="0 0 140 100" aria-hidden="true">
+   <g fill="none" stroke="currentColor"><circle cx="87" cy="50" r="44"/><circle cx="87" cy="50" r="35"/><circle cx="87" cy="50" r="54"/></g>
+   <path d="M56 50h10l4-9 5 18 5-30 6 42 5-36 6 26 5-20 5 9h12" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+ </svg>
+</div>
 <div class="so6Actions">
 <button type="button" id="soPack"><svg><use href="login/icons.svg#ClipboardList"/></svg>Pakete</button>
 <button type="button" id="soCalls"><svg><use href="login/icons.svg#PhoneCall"/></svg>Kunden</button>
 <button type="button" id="soBookings"><svg><use href="login/icons.svg#CalendarCheck"/></svg>Bookings</button>
-</div><button type="button" id="soNews">Was ist neu?</button></section>
+</div></section>
+<div class="teamHeading"><h2>Meine Übersicht</h2><button type="button" id="soNews"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg>Was ist neu?</button></div>
 
         <div class="card shortcut" id="pushCard" hidden>
           <div><strong>Benachrichtigungen</strong><span id="pushText"></span></div>
@@ -2469,7 +2477,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
           <div><h1 class="my-greet">Guten Tag, Kim</h1><p class="my-date"><span id="bossHeroDate"></span> · <span id="bossHeroMeta">Mitarbeiterverwaltung</span></p></div>
         </div>
         <div class="card section-card chosen-workdays" data-workdays-summary aria-live="polite"></div>
-        <details class="card soSales"><summary>Vertrieb · Sales</summary><div><a href="vertrieb/?modul=banken">Banken</a><a href="vertrieb/?modul=bma">Bankmitarbeiter</a><a href="vertrieb/?modul=termine">Terminprotokoll</a><a href="vertrieb/?modul=abstimmung">Adressabstimmung</a><a href="vertrieb/?modul=mail">Mail-Generator</a><a href="vertrieb/?modul=prov">Provisions-Rechner</a><a href="vertrieb/?modul=synergie">Synergie-Rechner</a><a href="vertrieb/?modul=tarif">SH-Tariftool</a><a href="vertrieb/?modul=auswertung">Auswertung</a></div></details><div class="boss-look-bar">
+        <details class="card soSales"><summary>Vertrieb · Sales</summary><div><a href="vertrieb/?modul=banken">Banken &amp; Bookings</a><a href="vertrieb/?modul=bma">Bankmitarbeiter</a><a href="vertrieb/?modul=termine">Terminprotokoll</a><a href="vertrieb/?modul=abstimmung">Adressabstimmung</a><a href="vertrieb/?modul=mail">Mail-Generator</a><a href="vertrieb/?modul=prov">Provisions-Rechner</a><a href="vertrieb/?modul=synergie">Synergie-Rechner</a><a href="vertrieb/?modul=tarif">SH-Tariftool</a><a href="vertrieb/?modul=auswertung">Auswertung</a></div></details><div class="boss-look-bar">
           <button class="btn ghost" type="button" id="bossEditBtn">Anpassen</button>
         </div>
         <div id="bossLook"></div>
@@ -3754,13 +3762,13 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
 </dialog>
 
 <script defer src="vendor/html2pdf.min.js" integrity="sha384-VGr7TCa4NLwA0aENl4mc9NMvj4eIE/OIbntSpfqvdOuoxUhrB7ZDtWskMdnfar5e" crossorigin="anonymous"></script>
-<script src="/smartadm/office/identity6.js?v=63"></script>
+<script src="/smartadm/office/identity6.js?v=70"></script>
 
 <script src="../date-inputs.js"></script>
 <script src="week-planner.js"></script>
 <script src="absence-calendar.js?v=3"></script>
 <script src="regular-week.js?v=10"></script>
-<script src="guided-intro.js?v=6"></script>
+<script src="guided-intro.js?v=70"></script>
 <script>
 (() => {
   "use strict";
@@ -4028,7 +4036,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
 
   /* ================= Einbettung aus Sales ================= */
   const EMBED_PARAMS = new URLSearchParams(location.search);
-  const EMBED_KONTAKT = EMBED_PARAMS.get("embed") === "kontakt";
+  const EMBED_KONTAKT = window.parent !== window && EMBED_PARAMS.get("embed") === "kontakt";
   function embedMelden(event, extra = {}) {
     if (!EMBED_KONTAKT || window.parent === window) return;
     window.parent.postMessage({ source: "smartadm-office", event, ...extra }, location.origin);
@@ -4106,8 +4114,8 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
   function deskIcon(id){return `<svg class="deskIcon" aria-hidden="true"><use href="login/icons.svg#${id}"/></svg>`}
   const deskAreas=[
    ["Arbeitsplatz",[["boss-dashboard","Übersicht","LayoutDashboard"],["organisation","Aufgaben & Notizen","ListChecks"],["kalender","Kalender","CalendarDays"]]],
-   ["Kunden",[["telefon","Kontakte & Pakete","PhoneCall"],["kundenarchiv","Kundenarchiv","FolderOpen"],["termine","Filialen & Bookings","MapPin"]]],
-   ["Team",[["mitarbeiter","Mitarbeiter","Users"],["einsatz","Arbeitszeiten","Clock3"],["akte","Personalakte","FileText"]]],
+   ["Kunden",[["telefon","Kontakte & Pakete","PhoneCall"],["kundenarchiv","Kundenarchiv","FolderOpen"]]],
+   ["Personal",[["mitarbeiter","Mitarbeiter","Users"],["einsatz","Arbeitszeiten","Clock3"],["akte","Personalakte","FileText"]]],
    ["Abrechnung",[["lohn","Lohnabrechnung","Wallet"],["nachweise","Monatsarchiv","ReceiptText"]]],
    ["System",[["einstellungen","Einstellungen","Settings"]]]
   ];
@@ -4122,16 +4130,27 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
     a.dataset.module=key;
     a.insertAdjacentHTML("afterbegin",deskIcon(icons[i]));
    });
-   nav.innerHTML=deskAreas.map(([label,links])=>`<div class="deskGroup" data-group="${label}">${label==="System"?"":`<small>${label}</small>`}${links.map(([key,title,icon])=>`<button type="button" data-page="${key}">${deskIcon(icon)}${title}</button>`).join("")}${label==="Kunden"?`<details><summary>${deskIcon("BriefcaseBusiness")}Vertrieb${deskIcon("ChevronDown")}</summary><a href="?modul=dashboard" data-module="dashboard">${deskIcon("LayoutDashboard")}Vertriebsübersicht</a>${sales.innerHTML}</details>`:""}</div>`).join("");
+   const officeButtons=items=>items.map(([key,title,icon])=>`<button type="button" data-page="${key}">${deskIcon(icon)}${title}</button>`).join("");
+   const group=(title,icon,items)=>`<details name="office-section" class="deskGroup" data-group="${title}"><summary>${deskIcon(icon)}${title}${deskIcon("ChevronDown")}</summary>${items}</details>`;
+   const salesLink=key=>sales.querySelector('[data-module="'+key+'"]').outerHTML;
+   nav.innerHTML=`<div class="deskGroup" data-group="Arbeitsplatz">${officeButtons(deskAreas[0][1])}</div>
+    <div class="deskGroups">
+    ${group("Kunden","ContactRound",officeButtons(deskAreas[1][1]))}
+    ${group("Vertrieb","BriefcaseBusiness",'<a href="?modul=dashboard" data-module="dashboard">'+deskIcon("LayoutDashboard")+'Vertriebsübersicht</a>'+["banken","bma","termine","abstimmung","mail","auswertung"].map(salesLink).join(""))}
+    ${group("Rechner","Calculator",["prov","synergie","tarif"].map(salesLink).join(""))}
+    </div><div class="deskGroups">
+    ${group("Personal","Users",officeButtons(deskAreas[2][1]))}
+    ${group("Abrechnung","Wallet",officeButtons(deskAreas[3][1]))}
+    </div><div class="deskGroup" data-group="System">${officeButtons(deskAreas[4][1])}</div>`;
    const sidebar=document.querySelector("#officeApp .sidebar");
    nav.querySelector('[data-group="System"]').insertAdjacentHTML("afterbegin",`<button type="button" data-page="deskHelp">${deskIcon("Info")}So funktioniert’s</button>`);
    const guide=document.createElement("section");guide.className="page";guide.id="deskHelp";guide.dataset.role="boss";
    guide.innerHTML=`<h1>So funktioniert’s</h1>
    <details class="card" open><summary>Die Übersicht anpassen</summary><p>Wähle die Person oben aus. Arbeitszeit, gesetzte Termine und Brutto beziehen sich auf den angezeigten Monat. Über „Anpassen“ kannst du deine Karten ändern. Mit Strg + K findest du Funktionen auch bei geschlossenem Menü.</p><button class="btn" data-page="boss-dashboard">Zur Übersicht</button></details>
-   <details class="card shHelp"><summary>Filiale und Bookings-Link hinterlegen</summary><p>Öffne in Microsoft Bookings die passende Buchungsseite. Wähle den Termin oder Dienst, kopiere über „Teilen“ den Buchungslink und teste ihn in einem privaten Browserfenster. Lege in „Filialen &amp; Bookings“ den Ort an, füge die Adresse als Bookings-Link ein und speichere. Nach einer Änderung in Bookings kopiere den Link erneut und aktualisiere ihn hier.</p><button class="btn" data-page="termine">Filialen &amp; Bookings öffnen</button></details>
+   <details class="card shHelp"><summary>Filiale und Bookings-Link hinterlegen</summary><p>Öffne in Microsoft Bookings die passende Buchungsseite. Wähle den Termin oder Dienst, kopiere über „Teilen“ den Buchungslink und teste ihn in einem privaten Browserfenster. Öffne „Vertrieb“ und dann „Banken &amp; Bookings“. Bei der passenden Bank kannst du den Buchungslink und deine Anwesenheitstage anlegen oder ändern. Wähle bei Bedarf unter „Zuordnung“ eine vorhandene Filiale. Videocalls verwaltest du darunter. Nach einer Änderung in Bookings kopiere den Link erneut und aktualisiere ihn hier.</p><button class="btn" data-module="banken">Banken &amp; Bookings öffnen</button></details>
    <details class="card shHelp"><summary>Kontakte als Paket importieren</summary><p>Kopiere deine Excel-Datei und arbeite in der Kopie. Verwende Anrede, Vorname, Nachname, Ansprachegrund, Telnr. 1, Telnr. 2, Termin bei und Rückholung als Spalten. Formatiere Telefonnummern als Text mit Vorwahl. „Termin bei“ muss zum angelegten Ort passen.</p><p>Öffne „Kontakte &amp; Pakete“ und „Excel importieren“. Wähle eine XLSX- oder CSV-Datei. Prüfe Dubletten, bisherige Kontakte und die Zuordnung vor der Freigabe. Skripte und Anlässe lassen sich beim einzelnen Kontakt bearbeiten.</p><button class="btn" data-page="telefon">Kontakte &amp; Pakete öffnen</button></details>
    <details class="card shHelp"><summary>Aus einem Termin ein Protokoll erstellen</summary><p>Filtere die Rückläufer oder das Archiv nach „Mit Termin“. Klappe die Person auf und wähle „Protokoll schreiben“. Bestätige erst nach dem Gespräch. Prüfe Namen und Datum und ergänze Ort, Beteiligte und Ergebnis. Die Auswertung wird beim Speichern aktualisiert.</p></details>
-   <details class="card shHelp"><summary>Vertrieb und Kundenansicht</summary><p>Unter „Vertrieb“ findest du Banken, Bankmitarbeiter, Adressabstimmung, Mail-Generator, Auswertung und die Rechner. Interne Informationen bleiben im Büro. Speichere offene Änderungen und wähle oben den Monitor für die Kundenansicht. Sie enthält nur den Synergie-Rechner und das SH-Tariftool. „Neue Beratung“ setzt die Eingaben zurück. Nach „Beenden“ meldest du dich wieder an.</p></details>
+   <details class="card shHelp"><summary>Vertrieb und Kundenansicht</summary><p>Unter „Vertrieb“ findest du Banken, Bankmitarbeiter, Terminprotokolle, Adressabstimmung, Mail-Generator und Auswertung. Unter „Rechner“ liegen alle drei Werkzeuge.</p><p>Beim Öffnen wählst du den Modus. Über den Monitor startest du jederzeit deine Beratung. Von deiner Vorstellung erreichst du den Synergie-Rechner und das SH-Tariftool. „Neue Beratung“ setzt die Eingaben zurück. „Beenden“ führt zur Moduswahl. Beende die Bildschirmspiegelung, bevor du den geschäftlichen Modus öffnest.</p></details>
    <details class="card"><summary>Arbeitszeit, Personal und Lohn</summary><p>Prüfe unter „Arbeitszeiten“ die Nachweise. „Mitarbeiter“ enthält die Stammdaten und Dokumente. Wähle vor der Abrechnung die richtige Person und den Monat. Abgeschlossene Monate findest du im Monatsarchiv.</p></details>`;
    $("boss-dashboard").after(guide);
    sidebar.append(nav);
@@ -4153,8 +4172,8 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
      if(!modules.has(key)||!area.classList.contains("active"))return;
      desired=key;
      for(const a of nav.querySelectorAll("[data-module]"))a.toggleAttribute("aria-current",a.dataset.module===key);
-     nav.querySelector("details").open=true;
-     setText("pageTitle",modules.get(key));setText("pageSub","Vertrieb");
+     nav.querySelector(`[data-module="${key}"]`).closest("details").open=true;
+     setText("pageTitle",modules.get(key));setText("pageSub",nav.querySelector(`[data-module="${key}"]`).closest("details").dataset.group);
      const url=new URL(location.href);url.searchParams.set("modul",key);
      history.replaceState(null,"",url);
      frame.title=modules.get(key);
@@ -4173,7 +4192,27 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
      highlight(key);
      if(frame.contentWindow?.officeSwitch){frame.contentWindow.officeSwitch(key);showProtocol()}
    }
-   window.deskModule={open:openModule,ready(source){
+   window.deskModule={open:openModule,
+   places(source){
+     if(source!==frame?.contentWindow || state.role!=="boss" || !branchesReady)return null;
+     return state.branches.map(b=>({id:String(b.id),name:b.name,url:b.booking_url,video:isVideoCall(b),schedule:scheduleShort(b)}));
+   },
+   changePlace(source,action,place,bank,name){
+     if(source!==frame?.contentWindow || state.role!=="boss" || desired!=="banken" || !branchesReady)return;
+     if(place && !state.branches.some(b=>String(b.id)===place))return;
+     if(action==="delete"){
+       const remove=[...document.querySelectorAll("[data-branch-delete]")].find(el=>el.dataset.branchDelete===place);
+       remove?.click();return;
+     }
+     if(place)editBranch(place);
+     else{
+       $("branchAddBtn").click();
+       if(action==="video")setBranchKind("video");
+       else if(name)$("branchName").value=name;
+     }
+     if(bank)$("branchForm").dataset.salesBank=bank;
+   },
+   ready(source){
      if(source!==frame?.contentWindow)return;
      theme();source.officeSwitch(desired);showProtocol();
      source.addEventListener("keydown",ev=>{
@@ -4193,7 +4232,6 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
    const tools=document.createElement("div");tools.className="deskTools";
    for(const key of ["prov","synergie","tarif"])tools.append(nav.querySelector('[data-module="'+key+'"]').cloneNode(true));
    $("deskHero").after(tools);
-   $("deskHero").prepend($("deskFigure"));
    $("deskToday").textContent=new Intl.DateTimeFormat("de-DE",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date());
    home.querySelector("#deskHero select").onchange=e=>selectEmployee(e.target.value||null);
    $("deskCustomize").onclick=()=>{$("bossEditBtn").click();$("deskCustomize").innerHTML=deskIcon("SlidersHorizontal")+" "+$("bossEditBtn").textContent};
@@ -4204,19 +4242,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
     field.insertAdjacentHTML("beforebegin",`<strong class="deskDivision">${title}</strong>`);
    }
    $("mitarbeiter").querySelector(".person-bar").insertAdjacentHTML("afterbegin",`<span class="deskAvatar">${deskIcon("UserRound")}</span>`);
-   document.querySelector(".top-actions").insertAdjacentHTML("afterbegin",`<button id="clientMode" disabled title="Kundenansicht" aria-label="Kundenansicht" type="button">${deskIcon("Monitor")}<span>Kundenansicht</span></button><button id="deskFind" type="button">${deskIcon("Search")}Suchen <kbd>Strg K</kbd></button>`);
-   $("clientMode").onclick=async()=>{
-     if(document.documentElement.hasAttribute("data-retired"))return;
-     if(frame?.contentWindow?.SmartCloud?.pending?.()){
-       toast("Der Vertrieb speichert noch. Bitte kurz warten.");return;
-     }
-     if(!confirm("Kundenansicht starten? Office wird auf diesem Gerät abgemeldet. Speichere vorher offene Eingaben. Für die Rückkehr brauchst du dein Passwort."))return;
-     const button=$("clientMode");button.disabled=true;
-     try{
-       if(window.OfficeIdentity===window.Clerk)await OfficeIdentity.signOut({redirectUrl:location.origin+"/smartadm/office/kundenansicht/"});
-       else await OfficeIdentity.signOut({customer:true});
-     }catch{button.disabled=false;toast("Office konnte nicht gesperrt werden. Prüfe bitte die Verbindung.")}
-   };
+   document.querySelector(".top-actions").insertAdjacentHTML("afterbegin",`<button id="clientMode" disabled title="Beratung starten" aria-label="Beratung starten" type="button">${deskIcon("Monitor")}<span>Beratung starten</span></button><button id="deskFind" type="button">${deskIcon("Search")}Suchen <kbd>Strg K</kbd></button>`);
    const finder=document.createElement("dialog");finder.id="deskSearch";
    finder.innerHTML=`<form method="dialog"><div>${deskIcon("Search")}<input type="search" aria-label="Bereich suchen" placeholder="Bereich oder Funktion suchen" autocomplete="off"><button type="submit" aria-label="Schließen">${deskIcon("X")}</button></div></form><section></section>`;
    document.body.append(finder);
@@ -4224,8 +4250,8 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
    function search(){
     results.replaceChildren();
     for(const n of nav.querySelectorAll("button,a")){
-     if(n.closest("[data-group=Kunden]")&&document.documentElement.hasAttribute("data-retired"))continue;
-     if(!n.textContent.toLowerCase().includes(input.value.toLowerCase().trim()))continue;
+     if((n.closest("[data-group=Kunden]")||n.dataset.module)&&document.documentElement.hasAttribute("data-retired"))continue;
+     if(!(n.textContent+(n.dataset.module==="banken"?" Filialen Videocalls Buchungslinks":"")).toLowerCase().replace(/[- ]/g,"").includes(input.value.toLowerCase().trim().replace(/[- ]/g,"")))continue;
      const link=n.cloneNode(true);link.addEventListener("click",()=>finder.close());if(n.textContent.trim().toLowerCase()===input.value.trim().toLowerCase())results.prepend(link);else results.append(link);
     }
     if(!results.children.length)results.textContent="Kein Bereich gefunden.";
@@ -4238,6 +4264,8 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
   function deskHeading(id){
    if(!$("deskNav"))return;
    for(const item of $("deskNav").querySelectorAll("[data-page]"))item.toggleAttribute("aria-current",item.dataset.page===id);
+   const current=$("deskNav").querySelector("[data-page][aria-current]")?.closest("details");
+   if(current)current.open=true;
    if(id!=="deskSales"){
      $("deskNav").querySelectorAll("[data-module]").forEach(a=>a.removeAttribute("aria-current"));
      if(new URLSearchParams(location.search).has("modul")){
@@ -4267,6 +4295,9 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
 
 
   function showPage(pageId) {
+    if(pageId==="termine" && state.role==="boss" && window.deskModule && !document.documentElement.hasAttribute("data-retired")){
+      return window.deskModule.open("banken");
+    }
     if (!$(pageId)) return;
     if(document.documentElement.hasAttribute("data-retired")&&["telefon","kundenarchiv","termine","deskSales"].includes(pageId))pageId=homePage();
     // Während des 5. Versuchs bleibt die Telefonliste offen, bis das Ergebnis gewählt ist
@@ -4327,6 +4358,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
   function buildMobileMenu() {
     if(state.role==="boss"&&$("deskNav")){
       const mobile=$("mobileMenu");mobile.innerHTML=$("deskNav").innerHTML;
+      mobile.querySelectorAll("details").forEach(d=>d.name="mobile-section");
       mobile.querySelectorAll("button,a,summary").forEach(a=>a.classList.add("mm-item"));
       return;
     }
@@ -10523,6 +10555,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
     // Boss: Verwaltung
     $("branchAdminList").innerHTML = branchAdminHtml(list.filter(b => !isVideoCall(b)), "Filialen");
     $("videoCallAdminList").innerHTML = branchAdminHtml(list.filter(isVideoCall), "Videocalls");
+    $("salesModule")?.contentWindow?.officeBanks?.draw();
   }
 
   function branchAdminHtml(list, label) {
@@ -10543,13 +10576,17 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
       : `<div class="notice">Noch keine ${label} angelegt.</div>`;
   }
 
+  let branchesReady=false;
   async function loadBranches() {
     try {
       state.branches = asArray(await api("/branches"));
+      branchesReady=true;
       renderBranches();
     } catch (error) {
       console.error(error);
       const text = `<div class="notice warn">Buchungsorte konnten nicht geladen werden: ${esc(error.message)}</div>`;
+      branchesReady=false;
+      $("salesModule")?.contentWindow?.officeBanks?.draw();
       $("branchTiles").innerHTML = text;
       $("branchAdminList").innerHTML = text;
       $("videoCallAdminList").innerHTML = text;
@@ -10577,6 +10614,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
   };
 
   function resetBranchForm() {
+    delete $("branchForm").dataset.salesBank;
     ["branchEditId", "branchName", "branchNote", "branchUrl"].forEach(id => ($(id).value = ""));
     $$("#branchSchedule select").forEach(sel => (sel.value = ""));
     setText("branchFormTitle", "Filiale / Videocall anlegen");
@@ -10633,9 +10671,11 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
 
     withBusy(event.submitter, async () => {
       try {
-        await (id
+        const salesBank=$("branchForm").dataset.salesBank;
+        const saved=await (id
           ? api(`/admin/branches/${id}`, "PUT", payload)
           : api("/admin/branches", "POST", payload));
+        if(salesBank && (id||saved.id))$("salesModule")?.contentWindow?.officeBanks?.connect(salesBank,video?null:String(id||saved.id));
         closeBranchDialog();
         toast(`${label} gespeichert.`);
         await loadBranches();
@@ -11771,7 +11811,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
       $("pushLaterBtn").hidden = true;
     } else {
       const home = $(homePage());
-      home.insertBefore($("pushCard"), home.children[1] || null);
+      home.append($("pushCard"));
     }
 
     if (!pushSupported()) {
@@ -12427,14 +12467,14 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
    * Für das nächste Update: version ändern und die Abschnitte ersetzen.
    */
   const WHATS_NEW = {
-    version:"2026-12-15-smartoffice6",required:true,
+    version:"2026-12-15-smartoffice6-team",required:true,
     intro:"Die wichtigsten Wege auf dem Handy.",
     sections:[{title:"SmartOffice 6",tone:"neu",items:[
       ["Dein Auftrag","Kundenakquise für Kim ist direkt auf der Startseite."],
       ["Pakete und Kunden","Kontakte aus einem Paket ziehen und in der bisherigen Telefonliste weiterarbeiten."],
       ["Bookings","Die gespeicherten Buchungslinks direkt aus der Übersicht aufrufen."],
       ["Arbeitszeit","Zeiten in der Wochenansicht eintragen."],
-      ["Anpassen","Die Karten und Farben auf deiner Startseite wie gewohnt einstellen."]]}],
+      ["Anpassen","Ändere deine Karten und Farben. Oben wechselst du mit Mond oder Sonne zwischen Hell und Dunkel."]]}],
     confirm:"Ich habe die Änderungen verstanden."
   };
 
@@ -12533,7 +12573,7 @@ $("soNews").onclick=()=>showWhatsNewDialog(false);
   };
   // App-Farbe: Knöpfe, Leiste unten, Markierungen (immer mit weißer Schrift lesbar)
   const MY_ACCENTS = {
-    weiss:    { name: "Standard",   accent: "#2450D8", hi: "#1A3BA8", wash: "#E9EEFC" },
+    weiss:    { name: "Standard",   accent: "#11685E", hi: "#09594E", wash: "#DFF1EB" },
     himmel:   { name: "Himmelblau", accent: "#1C64B4", hi: "#154F8F", wash: "#E1EEFB" },
     mint:     { name: "Mint",       accent: "#17765A", hi: "#115C46", wash: "#DDF2EA" },
     pfirsich: { name: "Pfirsich",   accent: "#B4491F", hi: "#8F3816", wash: "#FBE6DB" },
@@ -12562,18 +12602,19 @@ $("soNews").onclick=()=>showWhatsNewDialog(false);
   }
   // Kartenfarben: im Dunkeln nur leicht eingefärbt, Schrift hell
   function cardVars(c) {
+    if (c === MY_COLORS.weiss) return "--w-bg:var(--surface);--w-ink:var(--ink);--w-soft:var(--ink-soft);--w-accent:var(--accent);--w-wash:var(--accent-wash)";
     if (!isDark()) return `--w-bg:${c.bg};--w-ink:${c.ink};--w-soft:${c.soft};--w-accent:${c.accent};--w-wash:${c.wash}`;
     // deutlich eingefärbt, aber dunkel genug für helle Schrift
-    const tint = c === MY_COLORS.weiss ? "#1B2128" : c === MY_COLORS.grafit ? "#2E3640" : mixHex("#161B21", c.accent, 0.42);
-    const accent = c === MY_COLORS.weiss ? "#7FA6D9" : mixHex(c.accent, "#ffffff", 0.45);
-    return `--w-bg:${tint};--w-ink:#F2F4F6;--w-soft:${c === MY_COLORS.weiss ? "#A3ADB8" : mixHex(accent, "#E7EBEF", 0.55)};--w-accent:${accent};--w-wash:${mixHex(tint, accent, 0.25)}`;
+    const tint = c === MY_COLORS.grafit ? "#292c2e" : mixHex("#303436", c.accent, 0.33);
+    const accent = mixHex(c.accent, "#ffffff", 0.45);
+    return `--w-bg:${tint};--w-ink:#F2F4F6;--w-soft:${mixHex(accent, "#E7EBEF", 0.55)};--w-accent:${accent};--w-wash:${mixHex(tint, accent, 0.25)}`;
   }
   function setTheme(theme, { save = true } = {}) {
     const dark = theme === "dark";
     document.documentElement.dataset.theme = dark ? "dark" : "light";
     try { localStorage.setItem(THEME_STORE, dark ? "dark" : "light"); } catch {}
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = dark ? "#292c2e" : "#F3F5F6";
+    if (meta) meta.content = dark ? "#1c1f20" : "#16363c";
     $("themeBtn").setAttribute("aria-label", dark ? "Helles Design" : "Dunkles Design");
     $("themeBtn").title = dark ? "Helles Design" : "Dunkles Design";
     if (save && state.role) { myPrefs.theme = dark ? "dark" : "light"; saveMyPrefs(); }
@@ -12811,6 +12852,9 @@ $("soNews").onclick=()=>showWhatsNewDialog(false);
   function myAppearanceHtml() {
     return `<section class="my-panel">
       <h2>Aussehen</h2>
+      <div class="my-panel-row"><span>Design</span>
+        <div class="my-seg wide"><button type="button" data-team-theme="light" aria-pressed="${!isDark()}">Hell</button>
+        <button type="button" data-team-theme="dark" aria-pressed="${isDark()}">Dunkel</button></div></div>
       <div class="my-panel-row"><span>App-Farbe</span>
         <div class="my-swatches">${Object.entries(MY_ACCENTS).map(([id, a]) =>
           `<button type="button" class="my-swatch" data-my-accent="${id}" style="--sw:${a.accent}" aria-pressed="${myPrefs.accent === id}" title="${esc(a.name)}"></button>`).join("")}</div></div>
@@ -12894,6 +12938,8 @@ $("soNews").onclick=()=>showWhatsNewDialog(false);
     if ((event.key === "Enter" || event.key === " ") && event.target.matches(".my-tile")) { event.preventDefault(); event.target.click(); }
   });
   $("myWidgets").addEventListener("click", event => {
+    const themeChoice=event.target.closest("[data-team-theme]");
+    if(themeChoice){setTheme(themeChoice.dataset.teamTheme);return;}
     const t = event.target.closest("button, .my-tile");
     if (!t) return;
     const key = t.dataset.key;
@@ -13788,10 +13834,13 @@ $("soNews").onclick=()=>showWhatsNewDialog(false);
     state.bootstrappedFor = user.id;
     weeklyPlanningReady = false;
 
-    if (EMBED_KONTAKT) return bootstrapEmbed();
+    if (EMBED_KONTAKT) {document.body.classList.remove("auth-pending");return bootstrapEmbed();}
 
     if(window.OfficeIdentity===window.Clerk)await syncProfile(user);
-    const [role] = await Promise.all([resolveRole(), loadSettings()]);
+    const role = await resolveRole();
+    if (role === "boss" || user.sales === true) await window.OfficeModes.choose(null, user.sales===true ? ()=>api("/admin/beratung") : null);
+    await loadSettings();
+    document.body.classList.remove("auth-pending");
     state.role = role;
     document.body.dataset.officeRole = state.role;
     applyRoleLabels();
@@ -13917,10 +13966,14 @@ $("soNews").onclick=()=>showWhatsNewDialog(false);
     }
 
     function showApp(user) {
-      document.body.classList.remove("auth-pending");
       document.body.classList.add("signed-in");
 
-      const name = displayName(user);
+      const name = user.test ? "Testkonto" : displayName(user);
+      if(user.test && !$("employeeDemo")){
+        const label=document.createElement("div");label.id="employeeDemo";
+        label.textContent="Mitarbeiter-Testkonto · Eigene Testdaten";
+        document.querySelector("#officeApp .content").prepend(label);
+      }
       state.userName = name;
       setText("currentUserName", name);
       setText("heroUserName", name);

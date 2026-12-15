@@ -871,12 +871,6 @@
 
     schirmWeg();
     root.officeSwitch=key=>{
-      if(key==="prov" && root.provVerborgen){
-        if(!root.confirm("Der Provisions-Rechner ist ausgeblendet. Jetzt einblenden?")){
-          seiteZeigen("dashboard");return;
-        }
-        $("schloss").click();
-      }
       seiteZeigen(key);
     };
     if(parent!==root&&parent.deskModule)parent.deskModule.ready(root);

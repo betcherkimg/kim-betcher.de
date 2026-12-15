@@ -10,46 +10,39 @@
 <link rel="icon" href="../login/icon-128.png">
 <link rel="stylesheet" href="vergleich.css">
 <link rel="stylesheet" href="../kaertchen/kaertchen.css">
-<link rel="stylesheet" href="../labs6.css?v=63">
-<link rel="stylesheet" href="beratung.css">
-<script src="beratung.js"></script>
+<link rel="stylesheet" href="beratung.css?v=72">
 </head>
 <body>
-<header><div class="leiste"><div class="signet"><img src="../login/icon-128.png" alt="" width="40" height="40">Kundenansicht</div>
-<nav aria-label="Beratung"><button type="button" aria-pressed="true" data-view="synergie">Synergie-Rechner</button><button type="button" aria-pressed="false" data-view="tarif">SH-Tariftool</button></nav>
-<button id="ende" type="button">Beenden</button></div></header>
-<div class="intro"><div><h1>Synergie-Rechner</h1><p>Beispielrechnung mit frei wählbaren Annahmen. Die tatsächliche Entwicklung kann abweichen.</p></div><button id="clear" class="btn btn-quiet">Neue Beratung</button></div>
+<header><div class="leiste">
+<div class="signet"><img src="../login/icon-128.png" alt="" width="44" height="44">SmartOffice 6</div>
+<nav aria-label="Beratung">
+<button type="button" aria-pressed="true" data-view="synergie"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-5 4 2 6-7m-5 0h5v5"/></svg>Synergie-Rechner</button>
+<button type="button" aria-pressed="false" data-view="tarif"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/><path stroke-width="4" d="M8 3v4m8 3v4m-6 3v4"/></svg>SH-Tariftool</button>
+</nav>
+<div class="viewActions"><button type="button" id="viewTheme" aria-label="Dunkelmodus" title="Dunkelmodus"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg></button><button id="ende" type="button"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"/></svg>Beenden</button></div>
+</div></header>
+<div class="intro"><div><h1>Finanzierung vergleichen</h1><p>Nur ETF oder ETF mit Bausparen – zwei Wege zum Eigenheim.</p></div><button id="clear" class="btn btn-quiet"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>Neue Beratung</button></div>
 <main class="wrap" id="seite-synergie">
-
-  <section class="block">
-    <div class="block-head">
-      <div>
-        <p id="syn-untertitel">Nur ETF oder ETF + Bausparen – zwei Wege zur Finanzierung</p>
-      </div>
-      <div class="head-tools">
-        <button class="btn btn-quiet" id="syn-experte" type="button" aria-pressed="false">Expertenmodus</button>
-        <button class="btn btn-quiet" id="syn-reset" type="button">Zur&uuml;cksetzen</button>
-      </div>
-    </div>
-
-    <div class="syn-eingabe">
-      <div class="syn-karte">
-        <h3>Eckdaten</h3>
+<section class="layout">
+  <div class="card plan">
+    <div class="block-head"><h2>Eckdaten</h2><button class="link" id="syn-reset" type="button">Zurücksetzen</button></div>
         <div class="syn-felder">
           <div class="syn-feld"><label for="syn-bedarf">Finanzierungsbedarf</label><div class="syn-input"><input autocomplete="off" id="syn-bedarf" data-syn="bedarf" inputmode="decimal"><span>&euro;</span></div></div>
-          <div class="syn-feld"><label for="syn-bss">Bausparsumme (Eigenkapital-Baustein)</label><div class="syn-input"><input autocomplete="off" id="syn-bss" data-syn="bss" inputmode="decimal"><span>&euro;</span></div></div>
+          <div class="syn-feld"><label for="syn-bss">Bausparsumme</label><div class="syn-input"><input autocomplete="off" id="syn-bss" data-syn="bss" inputmode="decimal"><span>&euro;</span></div></div>
           <div class="syn-feld"><label for="syn-sparrate">Sparrate gesamt</label><div class="syn-input"><input autocomplete="off" id="syn-sparrate" data-syn="sparrate" inputmode="decimal"><span>&euro;/Monat</span></div></div>
-          <div class="syn-feld"><label for="syn-jahre">Jahre bis zur Finanzierung</label><div class="syn-input"><input autocomplete="off" id="syn-jahre" data-syn="jahre" inputmode="decimal"><span>Jahre</span></div></div>
+          <div class="syn-feld"><label for="syn-jahre">Ansparzeit</label><div class="syn-input"><input autocomplete="off" id="syn-jahre" data-syn="jahre" inputmode="decimal"><span>Jahre</span></div></div>
           <div class="syn-feld"><label for="syn-rendite">ETF-Rendite</label><div class="syn-input"><input autocomplete="off" id="syn-rendite" data-syn="rendite" inputmode="decimal"><span>% p.&nbsp;a.</span></div>
           </div>
-          <div class="syn-feld"><label for="syn-anteil">ETF-Anteil in Variante 2</label><div class="syn-input"><input autocomplete="off" id="syn-anteil" data-syn="etfAnteil" inputmode="decimal"><span>%</span></div><p class="syn-hilfe" id="syn-anteil-hilfe"></p></div>
+          <div class="syn-feld"><label for="syn-anteil">ETF-Anteil im Mix</label><div class="syn-input"><input autocomplete="off" id="syn-anteil" data-syn="etfAnteil" inputmode="decimal"><span>%</span></div><p hidden class="syn-hilfe" id="syn-anteil-hilfe"></p></div>
           <div class="syn-feld"><label for="syn-tarif">Bauspartarif</label><select id="syn-tarif" data-syn="tarif"></select></div>
           <div class="syn-feld"><label for="syn-bankzins">Bankzins ohne Eigenkapital</label><div class="syn-input"><input autocomplete="off" id="syn-bankzins" data-syn="bankZins" inputmode="decimal"><span>%</span></div></div>
         </div>
-      </div>
-
-      <div class="syn-karte">
-        <h3>Kunde &amp; F&ouml;rderung</h3>
+    <div class="split">
+      <label for="mix">Monatliche Aufteilung im Mix</label>
+      <input id="mix" type="range" min="0" max="100" step="1">
+      <div><span id="etf"></span><span id="bsv"></span></div>
+    </div>
+    <details class="extra"><summary>Förderung &amp; Steuern</summary>
         <div class="syn-seg" role="group" aria-label="Familienstand">
           <button type="button" data-verh="0" aria-pressed="true">Ledig</button>
           <button type="button" data-verh="1" aria-pressed="false">Verheiratet</button>
@@ -59,11 +52,10 @@
         <label class="syn-check" id="syn-jlb-zeile"><input autocomplete="off" type="checkbox" data-syn="jlb"><span>Junge-Leute-Bonus (nur XX06)</span></label>
         <div class="syn-feld syn-feld-klein"><label for="syn-vl">Verm&ouml;genswirksame Leistungen vom Arbeitgeber</label><div class="syn-input"><input autocomplete="off" id="syn-vl" data-syn="vl" inputmode="decimal"><span>&euro;/Monat</span></div></div>
         <label class="syn-check"><input autocomplete="off" type="checkbox" data-syn="steuer"><span>Abgeltungsteuer auf ETF-Gewinne ber&uuml;cksichtigen</span></label>
-      </div>
-
-      <div class="syn-karte syn-experte" id="syn-experte-karte" hidden>
-        <h3>Expertenmodus</h3>
-        <div class="syn-felder">
+      </details>
+    <button class="extra" id="syn-experte" type="button" aria-pressed="false">Weitere Annahmen</button>
+    <div id="syn-experte-karte" hidden>
+      <div class="syn-felder">
           <div class="syn-feld"><label for="syn-rabatt">Max. Zinsrabatt</label><div class="syn-input"><input autocomplete="off" id="syn-rabatt" data-syn="rabattMax" inputmode="decimal"><span>%</span></div></div>
           <div class="syn-feld"><label for="syn-rabatt-ek">Voller Rabatt ab Eigenkapital</label><div class="syn-input"><input autocomplete="off" id="syn-rabatt-ek" data-syn="rabattAbEk" inputmode="decimal"><span>%</span></div></div>
           <div class="syn-feld"><label for="syn-klein">Kleindarlehen bis</label><div class="syn-input"><input autocomplete="off" id="syn-klein" data-syn="kleinGrenze" inputmode="decimal"><span>&euro;</span></div></div>
@@ -79,18 +71,42 @@
       </div>
     </div>
 
-    <div class="syn-ergebnis" id="syn-ergebnis"></div>
-
-    <div class="syn-pdf">
-      <div class="syn-feld syn-pdf-name"><label for="syn-kunde">Kundenname f&uuml;r das PDF</label><input id="syn-kunde" type="text" autocomplete="off" placeholder="z.&nbsp;B. Familie Muster"></div>
-      <button class="btn" id="syn-pdf" type="button">Konzept als PDF</button>
+    <div class="overview">
+      <div id="result">
+        <div class="hero">
+          <svg class="house" viewBox="0 0 220 180" aria-hidden="true">
+            <g stroke="currentColor" fill="none" stroke-width="1.25" stroke-linejoin="round">
+              <circle cx="142" cy="69" r="63" opacity=".22"/><circle cx="142" cy="69" r="51" opacity=".2"/>
+              <path d="M14 156h206M34 157V91l68-57 68 57v65M20 92l82-70 81 70M68 156V98h33v58M114 98h36v34h-36zM132 98v34M114 115h36M139 53V34h17v34M44 80v76M30 156l-11 20M60 156l-6 20M163 156l10 20M188 156v-50m-13 12 13 14 12-14m-12-29q-26 27-16 46 16 15 31 0 9-17-15-46z"/>
+              <circle cx="102" cy="67" r="10"/><path d="M92 67h20M102 57v20"/>
+            </g>
+          </svg>
+          <div class="period"><button data-period="gesamt">Gesamtlaufzeit</button><button data-period="bindung">Zinsbindung</button></div>
+          <div aria-live="polite"><p>Differenz mit Bausparen</p><strong id="delta"></strong><small id="duration"></small></div>
+        </div>
+        <div class="card comparison">
+          <h2>Monatsrate zu Beginn</h2>
+          <div class="bar"><span>Nur ETF</span><strong id="rate1"></strong><div><i></i></div></div>
+          <div class="bar"><span>ETF + Bausparen</span><strong id="rate2"></strong><div><i></i></div></div>
+          <table><thead><tr><th></th><th>Nur ETF</th><th>ETF + Bausparen</th></tr></thead>
+          <tbody><tr><th>Eigenkapital</th><td></td><td></td></tr><tr><th>Bankdarlehen</th><td></td><td></td></tr><tr><th>Saldo</th><td></td><td></td></tr></tbody></table>
+        </div>
+      </div>
+      <div id="warning" role="status" hidden></div>
+      <p class="note">Beispielrechnung mit frei wählbaren Annahmen. Die tatsächliche Entwicklung kann abweichen.</p>
     </div>
   </section>
-
+  <details class="card breakdown"><summary>Rechenweg im Detail</summary>
+    <div class="syn-ergebnis" id="syn-ergebnis"></div>
+  </details>
+  <div class="syn-pdf">
+    <div class="syn-feld syn-pdf-name"><label for="syn-kunde">Name im PDF (optional)</label><input id="syn-kunde" type="text" autocomplete="off" placeholder="z. B. Familie Muster"></div>
+    <button class="btn" id="syn-pdf" type="button">Konzept als PDF</button>
+  </div>
 </main>
 <main class="wrap" id="seite-tarif" hidden>
 
-  <section class="block">
+  <section class="block card">
     <div class="block-head">
       <div>
         <p id="tarif-anzahl">&nbsp;</p>
@@ -111,11 +127,12 @@
       </div>
     </div>
 
-    <div id="tarif-blatt"></div>
+    <div id="quick"></div><div id="tarif-blatt"></div>
   </section>
 
 </main>
 <dialog><h2></h2><p></p><div class="head-tools"><button class="btn btn-quiet" id="cancel">Abbrechen</button><button class="btn" id="ok">Bestätigen</button></div></dialog>
 <script src="vergleich.js"></script>
-<script src="../vertrieb/synergie.js?v=3"></script>
+<script src="beratung.js?v=72"></script>
+<script src="../vertrieb/synergie.js?v=70"></script>
 </body></html>

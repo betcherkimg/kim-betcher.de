@@ -224,37 +224,6 @@ if(window.top===window.self){
   .band-schalter svg{transition:transform .2s ease;}
   .band-schalter[aria-expanded="false"] svg{transform:rotate(-90deg);}
 
-  .schloss{
-    width:34px;
-    height:34px;
-    border-radius:50%;
-    border:1px solid var(--line);
-    background:var(--surface);
-    color:var(--ink-faint);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding:0;
-    flex:none;
-    transition:background .15s ease, color .15s ease, border-color .15s ease;
-  }
-
-  .schloss:hover{background:var(--ground);color:var(--ink-soft);}
-
-  .schloss[aria-pressed="true"]{
-    background:var(--accent-wash);
-    border-color:var(--accent-wash);
-    color:var(--accent);
-  }
-
-  .schloss .schloss-zu{display:none;}
-  .schloss[aria-pressed="true"] .schloss-offen{display:none;}
-  .schloss[aria-pressed="true"] .schloss-zu{display:block;}
-
-  /* Verborgen: der Provisions-Rechner verschwindet vollstaendig */
-  body.prov-verborgen [data-leiste="prov"],
-  body.prov-verborgen #app-prov{display:none !important;}
-
   /* Auf schmalen Geraeten nur das Bild, damit die Kopfzeile nicht bricht */
   @media (max-width:560px){
     .wordmark .schriftzug{height:17px;}
@@ -289,7 +258,7 @@ if(window.top===window.self){
   /* ---------- Begruessung und Kennzahlen ---------- */
 
   .band{
-    background:linear-gradient(150deg,#12518F 0%,#0D417F 45%,#082C58 100%);
+    background:var(--accent);
     color:#fff;
     position:relative;
   }
@@ -1982,7 +1951,7 @@ if(window.top===window.self){
   .syn-check input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--accent);flex:none;}
   .syn-check.aus{opacity:.45;cursor:default;}
 
-  .syn-vorteil{border-radius:16px;padding:18px 20px;margin-bottom:14px;color:#fff;background:linear-gradient(150deg,#12518F 0%,#0B3A70 100%);
+  .syn-vorteil{border-radius:16px;padding:18px 20px;margin-bottom:14px;color:#fff;background:var(--accent);
     display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;}
   .syn-vorteil.negativ{background:linear-gradient(150deg,#8E3A33 0%,#6E2A24 100%);}
   .syn-vorteil span{font-size:14.5px;color:rgba(255,255,255,.85);}
@@ -2024,7 +1993,7 @@ if(window.top===window.self){
 
 
   .prov-summe{
-    background:linear-gradient(150deg,#12518F 0%,#0B3A70 100%);
+    background:var(--accent);
     color:#fff;
     border-radius:16px;
     padding:18px 20px;
@@ -2425,7 +2394,7 @@ if(window.top===window.self){
     position:fixed;
     inset:0;
     z-index:80;
-    background:linear-gradient(160deg,#12518F 0%,#0D417F 45%,#082C58 100%);
+    background:var(--team-header,#16363c);
     display:flex;
     align-items:center;
     justify-content:center;
@@ -2984,7 +2953,7 @@ if(window.top===window.self){
 @media(max-width:560px){.termin-mit-folge{grid-template-columns:minmax(0,1fr) auto;gap:9px}.termin-folge-haupt{grid-column:1/-1}.termin-mit-folge>.folge-sofort{justify-self:start}.aw-folge-kopfzeile{flex-wrap:wrap}.aw-folge-kopfzeile>.aw-kopf{flex-basis:100%}.aw-folge-kopfzeile>.folge-sofort{margin:0 0 12px 12px}.aw-folge-kopfzeile>.pill{margin-bottom:12px}}
 </style>
 <link rel="stylesheet" href="date-inputs.css">
-<link rel="stylesheet" href="../transition6.css?v=6"><link rel="stylesheet" href="../kaertchen/kaertchen.css"><link rel="stylesheet" href="../labs6.css?v=63"></head>
+<link rel="stylesheet" href="../transition6.css?v=6"><link rel="stylesheet" href="../kaertchen/kaertchen.css"><link rel="stylesheet" href="../labs6.css?v=70"></head>
 <body>
 
 <div class="login" id="login" data-zustand="pruefen">
@@ -3077,18 +3046,6 @@ if(window.top===window.self){
   <div class="kopf-rechts">
   <button class="cloud-stand" id="cloud-stand" type="button" hidden></button>
 
-  <button class="schloss" id="schloss" aria-pressed="false"
-          title="Provisions-Rechner verbergen" aria-label="Provisions-Rechner verbergen">
-    <svg class="schloss-offen" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <rect x="5" y="11" width="14" height="9" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
-      <path d="M8.5 11V8a3.5 3.5 0 0 1 6.8-1.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-    </svg>
-    <svg class="schloss-zu" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <rect x="5" y="11" width="14" height="9" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
-      <path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-    </svg>
-  </button>
-
   <div class="clerk-user" id="clerk-user"></div>
 
   <div class="mobil-nav">
@@ -3125,10 +3082,16 @@ if(window.top===window.self){
   <section class="block">
     <div class="block-head">
       <div>
-        <p id="anzahl-bank">0 Banken angelegt</p>
+        <h1>Banken &amp; Bookings</h1>
+        <p id="anzahl-bank">Banken werden geladen …</p>
       </div>
     </div>
 
+    <div class="bankActions">
+      <button class="btn" type="button" data-oeffnen="veil-bank">Bank anlegen</button>
+      <button class="btn btn-quiet" type="button" data-new-place="video">Videocall anlegen</button>
+      <button class="btn btn-quiet" type="button" data-new-place="place">Nur Buchungsort anlegen</button>
+    </div>
     <div class="cards" id="banken"></div>
   </section>
 </main>
@@ -3367,7 +3330,7 @@ if(window.top===window.self){
   <section class="block">
     <div class="block-head">
       <div>
-        <p id="prov-monat">&nbsp;</p>
+        <h1 class="prov-titel">Provisionsrechner</h1><p id="prov-monat">&nbsp;</p>
       </div>
       <div class="head-tools">
         <button class="prov-steuer-chip" id="prov-fix-oeffnen" type="button" title="Feste monatliche Ausgaben vor Steuer">Feste Ausgaben <strong id="prov-fix-anzeige">0,00 €</strong></button>
@@ -3379,6 +3342,7 @@ if(window.top===window.self){
     </div>
 
     <div class="prov-summe" id="prov-summe"></div>
+    <h3 class="prov-subheading">Einträge im laufenden Monat</h3>
 
     <div class="zeilen" id="prov-liste"></div>
 
@@ -4374,7 +4338,7 @@ function kopfAktualisieren(){
 
 function zeichnen(){
   kopfAktualisieren();
-  liste(LISTEN.bank);
+  if(window.officeBanks)window.officeBanks.draw();else liste(LISTEN.bank);
   liste(LISTEN.bma);
   widgetsZeichnen();
   filterFuellen();
@@ -5322,6 +5286,9 @@ document.getElementById("bank-speichern").addEventListener("click", function(){
   if(bearbeite.bank !== null){
     var alt = BANKEN[bearbeite.bank];
     satz.id = alt.id;
+    // Keep an explicit reference when the bank name changes.
+    var link=window.officeBanks?.linked(alt);
+    if(link!==undefined)satz.officeBranchId=link;
     // Zuordnung der Mitarbeiter bleibt bestehen, auch wenn der Name sich aendert
     BANKEN[bearbeite.bank] = satz;
   }else{
@@ -5867,40 +5834,6 @@ document.getElementById("band-schalter").addEventListener("click", function(){
 });
 
 /* ---------- Mail-Generator ---------- */
-
-/* ---------- Provisions-Rechner verbergen ---------- */
-
-var SCHLOSS_ABLAGE = "smartadm.prov-verborgen";
-var provVerborgen = SPEICHER.lesen(SCHLOSS_ABLAGE) === "ja";
-
-function schlossAnwenden(){
-  var knopf = document.getElementById("schloss");
-
-  document.body.classList.toggle("prov-verborgen", provVerborgen);
-  knopf.setAttribute("aria-pressed", provVerborgen ? "true" : "false");
-
-  var text = provVerborgen
-    ? "Provisions-Rechner wieder einblenden"
-    : "Provisions-Rechner verbergen";
-  knopf.setAttribute("title", text);
-  knopf.setAttribute("aria-label", text);
-
-  // Beim Verbergen nicht auf der versteckten Seite stehen bleiben
-  if(provVerborgen && !document.getElementById("seite-prov").hidden){
-    seiteZeigen("dashboard");
-  }
-
-  if(typeof widgetsZeichnen === "function") widgetsZeichnen();
-}
-
-document.getElementById("schloss").addEventListener("click", function(){
-  provVerborgen = !provVerborgen;
-  SPEICHER.schreiben(SCHLOSS_ABLAGE, provVerborgen ? "ja" : "nein");
-  schlossAnwenden();
-  melden(provVerborgen
-    ? "Provisions-Rechner ist verborgen"
-    : "Provisions-Rechner ist wieder sichtbar");
-});
 
 var MAIL_TREFFER = [];
 
@@ -6512,7 +6445,13 @@ function provZeichnen(){
         +   '<b>' + euro(g.nachSteuern) + '</b>'
         + '</div>';
 
-  document.getElementById("prov-summe").innerHTML = html;
+  var rechnung=document.getElementById("prov-summe");
+  rechnung.innerHTML=html;
+  var ergebnis=rechnung.lastElementChild;
+  var rechenschritte=document.createElement("div");
+  rechenschritte.className="prov-rechnung";
+  while(rechnung.firstElementChild!==ergebnis)rechenschritte.append(rechnung.firstElementChild);
+  rechnung.append(rechenschritte);
 
   var d = new Date();
   var monate = ["Januar","Februar","M\u00e4rz","April","Mai","Juni",
@@ -7193,7 +7132,7 @@ var WIDGET_ARTEN = {
 };
 
 function widgetsSichern(){ SPEICHER.schreiben(WIDGET_ABLAGE, JSON.stringify(WIDGETS)); }
-function widgetSichtbar(kennung){ return WIDGET_VERFUEGBAR.indexOf(kennung) !== -1 && !(kennung === "prov" && provVerborgen); }
+function widgetSichtbar(kennung){ return WIDGET_VERFUEGBAR.indexOf(kennung) !== -1; }
 
 function widgetsZeichnen(){
   var ziel = document.getElementById("widget-raster");
@@ -7232,7 +7171,6 @@ function widgetWahlZeichnen(){
   var ziel = document.getElementById("widget-wahl"), html = "";
   WIDGET_VERFUEGBAR.forEach(function(kennung){
     if(WIDGETS.indexOf(kennung) !== -1) return;
-    if(kennung === "prov" && provVerborgen) return;
     var w = WIDGET_ARTEN[kennung];
     html += '<button class="widget-option" data-widget-neu="' + esc(kennung) + '">'
           + '<span class="widget-symbol"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">' + w.pfad + '</svg></span>'
@@ -8576,7 +8514,7 @@ profilAnzeigen();
 leisteBauen();
 leisteMarkieren("dashboard");
 bandAnwenden();
-schlossAnwenden();
+
 awAbgleichen();
 awZeichnen();
 tarifAuswahlFuellen();
@@ -8587,9 +8525,10 @@ zeichnen();
 
 </script>
 
-<script src="/smartadm/office/identity6.js?v=63"></script>
-<script src="synergie.js?v=3"></script>
-<script src="cloud.js?v=63"></script>
+<script src="/smartadm/office/identity6.js?v=70"></script>
+<script src="synergie.js?v=70"></script>
+<script src="banken.js?v=73"></script>
+<script src="cloud.js?v=70"></script>
 
 </body>
 </html>

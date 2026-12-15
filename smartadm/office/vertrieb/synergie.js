@@ -565,6 +565,7 @@
   }
 
   function zeigen(r){
+    seite.dispatchEvent(new CustomEvent("synergie:result",{detail:{result:r,period:sicht}}));
     var ziel = document.getElementById("syn-ergebnis");
     if(!r) { ziel.innerHTML = ""; return; }
     if(r.fehler){
@@ -734,6 +735,9 @@
   document.getElementById("syn-pdf").addEventListener("click", function(){
     if(!letztes || letztes.fehler){ if(typeof melden === "function") melden("Bitte zuerst gültige Werte eingeben."); return; }
     var kunde = document.getElementById("syn-kunde").value.trim();
+    if(typeof window.printConsultation==="function"){
+      window.printConsultation(pdfDokument(letztes,kunde));return;
+    }
     var fenster = window.open("", "_blank");
     if(!fenster){ if(typeof melden === "function") melden("Das PDF-Fenster wurde vom Browser blockiert."); return; }
     fenster.document.open();
