@@ -15,7 +15,7 @@ body[data-office-role=employee][data-my-font=klar] :is(#officeApp,dialog) :is(bu
 body[data-office-role=employee] :is(.card,.my-widget,.my-panel,.my-tile,.my-hero,.my-group,.picker,.more-panel,.call-card){border-radius:16px;box-shadow:none}
 body[data-office-role=employee] :is(.btn,.field input,.field select,.field textarea){border-radius:11px}
 body[data-office-role=employee] .btn.primary{background:var(--accent);border-color:transparent;color:#fff}
-html[data-theme=dark] body[data-office-role=employee] :is(.btn.primary,.calendar-day.selected,.mini-calendar button.today,.tab-badge,.my-seg button[aria-pressed=true]){
+html[data-theme=dark] body[data-office-role=employee] :is(.btn.primary,.mini-calendar button.today,.tab-badge,.my-seg button[aria-pressed=true]){
  background:var(--accent)!important;color:#242728!important
 }
 html[data-theme=dark] body[data-office-role=employee] .calendar-day.selected .calendar-date{color:#242728}
@@ -117,3 +117,86 @@ body[data-office-role=employee] #bookingPicker .picker-list a{background:var(--g
 #whatsNew .gi-spot.is-off{border:0;box-shadow:0 0 0 200vmax #071416bc}
 #dashboard .my-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:365px){#dashboard .my-hero-num{font-size:28px}.my-hero .my-hero-num small{font-size:13px}}
+
+/* Kalender und Auswahlschalter für beide Rollen */
+#calendarToolbar{gap:6px;align-items:center;margin-bottom:12px}
+#calendarToolbar .calendar-views{display:flex;gap:4px;margin:0 6px 0 auto;order:4}
+#officeApp #calendarToolbar .calendar-views button{
+ position:relative;min-height:44px;border:0;border-radius:0;color:var(--ink-soft);background:transparent;
+ box-shadow:none;padding:0 12px;font-size:14px;font-weight:550
+}
+#officeApp #calendarToolbar .calendar-views button[aria-pressed=true]{color:var(--ink);font-weight:700}
+#calendarToolbar .calendar-views button[aria-pressed=true]:after{
+ content:"";position:absolute;bottom:1px;left:8px;right:8px;height:3px;background:var(--accent);border-radius:3px
+}
+#calendarToolbar button:focus-visible,#calendarGrid button:focus-visible{outline:2px solid var(--accent)!important;outline-offset:1px!important}
+#calendarToolbar #calendarMonth{margin:0;min-width:0;width:172px;max-width:100%;text-align:center;min-height:44px;color:var(--ink);font-size:16px}
+#calendarToolbar #calendarMonth::-webkit-datetime-edit{padding:0;text-align:center}
+#calendarToolbar :is(#calendarPrev,#calendarNext),#leaveRequestDialog :is(#leavePrevMonth,#leaveNextMonth){
+ display:grid;place-items:center;min-height:44px;width:44px;padding:0;border:0;color:var(--ink);background:var(--ground)
+}
+#calendarToolbar #calendarToday{order:5;min-height:42px;padding:0 14px}
+#calendarGrid .calendar-day{color:var(--ink);opacity:1}
+#calendarGrid .calendar-day.other-month .calendar-date{color:var(--ink-soft);font-weight:400}
+#calendarGrid .calendar-day.selected .calendar-date{color:white;background:var(--accent)}
+html[data-theme=dark] #calendarGrid .calendar-day.selected .calendar-date,
+html[data-theme=dark] .leave-date-choice input:checked+span{color:#222527}
+#calendarGrid .week-label{display:none}
+#calendarGrid:not(.week-mode) .calendar-event{background:currentColor;border:0;line-height:0}
+#calendarGrid .calendar-event.legacy_plan{color:var(--ink-soft)}
+#calendarGrid .calendar-event:is(.sick,.paid_leave){color:var(--ink)}
+#calendarGrid.week-mode .calendar-event{font-size:13px;overflow-wrap:anywhere;max-width:100%;padding:4px 7px}
+html:not([data-theme=dark]) #kalender{--hell:#125fa9;--gruen:#12663e;--gelb:#794e05;--lila:#693ca6}
+html:not([data-theme=dark]) :is(.cc-note,.swipe-bg.hold){color:#745100}
+html[data-theme=dark] .type-switch input:checked+span{box-shadow:inset 0 -3px var(--accent);color:var(--ink)}
+@media(max-width:720px){
+ #calendarToolbar{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px 4px;position:relative;padding-bottom:7px;border-bottom:1px solid var(--line)}
+ #calendarToolbar #calendarMonth{width:100%;max-width:190px;justify-self:center}
+ #calendarToolbar .calendar-views{grid-column:1/3;justify-self:start;margin:0}
+ #officeApp #calendarToolbar .calendar-views button{padding:0 10px}
+ #calendarToolbar #calendarToday{justify-self:end;width:auto;min-width:0;padding:0 12px}
+ #calendarGrid.week-mode{grid-template-columns:1fr}
+ #calendarGrid.week-mode .calendar-weekday{display:none}
+ #calendarGrid.week-mode .calendar-day{
+  display:grid;grid-template-columns:26px 34px minmax(0,1fr);align-content:center;align-items:center;gap:4px 7px;
+  min-height:54px;padding:7px!important;text-align:left;border-radius:10px
+ }
+ #calendarGrid.week-mode .calendar-day.selected{background:var(--accent-wash)!important}
+ #calendarGrid.week-mode .week-label{display:block;color:var(--ink-soft);font-size:13px;font-weight:500}
+ #calendarGrid.week-mode .calendar-event{grid-column:3;justify-self:start;margin:0;line-height:1.35}
+ #calendarGrid.week-mode .calendar-date{font-size:15px}
+ #calendarGrid.week-mode .calendar-day>small{grid-column:3}
+ #calendarGrid:not(.week-mode) .calendar-day{min-height:50px}
+ #kalender .calendar-legend{gap:8px 14px;line-height:1.4}
+}
+@media(max-width:365px){
+ #kalender .calendar-month-card{padding:12px 9px}
+ #calendarToolbar #calendarMonth{font-size:14px;padding:0}
+ #calendarToolbar #calendarToday{padding-inline:9px}
+ #officeApp #calendarToolbar .calendar-views button{padding:0 7px}
+ #calendarGrid .calendar-date{width:31px!important;height:31px}
+}
+html[data-theme=dark] #officeApp .mini-calendar button.today{color:#222527!important}
+html[data-theme=dark] #officeApp .add-label{color:var(--ink-soft)}
+html:not([data-theme=dark]) #officeApp :is(.acall-who,.widget-leer){color:var(--ink-soft)}
+html:not([data-theme=dark]) :is(#officeApp,dialog) :is(.chip.warn,.wd-status.warn,.notice.warn){color:#745100}
+html:not([data-theme=dark]) #officeApp .wd-status.info{color:#125fa9}
+#poolImport .pi-row.is-off>:not(input):not(.pi-notes){opacity:1;color:var(--ink-soft)}
+#poolImport .pi-notes .chip{white-space:normal;overflow-wrap:anywhere;line-height:1.45}
+#poolImport .pi-row{padding-block:12px}
+#poolImport .pi-row>*{min-width:0;overflow-wrap:anywhere}
+#poolImport .pi-row input{width:18px;height:18px;accent-color:var(--accent)}
+
+#calendarStatus:empty{display:none}
+#calendarGrid.week-mode .calendar-event{white-space:normal}
+#kalender .calendar-legend{color:var(--ink-soft)}
+#leaveRequestDialog .leave-date-choice.other-month{opacity:1}
+#leaveRequestDialog .leave-date-choice.other-month>span{border-style:dashed;color:var(--ink-soft)}
+#leaveRequestDialog .leave-date-choice input:checked+span{color:white}
+html[data-theme=dark] #leaveRequestDialog .leave-date-choice input:checked+span{color:#222527}
+#leaveRequestDialog .leave-date-choice input:checked+span{background:var(--accent)}
+@media(max-width:480px){
+ #poolImport .pi-foot{padding:10px 14px;gap:8px}
+ #poolImport .pi-foot .btn{width:100%}
+ #poolImport .pi-row .pi-notes{justify-self:stretch}
+}

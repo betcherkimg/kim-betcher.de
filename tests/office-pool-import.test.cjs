@@ -15,14 +15,13 @@ const code = [
   html.match(/^  const API_TOPIC_KEYS =[^\n]+/m)[0],
   html.match(/^  const CALL_SCRIPT_PREFIX =[^\n]+/m)[0],
   html.match(/^  const digits =[^\n]+/m)[0],
-  section('  function poolPhoneKeys(', '  /* Abgleich mit Sales:'),
-  section('  const nameTokens =', '  function importStatus('),
+  section('  function poolPhoneKeys(', '  function importStatus('),
   section('  const importPayload =', '  $("poolImportBtn")'),
-  'globalThis.subject = { preparePoolImportRows, officeImportMatches, importPayload, poolContactKey, salesTreffer, loadContactHistory };'
+  'globalThis.subject = { preparePoolImportRows, officeImportMatches, importPayload, poolContactKey, appointmentMatches, appointmentIndex, loadContactHistory };'
 ].join('\n');
-function setup() {
+function setup(api) {
   const state = { adminCalls: { open: [], returned: [], kk: [], archived: [] }, adminPool: [] };
-  const context = vm.createContext({ state, asArray: x => Array.isArray(x) ? x : [],
+  const context = vm.createContext({ state, api, deDate:x=>x, asArray: x => Array.isArray(x) ? x : [],
     ADMIN_SCOPES: [['open', 'In Bearbeitung'], ['returned', 'Rückläufer'], ['kk', 'Kein Kontakt'], ['archived', 'Abgeschlossen']] });
   vm.runInContext(code, context);
   return { state, ...context.subject };
@@ -30,7 +29,7 @@ function setup() {
 function row(overrides = {}) {
   return { index: 0, name: 'Muster, Lena', salutation: 'Frau', vorname: 'Lena', nachname: 'Muster',
     phones: ['07361 123456'], topics: ['zuteilung'], place: 'bank-1', ort: 'Filiale A', bsnr: '',
-    kind: null, skript: '', due: null, errors: [], notes: [], sales: [], on: true, ...overrides };
+    kind: null, skript: '', due: null, errors: [], notes: [], appointments: [], on: true, ...overrides };
 }
 
 test('family members sharing a number stay separate and keep all individual data', () => {
@@ -120,13 +119,73 @@ test('earlier Office records remain recognizable after changes and the whole rec
   assert.equal(officeImportMatches(row()).history.length,1);
 });
 
-test('Sales matches retain distinct complete protocols even for appointments sharing a date and status', () => {
-  const { salesTreffer }=setup();
-  const result=salesTreffer(row(),{eintraege:[
-    {tokens:['lena','muster'],text:'Termin 24.10.2026 · erledigt',protokoll:'Erstes Gespräch\nFörderung erklärt.'},
-    {tokens:['lena','muster'],text:'Termin 24.10.2026 · erledigt',protokoll:'Weiteres Gespräch: Rückruf gewünscht.'},
-    {tokens:['lena','muster'],text:'Termin 24.10.2026 · erledigt',protokoll:'Erstes Gespräch\nFörderung erklärt.'},
-    {tokens:['tom','muster'],text:'Anderer Kunde',protokoll:'Nicht zu Lena gehörend.'}
-  ]});
-  assert.equal(result.length,2);assert.match(result[0].protokoll,/\nFörderung erklärt/);assert.match(result[1].protokoll,/Rückruf/);
+test('Ältere und laufende Terminprotokolle bleiben vollständig, dieselbe ID nur einmal', async () => {
+  const { appointmentMatches, appointmentIndex }=setup(async path=>{
+    assert.equal(path,'/s5/pull?since=0&scope=appointments');
+    const t={kunde:'Lena Muster',datum:'2026-10-24',status:'erledigt'};
+    return {items:[
+      {s:'auswertung',d:{...t,id:'a',protokoll:'Alt'}},
+      {s:'termine',d:{...t,id:'a',protokoll:'Erstes Gespräch\nFörderung erklärt.'}},
+      {s:'auswertung',d:{...t,id:'b',protokoll:'Weiteres Gespräch: Rückruf gewünscht.'}},
+      {s:'termine',d:{...t,id:'c',kunde:'Tom Muster',protokoll:'Anderer Kunde'}}
+    ]};
+  });
+  const result=appointmentMatches(row(),await appointmentIndex());
+  assert.equal(result.length,2);
+  assert.match(result[0].protokoll,/\nFörderung erklärt/);assert.match(result[1].protokoll,/Rückruf/);
+  assert.match(result[1].text,/Archiv/);
+});
+
+test('Keine Suche in Adressabstimmung, Provisionen oder anderen Quellen selbst bei identischen Angaben',async()=>{
+  const {appointmentIndex,appointmentMatches}=setup(async()=>({items:['abstimmung','provisionen','provArchiv','banken','bma','profil'].map(s=>({
+    s,get d(){throw Error('Fremdbereich gelesen: '+s)}
+  }))}));
+  assert.equal(appointmentMatches(row({bsnr:'123456789'}),await appointmentIndex()).length,0);
+});
+
+test('Terminkontakt über Telefon im Protokoll, zweite Nummer oder Gesprächspartner erkennbar',async()=>{
+  const {appointmentIndex,appointmentMatches}=setup(async()=>({items:[
+    {s:'termine',d:{kunde:'Tom Anders',protokoll:'Bitte +49 (0)7361 / 12 34 56 anrufen.'}},
+    {s:'auswertung',d:{kunde:'Tom Anders',personen:[{phones:['0160 7777777','0049 7361-123456']}]}},
+    {s:'auswertung',d:{kunde:'Tom Anders',gespraechPersonen:[{name:'Lena Muster'}]}},
+    {s:'termine',d:{kunde:'Tom Anders',protokoll:'07361 1234567 ist eine andere Rufnummer'}},
+    {s:'termine',d:{kunde:'Tom Anders',personen:[{name:'Lena Blau'},{name:'Leo Muster'}]}}
+  ]}));
+  const hits=appointmentMatches(row(),await appointmentIndex());
+  assert.equal(hits.length,3);assert.equal(hits.map(t=>t.reasons).join(','),'Telefon,Telefon,Name');
+});
+
+test('Bausparnummer, Rufnummer im Gesprächsverlauf und Name in umgekehrter Reihenfolge',()=>{
+  const {state,officeImportMatches,importPayload}=setup();
+  state.adminPool=[{...importPayload(row({bsnr:'123456789',name:'Anders, Tom',phones:['0176 1111111']})),id:1}];
+  state.adminCalls.open=[{id:2,customer_name:'Lena Muster',phones:['01761112222']}];
+  state.contactHistory=[{source:'call',source_id:3,contact:{customer_name:'Tom Alt',protocol:'Telefon 07361-12 34 56'}}];
+  const m=officeImportMatches(row({bsnr:'123 456 789'}));
+  assert.equal(m.ids.length,3);assert.equal(m.reasons.join(','),'Name,Telefon,Bausparnummer');
+});
+
+test('Importabfrage liefert ausschließlich eigene aktive und archivierte Termine, normaler Sync bleibt vollständig', async () => {
+  const { DatabaseSync } = require('node:sqlite');
+  const db = new DatabaseSync(':memory:');
+  try {
+    db.exec(`CREATE TABLE s5_meta(user_id,rev);
+      INSERT INTO s5_meta VALUES('kim',15);
+      CREATE TABLE s5_items(user_id,section,item_key,data,ord,version,deleted,rev);`);
+    let i = 0;
+    const insert = db.prepare("INSERT INTO s5_items VALUES(?,?,?,'{}',0,1,?,?)");
+    for (const section of ['termine','auswertung','abstimmung','provisionen','provArchiv','banken','bma']) {
+      insert.run('kim',section,'x',0,++i);
+    }
+    insert.run('andere','termine','fremd',0,8);
+    insert.run('kim','termine','geloescht',1,9);
+    const worker=fs.readFileSync(require('node:path').join(__dirname,'../cloudflare/smartadm-office-api/worker.js'),'utf8');
+    const ctx = vm.createContext({Response,corsHeaders:{},nonNegInt:n=>Number(n),stmt:(_,q,a)=>()=>({results:db.prepare(q).all(...a)})});
+    vm.runInContext(worker.slice(worker.indexOf('const s5ItemJson ='),worker.indexOf('function s5ParseOp(')),ctx);
+    async function read(query) {
+      const res = await ctx.s5Pull({env:{DB:{batch:stmts=>stmts.map(s=>s())}},userId:'kim',url:new URL('https://office.invalid/s5/pull?since=0'+query)});
+      return (await res.json()).items;
+    }
+    assert.deepEqual((await read('&scope=appointments')).map(i=>[i.s,i.k]),[['termine','x'],['auswertung','x']]);
+    assert.equal((await read('')).length,7);
+  } finally {db.close()}
 });
