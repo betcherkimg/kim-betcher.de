@@ -5635,7 +5635,27 @@ function terminWvFeldPruefen(){
 }
 document.getElementById("t-status").addEventListener("change", terminWvFeldPruefen);
 
+var protocolRef=null;
+window.officeProtocol=function(item){
+  if(!item||!item.ref||!item.name)return;
+  if(!document.getElementById("veil-termin").hidden){
+    melden("Bitte das offene Protokoll zuerst speichern oder schließen.");return;
+  }
+  const i=TERMINE.findIndex(t=>t.officeCall===item.ref);
+  bearbeite.termin=i<0?null:i;
+  terminFormularFuellen(TERMINE[i]||null);
+  if(i<0){
+    const customer=nameTeilen(item.name);
+    document.getElementById("t-nachname").value=customer.nachname;
+    document.getElementById("t-vorname").value=customer.vorname;
+    document.getElementById("t-datum").value="";
+    document.getElementById("termin-title").textContent="Protokoll zum Office-Termin";
+    protocolRef=item.ref;
+  }
+  oeffnen("veil-termin");
+};
 function terminFormularFuellen(t){
+  protocolRef=t?.officeCall||null;
   document.getElementById("t-datum").value = t ? (t.datum || "") : heuteIso();
 
   var name = nameTeilen(t ? t.kunde : "");
@@ -5705,6 +5725,7 @@ document.getElementById("termin-speichern").addEventListener("click", function()
 
 
   var datum = document.getElementById("t-datum").value;
+  if(protocolRef&&datum>heuteIso()){maengel("t-datum","Das Gesprächsdatum liegt in der Zukunft.");return;}
   if(!datum){ maengel("t-datum", "Bitte ein Datum w\u00e4hlen."); return; }
 
   if(!document.getElementById("feld-t-wv").hidden && !document.getElementById("t-wv").checkValidity()){
@@ -5736,6 +5757,7 @@ document.getElementById("termin-speichern").addEventListener("click", function()
     protokoll: document.getElementById("t-protokoll").value.trim()
   };
 
+  if(protocolRef)satz.officeCall=protocolRef;
   if(bearbeite.termin !== null) TERMINE[bearbeite.termin] = satz;
   else TERMINE.push(satz);
 

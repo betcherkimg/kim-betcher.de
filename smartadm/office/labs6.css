@@ -63,3 +63,8 @@ html[data-retired] :is(.shMark,.so6Desk,.soSales,.deskTools,[data-group="Kunden"
 html[data-theme=dark] .syn-vorteil:not(.negativ){background:#484637;border:1px solid #827854;color:var(--jl-messing)}
 html[data-theme=dark] .syn-vorteil :is(span,small){color:var(--jl-kreide)}
 html[data-theme=dark] .syn-hinweise{color:var(--gelb)}
+#deskHelp{max-width:880px;margin:0 auto}
+#deskHelp details{margin-top:12px;padding:18px 22px}
+#deskHelp summary{cursor:pointer;font-size:16px;font-weight:600;line-height:1.45}
+#deskHelp p{line-height:1.65;color:var(--ink-soft);margin:14px 0}
+html[data-retired] #deskHelp .shHelp{display:none}

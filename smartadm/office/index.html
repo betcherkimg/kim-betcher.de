@@ -2251,7 +2251,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
 @media (max-width:640px){.mf-step{flex-wrap:wrap}.mf-act{width:100%;justify-content:flex-start;padding-left:38px}}
 </style>
 <link rel="stylesheet" href="../date-inputs.css">
-<link rel="stylesheet" href="transition6.css?v=6"><link rel="stylesheet" href="workspace6.css?v=62"><link rel="stylesheet" href="kaertchen/kaertchen.css"><link rel="stylesheet" href="labs6.css?v=63"><script defer src="kaertchen/kaertchen.js"></script></head>
+<link rel="stylesheet" href="transition6.css?v=6"><link rel="stylesheet" href="workspace6.css?v=62"><link rel="stylesheet" href="kaertchen/kaertchen.css"><link rel="stylesheet" href="labs6.css?v=64"><script defer src="kaertchen/kaertchen.js"></script></head>
 
 <body class="auth-pending"><div hidden><figure id="deskFigure" class="figur" data-figur="gefuege" role="img" aria-label="Sieben Formen ergeben das Zeichen von Juschkin Labs."><img class="figur-gross" src="kaertchen/stills/gefuege-gross.webp" width="1440" height="960" alt="" loading="lazy" decoding="async"><img class="figur-klein" src="kaertchen/stills/gefuege-klein.webp" width="680" height="453" alt="" loading="lazy" decoding="async"></figure></div>
 
@@ -4124,12 +4124,27 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
    });
    nav.innerHTML=deskAreas.map(([label,links])=>`<div class="deskGroup" data-group="${label}">${label==="System"?"":`<small>${label}</small>`}${links.map(([key,title,icon])=>`<button type="button" data-page="${key}">${deskIcon(icon)}${title}</button>`).join("")}${label==="Kunden"?`<details><summary>${deskIcon("BriefcaseBusiness")}Vertrieb${deskIcon("ChevronDown")}</summary><a href="?modul=dashboard" data-module="dashboard">${deskIcon("LayoutDashboard")}Vertriebsübersicht</a>${sales.innerHTML}</details>`:""}</div>`).join("");
    const sidebar=document.querySelector("#officeApp .sidebar");
+   nav.querySelector('[data-group="System"]').insertAdjacentHTML("afterbegin",`<button type="button" data-page="deskHelp">${deskIcon("Info")}So funktioniert’s</button>`);
+   const guide=document.createElement("section");guide.className="page";guide.id="deskHelp";guide.dataset.role="boss";
+   guide.innerHTML=`<h1>So funktioniert’s</h1>
+   <details class="card" open><summary>Die Übersicht anpassen</summary><p>Wähle die Person oben aus. Arbeitszeit, gesetzte Termine und Brutto beziehen sich auf den angezeigten Monat. Über „Anpassen“ kannst du deine Karten ändern. Mit Strg + K findest du Funktionen auch bei geschlossenem Menü.</p><button class="btn" data-page="boss-dashboard">Zur Übersicht</button></details>
+   <details class="card shHelp"><summary>Filiale und Bookings-Link hinterlegen</summary><p>Öffne in Microsoft Bookings die passende Buchungsseite. Wähle den Termin oder Dienst, kopiere über „Teilen“ den Buchungslink und teste ihn in einem privaten Browserfenster. Lege in „Filialen &amp; Bookings“ den Ort an, füge die Adresse als Bookings-Link ein und speichere. Nach einer Änderung in Bookings kopiere den Link erneut und aktualisiere ihn hier.</p><button class="btn" data-page="termine">Filialen &amp; Bookings öffnen</button></details>
+   <details class="card shHelp"><summary>Kontakte als Paket importieren</summary><p>Kopiere deine Excel-Datei und arbeite in der Kopie. Verwende Anrede, Vorname, Nachname, Ansprachegrund, Telnr. 1, Telnr. 2, Termin bei und Rückholung als Spalten. Formatiere Telefonnummern als Text mit Vorwahl. „Termin bei“ muss zum angelegten Ort passen.</p><p>Öffne „Kontakte &amp; Pakete“ und „Excel importieren“. Wähle eine XLSX- oder CSV-Datei. Prüfe Dubletten, bisherige Kontakte und die Zuordnung vor der Freigabe. Skripte und Anlässe lassen sich beim einzelnen Kontakt bearbeiten.</p><button class="btn" data-page="telefon">Kontakte &amp; Pakete öffnen</button></details>
+   <details class="card shHelp"><summary>Aus einem Termin ein Protokoll erstellen</summary><p>Filtere die Rückläufer oder das Archiv nach „Mit Termin“. Klappe die Person auf und wähle „Protokoll schreiben“. Bestätige erst nach dem Gespräch. Prüfe Namen und Datum und ergänze Ort, Beteiligte und Ergebnis. Die Auswertung wird beim Speichern aktualisiert.</p></details>
+   <details class="card shHelp"><summary>Vertrieb und Kundenansicht</summary><p>Unter „Vertrieb“ findest du Banken, Bankmitarbeiter, Adressabstimmung, Mail-Generator, Auswertung und die Rechner. Interne Informationen bleiben im Büro. Speichere offene Änderungen und wähle oben den Monitor für die Kundenansicht. Sie enthält nur den Synergie-Rechner und das SH-Tariftool. „Neue Beratung“ setzt die Eingaben zurück. Nach „Beenden“ meldest du dich wieder an.</p></details>
+   <details class="card"><summary>Arbeitszeit, Personal und Lohn</summary><p>Prüfe unter „Arbeitszeiten“ die Nachweise. „Mitarbeiter“ enthält die Stammdaten und Dokumente. Wähle vor der Abrechnung die richtige Person und den Monat. Abgeschlossene Monate findest du im Monatsarchiv.</p></details>`;
+   $("boss-dashboard").after(guide);
    sidebar.append(nav);
    const area=document.createElement("section");
    area.id="deskSales";area.className="page";area.dataset.role="boss";
    $("boss-dashboard").after(area);
    const modules=new Map([...nav.querySelectorAll("[data-module]")].map(a=>[a.dataset.module,a.textContent.trim()]));
-   let frame,desired;
+   let frame,desired,protocol;
+   function showProtocol(){
+     if(!protocol||!frame?.contentWindow?.officeProtocol||!area.classList.contains("active")||desired!=="termine")return;
+     const item=protocol;protocol=null;
+     frame.contentWindow.officeProtocol(item);
+   }
    function theme(){
      if(frame?.contentDocument) frame.contentDocument.documentElement.dataset.theme=document.documentElement.dataset.theme||"light";
    }
@@ -4144,7 +4159,8 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
      history.replaceState(null,"",url);
      frame.title=modules.get(key);
    }
-   function openModule(key){
+   function openModule(key,item=null){
+     protocol=item;
      if(!modules.has(key)||document.documentElement.hasAttribute("data-retired"))return;
      showPage("deskSales");
      if(!area.classList.contains("active"))return;
@@ -4155,11 +4171,11 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
        frame.onload=theme;area.append(frame);
      }
      highlight(key);
-     frame.contentWindow?.officeSwitch?.(key);
+     if(frame.contentWindow?.officeSwitch){frame.contentWindow.officeSwitch(key);showProtocol()}
    }
    window.deskModule={open:openModule,ready(source){
      if(source!==frame?.contentWindow)return;
-     theme();source.officeSwitch(desired);
+     theme();source.officeSwitch(desired);showProtocol();
      source.addEventListener("keydown",ev=>{
        if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==="k"){ev.preventDefault();$("deskFind").click()}
      });
@@ -4276,6 +4292,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
     $$(".page").forEach(p => p.classList.toggle("active", p.id === pageId));
     window.scrollTo({top:0,behavior:"instant"});
     const [title, sub] = (state.role === "boss" && BOSS_PAGE_TITLES[pageId]) || PAGE_TITLES[pageId] || [];
+    if(pageId==="deskHelp"){setText("pageTitle","So funktioniert’s");setText("pageSub","Hilfe zu SmartOffice 6")}
     if (title) { setText("pageTitle", title); setText("pageSub", sub); }
     deskHeading(pageId);
     // Kontakte starten beim Öffnen immer zugeklappt.
@@ -8905,7 +8922,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
           <button class="btn primary" type="button" data-call-admin="phones" data-id="${c.id}">Nummer speichern &amp; erneut zuweisen</button>
         </div>` : ""}
         ${contactHistoryHtml(historyFor("call", c.id))}
-        ${extra ? `<div class="btn-row">${extra}</div>` : ""}
+        ${extra ? `<div class="btn-row">${c.status==="R_TA_mT"&&!contactReceipt(c)?`<button class="btn primary" type="button" data-call-admin="protocol" data-id="${c.id}">Protokoll schreiben</button>`:""}${extra}</div>` : ""}
       </div>` : ""}
     </div>`;
   }
@@ -8979,7 +8996,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
       <option value="topic:none">Thema fehlt</option></optgroup>`;
 
   function renderCallFilterOptions() {
-    $("callFilter").innerHTML = `<option value="">Alle</option><option value="held">Zu klären</option>${topicOptions()}`;
+    $("callFilter").innerHTML = `<option value="">Alle</option><option value="held">Zu klären</option><option value="status:R_TA_mT">Mit Termin</option>${topicOptions()}`;
     $("archiveFilter").innerHTML = `<option value="">Alle</option>
       <optgroup label="Ergebnis">${["R_TA_mT", "R_TA_oT", "R_TA_fK", "R_TA_kK"].filter(code => CALL_STATUS[code])
         .map(code => `<option value="status:${code}">${esc(CALL_STATUS[code].label)}</option>`).join("")}</optgroup>${topicOptions()}`;
@@ -10369,6 +10386,13 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
       const button = event.target.closest("[data-call-admin]");
       if (!button) return;
       const act = button.dataset.callAdmin;
+      if (act === "protocol" && state.role==="boss") {
+        const c=ADMIN_SCOPES.flatMap(([scope])=>state.adminCalls[scope]).find(row=>String(row.id)===button.dataset.id);
+        if(c?.status!=="R_TA_mT"||contactReceipt(c))return;
+        if(!confirm("Hat der Beratungstermin stattgefunden? Bitte trage im Protokoll das tatsächliche Gesprächsdatum ein."))return;
+        window.deskModule.open("termine",{ref:`office-${c.id}-${c.closed_at||c.rounds||1}`,name:c.customer_name});
+        return;
+      }
       if (act === "edit") return editCall(button.dataset.id);
       if (act === "phones") return replacePhones(button);
 
