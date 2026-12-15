@@ -3496,6 +3496,8 @@ const s5Raw = body =>
 async function s5Pull({ env, userId, url }) {
   const since = nonNegInt(url.searchParams.get("since"), 0);
 
+  // Der Paketimport braucht nur laufende und archivierte Termine des angemeldeten Kontos.
+  const appointmentsOnly = url.searchParams.get("scope") === "appointments";
   // Zähler und Einträge in einer Transaktion lesen, damit der Stand zusammenpasst.
   const [meta, items] = await env.DB.batch([
     stmt(env, "SELECT rev FROM s5_meta WHERE user_id = ?", [userId]),
@@ -3503,6 +3505,7 @@ async function s5Pull({ env, userId, url }) {
       `SELECT section, item_key, data, ord, version, deleted
        FROM s5_items
        WHERE user_id = ? AND rev > ? ${since ? "" : "AND deleted = 0"}
+       ${appointmentsOnly ? "AND section IN ('termine', 'auswertung')" : ""}
        ORDER BY rev ASC, section ASC, ord ASC`,
       [userId, since])
   ]);
