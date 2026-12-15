@@ -55,8 +55,11 @@
     const places=host.places(window);
     const matches=join(places);
     const remaining=places?.filter(p=>![...matches.values()].includes(p))||[];
-    document.getElementById("anzahl-bank").textContent=BANKEN.length+" Banken · "+
-      (places?matches.size+" verknüpft · "+places.filter(p=>p.video).length+" Videocalls":"Bookings derzeit nicht verfügbar");
+    const videos=places?.filter(p=>p.video).length;
+    const bankCount=BANKEN.length===1?"1 Bank":BANKEN.length+" Banken";
+    const videoCount=videos===1?"1 Videocall":videos+" Videocalls";
+    document.getElementById("anzahl-bank").textContent=bankCount+" · "+
+      (places?matches.size+" verknüpft · "+videoCount:"Bookings derzeit nicht verfügbar");
     const rows=BANKEN.map((bank,index)=>{
       const p=matches.get(bank);
       const options=[p,...remaining].filter(b=>b&&!b.video);
