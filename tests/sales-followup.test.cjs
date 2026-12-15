@@ -1,5 +1,5 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
-const html=fs.readFileSync('smartadm/sales/index.html','utf8'),source=html.split('/* ---------- Folgetermine ---------- */')[1].split('/* ---------- Fällige Wiedervorlagen ---------- */')[0];
+const html=fs.readFileSync('smartadm/office/vertrieb/index.html','utf8'),source=html.split('/* ---------- Folgetermine ---------- */')[1].split('/* ---------- Fällige Wiedervorlagen ---------- */')[0];
 function fixture(){
  let today='2026-10-28';const elements=new Map(),handlers=new Map();
  const el=id=>{if(!elements.has(id))elements.set(id,{value:'',hidden:true,focus(){},addEventListener(type,fn){handlers.set(id+':'+type,fn)}});return elements.get(id)};
