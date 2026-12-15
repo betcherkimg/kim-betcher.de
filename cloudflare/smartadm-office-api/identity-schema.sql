@@ -1,0 +1,24 @@
+CREATE TABLE IF NOT EXISTS so6_accounts(
+ owner TEXT PRIMARY KEY REFERENCES office_members(clerk_user_id),
+ email TEXT NOT NULL UNIQUE COLLATE NOCASE,
+ invite TEXT UNIQUE,
+ until_ms INTEGER,
+ verified INTEGER,
+ salt TEXT,
+ verifier TEXT
+);
+CREATE TABLE IF NOT EXISTS so6_devices(
+ id TEXT PRIMARY KEY, owner TEXT NOT NULL REFERENCES so6_accounts(owner), pub TEXT NOT NULL,
+ expires INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS so6_tokens(
+ digest TEXT PRIMARY KEY, device TEXT NOT NULL REFERENCES so6_devices(id) ON DELETE CASCADE,
+ expires INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS so6_nonces(
+ digest TEXT PRIMARY KEY, device TEXT NOT NULL REFERENCES so6_devices(id) ON DELETE CASCADE,
+ expires INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS so6_limits(
+ bucket TEXT PRIMARY KEY, n INTEGER NOT NULL, expires INTEGER NOT NULL
+);

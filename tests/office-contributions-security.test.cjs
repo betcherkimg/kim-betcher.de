@@ -8,6 +8,7 @@ const source=fs.readFileSync(require('node:path').join(__dirname,'../cloudflare/
 function fixture(){
  const db=new DatabaseSync(':memory:');
  db.exec(`CREATE TABLE payroll_settings(clerk_user_id TEXT PRIMARY KEY,employee_rv INTEGER,rv_min_base_applies INTEGER,flat_tax INTEGER,flat_tax_employee INTEGER,employer_kv INTEGER,employer_rv INTEGER,u1 INTEGER,u2 INTEGER,insolvency INTEGER,accident INTEGER,accident_rate REAL,accident_rate_estimate REAL,updated_at TEXT);
+ CREATE TABLE so6_accounts(owner TEXT PRIMARY KEY,verified INTEGER);
  CREATE TABLE employee_profiles(clerk_user_id TEXT PRIMARY KEY,start_date TEXT,end_date TEXT);
  CREATE TABLE monthly_closings(id INTEGER PRIMARY KEY,clerk_user_id TEXT,payroll_month TEXT,gross_cents INTEGER,snapshot_json TEXT);
  CREATE TABLE office_members(clerk_user_id TEXT PRIMARY KEY,email TEXT);

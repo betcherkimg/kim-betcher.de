@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>SmartADM 5 Office</title>
+<title>SmartOffice 6</title>
 <script>
   // Eingebettet aus Sales („Kunde weiterleiten“): nur das Fenster „Kontakt einstellen“ zeigen
   if (new URLSearchParams(location.search).get("embed") === "kontakt") document.documentElement.classList.add("embed-kontakt");
@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="/smartadm/office/manifest.webmanifest">
-<link rel="apple-touch-icon" sizes="180x180" href="/smartadm/office/office-touch-180-v4.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/smartadm/office/login/icon-180.png">
 <meta name="theme-color" content="#F3F5F6">
 <script>try{if(localStorage.getItem("smartadm.office.theme")==="dark"){document.documentElement.dataset.theme="dark";document.querySelector('meta[name="theme-color"]').content="#12161B";}}catch(e){}</script>
 <meta name="mobile-web-app-capable" content="yes">
@@ -2251,14 +2251,14 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
 @media (max-width:640px){.mf-step{flex-wrap:wrap}.mf-act{width:100%;justify-content:flex-start;padding-left:38px}}
 </style>
 <link rel="stylesheet" href="../date-inputs.css">
-</head>
+<link rel="stylesheet" href="transition6.css?v=6"></head>
 
 <body class="auth-pending">
 
 <!-- ================= Login ================= -->
 <div id="loginView">
   <div class="login-shell">
-    <div class="logo" role="img" aria-label="SmartADM 5 Office"></div>
+    <div class="logo" role="img" aria-label="SmartOffice 6"><span>SmartOffice <b>6</b></span></div>
     <div id="clerkSignIn"></div>
     <div class="login-error" id="loginError">Der Login konnte nicht geladen werden. Bitte Seite neu laden.</div>
   </div>
@@ -2267,7 +2267,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
 <!-- ================= App ================= -->
 <div id="officeApp" class="app">
   <aside class="sidebar">
-    <div class="logo" role="img" aria-label="SmartADM 5 Office"></div>
+    <div class="logo" role="img" aria-label="SmartOffice 6"><span>SmartOffice <b>6</b></span></div>
     <nav class="nav">
       <button class="active" data-role="employee" data-page="dashboard">
         <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4.5l8 6.7"/><path d="M6.2 9.6V19h11.6V9.6"/><path d="M10 19v-5h4v5"/></svg><span>Start</span></button>
@@ -2302,7 +2302,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
       <button data-role="boss" data-page="nachweise">
         <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8h9l3 3V20H6z"/><path d="M15 3.8V7h3M8.7 11h6.6M8.7 14.3h6.6M8.7 17.6h4.5"/></svg>Monatsarchiv</button>
       <hr class="nav-sep" data-role="boss">
-      <a class="nav-link" data-role="boss" href="/smartadm/sales/" data-app-switch>
+      <a class="nav-link" data-role="boss" href="/smartadm/office/vertrieb/" data-app-switch>
         <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="M7 16.5c3.5-2 6-6.5 7.5-10"/><path d="M14.5 6.5H18V10"/></svg><span>Sales</span></a>
       <button class="nav-bottom" data-role="boss" data-page="einstellungen">
         <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.1-1.1l2-1.5-2-3.4-2.4 1a7 7 0 0 0-1.9-1.1L14.3 3h-4.6l-.3 2.9A7 7 0 0 0 7.5 7l-2.4-1-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.1l-2 1.5 2 3.4 2.4-1a7 7 0 0 0 1.9 1.1l.3 2.9h4.6l.3-2.9a7 7 0 0 0 1.9-1.1l2.4 1 2-3.4-2-1.5c.1-.3.1-.7.1-1.1Z"/></svg>Einstellungen</button>
@@ -2311,14 +2311,14 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
 
   <main class="main">
     <header class="topbar">
-      <div class="mobile-head"><button class="logo logo-home" id="mobileHomeLogo" type="button" aria-label="Zum Dashboard"></button></div>
+      <div class="mobile-head"><button class="logo logo-home" id="mobileHomeLogo" type="button" aria-label="Zum Dashboard"><span>SmartOffice <b>6</b></span></button></div>
       <div class="top-title">
         <strong id="pageTitle">Dashboard</strong>
         <span id="pageSub">Überblick über den laufenden Monat</span>
       </div>
       <div class="top-actions">
         <button class="pill theme-toggle" id="themeBtn" type="button" aria-label="Dunkles Design" title="Dunkles Design"><svg class="i theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1Z"/></svg><svg class="i theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg></button>
-        <button class="pill" id="installAppBtn" type="button" title="SmartADM 5 Office als App installieren">
+        <button class="pill" id="installAppBtn" type="button" title="SmartOffice 6 als App installieren">
           <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M5 19h14"/></svg>
           <span class="label-full">Als App installieren</span><span class="label-mobile">App</span>
         </button>
@@ -2345,6 +2345,14 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
           </div>
           <button class="btn ghost" type="button" id="myEditBtn">Anpassen</button>
         </div>
+<section class="card so6Desk">
+<div class="so6Title"><small>Dein Auftrag</small><strong>Kundenakquise für Kim</strong></div>
+<div class="so6Actions">
+<button type="button" id="soPack"><svg><use href="login/icons.svg#ClipboardList"/></svg>Pakete</button>
+<button type="button" id="soCalls"><svg><use href="login/icons.svg#PhoneCall"/></svg>Kunden</button>
+<button type="button" id="soBookings"><svg><use href="login/icons.svg#CalendarCheck"/></svg>Bookings</button>
+</div><button type="button" id="soNews">Was ist neu?</button></section>
+
         <div class="card shortcut" id="pushCard" hidden>
           <div><strong>Benachrichtigungen</strong><span id="pushText"></span></div>
           <div class="btn-row">
@@ -2461,7 +2469,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
           <div><h1 class="my-greet">Guten Tag, Kim</h1><p class="my-date"><span id="bossHeroDate"></span> · <span id="bossHeroMeta">Mitarbeiterverwaltung</span></p></div>
         </div>
         <div class="card section-card chosen-workdays" data-workdays-summary aria-live="polite"></div>
-        <div class="boss-look-bar">
+        <details class="card soSales"><summary>Vertrieb · Sales</summary><div><a href="vertrieb/?modul=banken">Banken</a><a href="vertrieb/?modul=bma">Bankmitarbeiter</a><a href="vertrieb/?modul=termine">Terminprotokoll</a><a href="vertrieb/?modul=abstimmung">Adressabstimmung</a><a href="vertrieb/?modul=mail">Mailgenerator</a><a href="vertrieb/?modul=prov">Provisionen</a><a href="vertrieb/?modul=synergie">Synergie-Rechner</a><a href="vertrieb/?modul=tarif">SH-Tariftool</a><a href="vertrieb/?modul=auswertung">Auswertung</a></div></details><div class="boss-look-bar">
           <button class="btn ghost" type="button" id="bossEditBtn">Anpassen</button>
         </div>
         <div id="bossLook"></div>
@@ -3744,17 +3752,13 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
 </dialog>
 
 <script defer src="vendor/html2pdf.min.js" integrity="sha384-VGr7TCa4NLwA0aENl4mc9NMvj4eIE/OIbntSpfqvdOuoxUhrB7ZDtWskMdnfar5e" crossorigin="anonymous"></script>
-<script defer crossorigin="anonymous"
-  src="https://clerk.kim-betcher.de/npm/@clerk/ui@1/dist/ui.browser.js"></script>
-<script defer crossorigin="anonymous"
-  data-clerk-publishable-key="pk_live_Y2xlcmsua2ltLWJldGNoZXIuZGUk"
-  src="https://clerk.kim-betcher.de/npm/@clerk/clerk-js@6/dist/clerk.browser.js"></script>
+<script src="/smartadm/office/identity6.js?v=6"></script>
 
 <script src="../date-inputs.js"></script>
 <script src="week-planner.js"></script>
 <script src="absence-calendar.js?v=3"></script>
 <script src="regular-week.js?v=10"></script>
-<script src="guided-intro.js?v=4"></script>
+<script src="guided-intro.js?v=6"></script>
 <script>
 (() => {
   "use strict";
@@ -4032,7 +4036,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
 
   // keepalive: die Anfrage läuft auch zu Ende, wenn die App gleich in den Hintergrund geht (Anruf startet).
   async function api(path, method = "GET", body, { keepalive = false } = {}) {
-    const token = await window.Clerk?.session?.getToken();
+    const token = await window.OfficeIdentity?.session?.getToken();
     if (!token) throw new Error("Keine aktive Anmeldung. Bitte neu anmelden.");
 
     let res;
@@ -4494,7 +4498,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
     if (!d) return;
     if (typeof window.html2pdf !== "function") return alert("Der PDF-Export wird noch geladen. Bitte gleich noch einmal tippen.");
     const pdf = await newPdfDocument();
-    pdf.setProperties({ title: `Lohnnachweis ${year}`, creator: "SmartADM 5 Office" });
+    pdf.setProperties({ title: `Lohnnachweis ${year}`, creator: "SmartOffice 6" });
     drawUvPdf(pdfKit(pdf), d);
     pdf.save(`Lohnnachweis_BG_${year}.pdf`);
   }));
@@ -6609,7 +6613,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
     const d = monthFlowData(userId, month), r = d.record, e = state.employer || {};
     const name = employeeName(findEmployee(userId)), labels = svFieldLabels(), prevName = monthName(d.prevMonth);
     const pdf = await newPdfDocument();
-    pdf.setProperties({ title: `Beitragsnachweis ${monthName(month)}`, creator: "SmartADM 5 Office" });
+    pdf.setProperties({ title: `Beitragsnachweis ${monthName(month)}`, creator: "SmartOffice 6" });
     const k = pdfKit(pdf);
     const stand = r.status === "paid" ? `bezahlt ${pdfDate(r.paidDate)}` : r.confirmed ? `gemeldet ${pdfDate(r.submittedDate)}` : "Entwurf";
     let y = vDocHead(k, { preview: false }, "Beitragsnachweis", {
@@ -6679,7 +6683,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
       y = vNote(k, y, "Korrektur aus Vormonat:", `In ${prevName} wurden ${num(Math.abs(d.correction))} EUR ${d.correction < 0 ? "zu viel" : "zu wenig"} gezahlt.${amounts} Die Differenz ist je Beitragsgruppe mit diesem Beitragsnachweis verrechnet (Korrektur über den Beitragsnachweis des Folgemonats).`) + 3;
     }
     vNote(k, y, "Grundlage:", `Brutto ${num(d.gross)} EUR${r.confirmed ? " (bei der Meldung angesetzt)" : d.preliminary ? " (Hochrechnung bis Monatsende)" : " (endgültiger Monatsabschluss)"}. Abweichungen zum endgültigen Monatsabschluss werden im Folgemonat verrechnet.${r.note ? ` Notiz: ${r.note}` : ""}`);
-    vFooters(k, () => "Erstellt mit SmartADM 5 Office – ersetzt nicht die Meldung im SV-Meldeportal.", (pn, n) => `Beitragsnachweis ${monthName(month)} · Seite ${pn} von ${n}`);
+    vFooters(k, () => "Erstellt mit SmartOffice 6 – ersetzt nicht die Meldung im SV-Meldeportal.", (pn, n) => `Beitragsnachweis ${monthName(month)} · Seite ${pn} von ${n}`);
     pdf.save(`Beitragsnachweis_${month}.pdf`);
   }
 
@@ -9026,7 +9030,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
         pruneCallStore();
         state.callsLoaded = true;
         renderOwnCalls();
-        loadPool();
+        await loadPool();
       }
     } catch (error) {
       console.error(error);
@@ -10778,7 +10782,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
       <div class="pd-sec"><div class="pd-sec-title">Abwesenheiten</div>${absenceTable}</div>
       ${adjustTable}
       <table class="pd-sign pd-keep"><tbody><tr><td style="width:50%"><div>Datum, Unterschrift Arbeitgeber</div></td><td><div>Datum, Unterschrift Mitarbeiter</div></td></tr></tbody></table>
-      ${docFoot("Arbeitszeit und Abwesenheiten aus SmartADM 5 Office.", `${esc(name)} · ${esc(doc.monthLabel)}`)}`;
+      ${docFoot("Arbeitszeit und Abwesenheiten aus SmartOffice 6.", `${esc(name)} · ${esc(doc.monthLabel)}`)}`;
   }
 
   function employerDocHtml(doc) {
@@ -11222,7 +11226,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
     vFooters(k,
       p1 => (p1 === 1 ? "Maschinell erstellt – ohne Unterschrift gültig. Arbeitszeitnachweis auf der Folgeseite." : "Arbeitszeitnachweis nach § 17 MiLoG – Aufbewahrung mindestens zwei Jahre.")
         + (doc.hash ? ` · Prüfsumme ${String(doc.hash).slice(0, 12)}` : ""),
-      (pn, n) => `SmartADM 5 Office · ${name} · ${doc.monthLabel} · Seite ${pn} von ${n}`);
+      (pn, n) => `SmartOffice 6 · ${name} · ${doc.monthLabel} · Seite ${pn} von ${n}`);
   }
 
   function drawTimesheetPdf(k, doc) {
@@ -11299,7 +11303,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
     }
 
     if (y + 26 > VP.B - 8) { k.pdf.addPage(); y = pageTop(); }
-    k.cell("Die Aufzeichnungen wurden von der Arbeitnehmerin in SmartADM 5 Office erfasst (spätestens am siebten Tag nach der Arbeitsleistung) und vom Arbeitgeber geprüft.",
+    k.cell("Die Aufzeichnungen wurden von der Arbeitnehmerin in SmartOffice 6 erfasst (spätestens am siebten Tag nach der Arbeitsleistung) und vom Arbeitgeber geprüft.",
       VP.L, y + 7, VP.W, { size: 6.8, color: VP.soft, pad: 0 });
     const sy = y + 24, half = (VP.W - 20) / 2;
     const sigs = doc.signatures || {};
@@ -11394,7 +11398,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
 
     vFooters(k,
       () => "Interne Arbeitgeberübersicht – nicht für die Arbeitnehmerin bestimmt.",
-      (pn, n) => `SmartADM 5 Office · ${doc.monthLabel} · Seite ${pn} von ${n}`);
+      (pn, n) => `SmartOffice 6 · ${doc.monthLabel} · Seite ${pn} von ${n}`);
   }
 
   function drawUvPdf(k, d) {
@@ -11431,7 +11435,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
       zebra: true
     }) + 5;
     vNote(k, y, "So meldest du:", `Im SV-Meldeportal zuerst den Stammdatenabruf mit Unternehmensnummer und PIN der Berufsgenossenschaft durchführen, danach den Lohnnachweis mit den Summen oben übermitteln. Frist: 16.02.${Number(d.year) + 1}.${d.complete ? "" : " Vorläufige Werte – das Jahr ist noch nicht vollständig abgeschlossen."}`);
-    vFooters(k, () => "Arbeitsentgelt aus abgeschlossenen Monaten, offene Monate mit dem aktuellen Stand.", (pn, n) => `SmartADM 5 Office · Lohnnachweis ${d.year} · Seite ${pn} von ${n}`);
+    vFooters(k, () => "Arbeitsentgelt aus abgeschlossenen Monaten, offene Monate mit dem aktuellen Stand.", (pn, n) => `SmartOffice 6 · Lohnnachweis ${d.year} · Seite ${pn} von ${n}`);
   }
 
   // jsPDF-Instanz aus der vorhandenen html2pdf-Bibliothek holen (leere Startseite).
@@ -11460,7 +11464,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
     try {
       const pdf = await newPdfDocument();
       const kit = pdfKit(pdf);
-      pdf.setProperties({ title: `${kind} ${employee} ${doc.monthLabel}`, creator: "SmartADM 5 Office" });
+      pdf.setProperties({ title: `${kind} ${employee} ${doc.monthLabel}`, creator: "SmartOffice 6" });
       employer ? drawEmployerPdf(kit, doc) : drawEmployeePdf(kit, doc);
       pdf.save(`${safe}.pdf`);
     } catch (error) {
@@ -11474,13 +11478,13 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
     const title = `${employer ? "Arbeitgeber-Abrechnung" : "Gehaltsnachweis"} ${doc.employee?.full_name || doc.employeeName} ${doc.month}`;
     const popup = window.open("", "_blank");
     if (!popup) {
-      alert("Das Druckfenster wurde vom Browser blockiert. Bitte Pop-ups für SmartADM 5 Office erlauben.");
+      alert("Das Druckfenster wurde vom Browser blockiert. Bitte Pop-ups für SmartOffice 6 erlauben.");
       return;
     }
     popup.opener = null;
     popup.document.write(`<!doctype html><html lang="de"><head><meta charset="utf-8">
       <meta name="viewport" content="width=device-width, initial-scale=1">
-      <title>${esc(title)}</title><style>${PRINT_PAGE_CSS}${PRINT_CSS}</style></head>
+      <title>${esc(title)}</title><style>${PRINT_PAGE_CSS}${PRINT_CSS}</style><link rel="stylesheet" href="transition6.css?v=6"></head>
       <body>${documentBody(doc, employer)}
       <script>window.addEventListener("load",()=>setTimeout(()=>window.print(),180));<\/script></body></html>`);
     popup.document.close();
@@ -12236,14 +12240,14 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
    * Für das nächste Update: version ändern und die Abschnitte ersetzen.
    */
   const WHATS_NEW = {
-    version:"2026-11-01-neues-design",required:true,
-    intro:"Office ist übersichtlicher geworden – hier siehst du, was sich geändert hat.",
-    sections:[{title:"Neu in Office",tone:"neu",items:[
-      ["Neuer Look","Ruhiger, moderner und mit deutlich weniger Text."],
-      ["Startseite","„Diese Woche“ zeigt sofort, wie viele Stunden noch fehlen."],
-      ["Arbeitszeit","Echte Tage mit Beginn und Ende – Ziel 6 Stunden pro Woche, Feiertagswoche 4 Stunden."],
-      ["Absenden","Ab Freitag „Woche absenden“. Korrekturen öffnet Kim."],
-      ["Telefonliste","Kürzere Karten, gleiche Abläufe. „An Kim“ für Hinweise zu Kunden."]]}],
+    version:"2026-12-15-smartoffice6",required:true,
+    intro:"Die wichtigsten Wege auf dem Handy.",
+    sections:[{title:"SmartOffice 6",tone:"neu",items:[
+      ["Dein Auftrag","Kundenakquise für Kim ist direkt auf der Startseite."],
+      ["Pakete und Kunden","Kontakte aus einem Paket ziehen und in der bisherigen Telefonliste weiterarbeiten."],
+      ["Bookings","Die gespeicherten Buchungslinks direkt aus der Übersicht aufrufen."],
+      ["Arbeitszeit","Zeiten in der Wochenansicht eintragen."],
+      ["Anpassen","Die Karten und Farben auf deiner Startseite wie gewohnt einstellen."]]}],
     confirm:"Ich habe die Änderungen verstanden."
   };
 
@@ -12286,6 +12290,26 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
   $("planDialog").addEventListener("close",()=>{
     if(weeklyPlanningReady&&addendumPending()&&!document.querySelector("dialog[open]"))openAddendum(state.addendum,{sign:"employee"});
   });
+
+for(const [id,dest] of [["soPack","poolBox"],["soCalls","callList"],["soBookings","bookingPickerBtn"]]){
+ $(id).onclick=async()=>{
+  if(dest==="bookingPickerBtn"){
+   showPage("telefon");
+   if(!state.branches.length)await loadBranches();
+   openBookingPicker();return;
+  }
+  showPage("telefon");
+  if(dest==="poolBox")await loadPool();
+  let el=$(dest);
+  if(dest==="poolBox"&&(el.hidden||getComputedStyle(el).display==="none")){
+   toast("Zurzeit ist kein Paket verfügbar. Deine Telefonliste bleibt hier.");
+   el=$("callList");
+  }
+  el.style.scrollMarginTop="90px";
+  requestAnimationFrame(()=>el.scrollIntoView({block:"start"}));
+ };
+}
+$("soNews").onclick=()=>showWhatsNewDialog(false);
 
   const guidedIntro=window.OfficeIntro.create({$,esc,showPage,openDialog,closeDialog,
     acknowledge:async()=>{await api('/notices/ack','POST',{version:WHATS_NEW.version});rememberWhatsNew();whatsNewMustConfirm=false;},
@@ -12720,7 +12744,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
   /* --- Leiste unten und „Mehr“ (Handy) --- */
 
   const TAB_PAGES = ["dashboard", "telefon", "zeiten", "kalender"];
-  const OFFICE_VERSION = "2.0.2";   // angezeigte Version – nur Kim entscheidet, wann sie steigt
+  const OFFICE_VERSION = "6.0";   // angezeigte Version – nur Kim entscheidet, wann sie steigt
   /* Selbst-Update: Auf dem iPhone bleibt die Home-Bildschirm-App oft tagelang im Speicher und lädt nie neu.
      Beim Start wird ein Fingerabdruck der veröffentlichten Seite gemerkt; ändert er sich (neue Veröffentlichung),
      lädt die App neu – unabhängig von der Versionsnummer. */
@@ -12766,7 +12790,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
       const active = $(el.dataset.page)?.classList.contains("active");
       return `<button class="mm-item" type="button" data-page="${esc(el.dataset.page)}"${active ? ' aria-current="page"' : ""}>${el.querySelector("svg")?.outerHTML || ""}<span>${esc(label)}</span></button>`;
     }).join("") + `<hr class="mm-sep"><button class="mm-item" type="button" id="moreCustomize"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>Startseite anpassen</span></button>`;
-    $("moreList").insertAdjacentHTML("beforeend", `<div class="mm-version">SmartADM 5 Office · Version ${OFFICE_VERSION}</div>`);
+    $("moreList").insertAdjacentHTML("beforeend", `<div class="mm-version">SmartOffice 6 · Version ${OFFICE_VERSION}</div>`);
     $("moreSheet").hidden = false;
     $("tabMore").setAttribute("aria-expanded", "true");
   }
@@ -12868,7 +12892,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
   }
 
   async function apiBlob(path) {
-    const token = await window.Clerk?.session?.getToken();
+    const token = await window.OfficeIdentity?.session?.getToken();
     if (!token) throw new Error("Keine aktive Anmeldung. Bitte neu anmelden.");
     const res = await fetch(API + path, { headers: { Authorization: `Bearer ${token}` } });
     if (!res.ok) {
@@ -13324,7 +13348,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
       y += gap;
     };
 
-    pdf.setProperties({ title: `${doc.title} – ${doc.employee?.name || ""}`, creator: "SmartADM 5 Office" });
+    pdf.setProperties({ title: `${doc.title} – ${doc.employee?.name || ""}`, creator: "SmartOffice 6" });
 
     // Kopf: Parteien rechts klein, Titel mit Linie in der App-Farbe
     y = 17;
@@ -13379,7 +13403,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
       }
       pdf.setDrawColor(...NAVY); pdf.setLineWidth(0.3); pdf.line(L, 281.5, R, 281.5);
       font(7, false, SOFT);
-      pdf.text(pdfText(`Elektronisch unterschrieben in SmartADM 5 Office · Prüfsumme ${String(add.hash || "").slice(0, 16)}${add.complete ? "" : " · noch nicht von beiden Parteien unterschrieben"}`), L, 286);
+      pdf.text(pdfText(`Elektronisch unterschrieben in SmartOffice 6 · Prüfsumme ${String(add.hash || "").slice(0, 16)}${add.complete ? "" : " · noch nicht von beiden Parteien unterschrieben"}`), L, 286);
       pdf.text(`Seite ${i} von ${pages}`, R, 286, { align: "right" });
     }
     const name = `Nachtrag_${add.version || "Arbeitsvertrag"}_${doc.employee?.name || "Mitarbeiter"}`.replace(/[^a-zA-Z0-9äöüÄÖÜß._-]+/g, "_");
@@ -13579,7 +13603,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
 
     if (EMBED_KONTAKT) return bootstrapEmbed();
 
-    await syncProfile(user);
+    if(window.OfficeIdentity===window.Clerk)await syncProfile(user);
     const [role] = await Promise.all([resolveRole(), loadSettings()]);
     state.role = role;
     document.body.dataset.officeRole = state.role;
@@ -13691,7 +13715,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
       state.bootstrappedFor = null;
       weeklyPlanningReady = false;
       if (signInMounted) return;
-      Clerk.mountSignIn(signInHost, {
+      OfficeIdentity.mountSignIn(signInHost, {
         routing: "hash",
         withSignUp: false,
         forceRedirectUrl: APP_URL,
@@ -13711,23 +13735,23 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
       setText("heroUserName", name);
 
       if (signInMounted) {
-        try { Clerk.unmountSignIn(signInHost); } catch {}
+        try { OfficeIdentity.unmountSignIn(signInHost); } catch {}
         signInMounted = false;
       }
       if (!userButtonMounted) {
-        Clerk.mountUserButton($("userMenuHost"), { afterSignOutUrl: APP_URL });
+        OfficeIdentity.mountUserButton($("userMenuHost"), { afterSignOutUrl: APP_URL });
         userButtonMounted = true;
       }
       bootstrap(user);
     }
 
     try {
-      await Clerk.load({ ui: { ClerkUI: window.__internal_ClerkUICtor }, afterSignOutUrl: APP_URL });
-      const update = () => (Clerk.session && Clerk.user ? showApp(Clerk.user) : showLogin());
+      await OfficeIdentity.load({ ui: { ClerkUI: window.__internal_ClerkUICtor }, afterSignOutUrl: APP_URL });
+      const update = () => (OfficeIdentity.session && OfficeIdentity.user ? showApp(OfficeIdentity.user) : showLogin());
       update();
-      Clerk.addListener?.(update);
+      OfficeIdentity.addListener?.(update);
     } catch (error) {
-      console.error("Clerk konnte nicht geladen werden:", error);
+      console.error("SmartOffice konnte nicht geladen werden:", error);
       document.body.classList.remove("auth-pending");
       $("loginError").style.display = "block";
     }

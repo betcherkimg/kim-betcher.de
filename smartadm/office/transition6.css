@@ -1,0 +1,32 @@
+
+.soAccount{position:relative;font-size:14px;color:var(--ink,#102e43);z-index:90}
+.soAccount summary{cursor:pointer;list-style:none;padding:10px 8px;font-weight:600}
+.soAccount>div{position:absolute;right:0;top:100%;display:grid;width:max-content;padding:6px;border-radius:12px;background:var(--surface,#fff);box-shadow:0 6px 30px #15293424}
+.soAccount button{background:transparent;color:inherit;border:0;text-align:left;padding:13px;font:inherit;cursor:pointer}
+.soAccount button:hover{background:#00867e18}
+body .sidebar .logo, body .mobile-head .logo,body .login-shell .logo{background:none!important;display:flex;align-items:center;font-size:19px;height:40px;width:auto;aspect-ratio:auto;color:var(--ink);gap:7px;letter-spacing:-.7px;font-weight:700;white-space:nowrap;line-height:1}
+body .logo:after{display:none!important}
+body .logo:before{display:block!important;content:"";border:0!important;background:url(login/icon-128.png) center/contain no-repeat!important;position:static!important;height:33px;width:33px;min-width:30px;mask:none!important}
+body .logo b{color:var(--accent)}
+.so6Desk,.soSales{padding:18px;margin:0 0 15px}
+.so6Title{display:grid;gap:4px}
+.so6Title small{font-size:13px;color:var(--ink-soft)}
+.so6Title strong{font-size:18px;line-height:1.28}
+.so6Actions{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px}
+.so6Actions button,#soNews,.soSales a{border:0;border-radius:13px;display:grid;place-items:center;gap:8px;min-height:44px;background:color-mix(in srgb,var(--accent) 8%,var(--surface));color:var(--accent);font:inherit;font-weight:600;font-size:14px;padding:14px 0;cursor:pointer;text-decoration:none}
+#soNews{margin:5px auto -10px;background:none}
+.so6Actions svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.soSales summary{font-weight:640;cursor:pointer}
+.soSales div{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:8px;margin-top:18px}
+#whatsNew .gi-spot{pointer-events:auto;cursor:pointer;border:0;background:transparent;box-shadow:0 0 0 200vmax #031725bc,0 0 0 3px #79efd1}
+#whatsNew .gi-spot.is-off{pointer-events:none}
+#whatsNew .gi-head{color:var(--accent);font-weight:620}
+#whatsNew .gi-example{background:color-mix(in srgb,var(--accent) 7%,var(--surface));font-size:14px;line-height:1.5;color:var(--ink);margin:0;padding:13px;border-radius:13px}
+#whatsNew .gi-hero{position:relative;overflow:hidden;padding:18px;display:flex;align-items:center;gap:14px;color:#fff;background:linear-gradient(115deg,#112f3e,#0b635c);border-radius:16px;font-size:17px;font-weight:600}
+#whatsNew .gi-hero:before{content:"";position:absolute;inset:-78px -70px 20px 50%;transform:rotate(-25deg);border-radius:50%;border:1px solid #80f3dd44;box-shadow:0 0 0 24px #a5ecd40c,0 0 0 25px #a5ecd438,0 0 0 50px #a5ecd40a,0 0 0 51px #a5ecd432}
+#whatsNew .gi-hero svg{stroke:#99f2cd;stroke-width:1.8;fill:none;width:30px;height:30px}
+#whatsNew .gi-hero[hidden]{display:none}
+#whatsNew.guided-intro .whats-new-body{gap:12px;padding:19px;max-height:calc(100dvh - 163px);overflow-y:auto}
+#whatsNew .gi-nav .btn{min-height:46px}
+@media(max-width:390px){.so6Desk{padding:13px}.so6Actions button{font-size:13px}.so6Actions{gap:5px}body .mobile-head .logo{font-size:17px}}
+@media(max-height:700px){#whatsNew.guided-intro .whats-new-body{gap:7px;padding:13px}#whatsNew.guided-intro #whatsNewIntro,#whatsNew .gi-example{font-size:14px}}

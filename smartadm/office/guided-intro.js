@@ -7,23 +7,20 @@ function create(b){
  let index=0,required=false,busy=false,rendering=false,returnPage='dashboard',raf=0;
 
  const steps=[
-  {page:'dashboard',target:'[data-my="einsatz"]',title:'Willkommen in Office 2.0',
-   text:'Neues Design, viel weniger Text. Auf der Startseite siehst du sofort, wie viele Stunden dir diese Woche noch fehlen.'},
-  {page:'zeiten',target:'#regularWeekCard',title:'Arbeitszeit mit Beginn und Ende',
-   text:'Trag den Tag ein, an dem du wirklich gearbeitet hast – welcher Wochentag, ist egal. Ziel: 6 Stunden pro Woche, in einer Feiertagswoche 4.',
-   example:'Dienstag 16–18 Uhr → „+ Arbeitszeit eintragen“, Beginn 16:00, Ende 18:00, Termine, Speichern.'},
-  {page:'zeiten',target:'#regularComplete',title:'Ab Freitag absenden',
-   text:'Bis Sonntag kannst du alles ändern, dann „Woche absenden“. Muss danach noch etwas korrigiert werden, öffnet Kim die Woche wieder.',
-   example:'Steht „Uhrzeit fehlt“ da: antippen, Beginn und Ende eintragen – die alte Zeile wird ersetzt.'},
-  {page:'telefon',target:'#callList',title:'Telefonliste: gleiche Abläufe, weniger Text',
-   text:'Nummer antippen zählt als Versuch. Danach „Mit Termin“, „Ohne Termin“ oder „Halten“. Wischen geht weiterhin.',
-   example:'Hinweis zu einem Kunden? In der Kontaktkarte auf „An Kim“.'}
+ {page:"dashboard",target:".so6Title",title:"Was ist neu?",text:"Hallo Saskia! Deine Pakete, Kunden und Buchungslinks erreichst du jetzt direkt auf der Startseite. Dein Auftrag heißt „Kundenakquise für Kim“.",example:"Tippe auf die markierten Bereiche zum Üben. Dabei wird nichts gebucht oder verschoben."},
+ {page:"dashboard",target:"#soPack",title:"Kontakte aus einem Paket holen",text:"Wähle die Filiale und tippe auf „ziehen“. Du bekommst bis zu zehn Kontakte. Ist der Knopf grau, rufe zuerst einige deiner offenen Kunden an.",example:"Tippe zum Üben auf „Pakete“."},
+ {page:"dashboard",target:"#soCalls",title:"Beim Kunden weitermachen",text:"Hier öffnest du deine bisherige Telefonliste. Deine Kontakte, Anrufversuche und Notizen bleiben erhalten.",example:"Tippe auf „Kunden“. Ich zeige dir, wo du beim nächsten Gespräch weitermachst."},
+ {page:"telefon",target:"#callList",title:"Deine Telefonliste",text:"Öffne den Kunden, prüfe die Notizen und tippe für den Anruf auf die Nummer. Halte anschließend das Ergebnis wie gewohnt fest.",example:"Mit „An Kim“ kannst du mir einen Hinweis oder korrigierte Kontaktdaten schicken."},
+ {page:"dashboard",target:"#soBookings",title:"Eine Filiale auswählen",text:"Unter „Bookings“ findest du die hinterlegten Links für die Filialen und den Videocall. Die Auswahl gibt es auch in der Telefonliste unter „Termin buchen“.",example:"Tippe zum Üben auf „Bookings“. Die Links werden erst nach dem Rundgang geöffnet."},
+ {page:"telefon",target:"#bookingPickerBtn",title:"Einen Termin buchen",text:"Wähle hier den passenden Buchungsort. Nach der Buchung wechselst du zurück zum Kunden und trägst den Termin ein.",example:"Dein aktuelles Paket bleibt in der Telefonliste."},
+ {page:"zeiten",target:"#regularWeekCard",title:"Deine Arbeitszeit",text:"Erfasse hier wie bisher Beginn, Ende und Termine. Bereits erfasste Stunden musst du nicht erneut eintragen."},
+ {page:"dashboard",target:"#myEditBtn",title:"Dein persönliches Dashboard",text:"Deine bisherigen Einstellungen bleiben erhalten. Mit „Anpassen“ änderst du Karten, Reihenfolge und Farben. „Was ist neu?“ öffnet diesen Rundgang erneut."}
  ];
-
  // Gerüst einmalig aufbauen: Spotlight, Fortschritt, Zurück-Knopf.
- const spot=document.createElement('div');spot.className='gi-spot';spot.setAttribute('aria-hidden','true');dialog.prepend(spot);
+ const spot=document.createElement('button');spot.type='button';spot.className='gi-spot';spot.setAttribute('aria-label','Markierten Bereich ausprobieren');dialog.prepend(spot);
  const head=document.createElement('div');head.className='gi-head';
  head.innerHTML='<div class="gi-dots" aria-hidden="true"></div><small id="introProgress"></small>';body.prepend(head);
+ const hero=document.createElement("div");hero.className="gi-hero";hero.innerHTML='<svg><use href="login/icons.svg#PhoneCall"/></svg>Neu – SmartOffice 6';head.after(hero);
  const nav=document.createElement('div');nav.className='gi-nav';
  const back=document.createElement('button');back.type='button';back.id='introBack';back.className='btn ghost';back.textContent='Zurück';
  $('whatsNewOk').before(nav);nav.append(back,$('whatsNewOk'));
@@ -40,7 +37,7 @@ function create(b){
    if(!visible(el)){spot.classList.add('is-off');return;}
    const r=el.getBoundingClientRect(),pad=8,minTop=Math.max(8,topbar+6),maxBottom=sheet.top-12;
    const top=Math.max(minTop,r.top-pad),bottom=Math.min(maxBottom,r.bottom+pad);
-   if(bottom-top<40){spot.classList.add('is-off');return;}
+   if(bottom-top<24){spot.classList.add('is-off');return;}
    spot.classList.remove('is-off');
    Object.assign(spot.style,{top:top+'px',left:Math.max(6,r.left-pad)+'px',width:Math.min(innerWidth-12,r.width+pad*2)+'px',height:(bottom-top)+'px'});
   });
@@ -57,7 +54,7 @@ function create(b){
 
  async function render(){
   const step=steps[index],last=index===steps.length-1;
-  rendering=true;b.showPage(step.page);
+  rendering=true;hero.hidden=index!==0;body.scrollTop=0;b.showPage(step.page);
   head.querySelector('.gi-dots').innerHTML=steps.map((_,i)=>`<span class="${i===index?'on':i<index?'done':''}"></span>`).join('');
   $('introProgress').textContent=`${index+1} von ${steps.length}`;
   $('whatsNewTitle').textContent=step.title;
@@ -66,7 +63,7 @@ function create(b){
   $('whatsNewConfirmWrap').hidden=!last||!required;
   $('whatsNewCheckText').textContent='Ich habe die Änderungen verstanden.';
   $('whatsNewCheck').checked=false;
-  $('whatsNewOk').textContent=last?(required?'Akzeptieren':'Schließen'):'Weiter';
+  $('whatsNewOk').textContent=last?(required?'Loslegen':'Schließen'):index===0?'Rundgang starten':'Weiter';
   $('whatsNewOk').disabled=last&&required;
   back.hidden=index===0;back.disabled=busy;$('whatsNewStatus').textContent='';
   await new Promise(r=>setTimeout(r,40)); // Seite kurz zeichnen lassen
@@ -93,6 +90,7 @@ function create(b){
   finally{busy=false;back.disabled=false;}
  }
 
+ spot.addEventListener('click',()=>{if(index<steps.length-1)next()});
  $('whatsNewOk').addEventListener('click',next);
  back.addEventListener('click',async()=>{if(!busy&&!rendering&&index>0){index--;await render();}});
  $('whatsNewCheck').addEventListener('change',()=>{if(index===steps.length-1)$('whatsNewOk').disabled=busy||(required&&!$('whatsNewCheck').checked);});

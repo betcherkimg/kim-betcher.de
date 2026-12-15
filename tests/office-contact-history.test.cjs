@@ -13,6 +13,7 @@ function fixture(){
  const query=(sql,args=[])=>batch([{sql,args}])[0];
  const db={prepare(sql){return {sql,args:[],bind(...args){this.args=args;return this},async all(){return query(sql,this.args)},async first(){return query(sql,this.args).results[0]||null},async run(){return query(sql,this.args)}}},async batch(items){return batch(items.map(({sql,args})=>({sql,args})))}};
  query(`CREATE TABLE office_calls(id INTEGER PRIMARY KEY AUTOINCREMENT, assigned_to TEXT NOT NULL, customer_name TEXT NOT NULL, salutation TEXT, phones TEXT DEFAULT '[]', branch_id INTEGER, teams INTEGER DEFAULT 0, topics TEXT, briefing TEXT, attempts INTEGER DEFAULT 0, attempt_log TEXT DEFAULT '[]', bad_phones TEXT DEFAULT '[]', status TEXT DEFAULT 'open', protocol TEXT, closed_at TEXT, archived_at TEXT, hold_note TEXT, held_at TEXT, kk_state TEXT, kk_archived_at TEXT, rounds INTEGER DEFAULT 1, round_log TEXT DEFAULT '[]', fk_task_id INTEGER, created_by TEXT DEFAULT 'boss', created_at TEXT DEFAULT CURRENT_TIMESTAMP, updated_at TEXT DEFAULT CURRENT_TIMESTAMP)`);
+ query('CREATE TABLE so6_accounts(owner TEXT PRIMARY KEY,verified INTEGER)');
  query('CREATE TABLE employee_profiles(clerk_user_id TEXT PRIMARY KEY)');
  query("INSERT INTO employee_profiles VALUES('employee')");
  query('CREATE TABLE office_members(clerk_user_id TEXT PRIMARY KEY, display_name TEXT, email TEXT)');

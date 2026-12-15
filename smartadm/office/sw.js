@@ -1,10 +1,10 @@
 /* SmartADM 5 Office – Service Worker
  * Bei jeder Änderung an dieser Datei VERSION erhöhen.
  */
-const VERSION = "office-v10.2";
+const VERSION = "office-v6-20261215";
 const SCOPE = "/smartadm/office/";
 const ICON = `${SCOPE}office-icon-192-v4.png`;
-const SHELL = [SCOPE, `${SCOPE}manifest.webmanifest`, `${SCOPE}week-planner.js`,`${SCOPE}absence-calendar.js?v=3`,`${SCOPE}regular-week.js?v=10`,`${SCOPE}guided-intro.js?v=4`, ICON];
+const SHELL = [SCOPE, `${SCOPE}manifest.webmanifest`, `${SCOPE}week-planner.js`,`${SCOPE}absence-calendar.js?v=3`,`${SCOPE}regular-week.js?v=10`,`${SCOPE}guided-intro.js?v=6`, ICON];
 
 /* ---------- Installation & Aktualisierung ---------- */
 
@@ -20,7 +20,7 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     for (const key of await caches.keys()) {
-      if (key !== VERSION) await caches.delete(key);
+      if (key.startsWith("office-") && key !== VERSION) await caches.delete(key);
     }
     await self.clients.claim();
   })());
@@ -38,8 +38,9 @@ self.addEventListener("fetch", event => {
   if (url.origin !== self.location.origin || !url.pathname.startsWith(SCOPE)) return;
 
   const isPage = request.mode === "navigate";
+  if (isPage && ![SCOPE,SCOPE+"index.html"].includes(url.pathname))return;
   const cacheKey = isPage ? SCOPE : request;
-  if (!isPage && !SHELL.includes(url.pathname)) return;
+  if (!isPage && !SHELL.includes(url.pathname+url.search)) return;
 
   event.respondWith((async () => {
     try {

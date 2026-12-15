@@ -4252,7 +4252,7 @@ async function acknowledgeNotice({ request, env, userId, exec }) {
     "INSERT OR IGNORE INTO notice_acks (clerk_user_id, version, user_agent) VALUES (?, ?, ?)",
     userId, version, String(request.headers.get("User-Agent") || "").slice(0, 200));
 
-  if (result.meta?.changes && !isBoss(env, userId)) {
+  if (result.meta?.changes && version !== "2026-12-15-smartoffice6" && !isBoss(env, userId)) {
     const name = await memberName(env, userId);
     await pushBoss(env, exec, {
       title: "Neue Regeln bestätigt",
@@ -5859,7 +5859,10 @@ const MONITORED_ASSETS = {
   "/index.html": "0e57810210745940d61561608d7b1ca27a457c779f34733653ee1fbf0e261745",
   "/kb.css": "94fc9d3b5382f0604a2772cc4d8573ea6a4b25b9c77cd8dc8d949e6fd790c432",
   "/smartadm/sales/index.html": "807b466aae2a5e4166e659192ad551392acf480a305a26653075ff6dd5770755",
-  "/smartadm/sales/cloud.js": "b62ef1f8fa93b3c9b8e6007c622c8e2771dda3220e979c77eb1c55084b5e0e26",
+  "/smartadm/office/identity6.js": "",
+  "/smartadm/office/login/": "",
+  "/smartadm/office/vertrieb/": "",
+  "/smartadm/office/vertrieb/cloud.js": "b62ef1f8fa93b3c9b8e6007c622c8e2771dda3220e979c77eb1c55084b5e0e26",
   "/smartadm/office/": "a54171fee0d65f6c3eedc80159255f047d1aaea3fb454ec44dd08d282711aa7b",
   "/smartadm/office/sw.js": "a405728aeb6c1e588536fc43f708aaa0cfeabd6bb2c740a455fb0983bd067a41",
   "/smartadm/office/week-planner.js": "1ff59ff97053f6702be28c7f57a78cf6b3b869271f15d0cb5344be7c61119bf2",
@@ -5938,11 +5941,98 @@ async function schemaStep(env, name, ensure, cache) {
   }
 }
 
+/* SmartOffice 6. The existing member key is immutable. Only the sign-in provider changes. */
+const soBytes=s=>new TextEncoder().encode(s);
+const soHex=b=>Array.from(new Uint8Array(b),v=>v.toString(16).padStart(2,"0")).join("");
+const soRandom=()=>soHex(crypto.getRandomValues(new Uint8Array(32)));
+const soHash=async s=>soHex(await crypto.subtle.digest("SHA-256",soBytes(s)));
+const soBuffer=s=>Uint8Array.from(s.match(/../g),v=>parseInt(v,16));
+async function soVerifier(key,salt){
+ const material=await crypto.subtle.importKey("raw",soBuffer(key),"PBKDF2",false,["deriveBits"]);
+ return soHex(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",iterations:10000,salt:soBuffer(salt)},material,256));
+}
+async function soDevice(request,env){
+ const auth=request.headers.get("Authorization")||"";
+ if(!/^Bearer so6_[a-f0-9]{64}$/.test(auth))return null;
+ const t=Date.now();
+ return first(env,"SELECT d.id,d.owner,a.email FROM so6_tokens t JOIN so6_devices d ON d.id=t.device JOIN so6_accounts a ON a.owner=d.owner WHERE t.digest=? AND t.expires>? AND d.expires>? AND a.verified IS NOT NULL",await soHash(auth.slice(7)),t,t);
+}
+async function soLimits(env,bucket,max,now){
+ const result=await first(env,"INSERT INTO so6_limits(bucket,n,expires) VALUES(?,1,?) ON CONFLICT(bucket) DO UPDATE SET n=CASE WHEN expires<=? THEN 1 ELSE n+1 END,expires=CASE WHEN expires<=? THEN excluded.expires ELSE expires END RETURNING n",await soHash(bucket),now+300000,now,now);
+ return result.n<=max;
+}
+async function soSession(env,id,now){
+ const token="so6_"+soRandom(),expires=now+1800000;
+ const row=await first(env,"SELECT a.email,a.owner,d.expires,m.display_name FROM so6_devices d JOIN so6_accounts a ON a.owner=d.owner JOIN office_members m ON a.owner=m.clerk_user_id WHERE d.id=? AND d.expires>? AND a.verified IS NOT NULL",id,now);
+ if(!row||!await officeAllowed(env,row.owner))return err("Bitte erneut anmelden.",401);
+ await run(env,"INSERT INTO so6_tokens VALUES(?,?,?)",await soHash(token),id,expires);
+ return json({token,expires:Math.min(row.expires,expires),user:{id:row.owner,name:row.display_name,email:row.email,sales:s5Allowed(env,row.owner)}});
+}
+async function soAuth(request,env,path){
+ if(request.method!=="POST"||request.headers.get("Origin")!==APP_ORIGIN||request.headers.get("Content-Type")!=="application/json")return err("Nicht zugelassen.",403);
+ const size=Number(request.headers.get("Content-Length"));
+ if(!size||size>4096)return err("Ungültige Eingabe.",400);
+ const input=await readJson(request);
+ if(!input||typeof input!=="object")return err("Eingabe prüfen.");
+ const invalid=()=>err("Der Zugang ist ungültig oder abgelaufen. Bitte prüfe deine Eingaben.",401);
+ const throttled=()=>err("Bitte in fünf Minuten erneut versuchen.",429);
+ const now=Date.now();
+ if(path==="logout"){
+  const active=await soDevice(request,env);
+  if(active)await run(env,"DELETE FROM so6_devices WHERE id=?",active.id);
+  return ok();
+ }
+ if(!await soLimits(env,"ip:"+request.headers.get("CF-Connecting-IP"),120,now))return throttled();
+ const hex=v=>typeof v==="string"&&/^[0-9a-f]{64}$/.test(v);
+ const publicKey=pub=>crypto.subtle.importKey("raw",soBuffer(pub),{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);
+ if(path==="challenge"||path==="resume"){
+  if(!hex(input.id))return invalid();
+  const d=await first(env,"SELECT pub FROM so6_devices WHERE id=? AND expires>?",input.id,now);
+  if(!d)return invalid();
+  if(path==="challenge"){
+    const nonce=soRandom();
+    await run(env,"INSERT INTO so6_nonces VALUES(?,?,?)",await soHash(nonce),input.id,now+60000);
+    return json({nonce});
+  }
+  if(!hex(input.nonce)||!/^([a-f0-9]{128})$/.test(String(input.signature)))return invalid();
+  const valid=await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},await publicKey(d.pub),soBuffer(input.signature),soBytes("SmartOffice 6:"+input.nonce));
+  if(!valid)return invalid();
+  const res=await run(env,"DELETE FROM so6_nonces WHERE digest=? AND device=? AND expires>?",await soHash(input.nonce),input.id,now);
+  if(res.meta.changes!==1)return invalid();
+  return soSession(env,input.id,now);
+ }
+ if(!["activate","login","invite"].includes(path))return err("Nicht gefunden.",404);
+ const activate=path!=="login";
+ if(activate&&!hex(input.secret))return invalid();
+ const email=String(input.email||"").trim().toLowerCase().slice(0,200);
+ if(!activate&&!await soLimits(env,"user:"+email,10,now))return throttled();
+ const a=activate?await first(env,"SELECT * FROM so6_accounts WHERE invite=? AND until_ms>? AND verified IS NULL",await soHash(input.secret),now):
+   await first(env,"SELECT * FROM so6_accounts WHERE email=? AND verified IS NOT NULL",email);
+ if(path==="invite")return a?json({email:a.email}):invalid();
+ if(!hex(input.key)||!hex(input.id)||!/^04[0-9a-f]{128}$/.test(String(input.pub)))return invalid();
+ await publicKey(input.pub);
+ const salt=a?.salt||soRandom(),derived=await soVerifier(input.key,salt);
+ if(!a||!await officeAllowed(env,a.owner))return invalid();
+ if(activate){
+   if(a.email!==email)return invalid();
+   const changed=await run(env,"UPDATE so6_accounts SET salt=?,verifier=?,verified=?,invite=NULL,until_ms=NULL WHERE owner=? AND invite=? AND verified IS NULL AND until_ms>?",salt,derived,now,a.owner,a.invite,now);
+   if(changed.meta.changes!==1)return invalid();
+   await run(env,"UPDATE office_members SET email=? WHERE clerk_user_id=? AND email IS NOT ?",a.email,a.owner,a.email);
+ }else if(!crypto.subtle.timingSafeEqual(soBuffer(a.verifier),soBuffer(derived)))return invalid();
+ await run(env,"INSERT INTO so6_devices(id,owner,pub,expires) VALUES(?,?,?,?)",input.id,a.owner,input.pub,now+(input.stay===true?30*86400000:28800000));
+ return soSession(env,input.id,now);
+}
+async function soCleanup(env){
+ for(const table of ["so6_limits","so6_tokens","so6_nonces","so6_devices"])await run(env,"DELETE FROM "+table+" WHERE expires<=?",Date.now());
+}
+
+
 export default {
   // Cron-Trigger (Cloudflare → Worker → Einstellungen → Trigger): */15 * * * *
   async scheduled(event, env, exec) {
     exec.waitUntil((async () => {
       if (env.SECURITY_MONITOR_ONLY === "true") { await monitorSecurity(env); return; }
+      await soCleanup(env).catch(()=>console.warn('SmartOffice session cleanup delayed'));
       await ensureCutoffs(env).catch(e => console.error("ensureCutoffs:", e.message));
       await checkPlans(env, exec).catch(e => console.error("checkPlans:", e.message));
       await autoCompleteRegularWeeks(env,exec).catch(e=>console.error("autoCompleteRegularWeeks:",e.message));
@@ -5969,9 +6059,21 @@ export default {
       return json({ status: db?.ok === 1 ? "ok" : "degraded", database: db?.ok === 1 }, db?.ok === 1 ? 200 : 503);
     }
 
+    if(url.pathname.startsWith("/so6/")){
+      try { return await soAuth(request,env,url.pathname.slice(5)); }
+      catch {return err("Anmeldung gerade nicht verfügbar. Bitte erneut versuchen.",503)}
+    }
     let userId;
     try {
-      ({ userId } = await verifyClerkToken(request));
+      if((request.headers.get("authorization")||"").startsWith("Bearer so6_")){
+        const device=await soDevice(request,env);
+        if(!device)throw Error("Sitzung abgelaufen");
+        userId=device.owner;
+        if(url.pathname==="/me/profile"&&request.method==="PUT")return ok();
+      }else{
+        ({ userId } = await verifyClerkToken(request));
+        if(url.pathname!=="/admin/kompass"&&await first(env,"SELECT 1 FROM so6_accounts WHERE owner=? AND verified IS NOT NULL",userId))return err("Bitte mit deinem neuen SmartOffice-Konto anmelden.",401);
+      }
     } catch (e) {
       console.warn(JSON.stringify({ event: "security.auth_denied", reason: "invalid_or_missing_token" }));
       exec.waitUntil(recordSecurityMetric(env, "auth_denied").catch(() => {}));
