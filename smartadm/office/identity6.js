@@ -1,6 +1,19 @@
 (()=>{
 "use strict";
 const api="https://smartadm-office-api.betcherkimg.workers.dev/so6/",base="/smartadm/office/",sales=base+"vertrieb/",signin=base+"login/";
+if(location.pathname.startsWith(sales)&&parent!==window&&parent.deskModule&&parent.OfficeIdentity?.user){
+ const session=parent.OfficeIdentity;
+ window.OfficeIdentity={load:async()=>{},get session(){return session.session},get user(){return session.user},loaded:true,
+  mountUserButton(el,opts){
+   const menu=document.createElement("details");menu.className="soAccount";menu.innerHTML="<summary>Vertriebsoptionen</summary><div></div>";
+   for(const item of opts.customMenuItems.filter(item=>item.onClick)){
+    const b=document.createElement("button");b.type="button";b.textContent=item.label;
+    b.onclick=()=>{menu.open=false;item.onClick()};menu.lastChild.append(b)
+   }
+   el.replaceChildren(menu)
+  },signOut:()=>session.signOut()};
+ return;
+}
 const keyName="smartoffice6.device",enc=new TextEncoder(),hex=b=>Array.from(new Uint8Array(b),v=>v.toString(16).padStart(2,"0")).join("");
 const target=()=>location.pathname.includes("/vertrieb/")?sales:base;
 const deviceId=()=>sessionStorage.getItem(keyName)||localStorage.getItem(keyName);

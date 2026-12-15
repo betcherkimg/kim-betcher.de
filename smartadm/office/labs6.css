@@ -1,0 +1,51 @@
+/* Same workspace across Office, sign-in and the sales modules. */
+#loginView .login-shell .logo{height:auto;flex-direction:column;justify-content:center;gap:15px;letter-spacing:-1.6px;font:700 clamp(32px,4vw,48px)/1.1 Archivo,Arial,sans-serif}
+#loginView .login-shell .logo:before{width:clamp(112px,14vw,176px);height:clamp(112px,14vw,176px);background-image:url(login/icon-512.png)!important}
+body.auth-pending #clerkSignIn:empty{display:none}
+@media(min-width:781px){aside .brand img{width:76px;height:76px}aside .brand>span{font-size:clamp(26px,2.4vw,38px)}}
+#officeApp .sidebar .logo b{color:#9de4d1}
+#deskNav details a{padding-left:12px;gap:9px}
+#deskNav details .deskIcon{width:16px;height:16px}
+#mobileMenu .deskGroup small{display:block;color:var(--ink-soft);margin:14px 12px 4px}
+#mobileMenu .deskGroup details a{padding-left:32px}
+#mobileMenu .deskGroup summary svg:last-child{margin-left:auto}
+.deskTools{display:flex;flex-wrap:wrap;gap:6px 21px;margin:-8px 0 15px}
+.deskTools a{display:flex;align-items:center;gap:7px;min-height:36px;color:var(--office);font-size:14px;font-weight:550;text-decoration:none}
+.deskTools a:hover{text-decoration:underline;text-underline-offset:5px}
+#deskSales iframe{display:block;background:var(--ground);border:0;width:100%;height:calc(100dvh - 78px)}
+body[data-current-page=deskSales] #officeApp .content{padding:0!important;max-width:none}
+body:has(#seite-dashboard){padding-left:0!important;--accent:#11685e;--accent-hi:#09594e;--accent-wash:#e5f3f0;--ground:#f4f6f8;--pad:clamp(14px,3vw,34px)}
+body:has(#seite-dashboard) :is(#leiste,.mobil-nav,.kopf-links,#band){display:none!important}
+body:has(#seite-dashboard) .topbar{position:relative;min-height:44px;height:auto;justify-content:flex-end;background:var(--ground);border:none;box-shadow:none;padding:3px var(--pad)}
+body:has(#seite-dashboard) .wrap{max-width:1320px}
+body:has(#seite-dashboard) .soAccount{margin:0}
+body:has(#seite-dashboard) .soAccount summary{font-size:13px}
+body:has(#seite-dashboard) .btn{border-radius:8px}
+#deskHero>.figur,aside>.figur{display:none}
+@media(max-width:760px){.deskTools{gap:4px 16px}.deskTools a{min-height:44px;font-size:13px}.deskTools a:last-child{display:none}#deskSales iframe{height:calc(100dvh - 75px)}}
+html[data-theme=dark],html[data-theme=dark] body,html[data-theme=dark] #officeApp{
+ color-scheme:dark;--ground:var(--jl-graphit)!important;--surface:var(--jl-oberflaeche)!important;--ink:var(--jl-kreide)!important;--ink-soft:var(--jl-stein)!important;--ink-faint:#aaa99f!important;--line:var(--jl-linie)!important;--accent:var(--jl-messing)!important;--accent-hi:#efe0af!important;--accent-wash:#484637!important;--office:var(--jl-messing);--officeSoft:#484637;--blue:var(--jl-messing)!important;--brand:var(--jl-messing)!important;--nav-active:#464336!important;
+ --hell:#a5caf6;--hell-wash:#303f4b;--gelb:#f5d386;--gelb-wash:#4c4131;--gruen:#9cd8b5;--gruen-wash:#30483d;--rot:#f6aba1;--rot-wash:#503637;--lila:#c9b9e8;--lila-wash:#413b51;--tuerkis:#91dadb;--tuerkis-wash:#284342;--ocker:#ecc88b;--ocker-wash:#524837;
+ background:var(--ground);color:var(--ink)
+}
+html[data-theme=dark] body:not(.print) :is(#officeApp,#deskNav,#deskSearch,#loginView,.wrap,dialog,.modal,.topbar,#content,.brand,.so6Desk,.soAccount,.whats-new) *,
+html[data-theme=dark] body,html[data-theme=dark] body :is(button,input,textarea,select){font-family:"JL Grotesk",sans-serif!important}
+html[data-theme=dark] #officeApp .sidebar,html[data-theme=dark] main>aside{background:#222527!important}
+html[data-theme=dark] #officeApp .sidebar :is(.logo,.deskUser,#deskNav a,#deskNav button,#deskNav summary){color:var(--jl-kreide)}
+html[data-theme=dark] #officeApp .sidebar :is(.deskIcon,small),html[data-theme=dark] #deskNav small{color:var(--jl-stein)}
+html[data-theme=dark] #officeApp .sidebar :is(.logo b,[aria-current] svg),html[data-theme=dark] .logo b{color:var(--jl-messing)}
+html[data-theme=dark] #deskNav :is(a,button,summary):hover{background:#3d4246}
+html[data-theme=dark] #deskNav [aria-current]{background:#454237;box-shadow:inset 3px 0 var(--jl-messing)}
+html[data-theme=dark] :is(#deskNav details a,.deskUser,#content details,#content .assist,#content .foot){border-color:var(--jl-linie)}
+html[data-theme=dark] .deskUser span{background:#464942}
+html[data-theme=dark] #officeApp :is(.deskPrimary,.btn.primary),html[data-theme=dark] #content .primary,html[data-theme=dark] body:has(#seite-dashboard) .btn:not(.btn-quiet,.btn-danger){background:var(--jl-messing)!important;color:var(--jl-tinte)!important;border-color:transparent!important}
+html[data-theme=dark] #content :is(p,small,.foot,summary),html[data-theme=dark] aside footer{color:var(--jl-stein)}
+html[data-theme=dark] #content :is(h1,h2,label){color:var(--jl-kreide)}
+html[data-theme=dark] #content input,html[data-theme=dark] #content .secondary,html[data-theme=dark] body:has(#seite-dashboard) :is(input,textarea,select,.btn-quiet,.schloss){background:var(--surface);border-color:var(--line);color:var(--ink)}
+html[data-theme=dark] #content :is(a,.secret button){color:var(--jl-messing)}
+html[data-theme=dark] aside>svg{display:none}
+html[data-theme=dark] #loginView .logo:before{filter:grayscale(1) brightness(3)}
+@media(min-width:781px){html[data-theme=dark] aside>.figur{display:block;border-radius:12px}}
+@media(min-width:1290px){html[data-theme=dark] #deskHero>.figur{display:block;width:130px;flex-shrink:0;border-radius:9px}html[data-theme=dark] #deskHero>div:first-of-type{margin-right:auto}}
+
+html[data-theme=dark] body[data-office-role] #officeApp #deskHero *,html[data-theme=dark] body[data-office-role] #officeApp :is(h1,h2,h3,.btn,.top-title strong,.card-head strong,.field label,.widget-titel strong){font-family:"JL Grotesk",sans-serif!important}

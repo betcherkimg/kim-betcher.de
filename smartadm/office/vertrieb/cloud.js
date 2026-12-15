@@ -870,7 +870,17 @@
     }
 
     schirmWeg();
-    const jump=new URLSearchParams(location.search).get("modul");
+    root.officeSwitch=key=>{
+      if(key==="prov" && root.provVerborgen){
+        if(!root.confirm("Der Provisions-Rechner ist ausgeblendet. Jetzt einblenden?")){
+          seiteZeigen("dashboard");return;
+        }
+        $("schloss").click();
+      }
+      seiteZeigen(key);
+    };
+    if(parent!==root&&parent.deskModule)parent.deskModule.ready(root);
+    const jump=parent===root&&new URLSearchParams(location.search).get("modul");
     if(["banken","bma","termine","abstimmung","mail","prov","synergie","tarif","auswertung"].includes(jump))seiteZeigen(jump);
     statusZeigen(eigener.status());
     if (ergebnis.ok && eigener.cloudLeer() && Kern.istLeer(app.lesen())) startZeigen();

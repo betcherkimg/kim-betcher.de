@@ -1,0 +1,119 @@
+
+@font-face{font-family:Archivo;src:url(login/archivo-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--office:#11685e;--officeSoft:#e5f3f0;--accent:var(--office);--accent-wash:var(--officeSoft);--ground:#f4f6f8;--line:#dce4ea;--ink:#132531;--ink-soft:#556677}
+html[data-theme=dark]{--office:#70e1c9;--officeSoft:#163931}
+body[data-office-role=boss]{--my-body-font:Archivo,Arial,sans-serif;--my-head-font:Archivo,Arial,sans-serif;--accent:var(--office);--accent-wash:var(--officeSoft);font-family:Archivo,Arial,sans-serif!important}
+html body[data-office-role=boss] #officeApp :is(h1,h2,h3,.top-title strong,.my-big,.kennzahl,.plan-week-head strong,.widget-titel strong,.btn,.nav-link,.field label,.card-head strong,.my-greet,.my-head p){font-family:Archivo,Arial,sans-serif!important;letter-spacing:-.02em}
+#officeApp .topbar{background:var(--surface);border-bottom:1px solid var(--line);box-shadow:none}
+body[data-office-role=boss] #officeApp .content{max-width:1530px}
+body[data-office-role=boss] #officeApp :is(.card,.widget,.section-card){border-radius:11px;box-shadow:none;border:1px solid var(--line)}
+body[data-office-role=boss] #officeApp :is(h2,.card-head h2,.widget-titel strong){font-size:17px!important;font-weight:650;line-height:1.32}
+body[data-office-role=boss] #officeApp .card-head p{font-size:13px;margin-top:5px}
+body[data-office-role=boss] #officeApp .btn{border-radius:8px;font-size:13.5px;min-height:38px;box-shadow:none}
+body[data-office-role=boss] #officeApp .btn.primary,.deskPrimary{background:#11685e!important;color:#fff!important;border-color:transparent!important}
+body[data-office-role=boss] #officeApp .btn.primary:hover,.deskPrimary:hover{background:#08524b!important}
+body[data-office-role=boss] #officeApp :is(.field input,.field select,.field textarea){border-radius:8px;font-size:14px;min-height:43px;background:var(--surface);border:1px solid var(--line);padding-left:12px}
+body[data-office-role=boss] #officeApp .field label{font-size:13px;font-weight:550;letter-spacing:0;color:var(--ink-soft)}
+#officeApp .deskIcon,#deskSearch .deskIcon{height:18px;width:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#deskNav,#deskNav *,#deskHero *,.deskPanel *,#deskHeading *,#deskFind,.deskUser *,#deskSearch *{font-family:Archivo,Arial,sans-serif}
+#deskNav{display:flex;flex-direction:column;gap:17px;flex:1;overflow-y:auto;scrollbar-width:thin;padding:0 12px 18px;scrollbar-color:#485c67 transparent}
+#deskNav small{color:#92afbe;font-size:10px;font-weight:650;text-transform:uppercase;letter-spacing:1.2px;display:block;margin:4px 11px 8px}
+#deskNav :is(a,button,summary),#deskSearch section :is(a,button){display:flex;align-items:center;width:100%;border:0;background:transparent;gap:13px;padding:10px 12px;text-align:left;cursor:pointer;font-size:14px;color:#e3edf2;min-height:39px;font-weight:460;border-radius:7px;line-height:1.3;text-decoration:none}
+#deskNav summary::-webkit-details-marker{display:none}
+#deskNav .deskIcon{color:#acc3d0}
+#deskNav summary svg:last-child{margin-left:auto;width:14px;transition:transform .2s}
+#deskNav details[open] summary svg:last-child{transform:rotate(180deg)}
+#deskNav details a{margin-left:21px;padding-left:22px;border-radius:0 7px 7px 0;width:calc(100% - 21px);border-left:1px solid #46616f;min-height:34px;color:#c3d6e0;font-size:13px}
+#deskNav :is(button,a,summary):hover{background:#213b48;color:white}
+#deskNav [aria-current]{background:#28434e;color:#fff;box-shadow:inset 3px 0 #72d4ba;font-weight:620}
+#deskNav [aria-current] svg{color:#87dfce}
+#deskNav .deskGroup:last-child{margin-top:auto}
+.deskUser{display:flex;align-items:center;padding:18px;gap:12px;color:#fff;border-top:1px solid #34505e;font-size:14px}
+.deskUser span{padding:10px;border-radius:9px;background:#32515d;font-weight:600}
+.deskUser small{display:block;color:#aac0cd;font-size:12px;margin-top:4px}
+#deskHero,#deskHeading,.deskControls,.deskTop,.deskTop b,.deskTop button,#deskHeading button,#deskHero button,#deskFind{display:flex;align-items:center;gap:9px}
+#deskHeading[hidden],body[data-office-role=boss] #officeApp #boss-dashboard>:is(.my-head,.boss-look-bar){display:none!important}
+#deskHero,#deskHeading{justify-content:space-between;margin:2px 0 23px;flex-wrap:wrap}
+#deskHero h1,#deskHeading h1{font-size:29px;font-weight:670;letter-spacing:-1px!important;margin:0}
+#deskHero p,#deskHeading p{margin:6px 0 0;color:var(--ink-soft);font-size:14px}
+.deskControls{flex-wrap:wrap}
+#deskHero :is(button,select),#deskHeading button,#deskFind{padding:0 14px;min-height:41px;border-radius:8px;cursor:pointer;font-size:13.5px;font-weight:560;background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+#deskHero select{width:auto;max-width:224px;padding-right:27px}
+#deskFind{background:var(--ground);color:var(--ink-soft);min-height:34px;font-weight:440;padding:0 9px;width:183px}
+#deskFind kbd{font-size:11px;margin-left:auto;border:1px solid var(--line);border-radius:4px;background:var(--surface);padding:2px 5px}
+#deskSearch{max-width:min(490px,94vw);width:100%;background:var(--surface);border:0;padding:16px;border-radius:17px;color:var(--ink)}
+#deskSearch form>div{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);margin-bottom:10px}
+#deskSearch form :is(button,input){background:none;border:0;color:inherit;padding:12px 4px;font-size:16px}
+#deskSearch form input{flex:1;min-width:0}
+#deskSearch section{overflow:auto;max-height:53dvh}
+#deskSearch section :is(a,button){color:inherit}
+#deskSearch section :is(a,button):hover{background:var(--officeSoft)}
+#deskMetrics{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;margin-bottom:18px}
+.deskPanel{border-radius:12px;padding:20px 22px;background:var(--surface);border:1px solid var(--line);min-width:0}
+.deskTop{justify-content:space-between;font-size:15px;margin-bottom:18px}
+.deskTop b{font-weight:630}
+.deskTop b svg,.deskTop span{color:var(--ink-soft)}
+.deskTop span,.deskTop button{font-size:13px}
+.deskPanel button{background:none;border:none;cursor:pointer;color:inherit;padding:0;text-align:left;min-width:0}
+.deskPanel button:hover,.deskTop button{color:var(--office)}
+.deskStats{display:grid;grid-template-columns:1.22fr 1fr 1.15fr;gap:9px;margin:17px 0}
+.deskStats small{display:block;color:var(--ink-soft);font-size:13px}
+.deskStats strong{display:block;font-size:clamp(18px,1.65vw,27px);letter-spacing:-.8px;margin-top:6px}
+.deskBars{display:grid;gap:6px}
+.deskBars>div{display:grid;align-items:center;grid-template-columns:53px 1fr 89px;font-size:12px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.deskBars b{text-align:right;font-weight:510}
+.deskBars>div>div{border-radius:6px;background:var(--ground);height:7px;overflow:hidden}
+.deskBars i{display:block;background:var(--office);height:100%;border-radius:6px}
+.deskToday>button{display:flex;align-items:center;width:100%;gap:12px;border-top:1px solid var(--line);font-size:14px;padding:12px 0}
+.deskToday>button b{margin-left:auto;font-size:15px}
+.deskToday>button svg{color:var(--ink-soft)}
+.deskDivision{grid-column:1/-1;font-size:14px;font-weight:640;letter-spacing:-.2px;padding:16px 0 1px;border-top:1px solid var(--line);margin-top:5px;color:var(--office)}
+#mitarbeiter .person-bar{display:flex;align-items:center;gap:15px;padding:16px 20px}
+#mitarbeiter .person-bar .person-hint{margin:0}
+#mitarbeiter .person-bar .field{min-width:210px}
+.deskAvatar{display:grid;place-items:center;width:44px;height:44px;flex:none;background:var(--officeSoft);color:var(--office);border-radius:12px}
+#officeApp .deskAvatar svg{height:24px;width:24px}
+#employeeProfileForm .form-grid{gap:15px}
+body[data-office-role=boss] #officeApp .top-title strong{font-size:14px!important;font-weight:580;letter-spacing:0}
+body[data-office-role=boss] #pageTitle:before{content:"Office   /   ";color:var(--ink-soft);font-weight:430;white-space:pre}
+body[data-office-role=boss] #pageSub{display:none}
+body[data-office-role=boss] .soSales{display:none}
+#officeApp .logo b{color:var(--office)}
+@media(min-width:761px){
+body[data-office-role=boss] .app{grid-template-columns:240px minmax(0,1fr)}
+body[data-office-role=boss] .sidebar{background:#142934!important;color:#fff!important;width:240px;min-width:240px;border:none;padding:0;height:100dvh;overflow:hidden}
+body[data-office-role=boss] .sidebar .logo{margin:19px 16px 24px;color:white;font-size:20px}
+body[data-office-role=boss] .sidebar .logo:before{filter:grayscale(1) brightness(3)}
+body[data-office-role=boss] .sidebar .logo b{color:#9de4d1}
+.sidebar:has(#deskNav) .nav{display:none!important}
+body[data-office-role=boss] .topbar{height:60px;padding:0 30px}
+body[data-office-role=boss] #officeApp .content{padding:28px 32px 60px}
+}
+@media(min-width:1200px){
+#mitarbeiter .person-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
+}
+@media(max-width:1180px){
+#deskMetrics{grid-template-columns:1fr}
+#mitarbeiter .person-grid{grid-template-columns:1fr}
+#deskFind{width:auto;font-size:0;gap:0}
+#deskFind kbd{display:none}
+}
+@media(max-width:960px){#mitarbeiter .person-bar .person-hint,#officeApp #deskFind{display:none}}
+@media(max-width:760px){
+#deskHero h1,#deskHeading h1{font-size:24px}
+#deskHero,#deskHeading{margin:6px 0 18px}
+.deskControls{width:100%;display:grid;grid-template-columns:auto 1fr}
+#deskHero select{grid-column:1/-1;max-width:100%;width:100%}
+#deskHero button{padding:0 9px;justify-content:center;gap:6px;font-size:13px}
+#deskMetrics{gap:12px}
+.deskPanel{padding:16px 14px}
+.deskStats strong{font-size:17px}
+.deskStats small{font-size:12px}
+.deskTop{flex-wrap:wrap}
+body[data-office-role=boss] .soSales{display:block}
+#mitarbeiter .person-bar .field{min-width:0;flex:1}
+#mitarbeiter .person-bar{padding:13px 15px}
+#deskHeading button{min-height:36px;font-size:13px}
+}
+@media(max-width:380px){.deskStats{grid-template-columns:1fr 1fr}.deskStats button:last-child{grid-column:1/-1}}
+

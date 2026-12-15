@@ -9,7 +9,7 @@
   // Eingebettet aus Sales („Kunde weiterleiten“): nur das Fenster „Kontakt einstellen“ zeigen
   if (new URLSearchParams(location.search).get("embed") === "kontakt") document.documentElement.classList.add("embed-kontakt");
 </script>
-<link rel="icon" type="image/png" sizes="128x128" href="/smartadm/office/office-icon-128-v4.png">
+<link rel="icon" type="image/png" sizes="128x128" href="/smartadm/office/login/icon-128.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -2251,9 +2251,9 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
 @media (max-width:640px){.mf-step{flex-wrap:wrap}.mf-act{width:100%;justify-content:flex-start;padding-left:38px}}
 </style>
 <link rel="stylesheet" href="../date-inputs.css">
-<link rel="stylesheet" href="transition6.css?v=6"></head>
+<link rel="stylesheet" href="transition6.css?v=6"><link rel="stylesheet" href="workspace6.css?v=62"><link rel="stylesheet" href="kaertchen/kaertchen.css"><link rel="stylesheet" href="labs6.css?v=62"><script defer src="kaertchen/kaertchen.js"></script></head>
 
-<body class="auth-pending">
+<body class="auth-pending"><div hidden><figure id="deskFigure" class="figur" data-figur="gefuege" aria-hidden="true"><img class="figur-gross" src="kaertchen/stills/gefuege-gross.webp" width="1440" height="960" alt="" loading="lazy" decoding="async"><img class="figur-klein" src="kaertchen/stills/gefuege-klein.webp" width="680" height="453" alt="" loading="lazy" decoding="async"></figure></div>
 
 <!-- ================= Login ================= -->
 <div id="loginView">
@@ -2469,7 +2469,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
           <div><h1 class="my-greet">Guten Tag, Kim</h1><p class="my-date"><span id="bossHeroDate"></span> · <span id="bossHeroMeta">Mitarbeiterverwaltung</span></p></div>
         </div>
         <div class="card section-card chosen-workdays" data-workdays-summary aria-live="polite"></div>
-        <details class="card soSales"><summary>Vertrieb · Sales</summary><div><a href="vertrieb/?modul=banken">Banken</a><a href="vertrieb/?modul=bma">Bankmitarbeiter</a><a href="vertrieb/?modul=termine">Terminprotokoll</a><a href="vertrieb/?modul=abstimmung">Adressabstimmung</a><a href="vertrieb/?modul=mail">Mailgenerator</a><a href="vertrieb/?modul=prov">Provisionen</a><a href="vertrieb/?modul=synergie">Synergie-Rechner</a><a href="vertrieb/?modul=tarif">SH-Tariftool</a><a href="vertrieb/?modul=auswertung">Auswertung</a></div></details><div class="boss-look-bar">
+        <details class="card soSales"><summary>Vertrieb · Sales</summary><div><a href="vertrieb/?modul=banken">Banken</a><a href="vertrieb/?modul=bma">Bankmitarbeiter</a><a href="vertrieb/?modul=termine">Terminprotokoll</a><a href="vertrieb/?modul=abstimmung">Adressabstimmung</a><a href="vertrieb/?modul=mail">Mail-Generator</a><a href="vertrieb/?modul=prov">Provisions-Rechner</a><a href="vertrieb/?modul=synergie">Synergie-Rechner</a><a href="vertrieb/?modul=tarif">SH-Tariftool</a><a href="vertrieb/?modul=auswertung">Auswertung</a></div></details><div class="boss-look-bar">
           <button class="btn ghost" type="button" id="bossEditBtn">Anpassen</button>
         </div>
         <div id="bossLook"></div>
@@ -3752,7 +3752,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
 </dialog>
 
 <script defer src="vendor/html2pdf.min.js" integrity="sha384-VGr7TCa4NLwA0aENl4mc9NMvj4eIE/OIbntSpfqvdOuoxUhrB7ZDtWskMdnfar5e" crossorigin="anonymous"></script>
-<script src="/smartadm/office/identity6.js?v=6"></script>
+<script src="/smartadm/office/identity6.js?v=62"></script>
 
 <script src="../date-inputs.js"></script>
 <script src="week-planner.js"></script>
@@ -4100,6 +4100,142 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
   }
   $("refreshSecurityMonitor").addEventListener("click", loadSecurityMonitor);
 
+  // Common workspace for the existing Office records.
+  function deskIcon(id){return `<svg class="deskIcon" aria-hidden="true"><use href="login/icons.svg#${id}"/></svg>`}
+  const deskAreas=[
+   ["Arbeitsplatz",[["boss-dashboard","Übersicht","LayoutDashboard"],["organisation","Aufgaben & Notizen","ListChecks"],["kalender","Kalender","CalendarDays"]]],
+   ["Kunden",[["telefon","Kontakte & Pakete","PhoneCall"],["kundenarchiv","Kundenarchiv","FolderOpen"],["termine","Filialen & Bookings","MapPin"]]],
+   ["Team",[["mitarbeiter","Mitarbeiter","Users"],["einsatz","Arbeitszeiten","Clock3"],["akte","Personalakte","FileText"]]],
+   ["Abrechnung",[["lohn","Lohnabrechnung","Wallet"],["nachweise","Monatsarchiv","ReceiptText"]]],
+   ["System",[["einstellungen","Einstellungen","Settings"]]]
+  ];
+  function deskSetup(){
+   if(state.role!=="boss"||$("deskNav"))return;
+   const nav=document.createElement("nav");nav.id="deskNav";nav.setAttribute("aria-label","Arbeitsbereiche");
+   const sales=document.querySelector(".soSales div");
+   const icons=["Landmark","Users","ClipboardList","ListChecks","Mail","Calculator","TrendingUp","SlidersHorizontal","ChartNoAxesCombined"];
+   sales.querySelectorAll("a").forEach((a,i)=>{
+    const key=new URL(a.href).searchParams.get("modul");
+    a.href="?modul="+key;
+    a.dataset.module=key;
+    a.insertAdjacentHTML("afterbegin",deskIcon(icons[i]));
+   });
+   nav.innerHTML=deskAreas.map(([label,links])=>`<div class="deskGroup" data-group="${label}">${label==="System"?"":`<small>${label}</small>`}${links.map(([key,title,icon])=>`<button type="button" data-page="${key}">${deskIcon(icon)}${title}</button>`).join("")}${label==="Kunden"?`<details><summary>${deskIcon("BriefcaseBusiness")}Vertrieb${deskIcon("ChevronDown")}</summary><a href="?modul=dashboard" data-module="dashboard">${deskIcon("LayoutDashboard")}Vertriebsübersicht</a>${sales.innerHTML}</details>`:""}</div>`).join("");
+   const sidebar=document.querySelector("#officeApp .sidebar");
+   sidebar.append(nav);
+   const area=document.createElement("section");
+   area.id="deskSales";area.className="page";area.dataset.role="boss";
+   $("boss-dashboard").after(area);
+   const modules=new Map([...nav.querySelectorAll("[data-module]")].map(a=>[a.dataset.module,a.textContent.trim()]));
+   let frame,desired;
+   function theme(){
+     if(frame?.contentDocument) frame.contentDocument.documentElement.dataset.theme=document.documentElement.dataset.theme||"light";
+   }
+   new MutationObserver(theme).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+   function highlight(key){
+     if(!modules.has(key)||!area.classList.contains("active"))return;
+     desired=key;
+     for(const a of nav.querySelectorAll("[data-module]"))a.toggleAttribute("aria-current",a.dataset.module===key);
+     nav.querySelector("details").open=true;
+     setText("pageTitle",modules.get(key));setText("pageSub","Vertrieb");
+     const url=new URL(location.href);url.searchParams.set("modul",key);
+     history.replaceState(null,"",url);
+     frame.title=modules.get(key);
+   }
+   function openModule(key){
+     if(!modules.has(key)||document.documentElement.hasAttribute("data-retired"))return;
+     showPage("deskSales");
+     if(!area.classList.contains("active"))return;
+     if(!frame){
+       frame=document.createElement("iframe");
+       frame.id="salesModule";frame.name="officeVertrieb";
+       frame.src="vertrieb/?modul="+key;
+       frame.onload=theme;area.append(frame);
+     }
+     highlight(key);
+     frame.contentWindow?.officeSwitch?.(key);
+   }
+   window.deskModule={open:openModule,ready(source){
+     if(source!==frame?.contentWindow)return;
+     theme();source.officeSwitch(desired);
+     source.addEventListener("keydown",ev=>{
+       if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==="k"){ev.preventDefault();$("deskFind").click()}
+     });
+   },changed(source,key){if(source===frame?.contentWindow)highlight(key)}};
+   document.addEventListener("click",ev=>{
+     const action=ev.target.closest("[data-module]");
+     if(!action||!modules.has(action.dataset.module))return;
+     ev.preventDefault();openModule(action.dataset.module);
+   });
+   sidebar.insertAdjacentHTML("beforeend",`<div class="deskUser"><span>KB</span><div><b>Kim Betcher</b><small>Geschäftsleitung</small></div></div>`);
+   const main=document.querySelector("#officeApp .content");
+   main.insertAdjacentHTML("afterbegin",`<div id="deskHeading"></div>`);
+   const home=$("boss-dashboard");
+   home.insertAdjacentHTML("afterbegin",`<div id="deskHero"><div><h1>Hallo, Kim</h1><p id="deskToday"></p></div><div class="deskControls"><select data-employee-select aria-label="Mitarbeiter für die Übersicht"></select><button id="deskCustomize" type="button">${deskIcon("SlidersHorizontal")} Anpassen</button><button type="button" class="deskPrimary" id="deskAdd">${deskIcon("Plus")}Aufgabe erstellen</button></div></div><div id="deskMetrics"></div>`);
+   const tools=document.createElement("div");tools.className="deskTools";
+   for(const key of ["prov","synergie","tarif"])tools.append(nav.querySelector('[data-module="'+key+'"]').cloneNode(true));
+   $("deskHero").after(tools);
+   $("deskHero").prepend($("deskFigure"));
+   $("deskToday").textContent=new Intl.DateTimeFormat("de-DE",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date());
+   home.querySelector("#deskHero select").onchange=e=>selectEmployee(e.target.value||null);
+   $("deskCustomize").onclick=()=>{$("bossEditBtn").click();$("deskCustomize").innerHTML=deskIcon("SlidersHorizontal")+" "+$("bossEditBtn").textContent};
+   $("deskAdd").onclick=()=>$("taskAddBtn").click();
+   const form=$("employeeProfileForm");
+   for(const [id,title] of [["full_name","Persönliche Angaben"],["insurance_number","Versicherung & Steuer"],["iban","Bankverbindung & Beschäftigung"]]){
+    const field=form.querySelector("[data-emp="+id+"]").closest(".field");
+    field.insertAdjacentHTML("beforebegin",`<strong class="deskDivision">${title}</strong>`);
+   }
+   $("mitarbeiter").querySelector(".person-bar").insertAdjacentHTML("afterbegin",`<span class="deskAvatar">${deskIcon("UserRound")}</span>`);
+   document.querySelector(".top-actions").insertAdjacentHTML("afterbegin",`<button id="deskFind" type="button">${deskIcon("Search")}Suchen <kbd>Strg K</kbd></button>`);
+   const finder=document.createElement("dialog");finder.id="deskSearch";
+   finder.innerHTML=`<form method="dialog"><div>${deskIcon("Search")}<input type="search" aria-label="Bereich suchen" placeholder="Bereich oder Funktion suchen" autocomplete="off"><button type="submit" aria-label="Schließen">${deskIcon("X")}</button></div></form><section></section>`;
+   document.body.append(finder);
+   const input=finder.querySelector("input"),results=finder.querySelector("section");
+   function search(){
+    results.replaceChildren();
+    for(const n of nav.querySelectorAll("button,a")){
+     if(n.closest("[data-group=Kunden]")&&document.documentElement.hasAttribute("data-retired"))continue;
+     if(!n.textContent.toLowerCase().includes(input.value.toLowerCase().trim()))continue;
+     const link=n.cloneNode(true);link.addEventListener("click",()=>finder.close());if(n.textContent.trim().toLowerCase()===input.value.trim().toLowerCase())results.prepend(link);else results.append(link);
+    }
+    if(!results.children.length)results.textContent="Kein Bereich gefunden.";
+   }
+   input.oninput=search;
+   input.onkeydown=e=>{if(e.key==="Enter"||e.key==="ArrowDown"){e.preventDefault();const first=results.firstElementChild;if(first)e.key==="Enter"?first.click():first.focus()}};
+   $("deskFind").onclick=()=>{input.value="";search();finder.showModal();input.focus()};
+   document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"&&!document.querySelector("dialog[open]")){e.preventDefault();$("deskFind").click()}});
+  }
+  function deskHeading(id){
+   if(!$("deskNav"))return;
+   for(const item of $("deskNav").querySelectorAll("[data-page]"))item.toggleAttribute("aria-current",item.dataset.page===id);
+   if(id!=="deskSales"){
+     $("deskNav").querySelectorAll("[data-module]").forEach(a=>a.removeAttribute("aria-current"));
+     if(new URLSearchParams(location.search).has("modul")){
+       const url=new URL(location.href);url.searchParams.delete("modul");history.replaceState(null,"",url);
+     }
+   }
+   const entry=deskAreas.flatMap(([,items])=>items).find(([key])=>key===id);
+   const host=$("deskHeading");host.hidden=!entry||id==="boss-dashboard";
+   if(host.hidden)return;
+   host.innerHTML=`<div><h1>${entry[1]}</h1><p>${esc($("pageSub").textContent)}</p></div>${id==="mitarbeiter"?'<button type="button" data-page="akte">'+deskIcon("FolderOpen")+' Personalakte öffnen</button>':""}`;
+  }
+  function deskMetrics(){
+    const host=$("deskMetrics");if(!host||state.role!=="boss")return;
+    if(!state.selectedUserId){host.innerHTML="";return}
+    const m=payrollMonth(),p=currentPayroll(),standing=appointmentStanding(inMonth(state.employeeEntries,m),adjustSum(adjustmentsFor(state.employeeAdjustments,m)));
+    const who=esc(employeeName(findEmployee(state.selectedUserId)));
+    const pending=state.tasks.filter(t=>t.status==="open"&&t.assigned_to===state.selectedUserId);
+    const entries=inMonth(state.employeeEntries,m);
+    const bars=Array.from({length:5},(_,i)=>entries.filter(e=>Math.min(4,Math.floor((Number(e.date.slice(-2))-1)/7))===i).reduce((a,e)=>a+e.minutes,0));
+    const max=Math.max(...bars,1);
+    host.innerHTML=`<section class="deskPanel deskOverview"><div class="deskTop"><b>${deskIcon("Activity")} ${who}</b><span>${esc(fmtMonth(m))}</span></div>
+    <div class="deskStats">${[["Arbeitszeit",fmtMinutes(p.mins),"einsatz"],["Termine"+(standing.hasDrafts?" · vorläufig":""),standing.total,"einsatz"],["Brutto bisher",euro(p.gross),"lohn"]].map(([label,value,dest])=>`<button data-page="${dest}" type="button"><small>${label}</small><strong>${esc(value)}</strong></button>`).join("")}</div>
+    <div class="deskBars" aria-label="Arbeitsstunden nach Monatstagen">${bars.map((v,i)=>`<div><span>${i*7+1}–${Math.min((i+1)*7,Number(monthEnd(m).slice(-2)))}.</span><div><i style="width:${100*v/max}%"></i></div><b>${fmtMinutes(v)}</b></div>`).filter((_,i)=>i<4||Number(monthEnd(m).slice(-2))>28).join("")}</div></section>
+    <section class="deskPanel deskToday"><div class="deskTop"><b>${deskIcon("ListTodo")} Arbeitsstand</b><button type="button" data-page="organisation">Alle Aufgaben ${deskIcon("ArrowRight")}</button></div>
+    ${[["organisation","Aufgaben offen",pending.length],["telefon","Kontakte in Bearbeitung",state.adminCalls.open.length],["telefon","Rückläufer",state.adminCalls.returned.length],["telefon","In Paketen",state.pool.reduce((n,x)=>n+Number(x.count),0)]].map(([id,title,num])=>`<button type="button" data-page="${id}"><span>${title}</span><b>${num}</b>${deskIcon("ChevronRight")}</button>`).join("")}</section>`;
+  }
+
+
   function showPage(pageId) {
     if (!$(pageId)) return;
     // Während des 5. Versuchs bleibt die Telefonliste offen, bis das Ergebnis gewählt ist
@@ -4126,6 +4262,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
     window.scrollTo({top:0,behavior:"instant"});
     const [title, sub] = (state.role === "boss" && BOSS_PAGE_TITLES[pageId]) || PAGE_TITLES[pageId] || [];
     if (title) { setText("pageTitle", title); setText("pageSub", sub); }
+    deskHeading(pageId);
     // Kontakte starten beim Öffnen immer zugeklappt.
     if (["telefon", "kundenarchiv"].includes(pageId) && state.callsLoaded) collapseCalls();
   }
@@ -4156,6 +4293,11 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
 
   // Mobil: Menü mit drei Balken – dieselben Punkte wie die Seitenleiste (je nach Rolle)
   function buildMobileMenu() {
+    if(state.role==="boss"&&$("deskNav")){
+      const mobile=$("mobileMenu");mobile.innerHTML=$("deskNav").innerHTML;
+      mobile.querySelectorAll("button,a,summary").forEach(a=>a.classList.add("mm-item"));
+      return;
+    }
     $("mobileMenu").innerHTML = $$(".nav > *").filter(el => {
       const role = el.dataset.role;
       return !role || role === "shared" || role === state.role;
@@ -4737,6 +4879,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
     renderChosenWorkdays();
     const host = $("widgetRaster");
     if (!host || state.role !== "boss") return;
+    deskMetrics();
     host.innerHTML = widgets.map(key => {
       widgetSize = (myPrefs.bossSizes || {})[key] || "normal";
       const w = WIDGETS[key], d = w.render();
@@ -9530,7 +9673,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
       try {
         for (let i = 0; i < localStorage.length; i++) {
           const key = localStorage.key(i);
-          if (!key || !key.startsWith("smartadm.cloud.v1.")) continue;
+          if (key!=="smartadm.cloud.v1."+state.bootstrappedFor) continue;
           const saved = JSON.parse(localStorage.getItem(key) || "null")?.doc;
           if (!saved) continue;
           ["termine", "auswertung", "provisionen", "provArchiv"].forEach(s => doc[s].push(...asArray(saved[s])));
@@ -12386,7 +12529,7 @@ $("soNews").onclick=()=>showWhatsNewDialog(false);
     document.documentElement.dataset.theme = dark ? "dark" : "light";
     try { localStorage.setItem(THEME_STORE, dark ? "dark" : "light"); } catch {}
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = dark ? "#12161B" : "#F3F5F6";
+    if (meta) meta.content = dark ? "#292c2e" : "#F3F5F6";
     $("themeBtn").setAttribute("aria-label", dark ? "Helles Design" : "Dunkles Design");
     $("themeBtn").title = dark ? "Helles Design" : "Dunkles Design";
     if (save && state.role) { myPrefs.theme = dark ? "dark" : "light"; saveMyPrefs(); }
@@ -13608,13 +13751,16 @@ $("soNews").onclick=()=>showWhatsNewDialog(false);
     state.role = role;
     document.body.dataset.officeRole = state.role;
     applyRoleLabels();
+    deskSetup();
     if (state.role === "boss") $("mitarbeiterSide").append($("addendumCard"), $("docsCard"));
 
     // Direktlink aus einer Benachrichtigung (?page=organisation) oder aktuelle Seite behalten
+    const directModule=new URLSearchParams(location.search).get("modul");
     const requested = resolvePage(new URLSearchParams(location.search).get("page"));
     const active = document.querySelector(".page.active")?.id;
     showPage([requested, active].find(pageAllowed) || homePage());
     if (requested) history.replaceState(null, "", location.pathname);
+    if(directModule&&state.role==="boss")window.deskModule.open(directModule);
 
     if (state.role === "boss") {
       loadMyPrefs().then(renderDashboardWidgets);
