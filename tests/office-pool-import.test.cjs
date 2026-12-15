@@ -170,16 +170,16 @@ test('Import prüft eigene Termine und Abschlüsse ohne Finanzwerte, normaler Sy
   try {
     db.exec(`CREATE TABLE s5_meta(user_id,rev);
       INSERT INTO s5_meta VALUES('kim',15);
-      CREATE TABLE s5_items(user_id,section,item_key,data,ord,version,deleted,rev);`);
+      CREATE TABLE s5_items(user_id,section,item_key,data,ord,version,deleted,rev,updated_at);`);
     let i = 0;
-    const insert = db.prepare("INSERT INTO s5_items VALUES(?,?,?,'{}',0,1,?,?)");
+    const insert = db.prepare("INSERT INTO s5_items VALUES(?,?,?,'{}',0,1,?,?,NULL)");
     for (const section of ['termine','auswertung','abstimmung','provisionen','provArchiv','banken','bma']) {
       insert.run('kim',section,'x',0,++i);
     }
     insert.run('andere','termine','fremd',0,8);
     insert.run('kim','termine','geloescht',1,9);
     const worker=fs.readFileSync(require('node:path').join(__dirname,'../cloudflare/smartadm-office-api/worker.js'),'utf8');
-    const ctx = vm.createContext({Response,corsHeaders:{},nonNegInt:n=>Number(n),stmt:(_,q,a)=>()=>({results:db.prepare(q).all(...a)})});
+    const ctx = vm.createContext({Response,berlinToday:()=>"2026-12-15",corsHeaders:{},nonNegInt:n=>Number(n),stmt:(_,q,a)=>()=>({results:db.prepare(q).all(...a)})});
     vm.runInContext(worker.slice(worker.indexOf('const s5ItemJson ='),worker.indexOf('function s5ParseOp(')),ctx);
     async function read(query) {
       const res = await ctx.s5Pull({env:{DB:{batch:stmts=>stmts.map(s=>s())}},userId:'kim',url:new URL('https://office.invalid/s5/pull?since=0'+query)});
@@ -188,11 +188,11 @@ test('Import prüft eigene Termine und Abschlüsse ohne Finanzwerte, normaler Sy
     assert.deepEqual((await read('&scope=appointments')).items.map(i=>[i.s,i.k]),[['termine','x'],['auswertung','x']]);
     assert.equal((await read('')).items.length,7);
     function save(user,section,id,d,deleted=0) {
-      db.prepare('INSERT INTO s5_items VALUES(?,?,?,?,0,1,?,?)').run(user,section,id,JSON.stringify(d),deleted,++i);
+      db.prepare('INSERT INTO s5_items VALUES(?,?,?,?,0,1,?,?,NULL)').run(user,section,id,JSON.stringify(d),deleted,++i);
     }
-    const a = {art:'abschluss',kunde:'West, Lina',betrag:98765,bssNeu:123456};
+    const a = {art:'abschluss',abschlussDatum:'2026-12-09',kunde:'West, Lina',betrag:98765,bssNeu:123456};
     const month = {monat:'2026-10',netto:45678,eintraege:[
-      {...a,kunde:'Ost, Max'}, {...a,art:'ausgabe'}, {...a,art:'einnahme'}
+      {...a,kunde:'Ost, Max',abschlussDatum:null}, {...a,art:'ausgabe'}, {...a,art:'einnahme'}
     ],festeAusgaben:[a]};
     save('kim','provisionen','p1',a);
     save('kim','provisionen','p2',{...a,art:'ausgabe'});
@@ -205,7 +205,14 @@ test('Import prüft eigene Termine und Abschlüsse ohne Finanzwerte, normaler Sy
     }
     const snapshot=await read('&scope=acquisition');
     assert.deepEqual(snapshot.items.map(i=>i.s),['termine','auswertung']);
-    assert.deepEqual(snapshot.commissions,[{kunde:'West, Lina',monat:null},{kunde:'Ost, Max',monat:'2026-10'}]);
+    assert.equal(snapshot.today,'2026-12-15');
+    assert.deepEqual(snapshot.commissions,[{kunde:'West, Lina',monat:null,datum:'2026-12-09'},{kunde:'Ost, Max',monat:'2026-10',datum:null}]);
+    const oldTime='2025-12-14T23:15:00.000Z';
+    const oldKey='p-'+Date.parse(oldTime).toString(36);
+    assert.equal(ctx.commissionForImport({entryId:oldKey+'ab'}).datum,oldTime);
+    assert.equal(ctx.commissionForImport({entryId:oldKey+'-2',monat:'2025-10'}).datum,null);
+    assert.equal(ctx.commissionForImport({entryId:oldKey+'ab',monat:'2025-10'}).datum,null);
+    assert.equal(ctx.commissionForImport({savedAt:'2026-11-01'}).datum,'2026-11-01');
     assert.doesNotMatch(JSON.stringify(snapshot),/98765|123456|45678/);
     const normal=await read('');
     assert.equal(normal.commissions,undefined);

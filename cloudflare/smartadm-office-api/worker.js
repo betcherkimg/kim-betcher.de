@@ -3492,6 +3492,16 @@ const s5Raw = body =>
     headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...corsHeaders }
   });
 
+// Ältere Provisionszeilen enthalten kein Tagesfeld. neueKennung("p") kodiert
+// Date.now() in den ersten acht Basis-36-Zeichen, dahinter steht ein Zufallswert.
+// Bei Monatsarchiven und migrierten IDs ist das Erfassungsdatum nicht maßgeblich.
+function commissionForImport({kunde,monat,datum,entryId,savedAt}) {
+  const match = /^p-([a-z0-9]{8})[a-z0-9]{1,2}$/.exec(entryId || "");
+  if (!datum && !monat && match) datum = new Date(parseInt(match[1],36)).toISOString();
+  if (!datum && !monat) datum = savedAt;
+  return {kunde,monat,datum:datum || null};
+}
+
 // Alles, was sich seit dem Stand „since“ geändert hat. since = 0 → kompletter Bestand.
 async function s5Pull({ env, userId, url }) {
   const since = nonNegInt(url.searchParams.get("since"), 0);
@@ -3511,12 +3521,14 @@ async function s5Pull({ env, userId, url }) {
       [userId, since])
   ];
   if (acquisition) queries.push(stmt(env,
-    `SELECT json_extract(data, '$.kunde') AS kunde, NULL AS monat
+    `SELECT json_extract(data, '$.kunde') AS kunde, NULL AS monat,
+            json_extract(data, '$.abschlussDatum') AS datum, json_extract(data, '$.id') AS entryId, updated_at AS savedAt
        FROM s5_items
       WHERE user_id = ? AND section = 'provisionen' AND deleted = 0
         AND json_extract(data, '$.art') = 'abschluss'
       UNION ALL
-     SELECT json_extract(e.value, '$.kunde') AS kunde, json_extract(a.data, '$.monat') AS monat
+     SELECT json_extract(e.value, '$.kunde') AS kunde, json_extract(a.data, '$.monat') AS monat,
+            json_extract(e.value, '$.abschlussDatum') AS datum, json_extract(e.value, '$.id') AS entryId, NULL AS savedAt
        FROM s5_items a, json_each(a.data, '$.eintraege') e
       WHERE a.user_id = ? AND a.section = 'provArchiv' AND a.deleted = 0
         AND e.type = 'object' AND json_extract(e.value, '$.art') = 'abschluss'`,
@@ -3524,7 +3536,7 @@ async function s5Pull({ env, userId, url }) {
   // Ein gemeinsamer Stand für Terminprotokolle und Monatsarchive.
   const [meta, items, commissions] = await env.DB.batch(queries);
   const rev = Number(meta.results?.[0]?.rev || 0);
-  const extra = acquisition ? `,"commissions":${JSON.stringify(commissions.results)}` : "";
+  const extra = acquisition ? `,"today":"${berlinToday()}","commissions":${JSON.stringify(commissions.results.map(commissionForImport))}` : "";
   return s5Raw(`{"rev":${rev},"items":[${(items.results || []).map(s5ItemJson).join(",")}]${extra}}`);
 }
 
