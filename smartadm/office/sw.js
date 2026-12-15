@@ -1,10 +1,10 @@
 /* SmartADM 5 Office – Service Worker
  * Bei jeder Änderung an dieser Datei VERSION erhöhen.
  */
-const VERSION = "office-v6-20261215-workspace-72";
+const VERSION = "office-v6-20261215-workspace-74";
 const SCOPE = "/smartadm/office/";
 const ICON = `${SCOPE}login/icon-192.png`;
-const SHELL = [SCOPE, ...["transition6.css?v=6","workspace6.css?v=62","labs6.css?v=70","kaertchen/kaertchen.css","login/icon-512.png","identity6.js?v=70","presentation.css?v=70","team6.css?v=70","login/icons.svg","login/icon-128.png","presentation.js?v=70"].map(path=>SCOPE+path), `${SCOPE}manifest.webmanifest`, `${SCOPE}week-planner.js`,`${SCOPE}absence-calendar.js?v=3`,`${SCOPE}regular-week.js?v=10`,`${SCOPE}guided-intro.js?v=70`, ICON];
+const SHELL = [SCOPE, ...["transition6.css?v=6","workspace6.css?v=62","labs6.css?v=70","kaertchen/kaertchen.css","login/icon-512.png","identity6.js?v=70","presentation.css?v=70","team6.css?v=70","login/icons.svg","login/icon-128.png","presentation.js?v=74"].map(path=>SCOPE+path), `${SCOPE}manifest.webmanifest`, `${SCOPE}week-planner.js`,`${SCOPE}absence-calendar.js?v=3`,`${SCOPE}regular-week.js?v=10`,`${SCOPE}guided-intro.js?v=70`, ICON];
 
 /* ---------- Installation & Aktualisierung ---------- */
 

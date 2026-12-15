@@ -33,7 +33,17 @@
     const customer=start.querySelector("#modeCustomer");
     const business=start.querySelector("#modeBusiness");
     let frame,loading,timeout;
+    // Let Chrome finish dispatching the key or pointer event in the sandbox
+    // before tearing down its document. Keep the opaque dialog mounted.
+    function requestReset(){
+      const previous=frame;
+      if(!previous)return;
+      customer.disabled=true;
+      previous.style.pointerEvents="none";
+      setTimeout(()=>{if(previous===frame)reset()},80);
+    }
     function reset(){
+      customer.disabled=false;
       clearTimeout(timeout);
       frame?.remove();frame=null;
       loading?.remove();loading=null;
@@ -47,7 +57,7 @@
       frame.setAttribute("sandbox","allow-scripts allow-modals");
       frame.referrerPolicy="no-referrer";
       frame.title="Kundenansicht mit Synergie-Rechner und SH-Tariftool";
-      const url=new URL("kundenansicht/index.html?v=72",scriptURL);
+      const url=new URL("kundenansicht/index.html?v=74",scriptURL);
       if(loadIntro)url.searchParams.set("start","beratung");
       url.searchParams.set("design",document.documentElement.dataset.theme==="dark"?"dunkel":"hell");
       loading=document.createElement("div");
@@ -82,11 +92,11 @@
         clearTimeout(timeout);
         loading?.remove();loading=null;
         frame.focus({preventScroll:true});
-      }else if(event.data==="smartoffice:beratung-ende")reset();
+      }else if(event.data==="smartoffice:beratung-ende")requestReset();
     }
     function isolate(e){
       e.stopImmediatePropagation();
-      if(e.key==="Escape"){e.preventDefault();if(frame)reset()}
+      if(e.key==="Escape"){e.preventDefault();if(frame)requestReset()}
     }
     customer.onclick=present;
     business.onclick=()=>{
@@ -98,7 +108,7 @@
       if(trigger?.isConnected)trigger.focus({preventScroll:true});
       resume();
     };
-    dialog.addEventListener("cancel",e=>{e.preventDefault();if(frame)reset()});
+    dialog.addEventListener("cancel",e=>{e.preventDefault();if(frame)requestReset()});
     window.addEventListener("message",receive);
     window.addEventListener("keydown",isolate,true);
     window.addEventListener("pagehide",reset);
