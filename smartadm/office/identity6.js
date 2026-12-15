@@ -15,6 +15,49 @@ if(location.pathname.startsWith(sales)&&parent!==window&&parent.deskModule&&pare
  return;
 }
 const keyName="smartoffice6.device",enc=new TextEncoder(),hex=b=>Array.from(new Uint8Array(b),v=>v.toString(16).padStart(2,"0")).join("");
+// Die Arbeit mit dem bisherigen Arbeitgeber endet nach der Serverzeit.
+let soTimer,soPending,soWasOpen=false;
+async function soCheck(){
+ if(soPending)return soPending;
+ soPending=(async()=>{
+   clearTimeout(soTimer);
+   const res=await fetch(api+"stand",{cache:"no-store",credentials:"omit",signal:AbortSignal.timeout(10000)});
+   if(!res.ok)throw Error();
+   const status=await res.json();
+   if(!status.closed){
+     soWasOpen=true;
+     soTimer=setTimeout(soCheck,Math.min(86400000,Math.max(150,status.cut-status.now)));
+     return;
+   }
+   document.documentElement.dataset.retired="true";
+   const digest=async id=>hex(await crypto.subtle.digest("SHA-256",enc.encode(id)));
+   const old=["smartadm.v1","smartadm.synergie","smartadm.widgets","smartadm.tarifwidget","smartadm.band","smartadm.prov-verborgen","smartadm.office.callView.v1","smartadm.office.callView.v2","kompass.tab"];
+   for(const storage of [localStorage,sessionStorage]){
+     for(const key of Object.keys(storage)){
+       const call="smartadm.office.calls.v1:",salesKey="smartadm.cloud.v1.";
+       if(old.includes(key) ||
+         (key.startsWith(salesKey)&&status.sales===await digest(key.slice(salesKey.length))) ||
+         (key.startsWith(call)&&status.calls.includes(await digest(key.slice(call.length))))){
+         storage.removeItem(key);
+       }
+     }
+   }
+   if(navigator.serviceWorker){
+     const registration=await navigator.serviceWorker.getRegistration(base).catch(()=>null);
+     if(registration?.getNotifications)for(const note of await registration.getNotifications().catch(()=>[])){
+       if(/call|contact|task|pool|sales/i.test(note.tag))note.close();
+     }
+   }
+   if(soWasOpen||document.querySelector("#salesModule")||new URLSearchParams(location.search).has("modul")){
+     if(!location.pathname.startsWith(signin))location.replace(base);
+   }
+ })().catch(()=>{soTimer=setTimeout(soCheck,60000)}).finally(()=>{soPending=null});
+ return soPending;
+}
+soCheck();
+addEventListener("online",soCheck);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)soCheck()});
+
 const target=()=>location.pathname.includes("/vertrieb/")?sales:base;
 const deviceId=()=>sessionStorage.getItem(keyName)||localStorage.getItem(keyName);
 const goLogin=()=>{sessionStorage.setItem("so6.dest",location.pathname+location.search);location.replace(signin)};
@@ -39,7 +82,7 @@ async function post(path,data,token){
  if(!response.ok)throw Object.assign(Error(r.error||"Bitte erneut versuchen."),{status:response.status});
  return r;
 }
-let live,refresh;
+let live,refresh,leaving=false;
 async function restore(){
  const id=deviceId();
  if(!id)return null;
@@ -53,7 +96,9 @@ async function restore(){
   return live=next;
  }catch(e){if(e.status===401)return null;throw e}
 }
-async function signOut(){
+async function signOut(options={}){
+ leaving=true;
+ try{
  const id=deviceId();
  if(id){
   if(!live||live.expires<=Date.now())await restore();
@@ -61,7 +106,10 @@ async function signOut(){
   await storage("delete",id);
  }
  localStorage.removeItem(keyName);sessionStorage.removeItem(keyName);live=null;
- channel?.postMessage("exit");location.replace(signin);
+ sessionStorage.removeItem("so6.dest");
+ channel?.postMessage("exit");
+ location.replace(options.customer===true?base+"kundenansicht/"+(document.documentElement.dataset.theme==="dark"?"?design=dunkel":""):signin);
+ }catch(error){leaving=false;throw error}
 }
 async function enter(email,password,secret,stay){
  sessionStorage.removeItem("so6.legacy");
@@ -138,10 +186,11 @@ window.OfficeIdentity={
    const {id,email,name}=live.user;
    this.user={id,firstName:name.split(" ")[0],lastName:name.split(" ").slice(1).join(" "),fullName:name,primaryEmailAddress:{emailAddress:email}};
    this.session={getToken:async()=>{
+     if(leaving)return null;
      if(live&&live.expires>Date.now()+60000)return live.token;
      refresh??=restore().finally(()=>refresh=null);
      const result=await refresh;
-     if(!result){goLogin();return null}
+     if(!result){if(!leaving)goLogin();return null}
      return result.token;
    }};
    this.loaded=true;

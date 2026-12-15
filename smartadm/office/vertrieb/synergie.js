@@ -579,7 +579,7 @@
     var zkText = bindung ? "Zinskosten Bank (" + e.bindung + " J. Zinsbindung)" : "Zinskosten Bank (gesamte Laufzeit)";
     var html = '';
 
-    html += '<div class="syn-vorteil' + (vorteil < 0 ? " negativ" : "") + '"><span>Dein Vorteil durch Variante 2</span><b>' + vorzeichen(vorteil) + '</b>'
+    html += '<div class="syn-vorteil' + (vorteil < 0 ? " negativ" : "") + '"><span>Berechnete Differenz · Variante 2 gegenüber Variante 1</span><b>' + vorzeichen(vorteil) + '</b>'
          +  '<small>' + (bindung ? "Betrachtung über die Zinsbindung von " + e.bindung + " Jahren" : "Betrachtung über die gesamte Laufzeit der Finanzierung")
          +  ' · ' + (bindung ? "gesamte Laufzeit: " : "nur Zinsbindung: ") + vorzeichen(anderer) + '</small></div>';
 
@@ -720,7 +720,7 @@
       + '<div><b>Kunde</b><span>' + h(foerdText) + '</span></div>'
       + '</section>'
       + tabelle
-      + '<div class="vorteil' + (r.vorteil < 0 ? " neg" : "") + '"><div><span>Ihr Vorteil durch Variante 2</span><small>über die gesamte Laufzeit · nur Zinsbindung (' + e.bindung + ' J.): ' + vorzeichen(r.vorteilBindung) + '</small></div><b>' + vorzeichen(r.vorteil) + '</b></div>'
+      + '<div class="vorteil' + (r.vorteil < 0 ? " neg" : "") + '"><div><span>Berechnete Differenz · Variante 2 gegenüber Variante 1</span><small>über die gesamte Laufzeit · nur Zinsbindung (' + e.bindung + ' J.): ' + vorzeichen(r.vorteilBindung) + '</small></div><b>' + vorzeichen(r.vorteil) + '</b></div>'
       + foerd
       + '<section class="hinweise">'
       + '<p><b>Annahmen:</b> ETF-Rendite ' + proz(e.rendite, 2) + ' p. a. gleichbleibend, monatliche Besparung. Bankdarlehen mit ' + proz(e.tilgung, 2) + ' Anfangstilgung, Sollzins nach der Zinsbindung unverändert. '

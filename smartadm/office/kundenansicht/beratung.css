@@ -1,0 +1,31 @@
+@font-face{font-family:Archivo;src:url(../login/archivo-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--accent:#11685e;--accent-hi:#11574d;--accent-wash:#ddf0eb;--ink-faint:#596a77;--shadow:none}
+body{font-family:Archivo,Arial,sans-serif}
+[hidden]{display:none!important}
+header{background:var(--surface);border-bottom:1px solid var(--line)}
+.leiste,.wrap,.intro{width:min(1112px,100%);margin:auto;padding:0 clamp(14px,3vw,26px)}
+.leiste,.signet,.intro,nav,.block-head,.head-tools{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.leiste{min-height:74px;padding-block:12px;flex-wrap:wrap}
+.signet{font-weight:650;font-size:18px}
+nav{gap:4px;padding:4px;border-radius:12px;background:var(--ground)}
+nav button,#ende{border:1px solid transparent;color:var(--ink-soft);font-weight:550;font-size:14px;background:none;border-radius:8px;min-height:42px;padding:0 16px}
+nav button[aria-pressed=true]{color:var(--accent);border-color:var(--line);background:var(--surface)}
+#ende,.syn-karte,.syn-foerd,.t-gruppe,.filter,.syn-variante{border:1px solid var(--line)}
+.intro{margin:28px auto 16px}
+h1{font-size:clamp(24px,3vw,32px);letter-spacing:-.9px;line-height:1.15;margin:0 0 6px}
+p{margin:0;color:var(--ink-soft);font-size:14px}
+.wrap{padding-bottom:45px}
+.block-head{margin-bottom:20px;flex-wrap:wrap}
+.head-tools{gap:8px;flex-wrap:wrap}
+.btn{border-radius:8px;padding:10px 14px;font-size:14px;min-height:42px}
+.filter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;padding:18px;background:var(--surface);border-radius:13px;margin:12px 0 18px}
+.filter-feld label{color:var(--ink-soft);font-size:14px}
+.filter-feld select{display:block;width:100%;margin-top:5px;border:1px solid var(--line);color:var(--ink);background:var(--ground);border-radius:8px;font:inherit;padding:12px}
+dialog{background:var(--surface);color:var(--ink);border:1px solid var(--line);padding:24px;width:min(410px,94vw);border-radius:14px}
+dialog h2{margin-top:0;font-size:21px}
+dialog .head-tools{margin-top:20px;justify-content:flex-end}
+dialog::backdrop{background:#121c27a6}
+[data-theme=dark] .btn:not(.btn-quiet){color:var(--jl-tinte)}
+[data-theme=dark] .signet img{filter:grayscale(1) brightness(3)}
+[data-theme=dark] .syn-hinweise{color:var(--gelb)}
+@media(max-width:780px){nav{order:3;width:100%}nav button{flex:1;padding:0 3px;font-size:13px}.intro{margin-top:22px;align-items:flex-start;flex-wrap:wrap}.filter{grid-template-columns:1fr}.btn{font-size:13px}.signet{gap:7px}.syn-zeile{flex-wrap:wrap}}

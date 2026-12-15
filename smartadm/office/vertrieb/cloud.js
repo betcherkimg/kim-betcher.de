@@ -959,6 +959,7 @@
   }
 
   root.SmartCloud = {
+    pending:()=>Boolean(motor?.offen()),
     Kern,
     geaendert: () => { if (motor) motor.geaendert(); },
     // Strg+S: sofort abgleichen

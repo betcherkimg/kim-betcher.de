@@ -2251,9 +2251,9 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
 @media (max-width:640px){.mf-step{flex-wrap:wrap}.mf-act{width:100%;justify-content:flex-start;padding-left:38px}}
 </style>
 <link rel="stylesheet" href="../date-inputs.css">
-<link rel="stylesheet" href="transition6.css?v=6"><link rel="stylesheet" href="workspace6.css?v=62"><link rel="stylesheet" href="kaertchen/kaertchen.css"><link rel="stylesheet" href="labs6.css?v=62"><script defer src="kaertchen/kaertchen.js"></script></head>
+<link rel="stylesheet" href="transition6.css?v=6"><link rel="stylesheet" href="workspace6.css?v=62"><link rel="stylesheet" href="kaertchen/kaertchen.css"><link rel="stylesheet" href="labs6.css?v=63"><script defer src="kaertchen/kaertchen.js"></script></head>
 
-<body class="auth-pending"><div hidden><figure id="deskFigure" class="figur" data-figur="gefuege" aria-hidden="true"><img class="figur-gross" src="kaertchen/stills/gefuege-gross.webp" width="1440" height="960" alt="" loading="lazy" decoding="async"><img class="figur-klein" src="kaertchen/stills/gefuege-klein.webp" width="680" height="453" alt="" loading="lazy" decoding="async"></figure></div>
+<body class="auth-pending"><div hidden><figure id="deskFigure" class="figur" data-figur="gefuege" role="img" aria-label="Sieben Formen ergeben das Zeichen von Juschkin Labs."><img class="figur-gross" src="kaertchen/stills/gefuege-gross.webp" width="1440" height="960" alt="" loading="lazy" decoding="async"><img class="figur-klein" src="kaertchen/stills/gefuege-klein.webp" width="680" height="453" alt="" loading="lazy" decoding="async"></figure></div>
 
 <!-- ================= Login ================= -->
 <div id="loginView">
@@ -3030,6 +3030,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
           <form id="taskRequestForm">
             <div class="form-grid">
               <div class="field full"><label for="requestTitle">Worum geht es?</label><input id="requestTitle" type="text" maxlength="160" required placeholder="z. B. Kunde wünscht Rückruf"></div>
+              <label class="shMark"><input type="checkbox" id="requestLegacy"> Kundenbezug Schwäbisch Hall · Löschung am 01.03.2027</label>
               <div class="field full"><label for="requestDescription">Details (optional)</label><textarea id="requestDescription" rows="3" maxlength="2000" placeholder="Name, Telefonnummer, Anliegen, Wunschzeit"></textarea></div>
               <div class="field"><label for="requestPriority">Dringlichkeit</label>
                 <select id="requestPriority"><option value="normal">Normal</option><option value="high">Dringend</option><option value="low">Hat Zeit</option></select></div>
@@ -3252,6 +3253,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
               <div class="field"><label for="taskPriority">Priorität</label>
                 <select id="taskPriority"><option value="normal">Normal</option><option value="high">Hoch</option><option value="low">Niedrig</option></select></div>
               <div class="field full"><label for="taskTitle">Aufgabe</label><input id="taskTitle" type="text" maxlength="160" required placeholder="z. B. Rückrufliste für Freitag vorbereiten"></div>
+              <label class="shMark"><input type="checkbox" id="taskLegacy"> Kundenbezug Schwäbisch Hall · Löschung am 01.03.2027</label>
               <div class="field full"><label for="taskDescription">Beschreibung</label><input id="taskDescription" type="text" maxlength="2000" placeholder="Optionaler Hinweis"></div>
               <div class="field"><label for="taskDueDate">Fällig bis</label><input id="taskDueDate" type="date"></div>
             </div>
@@ -3752,7 +3754,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
 </dialog>
 
 <script defer src="vendor/html2pdf.min.js" integrity="sha384-VGr7TCa4NLwA0aENl4mc9NMvj4eIE/OIbntSpfqvdOuoxUhrB7ZDtWskMdnfar5e" crossorigin="anonymous"></script>
-<script src="/smartadm/office/identity6.js?v=62"></script>
+<script src="/smartadm/office/identity6.js?v=63"></script>
 
 <script src="../date-inputs.js"></script>
 <script src="week-planner.js"></script>
@@ -4186,7 +4188,19 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
     field.insertAdjacentHTML("beforebegin",`<strong class="deskDivision">${title}</strong>`);
    }
    $("mitarbeiter").querySelector(".person-bar").insertAdjacentHTML("afterbegin",`<span class="deskAvatar">${deskIcon("UserRound")}</span>`);
-   document.querySelector(".top-actions").insertAdjacentHTML("afterbegin",`<button id="deskFind" type="button">${deskIcon("Search")}Suchen <kbd>Strg K</kbd></button>`);
+   document.querySelector(".top-actions").insertAdjacentHTML("afterbegin",`<button id="clientMode" disabled title="Kundenansicht" aria-label="Kundenansicht" type="button">${deskIcon("Monitor")}<span>Kundenansicht</span></button><button id="deskFind" type="button">${deskIcon("Search")}Suchen <kbd>Strg K</kbd></button>`);
+   $("clientMode").onclick=async()=>{
+     if(document.documentElement.hasAttribute("data-retired"))return;
+     if(frame?.contentWindow?.SmartCloud?.pending?.()){
+       toast("Der Vertrieb speichert noch. Bitte kurz warten.");return;
+     }
+     if(!confirm("Kundenansicht starten? Office wird auf diesem Gerät abgemeldet. Speichere vorher offene Eingaben. Für die Rückkehr brauchst du dein Passwort."))return;
+     const button=$("clientMode");button.disabled=true;
+     try{
+       if(window.OfficeIdentity===window.Clerk)await OfficeIdentity.signOut({redirectUrl:location.origin+"/smartadm/office/kundenansicht/"});
+       else await OfficeIdentity.signOut({customer:true});
+     }catch{button.disabled=false;toast("Office konnte nicht gesperrt werden. Prüfe bitte die Verbindung.")}
+   };
    const finder=document.createElement("dialog");finder.id="deskSearch";
    finder.innerHTML=`<form method="dialog"><div>${deskIcon("Search")}<input type="search" aria-label="Bereich suchen" placeholder="Bereich oder Funktion suchen" autocomplete="off"><button type="submit" aria-label="Schließen">${deskIcon("X")}</button></div></form><section></section>`;
    document.body.append(finder);
@@ -4238,6 +4252,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
 
   function showPage(pageId) {
     if (!$(pageId)) return;
+    if(document.documentElement.hasAttribute("data-retired")&&["telefon","kundenarchiv","termine","deskSales"].includes(pageId))pageId=homePage();
     // Während des 5. Versuchs bleibt die Telefonliste offen, bis das Ergebnis gewählt ist
     if (pageId !== "telefon" && document.body.classList.contains("final-modus")) pageId = "telefon";
     $$(".nav button").forEach(b => b.classList.toggle("active", b.dataset.page === pageId));
@@ -7512,11 +7527,12 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
       try {
         await api("/admin/tasks", "POST", {
           assigned_to: $("taskEmployeeSelect").value,
-          title: $("taskTitle").value.trim(),
+          title: ($("taskLegacy").checked?"[BSH] ":"")+$("taskTitle").value.trim(),
           description: $("taskDescription").value.trim(),
           due_date: $("taskDueDate").value || null,
           priority: $("taskPriority").value
         });
+        $("taskLegacy").checked=false;
         ["taskTitle", "taskDescription", "taskDueDate"].forEach(id => ($(id).value = ""));
         $("taskPriority").value = "normal";
         closeDialog($("taskDialog"));
@@ -7552,6 +7568,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
     chip.addEventListener("click", () => {
       if (chip.dataset.taskTemplate === "numbers") return openNumbersDialog();
       const t = TASK_TEMPLATES[chip.dataset.taskTemplate]();
+      $("requestLegacy").checked=true;
       $("requestTitle").value = t.title;
       $("requestDescription").value = t.description;
       $("requestPriority").value = t.priority;
@@ -7572,11 +7589,12 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
     withBusy(event.submitter, async () => {
       try {
         await sendTaskToBoss({
-          title: $("requestTitle").value.trim(),
+          title: ($("requestLegacy").checked?"[BSH] ":"")+$("requestTitle").value.trim(),
           description: $("requestDescription").value.trim(),
           priority: $("requestPriority").value,
           due_date: $("requestDueDate").value || null
         });
+        $("requestLegacy").checked=false;
         ["requestTitle", "requestDescription", "requestDueDate"].forEach(id => ($(id).value = ""));
         $("requestPriority").value = "normal";
         toast("An Kim gesendet ✓");
@@ -8176,6 +8194,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
   const callStoreKey = () => `smartadm.office.calls.v1:${state.bootstrappedFor || "none"}`;
 
   function restoreCallStore() {
+    if(document.documentElement.hasAttribute("data-retired"))return;
     try {
       const saved = JSON.parse(localStorage.getItem(callStoreKey()) || "{}");
       state.callDrafts = saved.notes && typeof saved.notes === "object" ? saved.notes : {};
@@ -8187,6 +8206,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
   }
 
   function saveCallStore() {
+    if(document.documentElement.hasAttribute("data-retired"))return;
     try {
       localStorage.setItem(callStoreKey(), JSON.stringify({ notes: state.callDrafts, finalDial: [...state.finalDial] }));
     } catch {}
@@ -13775,6 +13795,7 @@ $("soNews").onclick=()=>showWhatsNewDialog(false);
       loadMyPayslips();
     }
     await Promise.all([loadTasks(), loadBranches(), loadCalls()]);
+    if(state.role==="boss"&&$("clientMode"))$("clientMode").disabled=false;
     initPush();
     weeklyPlanningReady = false;
     await showWhatsNew();
