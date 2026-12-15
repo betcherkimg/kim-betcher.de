@@ -5619,7 +5619,17 @@ async function saveKompass({ request, env, userId }) {
 }
 
 // target: true → Admin-Route, die ?user_id= benötigt (wird zu ctx.owner)
+// This is the advisor's public-facing introduction. Never include Office records here.
+async function advisorIntro({env,userId}){
+  if (!isBoss(env,userId) || !s5Allowed(env,userId) || userId!==S5_USER_ID) return err("Kein Zugriff.",403);
+  if (so6Closed()) return err("Der Beratungsbereich wurde geschlossen.",410);
+  const row=await first(env,"SELECT profile FROM so6_advice WHERE owner=?",userId);
+  if(!row)return err("Beratung derzeit nicht verfügbar.",404);
+  return new Response(row.profile,{headers:{...corsHeaders,"Content-Type":"application/json; charset=utf-8","Cache-Control":"private, no-store"}});
+}
+
 const routes = [
+  route("GET", "/admin/beratung", advisorIntro),
   route("GET", "/admin/kompass", getKompass),
   route("PUT", "/admin/kompass", saveKompass),
   route("GET","/admin/payroll-preparation",getPayrollPreparation,{target:true}),
@@ -6040,6 +6050,7 @@ async function so6Retire(env) {
   if (!isBoss(env,owner) || !s5Allowed(env,owner)) throw Error("Unerwartetes Archivkonto");
   await run(env, "CREATE TABLE IF NOT EXISTS so6_retirement(id INTEGER PRIMARY KEY,finished_at TEXT NOT NULL)");
   if (await first(env, "SELECT 1 FROM so6_retirement WHERE id=1")) return;
+  await run(env,"CREATE TABLE IF NOT EXISTS so6_advice(owner TEXT PRIMARY KEY, profile TEXT NOT NULL)");
   const scoped = sql => stmt(env,sql,[owner]);
   // Die 12 geprüften manuellen Aufgaben, Kundenrückmeldungen und explizit markierte Folgeaufgaben.
   // Keine pauschale Löschung von Freitext, Abrechnungen, Systemaufgaben oder Mitarbeiterkonten.
@@ -6063,6 +6074,7 @@ async function so6Retire(env) {
     stmt(env,`DELETE FROM office_branches WHERE NOT EXISTS
       (SELECT 1 FROM office_calls WHERE branch_id=office_branches.id)
       AND NOT EXISTS (SELECT 1 FROM office_call_pool WHERE branch_id=office_branches.id)`),
+    scoped("DELETE FROM so6_advice WHERE owner=?"),
     scoped("DELETE FROM s5_items WHERE user_id=?"),
     scoped("DELETE FROM s5_meta WHERE user_id=?"),
     scoped("DELETE FROM kompass_state WHERE clerk_user_id=?")

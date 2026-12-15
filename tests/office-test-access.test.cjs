@@ -30,3 +30,22 @@ test("Testprofil sieht nur eigene Pakete und kann keine Teamkontakte nehmen",asy
   assert.equal(db.prepare("SELECT count(*) n FROM office_calls").get().n,0);
  }finally{db.close()}
 });
+test("Persönliche Beratung ist auf den ursprünglichen Inhaber und den Übergangszeitraum begrenzt",async()=>{
+ const code=fs.readFileSync("cloudflare/smartadm-office-api/worker.js","utf8");
+ const scope=vm.createContext({Response,Request,TextEncoder,TextDecoder,URL,Intl,crypto:require("node:crypto").webcrypto});
+ vm.runInContext(code.replace("export default {","globalThis.worker = {")+
+   ';globalThis.owner=S5_USER_ID;Date.now=()=>1803855599999;',scope);
+ let queries=0;
+ const env={BOSS_USER_ID:scope.owner,DB:{prepare(){return {bind(id){
+    queries++;assert.equal(id,scope.owner);return {first(){return {profile:'{"name":"Demo"}'}}};
+ }}}}};
+ for(const userId of ["employee","partner","admin"]){
+   assert.equal((await scope.advisorIntro({env:{...env,BOSS_USER_ID:userId},userId})).status,403);
+ }
+ const result=await scope.advisorIntro({env,userId:scope.owner});
+ assert.match(result.headers.get("Cache-Control"),/no-store/);
+ assert.deepEqual(await result.json(),{name:"Demo"});
+ vm.runInContext("Date.now=()=>1803855600000",scope);
+ assert.equal((await scope.advisorIntro({env,userId:scope.owner})).status,410);
+ assert.equal(queries,1);
+});
