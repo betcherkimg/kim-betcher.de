@@ -55,3 +55,7 @@ aside svg{width:240px;left:auto;right:-18px;opacity:.65}
 footer{display:none}
 section{align-items:start;padding:clamp(30px,8vh,80px) 22px}
 }
+html[data-theme=dark] #content .caption{color:var(--jl-messing)}
+html[data-theme=dark] #content .caption::before{background:currentColor}
+html[data-theme=dark] #content .check input{accent-color:var(--jl-messing)}
+html[data-theme=dark] #content input:focus{outline-color:var(--jl-messing);border-color:var(--jl-messing);box-shadow:0 0 0 3px #d7c79129}
