@@ -164,7 +164,7 @@ test('Bausparnummer, Rufnummer im Gesprächsverlauf und Name in umgekehrter Reih
   assert.equal(m.ids.length,3);assert.equal(m.reasons.join(','),'Name,Telefon,Bausparnummer');
 });
 
-test('Importabfrage liefert ausschließlich eigene aktive und archivierte Termine, normaler Sync bleibt vollständig', async () => {
+test('Import prüft eigene Termine und Abschlüsse ohne Finanzwerte, normaler Sync bleibt vollständig', async () => {
   const { DatabaseSync } = require('node:sqlite');
   const db = new DatabaseSync(':memory:');
   try {
@@ -183,9 +183,32 @@ test('Importabfrage liefert ausschließlich eigene aktive und archivierte Termin
     vm.runInContext(worker.slice(worker.indexOf('const s5ItemJson ='),worker.indexOf('function s5ParseOp(')),ctx);
     async function read(query) {
       const res = await ctx.s5Pull({env:{DB:{batch:stmts=>stmts.map(s=>s())}},userId:'kim',url:new URL('https://office.invalid/s5/pull?since=0'+query)});
-      return (await res.json()).items;
+      return res.json();
     }
-    assert.deepEqual((await read('&scope=appointments')).map(i=>[i.s,i.k]),[['termine','x'],['auswertung','x']]);
-    assert.equal((await read('')).length,7);
+    assert.deepEqual((await read('&scope=appointments')).items.map(i=>[i.s,i.k]),[['termine','x'],['auswertung','x']]);
+    assert.equal((await read('')).items.length,7);
+    function save(user,section,id,d,deleted=0) {
+      db.prepare('INSERT INTO s5_items VALUES(?,?,?,?,0,1,?,?)').run(user,section,id,JSON.stringify(d),deleted,++i);
+    }
+    const a = {art:'abschluss',kunde:'West, Lina',betrag:98765,bssNeu:123456};
+    const month = {monat:'2026-10',netto:45678,eintraege:[
+      {...a,kunde:'Ost, Max'}, {...a,art:'ausgabe'}, {...a,art:'einnahme'}
+    ],festeAusgaben:[a]};
+    save('kim','provisionen','p1',a);
+    save('kim','provisionen','p2',{...a,art:'ausgabe'});
+    save('kim','provisionen','p3',{...a,art:'einnahme'});
+    save('kim','provArchiv','archive',month);
+    save('kim','abstimmung','b',month);
+    for(const [section,data] of [['provisionen',a],['provArchiv',month]]) {
+      save('andere',section,'fremd',data);
+      save('kim',section,'geloescht',data,1);
+    }
+    const snapshot=await read('&scope=acquisition');
+    assert.deepEqual(snapshot.items.map(i=>i.s),['termine','auswertung']);
+    assert.deepEqual(snapshot.commissions,[{kunde:'West, Lina',monat:null},{kunde:'Ost, Max',monat:'2026-10'}]);
+    assert.doesNotMatch(JSON.stringify(snapshot),/98765|123456|45678/);
+    const normal=await read('');
+    assert.equal(normal.commissions,undefined);
+    assert.deepEqual(normal.items.find(i=>i.s==='provArchiv' && i.k==='archive').d,month);
   } finally {db.close()}
 });

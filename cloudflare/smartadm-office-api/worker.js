@@ -3496,10 +3496,11 @@ const s5Raw = body =>
 async function s5Pull({ env, userId, url }) {
   const since = nonNegInt(url.searchParams.get("since"), 0);
 
-  // Der Paketimport braucht nur laufende und archivierte Termine des angemeldeten Kontos.
-  const appointmentsOnly = url.searchParams.get("scope") === "appointments";
-  // Zähler und Einträge in einer Transaktion lesen, damit der Stand zusammenpasst.
-  const [meta, items] = await env.DB.batch([
+  const scope = url.searchParams.get("scope");
+  const acquisition = scope === "acquisition";
+  const appointmentsOnly = acquisition || scope === "appointments";
+  // Beim Import nur eigene Termine und Namen von Abschlüssen abfragen, nie Beträge oder Ausgaben.
+  const queries = [
     stmt(env, "SELECT rev FROM s5_meta WHERE user_id = ?", [userId]),
     stmt(env,
       `SELECT section, item_key, data, ord, version, deleted
@@ -3508,10 +3509,23 @@ async function s5Pull({ env, userId, url }) {
        ${appointmentsOnly ? "AND section IN ('termine', 'auswertung')" : ""}
        ORDER BY rev ASC, section ASC, ord ASC`,
       [userId, since])
-  ]);
-
+  ];
+  if (acquisition) queries.push(stmt(env,
+    `SELECT json_extract(data, '$.kunde') AS kunde, NULL AS monat
+       FROM s5_items
+      WHERE user_id = ? AND section = 'provisionen' AND deleted = 0
+        AND json_extract(data, '$.art') = 'abschluss'
+      UNION ALL
+     SELECT json_extract(e.value, '$.kunde') AS kunde, json_extract(a.data, '$.monat') AS monat
+       FROM s5_items a, json_each(a.data, '$.eintraege') e
+      WHERE a.user_id = ? AND a.section = 'provArchiv' AND a.deleted = 0
+        AND e.type = 'object' AND json_extract(e.value, '$.art') = 'abschluss'`,
+    [userId, userId]));
+  // Ein gemeinsamer Stand für Terminprotokolle und Monatsarchive.
+  const [meta, items, commissions] = await env.DB.batch(queries);
   const rev = Number(meta.results?.[0]?.rev || 0);
-  return s5Raw(`{"rev":${rev},"items":[${(items.results || []).map(s5ItemJson).join(",")}]}`);
+  const extra = acquisition ? `,"commissions":${JSON.stringify(commissions.results)}` : "";
+  return s5Raw(`{"rev":${rev},"items":[${(items.results || []).map(s5ItemJson).join(",")}]${extra}}`);
 }
 
 function s5ParseOp(op) {
