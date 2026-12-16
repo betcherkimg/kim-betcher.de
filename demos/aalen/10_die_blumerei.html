@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" class="gesperrt">
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
@@ -113,8 +113,13 @@ form:focus{outline:none}
 
 .hero{background:#f4e3d6}.shot{border-radius:50% 0 0 0}.brand{font-style:italic;font-size:28px}.hero h1{font-size:6.4vw}.gallery figure:first-child img{border-radius:50% 50% 0 0}@media(max-width:900px){.hero h1{font-size:13vw}.shot{border-radius:50% 0 0 0}}#anfrage label:has(input:not([type=radio])){flex-wrap:wrap}#angebot figure:nth-child(2){margin-top:0}#angebot .gallery{align-items:center}#angebot .pick span{font:italic 24px Georgia,serif}
 </style>
+
+<script defer src="https://clerk.kim-betcher.de/npm/@clerk/ui@1/dist/ui.browser.js" crossorigin="anonymous"></script><script defer crossorigin="anonymous" data-clerk-publishable-key="pk_live_Y2xlcmsua2ltLWJldGNoZXIuZGUk" src="https://clerk.kim-betcher.de/npm/@clerk/clerk-js@6/dist/clerk.browser.js"></script><script defer src="/demos/zugang.js"></script>
+<style>#zugang{display:none}.gesperrt body{display:block!important;margin:0!important;padding:0!important;background:#f6f2ea!important;overflow:auto!important}.gesperrt body>*:not(#zugang){display:none!important}.gesperrt #zugang{display:flex;flex-direction:column;align-items:center;gap:18px;min-height:100vh;padding:56px 16px;background:#f6f2ea;color:#1b1a17;font:16px/1.5 system-ui,sans-serif;text-align:center}#zugang b{font-size:22px}#zugang p{color:#6b665c}</style>
 </head>
 <body>
+<div id="zugang"><b>Kim Betcher · Entwürfe</b><p>Anmeldung wird geladen …</p><div class="login"></div></div>
+
 <header>
 <a class="brand" href="#"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 16C6 -3 42 -3 24 16C41 -2 53 24 32 24C55 25 39 48 27 31C40 52 8 52 21 31C6 48 -5 25 16 24C-6 22 9 -3 24 16ZM24 18a6 6 0 1 0 .1 0"/></svg><div>Die Blumerei<small>Susanne Marterer</small></div></a>
 <nav><a href="#angebot">Floristik</a><a href="#anfrage">Blumen anfragen</a><a href="#kontakt">Kontakt</a></nav><a class="call" href="tel:+49736162535" aria-label="Anrufen unter 07361 62535"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3h3l2 5-2 2q2 4 6 6l2-2 5 2v3q0 3-4 2Q5 18 3 6Q3 3 5 3Z"/></svg><span>07361 62535</span></a>

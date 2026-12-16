@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" class="gesperrt">
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
@@ -113,8 +113,13 @@ form:focus{outline:none}
 
 header{border-bottom:1px solid var(--rule)}.brand{letter-spacing:-.02em}h1{font-size:clamp(60px,6.6vw,112px)}.hero em{font-style:normal}@media(max-width:900px){h1{font-size:13vw}.hero{background:#14273e}.shot{height:56vw;border-bottom:4px solid var(--accent)}}#angebot .pick span{font-family:Georgia,serif;font-size:22px}#anfrage form{border-top:3px solid var(--accent)}
 </style>
+
+<script defer src="https://clerk.kim-betcher.de/npm/@clerk/ui@1/dist/ui.browser.js" crossorigin="anonymous"></script><script defer crossorigin="anonymous" data-clerk-publishable-key="pk_live_Y2xlcmsua2ltLWJldGNoZXIuZGUk" src="https://clerk.kim-betcher.de/npm/@clerk/clerk-js@6/dist/clerk.browser.js"></script><script defer src="/demos/zugang.js"></script>
+<style>#zugang{display:none}.gesperrt body{display:block!important;margin:0!important;padding:0!important;background:#f6f2ea!important;overflow:auto!important}.gesperrt body>*:not(#zugang){display:none!important}.gesperrt #zugang{display:flex;flex-direction:column;align-items:center;gap:18px;min-height:100vh;padding:56px 16px;background:#f6f2ea;color:#1b1a17;font:16px/1.5 system-ui,sans-serif;text-align:center}#zugang b{font-size:22px}#zugang p{color:#6b665c}</style>
 </head>
 <body>
+<div id="zugang"><b>Kim Betcher · Entwürfe</b><p>Anmeldung wird geladen …</p><div class="login"></div></div>
+
 <header>
 <a class="brand" href="#"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16L24 4L45 16ZM6 21H42M10 24V38M19 24V38M29 24V38M38 24V38M5 42H43"/></svg><div>Bayrhammer &amp; Kollegen<small>Anwältehaus</small></div></a>
 <nav><a href="#angebot">Rechtsgebiete</a><a href="#anfrage">Rechtsgebiet finden</a><a href="#kontakt">Kontakt</a></nav><a class="call" href="tel:+49736156090" aria-label="Anrufen unter 07361 56090"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3h3l2 5-2 2q2 4 6 6l2-2 5 2v3q0 3-4 2Q5 18 3 6Q3 3 5 3Z"/></svg><span>07361 56090</span></a>

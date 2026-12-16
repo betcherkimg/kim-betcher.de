@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" class="gesperrt">
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
@@ -113,8 +113,13 @@ form:focus{outline:none}
 
 .shot{border-radius:0 100px 0 0}.go{background:#ccf46e;color:#132f22}.hero+.line{background:#123532;color:white;padding:25px 5%;width:100%;max-width:none}h1 em{font-style:italic}@media(max-width:900px){.shot{width:94%}}@media(min-width:901px){#angebot{grid-template-columns:42% 51%}#angebot .gallery{order:2}}#anfrage label:has(input[type=checkbox]:checked){text-decoration:line-through}#anfrage input[type=checkbox]{accent-color:#17513d}
 </style>
+
+<script defer src="https://clerk.kim-betcher.de/npm/@clerk/ui@1/dist/ui.browser.js" crossorigin="anonymous"></script><script defer crossorigin="anonymous" data-clerk-publishable-key="pk_live_Y2xlcmsua2ltLWJldGNoZXIuZGUk" src="https://clerk.kim-betcher.de/npm/@clerk/clerk-js@6/dist/clerk.browser.js"></script><script defer src="/demos/zugang.js"></script>
+<style>#zugang{display:none}.gesperrt body{display:block!important;margin:0!important;padding:0!important;background:#f6f2ea!important;overflow:auto!important}.gesperrt body>*:not(#zugang){display:none!important}.gesperrt #zugang{display:flex;flex-direction:column;align-items:center;gap:18px;min-height:100vh;padding:56px 16px;background:#f6f2ea;color:#1b1a17;font:16px/1.5 system-ui,sans-serif;text-align:center}#zugang b{font-size:22px}#zugang p{color:#6b665c}</style>
 </head>
 <body>
+<div id="zugang"><b>Kim Betcher · Entwürfe</b><p>Anmeldung wird geladen …</p><div class="login"></div></div>
+
 <header>
 <a class="brand" href="#"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 31Q15 4 25 21T44 13M4 41Q14 14 24 31T43 23M23 10a4 4 0 1 0 0-8a4 4 0 1 0 0 8"/></svg><div>Michael Rehor<small>Physiotherapie</small></div></a>
 <nav><a href="#angebot">Erster Termin</a><a href="#anfrage">Termin anfragen</a><a href="#kontakt">Kontakt</a></nav><a class="call" href="tel:+4973615006063" aria-label="Anrufen unter 07361 5006063"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3h3l2 5-2 2q2 4 6 6l2-2 5 2v3q0 3-4 2Q5 18 3 6Q3 3 5 3Z"/></svg><span>07361 5006063</span></a>

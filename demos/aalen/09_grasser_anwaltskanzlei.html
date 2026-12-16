@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" class="gesperrt">
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
@@ -113,8 +113,13 @@ form:focus{outline:none}
 
 .hero{background:#e2e9df}.brand{text-transform:uppercase;letter-spacing:.1em}.shot{height:clamp(500px,40vw,680px)}.hero em{font-style:normal}.intro{border-left:4px solid var(--accent)}@media(max-width:900px){.shot{height:58vw}.intro{border:0}.line{border-left:3px solid;padding-left:14px}}#angebot .pick{padding:15px 0}#anfrage form{border-left:4px solid var(--accent)}
 </style>
+
+<script defer src="https://clerk.kim-betcher.de/npm/@clerk/ui@1/dist/ui.browser.js" crossorigin="anonymous"></script><script defer crossorigin="anonymous" data-clerk-publishable-key="pk_live_Y2xlcmsua2ltLWJldGNoZXIuZGUk" src="https://clerk.kim-betcher.de/npm/@clerk/clerk-js@6/dist/clerk.browser.js"></script><script defer src="/demos/zugang.js"></script>
+<style>#zugang{display:none}.gesperrt body{display:block!important;margin:0!important;padding:0!important;background:#f6f2ea!important;overflow:auto!important}.gesperrt body>*:not(#zugang){display:none!important}.gesperrt #zugang{display:flex;flex-direction:column;align-items:center;gap:18px;min-height:100vh;padding:56px 16px;background:#f6f2ea;color:#1b1a17;font:16px/1.5 system-ui,sans-serif;text-align:center}#zugang b{font-size:22px}#zugang p{color:#6b665c}</style>
 </head>
 <body>
+<div id="zugang"><b>Kim Betcher · Entwürfe</b><p>Anmeldung wird geladen …</p><div class="login"></div></div>
+
 <header>
 <a class="brand" href="#"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 11A20 20 0 1 0 42 32V24H24M33 24V40"/></svg><div>Grasser<small>Anwaltskanzlei</small></div></a>
 <nav><a href="#angebot">Beratung</a><a href="#anfrage">Erstkontakt planen</a><a href="#kontakt">Kontakt</a></nav><a class="call" href="tel:+4973618893900" aria-label="Anrufen unter 07361 8893900"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3h3l2 5-2 2q2 4 6 6l2-2 5 2v3q0 3-4 2Q5 18 3 6Q3 3 5 3Z"/></svg><span>07361 8893900</span></a>
