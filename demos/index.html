@@ -126,6 +126,9 @@
   .erg .wann{grid-column:2;font-size:12px;color:#93a5b9}
   .erg button{grid-column:2;justify-self:start;font:inherit;font-size:12.5px;font-weight:700;background:none;border:0;color:#38bdf8;cursor:pointer;padding:0}
   .export{margin-top:12px;font:inherit;font-size:13px;font-weight:700;padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:transparent;color:#cbd5e1;cursor:pointer}
+.werk{display:inline-block;background:#ffdb91;color:#332009;padding:3px 7px;border-radius:6px;letter-spacing:0;text-transform:none;font:bold 12px system-ui}
+  .stapel{height:375px}
+  @media(max-width:480px){.wk{padding:16px;gap:8px}.wk h3{font-size:21px}}
 </style>
 <script defer src="https://clerk.kim-betcher.de/npm/@clerk/ui@1/dist/ui.browser.js" crossorigin="anonymous"></script><script defer crossorigin="anonymous" data-clerk-publishable-key="pk_live_Y2xlcmsua2ltLWJldGNoZXIuZGUk" src="https://clerk.kim-betcher.de/npm/@clerk/clerk-js@6/dist/clerk.browser.js"></script><script defer src="zugang.js"></script>
 <style>#zugang{display:none}.gesperrt body>*:not(#zugang){display:none!important}.gesperrt #zugang{display:flex;flex-direction:column;align-items:center;gap:18px;min-height:100vh;padding:56px 16px;background:#f6f2ea;color:#1b1a17;font:16px/1.5 system-ui,sans-serif;text-align:center}#zugang b{font-size:22px}#zugang p{color:#6b665c}</style>
@@ -186,66 +189,10 @@
   <p id="empty" role="status" hidden>Keine passenden Entwürfe gefunden.</p>
 
   <div class="tour-head">
-    <h2>1. Aalen-Runde · Königsbronn → Oberkochen → Aalen</h2>
-    <div class="tour-meta"><span>4 Betriebe · 1 Fahrt entlang B19 (7–18 km)</span><a class="route-link" href="https://www.google.com/maps/dir/Schwarzer+Weg+20,+89551+K%C3%B6nigsbronn/Kantstra%C3%9Fe+4,+89551+K%C3%B6nigsbronn/Kapellenweg+29,+73447+Oberkochen/Gartenstra%C3%9Fe+51,+73430+Aalen" target="_blank" rel="noopener">Route in Maps ↗</a></div>
+    <h2>1. Aalen-Runde · Aalen → B19 → Heidenheim</h2>
+    <div class="tour-meta"><span>14 Betriebe</span><a class="route-link" href="https://www.google.com/maps/dir/Friedrichstra%C3%9Fe+5%2C+Aalen/Wiener+Stra%C3%9Fe+1%2C+Aalen/Johann-Gottfried-Pahl-Stra%C3%9Fe+6%2C+Aalen/Bahnhofstra%C3%9Fe+5%2C+Aalen/Beinstra%C3%9Fe+4%2C+Aalen/Spitalstra%C3%9Fe+10%2C+Aalen/Ro%C3%9Fstra%C3%9Fe+13%2C+Aalen/Stuttgarter+Stra%C3%9Fe+29%2C+Aalen/Rombacher+Stra%C3%9Fe+4%2C+Aalen" target="_blank" rel="noopener">Route Teil 1 (Aalen Zentrum 1–9) ↗</a><a class="route-link" href="https://www.google.com/maps/dir/Gartenstra%C3%9Fe+51%2C+Aalen/Obere+Bahnstra%C3%9Fe+52%2C+Aalen/Kapellenweg+29%2C+Oberkochen/Kantstra%C3%9Fe+4%2C+K%C3%B6nigsbronn/Schwarzer+Weg+20%2C+K%C3%B6nigsbronn" target="_blank" rel="noopener">Route Teil 2 (Aalen Süd → B19 heim 10–14) ↗</a></div>
   </div>
-  <div class="grid">
-    <div class="card">
-      <a class="thumb-link" href="05_ortwein_fensterbau.html"><img class="thumb" loading="lazy" src="img/hero_ortwein.jpg" alt="Ortwein+Sohn Fensterbau"></a>
-      <div class="body">
-        <div class="meta">Stopp 1 · 7 km · Königsbronn</div>
-        <h3>Ortwein + Sohn Fensterbau</h3>
-        <p>Fensterbau, Haustüren &amp; Glaserei. Aktuelle Seite zeigt nur „Seite im Umbau“.</p>
-        <div class="addr">Schwarzer Weg 20 · 07328 919166</div>
-        <div class="actions">
-          <a class="btn btn-old" href="http://ortwein-fensterbau.de/" target="_blank" rel="noopener">Alte Seite ↗</a>
-          <a class="btn btn-new" href="05_ortwein_fensterbau.html">Neue Demo →</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <a class="thumb-link" href="06_elektro_esswein.html"><img class="thumb" loading="lazy" src="img/hero_esswein.jpg" alt="Elektro Esswein"></a>
-      <div class="body">
-        <div class="meta">Stopp 2 · 8 km · Königsbronn</div>
-        <h3>Elektro Esswein</h3>
-        <p>Elektroinstallation, Wallbox &amp; Hausgeräte-Kundendienst (Alexander Esswein).</p>
-        <div class="addr">Kantstraße 4 · 07328 6407</div>
-        <div class="actions">
-          <a class="btn btn-old" href="https://elektro-esswein.de/" target="_blank" rel="noopener">Alte Seite ↗</a>
-          <a class="btn btn-new" href="06_elektro_esswein.html">Neue Demo →</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <a class="thumb-link" href="07_beier_seitz.html"><img class="thumb" loading="lazy" src="img/hero_beier_seitz.jpg" alt="BEIER+SEITZ Elektrotechnik GmbH"></a>
-      <div class="body">
-        <div class="meta">Stopp 3 · 12 km · Oberkochen</div>
-        <h3>BEIER + SEITZ Elektrotechnik</h3>
-        <p>B2B-Schaltschrankbau &amp; Anlagen-Engineering. Aktuell 90er-Frameset („BEIER SETZ“).</p>
-        <div class="addr">Kapellenweg 29 · 07364 96220</div>
-        <div class="actions">
-          <a class="btn btn-old" href="https://beier-seitz.de/" target="_blank" rel="noopener">Alte Seite ↗</a>
-          <a class="btn btn-new" href="07_beier_seitz.html">Neue Demo →</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <a class="thumb-link" href="09_jaros_stuckateur.html"><img class="thumb" loading="lazy" src="img/hero_jaros.jpg" alt="Manfred Jaros Stuckateurmeisterbetrieb"></a>
-      <div class="body">
-        <div class="meta">Stopp 4 · 18 km · Aalen</div>
-        <h3>Jaros Stuckateurmeisterbetrieb</h3>
-        <p>Stuck, Putz, Maler &amp; eigener Gerüstbau. Aktuell nur leere Baustellenseite.</p>
-        <div class="addr">Gartenstraße 51 · 07361 680975</div>
-        <div class="actions">
-          <a class="btn btn-old" href="https://stuckateur-jaros.de/" target="_blank" rel="noopener">Alte Seite ↗</a>
-          <a class="btn btn-new" href="09_jaros_stuckateur.html">Neue Demo →</a>
-        </div>
-      </div>
-    </div>
-  </div>
+  <div class="grid" id="gridAalen"></div>
 
   <div class="tour-head">
     <h2>2. Heidenheim Stadt · Innenstadt &amp; Umgebung</h2>
@@ -261,7 +208,7 @@
     <div class="card">
       <a class="thumb-link" href="01_nusser_haustechnik.html"><img class="thumb" loading="lazy" src="img/hero_nusser.jpg" alt="Nusser Haustechnik"></a>
       <div class="body">
-        <div class="meta">Stopp 1 · 5 km · Herbrechtingen</div>
+        <div class="meta">Stopp 1 · 5 km · Herbrechtingen <span class="werk">+ einFachwerk</span></div>
         <h3>Nusser Haustechnik</h3>
         <p>SHK &amp; Bad für Achim Nusser. Aktuelle Seite zeigt nur den Plesk-Server-Login.</p>
         <div class="addr">Herbrechtinger Str. 69 · 07324 4100796</div>
@@ -275,7 +222,7 @@
     <div class="card">
       <a class="thumb-link" href="02_mholz_metallverarbeitung.html"><img class="thumb" loading="lazy" src="img/hero_mholz.jpg" alt="M. Holz Metallverarbeitung"></a>
       <div class="body">
-        <div class="meta">Stopp 2 · 6 km · Herbrechtingen</div>
+        <div class="meta">Stopp 2 · 6 km · Herbrechtingen <span class="werk">+ einFachwerk</span></div>
         <h3>M. Holz Metallverarbeitung</h3>
         <p>Dark Industrial mit Original-Slogan &amp; Glasperlenstrahl-Regler für Mathias Holz.</p>
         <div class="addr">Grundweg 23 · 07324 41190</div>
@@ -289,7 +236,7 @@
     <div class="card">
       <a class="thumb-link" href="04_klempnerei_keck.html"><img class="thumb" loading="lazy" src="img/hero_keck.jpg" alt="Klempnerei Keck"></a>
       <div class="body">
-        <div class="meta">Stopp 3 · 11 km · Hermaringen</div>
+        <div class="meta">Stopp 3 · 11 km · Hermaringen <span class="werk">+ einFachwerk</span></div>
         <h3>Klempnerei Keck</h3>
         <p>Zink- &amp; Kupfer-Design mit Doppelstehfalz-Zeichnung für Dieter Keck.</p>
         <div class="addr">Unter dem Benzenberg 1 · 07322 5914</div>
@@ -303,7 +250,7 @@
     <div class="card">
       <a class="thumb-link" href="03_dorfer_natursteine.html"><img class="thumb" loading="lazy" src="img/hero_dorfer.jpg" alt="Dorfer Natursteine"></a>
       <div class="body">
-        <div class="meta">Stopp 4 · 6 km · Steinheim</div>
+        <div class="meta">Stopp 4 · 6 km · Steinheim <span class="werk">+ einFachwerk</span></div>
         <h3>Dorfer Natursteine</h3>
         <p>Architektur-Editorial (Serifen &amp; Travertin) – ersetzt den Stand von © 2008.</p>
         <div class="addr">Königsbronner Str. 29 · 07329 242</div>
@@ -338,10 +285,20 @@
 <script>
 (() => {
   const F = [
-    {id:"05",tour:"t2",nr:"Stopp 1 · 7 km · Königsbronn",name:"Ortwein + Sohn Fensterbau",kaputt:"Aktuelle Seite zeigt nur „Seite im Umbau“.",addr:"Schwarzer Weg 20",tel:"07328 919166",alt:"http://ortwein-fensterbau.de/",demo:"05_ortwein_fensterbau.html"},
-    {id:"06",tour:"t2",nr:"Stopp 2 · 8 km · Königsbronn",name:"Elektro Esswein",kaputt:"Elektroinstallation, Wallbox und Hausgeräte-Kundendienst.",addr:"Kantstraße 4",tel:"07328 6407",alt:"https://elektro-esswein.de/",demo:"06_elektro_esswein.html"},
-    {id:"07",tour:"t2",nr:"Stopp 3 · 12 km · Oberkochen",name:"BEIER + SEITZ Elektrotechnik",kaputt:"Aktuell 90er-Frameset („BEIER SETZ“).",addr:"Kapellenweg 29",tel:"07364 96220",alt:"https://beier-seitz.de/",demo:"07_beier_seitz.html"},
-    {id:"09",tour:"t2",nr:"Stopp 4 · 18 km · Aalen",name:"Jaros Stuckateurmeisterbetrieb",kaputt:"Aktuell nur leere Baustellenseite.",addr:"Gartenstraße 51",tel:"07361 680975",alt:"https://stuckateur-jaros.de/",demo:"09_jaros_stuckateur.html"},
+    {"id": "a01", "tour": "t2", "nr": "Stopp 1 · Aalen", "name": "Zahnarztpraxis Dr. Dietrich & Dr. Holzinger", "kaputt": "Zahnheilkunde mit Terminassistent. Zertifikat der bisherigen Adresse prüfen.", "addr": "Friedrichstraße 5 · Mi bis 15:30 Uhr", "tel": "07361 6064", "alt": "https://www.zahnarzt-in-aalen.de/", "demo": "aalen/01_zahnarzt_dietrich_holzinger.html", "img": "aalen/img/dietrich_hero.webp"},
+    {"id": "a03", "tour": "t2", "nr": "Stopp 2 · Aalen", "name": "Praxis für Physiotherapie Michael Rehor", "kaputt": "Rezept-Checkliste und Terminanfrage.", "addr": "Wiener Straße 1 · Mi 08:00–17:00 Uhr", "tel": "07361 5006063", "alt": "https://rehor-physio.de/", "demo": "aalen/03_physio_rehor.html", "img": "aalen/img/rehor_hero.webp"},
+    {"id": "a04", "tour": "t2", "nr": "Stopp 3 · Aalen", "name": "Anwältehaus Bayrhammer & Kollegen", "kaputt": "Vom Anliegen zum passenden Rechtsgebiet.", "addr": "Johann-Gottfried-Pahl-Straße 6 · Mi 13:00–17:00 Uhr", "tel": "07361 56090", "alt": "https://ah-aa.de/", "demo": "aalen/04_anwaeltehaus_bayrhammer.html", "img": "aalen/img/bayrhammer_hero.webp"},
+    {"id": "a05", "tour": "t2", "nr": "Stopp 4 · Aalen", "name": "Kanzlei Hubel Klopfer Schwarz", "kaputt": "Schnell-Check für Straf- und Verkehrsrecht mit Direktwahl.", "addr": "Bahnhofstraße 5 · Mi Bürozeiten", "tel": "07361 556220", "alt": "https://www.fachanwaelte-aalen.de/", "demo": "aalen/05_kanzlei_hubel_klopfer_schwarz.html", "img": "aalen/img/hubel_hero.webp"},
+    {"id": "a06", "tour": "t2", "nr": "Stopp 5 · Aalen", "name": "Goldschmiede Rall", "kaputt": "Stilfinder für Trauringe und Einzelstücke.", "addr": "Beinstraße 4 · Mi 13:30–17:30 Uhr", "tel": "07361 9218361", "alt": "https://www.schmuck-rall.com/", "demo": "aalen/06_goldschmiede_rall.html", "img": "aalen/img/rall_hero.webp"},
+    {"id": "a07", "tour": "t2", "nr": "Stopp 6 · Aalen", "name": "First Floor Studios", "kaputt": "Fotografie mit mobiler Shooting-Anfrage.", "addr": "Spitalstraße 10 · Mi 14:00–17:30 Uhr", "tel": "0171 620 6918", "alt": "https://firstfloorstudios.de/", "demo": "aalen/07_first_floor_studios.html", "img": "aalen/img/firstfloor_hero.webp"},
+    {"id": "a08", "tour": "t2", "nr": "Stopp 7 · Aalen", "name": "KAT & MORE Friseur & Beauty", "kaputt": "Leistungen im Salon und Wunschtermin wählen.", "addr": "Roßstraße 13 · Mi Nachmittag geöffnet", "tel": "07361 960801", "alt": "https://katandmore.de/", "demo": "aalen/08_kat_and_more.html", "img": "aalen/img/katmore_hero.webp"},
+    {"id": "a09", "tour": "t2", "nr": "Stopp 8 · Aalen", "name": "Grasser Anwaltskanzlei", "kaputt": "Erstkontakt nach Rechtsgebiet sortiert.", "addr": "Stuttgarter Straße 29 · Mi 14:00–17:00 Uhr", "tel": "07361 8893900", "alt": "https://grasser-anwaltskanzlei.de/", "demo": "aalen/09_grasser_anwaltskanzlei.html", "img": "aalen/img/grasser_hero.webp"},
+    {"id": "a10", "tour": "t2", "nr": "Stopp 9 · Aalen", "name": "Die Blumerei", "kaputt": "Floristik nach Anlass und Farbwelt auswählen.", "addr": "Rombacher Straße 4 · Mi 09:00–18:00 Uhr", "tel": "07361 62535", "alt": "https://www.die-blumerei.com/", "demo": "aalen/10_die_blumerei.html", "img": "aalen/img/blumerei_hero.webp"},
+    {"id": "09", "tour": "t2", "nr": "Stopp 10 · Aalen", "name": "Jaros Stuckateurmeisterbetrieb", "kaputt": "Aktuell nur leere Baustellenseite.", "addr": "Gartenstraße 51 · Mi 08:00–16:00 Uhr", "tel": "07361 680975", "alt": "https://stuckateur-jaros.de/", "demo": "09_jaros_stuckateur.html", "img": "img/hero_jaros.jpg"},
+    {"id": "a11", "tour": "t2", "nr": "Stopp 11 · Aalen", "name": "Lack & Ausbeultechnik ENDERS", "kaputt": "Schaden mit Foto am Handy vorab zeigen.", "addr": "Obere Bahnstraße 52", "tel": "0176 63263331", "alt": "https://www.lackundausbeultechnik.de/", "demo": "aalen/11_lack_enders.html", "img": "aalen/img/enders_hero.webp"},
+    {"id": "07", "tour": "t2", "nr": "Stopp 12 · Oberkochen", "name": "BEIER + SEITZ Elektrotechnik", "kaputt": "Aktuell 90er-Frameset („BEIER SETZ“).", "addr": "Kapellenweg 29", "tel": "07364 96220", "alt": "https://beier-seitz.de/", "demo": "07_beier_seitz.html", "img": "img/hero_beier_seitz.jpg"},
+    {"id": "06", "tour": "t2", "nr": "Stopp 13 · Königsbronn", "name": "Elektro Esswein", "kaputt": "Elektroinstallation, Wallbox und Hausgeräte-Kundendienst.", "addr": "Kantstraße 4 · Mi 08:00–16:30 Uhr", "tel": "07328 6407", "alt": "https://elektro-esswein.de/", "demo": "06_elektro_esswein.html", "img": "img/hero_esswein.jpg"},
+    {"id": "05", "tour": "t2", "nr": "Stopp 14 · Königsbronn", "name": "Ortwein + Sohn Fensterbau", "kaputt": "Aktuelle Seite zeigt nur „Seite im Umbau“.", "addr": "Schwarzer Weg 20 · Mi 13:00–16:30 Uhr", "tel": "07328 919166", "alt": "http://ortwein-fensterbau.de/", "demo": "05_ortwein_fensterbau.html", "img": "img/hero_ortwein.jpg"},
     {id:"h2",tour:"erledigt",nr:"14:25",name:"Hair by Geli",kaputt:"4,9 Sterne bei Google, aber die Seite passt sich nicht ans Handy an, die E-Mail erscheint als Zeichensalat.",addr:"Am Wedelgraben 30",tel:"07321 4808155",alt:"https://www.hairbygeli.de/",demo:"heidenheim/02_hair_by_geli.html"},
     {id:"h4",tour:"hdh",nr:"Innenstadt · Heidenheim",name:"Bistro im Zollamt",kaputt:"Die Seite zeigt nur den Namen, ohne https. Veranstaltungen stehen nur auf Instagram.",addr:"Karlstraße 40",tel:"",alt:"http://www.zollamt-heidenheim.de",demo:"heidenheim/04_zollamt.html",img:"heidenheim/img/zollamt_hero.jpg"},
     {id:"h5",tour:"hdh",nr:"Innenstadt · Heidenheim",name:"Dr. med. Wolfgang Eger",kaputt:"Orthopäde. Seite nicht fürs Handy, System veraltet, der Urlaubshinweis vom Sommer erscheint noch.",addr:"Hauptstraße 3",tel:"07321 24644",alt:"https://www.orthopaedie-eger.de",demo:"heidenheim/05_dr_eger.html",img:"heidenheim/img/eger_hero.jpg"},
@@ -367,10 +324,11 @@
   const telLink = t => t ? `<a class="btn btn-old anruf" href="tel:${t.replace(/\D/g, "").replace(/^0/, "+49")}">Anrufen · ${esc(t)}</a>` : "";
   const demoLink = f => `<a class="btn btn-new${fehlt.has(f.id) ? " aus" : ""}" data-demo="${f.id}" href="${esc(f.demo)}">${fehlt.has(f.id) ? "Demo folgt" : "Neue Demo →"}</a>`;
 
+  const badge = f => f.tour === "t1" || ["09","a11","07","06","05"].includes(f.id) ? ' <span class="werk">+ einFachwerk</span>' : "";
   function karte(f, hinten) {
     return `<div class="wk${hinten ? " hinten" : ""}" data-id="${f.id}">
       <span class="stempel ja">Gewonnen</span><span class="stempel nein">Verloren</span>
-      <div class="nr">${esc(f.nr)}</div><h3>${esc(f.name)}</h3>
+      <div class="nr">${esc(f.nr)}${badge(f)}</div><h3>${esc(f.name)}</h3>
       <p class="kaputt">${esc(f.kaputt)}</p><div class="addr">${esc(f.addr)}</div>
       <div class="zeile"><a class="btn btn-old" href="${esc(f.alt)}" target="_blank" rel="noopener">Alte Seite ↗</a>${demoLink(f)}${telLink(f.tel)}</div>
     </div>`;
@@ -458,14 +416,15 @@
     setTimeout(() => $("bExport").textContent = "Ergebnisse kopieren", 2000);
   });
 
-  // Übersicht der Heidenheim-Runde im selben Kartenstil wie die Touren
-  $("gridHdh").innerHTML = F.filter(f => f.tour === "hdh").map(f => `<div class="card">
+  for (const [grid, gruppe] of [["gridAalen","t2"],["gridHdh","hdh"]]) {
+    $(grid).innerHTML = F.filter(f => f.tour === gruppe).map(f => `<div class="card">
     <a class="thumb-link" href="${esc(f.demo)}"><img class="thumb" loading="lazy" src="${esc(f.img)}" alt="${esc(f.name)}"></a>
     <div class="body">
-    <div class="meta">${esc(f.nr)}</div><h3>${esc(f.name)}</h3><p>${esc(f.kaputt)}</p>
+    <div class="meta">${esc(f.nr)}${badge(f)}</div><h3>${esc(f.name)}</h3><p>${esc(f.kaputt)}</p>
     <div class="addr">${esc(f.addr)}${f.tel ? " · " + esc(f.tel) : ""}</div>
     <div class="actions"><a class="btn btn-old" href="${esc(f.alt)}" target="_blank" rel="noopener">Alte Seite ↗</a>${demoLink(f)}</div></div></div>`).join("");
 
+  }
   const normal = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ß/g,"ss");
   function filtern() {
     const suchtext = normal($("suche").value.trim());
