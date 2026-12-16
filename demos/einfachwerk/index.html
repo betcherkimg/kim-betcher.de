@@ -4,56 +4,72 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#1F2624">
-  <meta name="color-scheme" content="light dark">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
-  
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <title>Anmelden · einFachwerk</title>
-  
-  
-  <link rel="stylesheet" crossorigin="" href="assets/bibliotheken-DIsDzbRZ.css">
-  <link rel="stylesheet" crossorigin="" href="assets/index-CmdUrJ_f.css">
-
-<style id="demo-stil">
-.demo-band{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;display:flex;gap:12px;align-items:center;
-  background:#25282a;color:#f1eee6;font:500 13px/1.3 "IBM Plex Sans",system-ui,sans-serif;padding:9px 14px;border-radius:999px;
-  box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 24px)}
-.demo-band b{color:#d7c791;font-weight:600}
-.demo-band a{color:#f1eee6;text-decoration:underline;white-space:nowrap}
-.demo-toast{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:10000;background:#fff;color:#25282a;
-  font:500 14px/1.3 "IBM Plex Sans",system-ui,sans-serif;padding:10px 16px;border-radius:10px;border:1px solid #d8d2c2;
-  box-shadow:0 6px 24px rgba(0,0,0,.18);opacity:0;transition:opacity .2s;pointer-events:none}
-.demo-toast.an{opacity:1}
-tr[data-demo-ziel]{cursor:pointer}
-</style>
-
+  <title>Fünf Gewerke · einFachwerk Demo</title>
+  <link rel="stylesheet" href="assets/bibliotheken-DIsDzbRZ.css">
+  <link rel="stylesheet" href="assets/gewerke.css">
+  <script defer src="assets/gewerke.js"></script>
 <script defer src="https://clerk.kim-betcher.de/npm/@clerk/ui@1/dist/ui.browser.js" crossorigin="anonymous"></script><script defer crossorigin="anonymous" data-clerk-publishable-key="pk_live_Y2xlcmsua2ltLWJldGNoZXIuZGUk" src="https://clerk.kim-betcher.de/npm/@clerk/clerk-js@6/dist/clerk.browser.js"></script><script defer src="/demos/zugang.js"></script>
 <style>#zugang{display:none}.gesperrt body{display:block!important;margin:0!important;padding:0!important;background:#f6f2ea!important;overflow:auto!important}.gesperrt body>*:not(#zugang){display:none!important}.gesperrt #zugang{display:flex;flex-direction:column;align-items:center;gap:18px;min-height:100vh;padding:56px 16px;background:#f6f2ea;color:#1b1a17;font:16px/1.5 system-ui,sans-serif;text-align:center}#zugang b{font-size:22px}#zugang p{color:#6b665c}</style>
 </head>
 <body>
 <div id="zugang"><b>Kim Betcher · Entwürfe</b><p>Anmeldung wird geladen …</p><div class="login"></div></div>
 
-  <div id="app"><main class="ef-login"><section class="ef-motiv"><img src="werkbank/marke/first-dunkel.svg" alt="einFachwerk" width="172" height="41"><div class="ef-botschaft"><h1>Vom Aufmaß bis zur Rechnung.</h1><p>Eine App für Büro und Baustelle.</p><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="i"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>Zeiten per App</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="i"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>Angebote &amp; E-Rechnung</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="i"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M16 2v3"></path><path d="M3 9h18"></path><path d="M8 2v3"></path><path d="M17 13h-6"></path><path d="M13 17H7"></path><path d="M7 13h.01"></path><path d="M17 17h.01"></path></svg>Plantafel</li></ul></div><small>Server in Deutschland · ohne US-Dienste</small></section><section class="ef-panel"><form class="ef-form"><fieldset><h2>Anmelden</h2><p class="leise">Willkommen zurück</p><div aria-live="polite"></div><label class="ef-feld" for="ef-email">E-Mail<input name="email" id="ef-email" type="email" class="eingabe" required="" aria-label="E-Mail" autocomplete="username"></label><label class="ef-feld" for="ef-passwort">Passwort<input name="passwort" id="ef-passwort" type="password" class="eingabe" required="" aria-label="Passwort" autocomplete="current-password" minlength="1"><button type="button" class="knopf ef-auge "><span>Anzeigen</span></button></label><div class="ef-optionen"><label><input type="checkbox" name="bleiben"> Angemeldet bleiben</label><button type="button" class="knopf still "><span>Passwort vergessen?</span></button></div><button type="submit" class="knopf haupt "><span>Anmelden</span></button><button type="button" class="knopf  "><span>Mitarbeiter? Mit Gerätecode anmelden</span></button></fieldset></form><div><div class="ef-demo"><small>Vorführung – Rolle wählen</small><button type="button" class="knopf still "><span>Chef</span></button><button type="button" class="knopf still "><span>Büro</span></button><button type="button" class="knopf still "><span>Polier</span></button><button type="button" class="knopf still "><span>Zimmerer</span></button></div></div><footer class="ef-fuss"><span>Version 0.3.0</span></footer></section></main></div>
-  <noscript>Bitte JavaScript einschalten.</noscript>
-
-
-<div class="demo-band"><span><b>Demo</b> · Zugangsdaten sind eingetragen, einfach auf „Anmelden“ klicken</span></div>
-<script>
-(function(){
-  var m=document.querySelector('input[type=email]'),p=document.querySelector('input[type=password]');
-  if(m)m.value='chef@demo.test';if(p)p.value='demo1234';
-  var f=document.querySelector('form');
-  if(f)f.addEventListener('submit',function(e){e.preventDefault();location.href='uebersicht.html'});
-  document.querySelectorAll('button').forEach(function(b){
-    var s=b.textContent.trim();
-    if(s==='Chef'||s==='Büro')b.addEventListener('click',function(){location.href='uebersicht.html'});
-    else if(s==='Polier'||s==='Zimmerer')b.addEventListener('click',function(){location.href='handy.html'});
-    else if(s==='Anzeigen'||s==='Verbergen')b.addEventListener('click',function(){var v=p.type==='password';p.type=v?'text':'password';b.querySelector('span').textContent=v?'Verbergen':'Anzeigen'});
-    else if(b.type!=='submit')b.addEventListener('click',function(e){e.preventDefault()});
-  });
-  var a=document.querySelector('button[type=button] span');
-})();
-</script>
-</body></html>
+  <div id="app">
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+      <symbol id="holzbau" viewBox="0 0 24 24"><path d="M2 18 12 5l10 13H2Zm10-13v13m-6 0 6-7 6 7"/></symbol>
+      <symbol id="kaeltetechnik" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 3l3 3 3-3M9 21l3-3 3 3M3 11l4-2-1-4m12 14-1-4 4-2M6 19l1-4-4-2M21 11l-4-2 1-4"/></symbol>
+      <symbol id="elektro" viewBox="0 0 24 24"><path d="M14 2 3.5 14h8l-1 8L21 10h-8Z"/></symbol>
+      <symbol id="heizung" viewBox="0 0 24 24"><path d="M12 2c1 6-7 8-7 13a7 7 0 0 0 14 0c0-4-2-8-7-13Z M12 22c-4-2-3-5 0-8 3 3 4 6 0 8Z"/></symbol>
+      <symbol id="fensterbau" viewBox="0 0 24 24"><path d="M4 21V3h16v18M2 21h20M4 9h16m-8 0v12m3-7v2"/></symbol>
+      <symbol id="kalender" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4M8 15h2m4 0h2"/></symbol>
+      <symbol id="koffer" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V3h8v4M6 7v14M18 7v14"/></symbol>
+      <symbol id="uhr" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="blatt" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h4"/></symbol>
+      <symbol id="paket" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10m-5-17 9 5v4"/></symbol>
+      <symbol id="pfeil" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    </svg>
+    <header>
+      <div class="breite">
+        <img src="werkbank/marke/first-dunkel.svg" alt="einFachwerk" width="161" height="38">
+        <span>Demo</span>
+        <a href="../"><svg aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7" transform="translate(-2 -2)"/></svg>Alle Demos</a>
+      </div>
+    </header>
+    <main class="breite">
+      <div id="wahl" role="group" aria-label="Gewerk auswählen">
+        <button data-gewerk="holzbau"><svg aria-hidden="true"><use href="#holzbau"/></svg>Holzbau</button>
+        <button data-gewerk="kaeltetechnik" aria-label="Kältetechnik"><svg aria-hidden="true"><use href="#kaeltetechnik"/></svg>Kälte<span>technik</span></button>
+        <button data-gewerk="elektro"><svg aria-hidden="true"><use href="#elektro"/></svg>Elektro</button>
+        <button data-gewerk="heizung"><svg aria-hidden="true"><use href="#heizung"/></svg>Heizung</button>
+        <button data-gewerk="fensterbau" aria-label="Fensterbau"><svg aria-hidden="true"><use href="#fensterbau"/></svg>Fenster<span>bau</span></button>
+      </div>
+      <div class="titel">
+        <h1>Tagesübersicht</h1>
+        <div><svg aria-hidden="true"><use href="#kalender"/></svg><time></time></div>
+      </div>
+      <div class="zahlen">
+        <div><svg aria-hidden="true"><use href="#koffer"/></svg>Laufende Aufträge<strong id="laufend"></strong></div>
+        <div><svg aria-hidden="true"><use href="#uhr"/></svg>Stunden diese Woche<strong id="stunden"></strong></div>
+        <div><svg aria-hidden="true"><use href="#blatt"/></svg>Offene Angebote<strong id="angebote"></strong></div>
+        <div><svg aria-hidden="true"><use href="#paket"/></svg><span id="material"></span><strong id="menge"></strong></div>
+      </div>
+      <div class="arbeitsplatz">
+        <section>
+          <div class="kopf"><h2>Einsätze heute</h2><span id="anzahl"></span></div>
+          <div id="liste"></div>
+        </section>
+        <section id="auftrag" aria-labelledby="projekt">
+          <div class="zeichnung">
+            <div><small id="nummer"></small><h2 id="projekt" aria-live="polite"></h2><span id="team"></span></div>
+            <svg viewBox="0 0 160 120" aria-hidden="true"><use id="skizze"/></svg>
+          </div>
+          <div class="kopf"><h3>Aufgaben</h3><span id="stand" aria-live="polite"></span></div>
+          <div id="aufgaben"></div>
+        </section>
+      </div>
+      <footer>Beispielansicht mit erfundenen Daten. Änderungen gelten bis zum Neuladen.</footer>
+    </main>
+  </div>
+</body>
+</html>

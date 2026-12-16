@@ -1,0 +1,109 @@
+#app {
+  --linie: #e2dcd3;
+  --kupfer: #99491e;
+  --grau: #5c6863;
+  color: #1c2824;
+  font: 400 15px/1.45 "IBM Plex Sans", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+body { margin: 0; background: #f5f3ef }
+#app * { box-sizing: border-box }
+#app button { font: inherit; color: inherit; border: 0; padding: 0; background: none; cursor: pointer }
+#app :focus-visible { outline: 3px solid #2981ba; outline-offset: -3px }
+#app svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none }
+.breite { width: min(1120px, 93%); margin: auto }
+#app header { background: #1f2825; color: #fff }
+header .breite, header a, .titel, .titel div, .kopf, #wahl button, #aufgaben label { display: flex; align-items: center }
+header .breite { height: 68px; gap: 18px }
+header span { color: #f2d5be; border: 1px solid #706258; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; padding: 3px 8px; border-radius: 6px }
+header a { margin-left: auto; gap: 7px; color: #f2f1e9; text-decoration: none; font-size: 14px }
+header a:hover { text-decoration: underline }
+#wahl, .zahlen, .arbeitsplatz { display: grid; gap: 16px }
+#wahl, .zahlen > div, .arbeitsplatz section { background: white; border: 1px solid var(--linie); border-radius: 13px; box-shadow: 0 2px 3px #46321406 }
+#wahl { margin: 24px auto; grid-template-columns: repeat(5, 1fr); gap: 5px; padding: 5px }
+#wahl button { justify-content: center; border-radius: 9px; font-weight: 500; min-height: 46px; color: #48534e }
+#wahl svg { margin-right: 10px; width: 22px; height: 22px }
+#wahl button:hover { background: #f4f2ee }
+#wahl button[aria-pressed=true] { background: var(--kupfer); color: white; box-shadow: inset 0 1px 0 #ffffff17, 0 2px 4px #4f2b1119 }
+.titel, .kopf { justify-content: space-between }
+.titel div { color: var(--grau); gap: 8px; font-size: 14px }
+#app :is(h1,h2,h3) { margin: 0; font-weight: 600; line-height: 1.25; letter-spacing: -.025em }
+#app h1 { font-size: 30px }
+#app h2 { font-size: 19px }
+#app h3 { font-size: 16px }
+.zahlen { grid-template-columns: repeat(4, 1fr); margin: 18px auto }
+.zahlen > div { padding: 17px 18px; font-size: 14px; color: #4a5751; font-weight: 500; position: relative; display: flex; flex-direction: column; justify-content: space-between }
+.zahlen strong { display: block; font-size: 30px; letter-spacing: -.025em; color: #1c2824; line-height: 1.2; margin-top: 9px; font-weight: 600 }
+.zahlen div svg { position: absolute; right: 16px; bottom: 17px; width: 34px!important; height: 34px!important; padding: 7px; background: #f8ece2; border-radius: 10px; color: #9e4f20 }
+.zahlen div:nth-child(2) svg { background: #e9f1fb; color: #336697 }
+.zahlen div:nth-child(3) svg { background: #efebf8; color: #6a539b }
+.zahlen div:nth-child(4) svg { background: #e5f3ec; color: #257150 }
+.arbeitsplatz { grid-template-columns: 1.15fr 1fr }
+.arbeitsplatz section { overflow: hidden; min-width: 0; display: flex; flex-direction: column }
+.kopf { padding: 18px 22px; gap: 5px }
+.kopf span { color: var(--grau); font-size: 13px }
+#liste { display: grid; grid-template-rows: repeat(3, 1fr); flex: 1 }
+#liste button { text-align: left; display: grid; align-items: center; grid-template-columns: 65px 1fr 20px; gap: 16px; padding: 15px 20px; border-top: 1px solid var(--linie) }
+#liste small { display: block; font-size: 14px; color: var(--grau); margin-top: 3px }
+#liste b { font-size: 16px; font-weight: 600 }
+#liste time { background: #f2f2ef; font-weight: 500; border-radius: 7px; text-align: center; padding: 6px }
+#liste svg { color: #75817c }
+#liste button:hover, #aufgaben label:hover { background: #faf9f7 }
+#liste button[aria-pressed=true] { background: #fcf4ec; box-shadow: inset 4px 0 var(--kupfer) }
+#liste [aria-pressed=true] time { color: #883d11; background: #f4e3d3 }
+#liste [aria-pressed=true] svg { color: var(--kupfer) }
+.zeichnung {
+  background: linear-gradient(95deg, #20332f 20%, transparent), linear-gradient(#ffffff09 1px, transparent 1px) 0 0/19px 19px,
+              linear-gradient(90deg, #ffffff09 1px, transparent 1px) 0 0/19px 19px, #314942;
+  color: white; display: flex; align-items: center; padding: 22px; min-height: 140px; gap: 5px;
+}
+.zeichnung small { letter-spacing: .07em; text-transform: uppercase; color: #efc9a7; font-weight: 500; font-size: 12px }
+#auftrag h2 { font-size: 22px; margin: 7px auto }
+.zeichnung span { color: #d3ded7; font-size: 14px }
+#auftrag .zeichnung svg { width: 32%; height: auto; color: #f2cead; margin: -10px -6px -10px auto; stroke-width: 1.5 }
+#auftrag .kopf { padding: 15px 22px 10px }
+#aufgaben { padding: 0 22px 9px; display: grid; flex: 1 }
+#aufgaben label { padding: 11px 0; gap: 12px; cursor: pointer; border-top: 1px solid #eeeae4 }
+#aufgaben input { margin: 0; width: 18px; height: 18px; flex: none; accent-color: #31654f; cursor: pointer }
+#aufgaben label:has(:checked) { color: #63726c; text-decoration: line-through }
+footer { text-align: center; padding: 20px 0 26px; font-size: 13px; color: var(--grau) }
+@media (max-width: 940px) {
+  #wahl svg { margin-right: 5px }
+  .zahlen, .arbeitsplatz { gap: 10px }
+  .zahlen > div { padding: 13px }
+  .zahlen div svg { right: 10px; bottom: 13px }
+  .arbeitsplatz { grid-template-columns: 1fr 1fr }
+  #liste button { gap: 10px; padding: 14px; grid-template-columns: 56px 1fr 16px }
+  #auftrag h2 { font-size: 20px }
+  .zeichnung { padding: 17px }
+}
+@media (max-width: 760px) {
+  header .breite { gap: 10px; height: 57px }
+  header img { width: 128px; height: auto }
+  header a { font-size: 13px; gap: 3px }
+  #wahl { gap: 2px; padding: 3px; margin: 14px auto 17px; grid-template-columns: repeat(5,minmax(0,1fr)) }
+  #wahl button { flex-direction: column; min-height: 58px; font-size: clamp(11px,3.1vw,14px); gap: 4px }
+  #wahl svg { margin-right: 0 }
+  #wahl span { display: none }
+  #app h1 { font-size: 24px }
+  .titel { flex-direction: column; align-items: start; gap: 3px }
+  .titel div { font-size: 13px }
+  .titel div svg { display: none }
+  .zahlen { grid-template-columns: repeat(2, 1fr); margin: 13px auto; gap: 8px }
+  .zahlen > div { padding: 11px; font-size: 13px }
+  .zahlen strong { font-size: 24px; margin-top: 5px }
+  .zahlen div svg { width: 28px!important; height: 28px!important; padding: 5px; bottom: 11px }
+  .arbeitsplatz { grid-template-columns: 1fr }
+  .kopf, #auftrag .kopf { padding: 14px 16px }
+  #liste b { font-size: 15px }
+  #liste small { font-size: 13px; margin-top: 1px }
+  #liste button { padding: 12px 14px; gap: 12px }
+  #aufgaben { padding: 0 16px 8px }
+  #auftrag .zeichnung svg { max-width: 140px }
+}
+@media (max-width: 360px) {
+  header span { display: none }
+  .zahlen > div { padding: 9px; font-size: 12px }
+  .zahlen strong { font-size: 22px }
+  #liste button { padding: 10px; gap: 8px; grid-template-columns: 51px 1fr 16px }
+}
