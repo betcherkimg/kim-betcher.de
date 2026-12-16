@@ -116,12 +116,25 @@ form:focus{outline:none}
 
 <script defer src="https://clerk.kim-betcher.de/npm/@clerk/ui@1/dist/ui.browser.js" crossorigin="anonymous"></script><script defer crossorigin="anonymous" data-clerk-publishable-key="pk_live_Y2xlcmsua2ltLWJldGNoZXIuZGUk" src="https://clerk.kim-betcher.de/npm/@clerk/clerk-js@6/dist/clerk.browser.js"></script><script defer src="/demos/zugang.js"></script>
 <style>#zugang{display:none}.gesperrt body{display:block!important;margin:0!important;padding:0!important;background:#f6f2ea!important;overflow:auto!important}.gesperrt body>*:not(#zugang){display:none!important}.gesperrt #zugang{display:flex;flex-direction:column;align-items:center;gap:18px;min-height:100vh;padding:56px 16px;background:#f6f2ea;color:#1b1a17;font:16px/1.5 system-ui,sans-serif;text-align:center}#zugang b{font-size:22px}#zugang p{color:#6b665c}</style>
+<style>
+img.original{display:block;width:auto;height:auto;object-fit:contain;max-width:min(28vw,248px);max-height:68px;box-sizing:border-box}
+footer img.original{background:white;border-radius:4px;padding:5px}
+@media(max-width:900px){img.original{max-height:55px;max-width:57vw}}
+img.original{background:#511926;padding:6px 12px;border-radius:5px}
+
+.people{width:min(88%,1320px);margin:0 auto;padding:52px 0 80px;border-top:1px solid var(--rule,#ddd)}
+.portraits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:18px}
+.people img{display:block;width:100%;height:auto;border-radius:5px}
+.people .portrait p{margin:12px 0;font-size:15px}
+.people>.portrait{margin-bottom:20px}
+@media(max-width:720px){.people{padding:42px 0}.portraits{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.portraits{grid-template-columns:repeat(auto-fit,minmax(min(43%,165px),1fr))}.portraits img{aspect-ratio:4/5;object-fit:cover;object-position:top}</style>
 </head>
 <body>
 <div id="zugang"><b>Kim Betcher · Entwürfe</b><p>Anmeldung wird geladen …</p><div class="login"></div></div>
 
 <header>
-<a class="brand" href="#"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5V43M38 5L10 28M20 20L40 43M31 4L8 22"/></svg><div>KAT &amp; MORE<small>Friseur &amp; Beauty</small></div></a>
+<a class="brand" href="#"><img class="original" src="img/kat_and_more_logo.webp" alt="KAT &amp; MORE Friseur &amp; Beauty"></a>
 <nav><a href="#angebot">Salonmenü</a><a href="#anfrage">Termin wählen</a><a href="#kontakt">Kontakt</a></nav><a class="call" href="tel:+497361960801" aria-label="Anrufen unter 07361 960801"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3h3l2 5-2 2q2 4 6 6l2-2 5 2v3q0 3-4 2Q5 18 3 6Q3 3 5 3Z"/></svg><span>07361 960801</span></a>
 </header>
 <main>
@@ -131,7 +144,7 @@ form:focus{outline:none}
 <p>Die Länge behalten oder etwas Neues probieren? Wir besprechen, wie Sie Ihr Haar tragen und morgens stylen.</p><a class="go" href="#anfrage">Termin wählen</a></div>
 <img class="shot" fetchpriority="high" src="img/katmore_hero.webp" alt="Friseursalon mit hohen Spiegeln">
 </section>
-<div class="wrap line"><span>Roßstraße 13 · 73430 Aalen</span><span>Mittwoch Nachmittag geöffnet</span><a href="#angebot">Salonmenü ↓</a></div>
+<div class="wrap line"><span>Roßstraße 13 · 73430 Aalen</span><span>Mittwoch 09:00–18:00 Uhr</span><a href="#angebot">Salonmenü ↓</a></div>
 <section class="wrap split" id="angebot">
 
 <div><span class="tag">KAT &amp; MORE</span><h2>Haar & Beauty</h2><button class="pick" type="button"><span>01</span><div><b>Schnitt &amp; Styling</b><p>Pony, Spitzen oder ein neuer Schnitt. Bringen Sie gern ein Foto mit.</p></div></button>
@@ -141,6 +154,29 @@ form:focus{outline:none}
 </div>
 <div class="gallery"><figure><img loading="lazy" src="img/katmore_1.webp" alt="Schere und Kamm"><figcaption>01 &nbsp; / &nbsp; Schere und Kamm</figcaption></figure><figure><img loading="lazy" src="img/katmore_2.webp" alt="Handtücher und Pflegeöl"><figcaption>02 &nbsp; / &nbsp; Handtücher und Pflegeöl</figcaption></figure></div>
 </section>
+<section class="people"><h2>Unser Team</h2><div class="portrait"><img loading="lazy" src="img/kat_and_more_team_01.webp" alt="Unser Team · KAT &amp; MORE Friseur &amp; Beauty"></div><div class="portraits"><div class="portrait"><img loading="lazy" src="img/kat_and_more_team_02.webp" alt="Unser Team · KAT &amp; MORE Friseur &amp; Beauty"></div>
+<div class="portrait"><img loading="lazy" src="img/kat_and_more_team_03.webp" alt="Unser Team · KAT &amp; MORE Friseur &amp; Beauty"></div>
+<div class="portrait"><img loading="lazy" src="img/kat_and_more_team_04.webp" alt="Unser Team · KAT &amp; MORE Friseur &amp; Beauty"></div>
+<div class="portrait"><img loading="lazy" src="img/kat_and_more_team_05.webp" alt="Unser Team · KAT &amp; MORE Friseur &amp; Beauty"></div>
+<div class="portrait"><img loading="lazy" src="img/kat_and_more_team_06.webp" alt="Unser Team · KAT &amp; MORE Friseur &amp; Beauty"></div>
+<div class="portrait"><img loading="lazy" src="img/kat_and_more_team_07.webp" alt="Unser Team · KAT &amp; MORE Friseur &amp; Beauty"></div>
+<div class="portrait"><img loading="lazy" src="img/kat_and_more_team_08.webp" alt="Unser Team · KAT &amp; MORE Friseur &amp; Beauty"></div>
+<div class="portrait"><img loading="lazy" src="img/kat_and_more_team_09.webp" alt="Unser Team · KAT &amp; MORE Friseur &amp; Beauty"></div>
+<div class="portrait"><img loading="lazy" src="img/kat_and_more_team_10.webp" alt="Unser Team · KAT &amp; MORE Friseur &amp; Beauty"></div>
+<div class="portrait"><img loading="lazy" src="img/kat_and_more_team_11.webp" alt="Unser Team · KAT &amp; MORE Friseur &amp; Beauty"></div>
+<div class="portrait"><img loading="lazy" src="img/kat_and_more_team_12.webp" alt="Unser Team · KAT &amp; MORE Friseur &amp; Beauty"></div>
+<div class="portrait"><img loading="lazy" src="img/kat_and_more_team_13.webp" alt="Unser Team · KAT &amp; MORE Friseur &amp; Beauty"></div>
+<div class="portrait"><img loading="lazy" src="img/kat_and_more_team_14.webp" alt="Unser Team · KAT &amp; MORE Friseur &amp; Beauty"></div>
+<div class="portrait"><img loading="lazy" src="img/kat_and_more_team_15.webp" alt="Unser Team · KAT &amp; MORE Friseur &amp; Beauty"></div>
+<div class="portrait"><img loading="lazy" src="img/kat_and_more_team_16.webp" alt="Unser Team · KAT &amp; MORE Friseur &amp; Beauty"></div>
+<div class="portrait"><img loading="lazy" src="img/kat_and_more_team_17.webp" alt="Unser Team · KAT &amp; MORE Friseur &amp; Beauty"></div>
+<div class="portrait"><img loading="lazy" src="img/kat_and_more_team_18.webp" alt="Unser Team · KAT &amp; MORE Friseur &amp; Beauty"></div>
+<div class="portrait"><img loading="lazy" src="img/kat_and_more_team_19.webp" alt="Unser Team · KAT &amp; MORE Friseur &amp; Beauty"></div>
+<div class="portrait"><img loading="lazy" src="img/kat_and_more_team_20.webp" alt="Unser Team · KAT &amp; MORE Friseur &amp; Beauty"></div>
+<div class="portrait"><img loading="lazy" src="img/kat_and_more_team_21.webp" alt="Unser Team · KAT &amp; MORE Friseur &amp; Beauty"></div>
+<div class="portrait"><img loading="lazy" src="img/kat_and_more_team_22.webp" alt="Unser Team · KAT &amp; MORE Friseur &amp; Beauty"></div>
+<div class="portrait"><img loading="lazy" src="img/kat_and_more_team_23.webp" alt="Unser Team · KAT &amp; MORE Friseur &amp; Beauty"></div>
+</div></section>
 <section id="anfrage"><div class="wrap split">
 <div><span class="tag">Ihre Auswahl</span><h2>Termin wählen</h2><div>Für Farbe und Schnitt können Sie beim Anruf auch mehrere Wünsche kombinieren.</div></div>
 <form tabindex="-1" autocomplete="off">
@@ -163,7 +199,7 @@ form:focus{outline:none}
 <div class="finish" hidden role="status"><h3>Demo-Ansicht – es wurde nichts versendet.</h3><button type="button" data-step="0">Neu beginnen</button></div>
 </form>
 </div></section>
-<section class="wrap line" id="kontakt"><div><span class="tag">Kontakt</span><h2>KAT &amp; MORE</h2><p>KAT &amp; MORE Friseur &amp; Beauty<br>Roßstraße 13 · 73430 Aalen<br>Mittwoch Nachmittag geöffnet</p></div><a class="call" href="tel:+497361960801" aria-label="Anrufen unter 07361 960801"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3h3l2 5-2 2q2 4 6 6l2-2 5 2v3q0 3-4 2Q5 18 3 6Q3 3 5 3Z"/></svg><span>07361 960801</span></a></section>
+<section class="wrap line" id="kontakt"><div><span class="tag">Kontakt</span><h2>KAT &amp; MORE</h2><p>KAT &amp; MORE Friseur &amp; Beauty<br>Roßstraße 13 · 73430 Aalen<br>Mittwoch 09:00–18:00 Uhr</p></div><a class="call" href="tel:+497361960801" aria-label="Anrufen unter 07361 960801"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3h3l2 5-2 2q2 4 6 6l2-2 5 2v3q0 3-4 2Q5 18 3 6Q3 3 5 3Z"/></svg><span>07361 960801</span></a></section>
 </main>
 <div class="dock"><a class="call" href="tel:+497361960801" aria-label="Anrufen unter 07361 960801"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3h3l2 5-2 2q2 4 6 6l2-2 5 2v3q0 3-4 2Q5 18 3 6Q3 3 5 3Z"/></svg><span>Anrufen</span></a><a class="go" href="#anfrage">Termin wählen</a></div>
 <footer><span>Entwurf von Juschkin Labs · Inhalte teilweise Beispiele</span><a href="#">Impressum</a></footer>

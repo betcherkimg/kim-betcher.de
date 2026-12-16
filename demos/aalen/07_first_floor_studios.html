@@ -116,12 +116,25 @@ form:focus{outline:none}
 
 <script defer src="https://clerk.kim-betcher.de/npm/@clerk/ui@1/dist/ui.browser.js" crossorigin="anonymous"></script><script defer crossorigin="anonymous" data-clerk-publishable-key="pk_live_Y2xlcmsua2ltLWJldGNoZXIuZGUk" src="https://clerk.kim-betcher.de/npm/@clerk/clerk-js@6/dist/clerk.browser.js"></script><script defer src="/demos/zugang.js"></script>
 <style>#zugang{display:none}.gesperrt body{display:block!important;margin:0!important;padding:0!important;background:#f6f2ea!important;overflow:auto!important}.gesperrt body>*:not(#zugang){display:none!important}.gesperrt #zugang{display:flex;flex-direction:column;align-items:center;gap:18px;min-height:100vh;padding:56px 16px;background:#f6f2ea;color:#1b1a17;font:16px/1.5 system-ui,sans-serif;text-align:center}#zugang b{font-size:22px}#zugang p{color:#6b665c}</style>
+<style>
+img.original{display:block;width:auto;height:auto;object-fit:contain;max-width:min(28vw,248px);max-height:68px;box-sizing:border-box}
+footer img.original{background:white;border-radius:4px;padding:5px}
+@media(max-width:900px){img.original{max-height:55px;max-width:57vw}}
+header img.original{mix-blend-mode:multiply;filter:contrast(1.09)}
+
+.people{width:min(88%,1320px);margin:0 auto;padding:52px 0 80px;border-top:1px solid var(--rule,#ddd)}
+.portraits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:18px}
+.people img{display:block;width:100%;height:auto;border-radius:5px}
+.people .portrait p{margin:12px 0;font-size:15px}
+.people>.portrait{margin-bottom:20px}
+@media(max-width:720px){.people{padding:42px 0}.portraits{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.people{display:grid;grid-template-columns:1fr 1.4fr;align-items:center;gap:24px}.portraits{display:block}.people img{max-height:560px;object-fit:contain}@media(max-width:720px){.people{display:block}}</style>
 </head>
 <body>
 <div id="zugang"><b>Kim Betcher · Entwürfe</b><p>Anmeldung wird geladen …</p><div class="login"></div></div>
 
 <header>
-<a class="brand" href="#"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15V4H15M33 4H45V15M45 33V44H33M15 44H3V33M15 24H33M24 15V33"/></svg><div>First Floor Studios<small>Melanie Pfördtner</small></div></a>
+<a class="brand" href="#"><img class="original" src="img/first_floor_studios_logo.webp" alt="First Floor Studios (Melanie Pfördtner)"></a>
 <nav><a href="#angebot">Portfolio</a><a href="#anfrage">Shooting planen</a><a href="#kontakt">Kontakt</a></nav><a class="call" href="tel:+491716206918" aria-label="Anrufen unter 0171 620 6918"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3h3l2 5-2 2q2 4 6 6l2-2 5 2v3q0 3-4 2Q5 18 3 6Q3 3 5 3Z"/></svg><span>0171 620 6918</span></a>
 </header>
 <main>
@@ -140,6 +153,8 @@ form:focus{outline:none}
 </div>
 
 </section>
+<section class="people"><h2>Hinter der Kamera</h2><div class="portraits"><div class="portrait"><img loading="lazy" src="img/first_floor_studios_team_01.webp" alt="Melanie Pfördtner"><p>Melanie Pfördtner</p></div>
+</div></section>
 <section id="anfrage"><div class="wrap split">
 <div><span class="tag">Ihre Auswahl</span><h2>Shooting planen</h2><div>Für den Bildausschnitt ist wichtig, ob Sie ein Hochformat oder ein breites Titelbild brauchen.</div></div>
 <form tabindex="-1" autocomplete="off">

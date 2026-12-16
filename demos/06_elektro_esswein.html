@@ -7,11 +7,11 @@
 <title>Elektro Esswein – Elektroinstallation &amp; Hausgerätekundendienst in Königsbronn</title>
 <meta name="description" content="Elektro Esswein, Alexander Esswein: Elektroinstallation, Wallboxen, Datennetzwerke sowie Verkauf und Kundendienst für Hausgeräte in Königsbronn. Telefon 07328 6407.">
 <meta name="theme-color" content="#0e1a33">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
 <style>
+@font-face{font-family:'Manrope';src:url('fonts/manrope-latin-wght-normal.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:'Inter';src:url('fonts/inter-latin-wght-normal.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+
   :root{
     --paper:#f7f3ec;
     --paper-2:#efe9de;
@@ -269,6 +269,19 @@
 
 <script defer src="https://clerk.kim-betcher.de/npm/@clerk/ui@1/dist/ui.browser.js" crossorigin="anonymous"></script><script defer crossorigin="anonymous" data-clerk-publishable-key="pk_live_Y2xlcmsua2ltLWJldGNoZXIuZGUk" src="https://clerk.kim-betcher.de/npm/@clerk/clerk-js@6/dist/clerk.browser.js"></script><script defer src="/demos/zugang.js"></script>
 <style>#zugang{display:none}.gesperrt body{display:block!important;margin:0!important;padding:0!important;background:#f6f2ea!important;overflow:auto!important}.gesperrt body>*:not(#zugang){display:none!important}.gesperrt #zugang{display:flex;flex-direction:column;align-items:center;gap:18px;min-height:100vh;padding:56px 16px;background:#f6f2ea;color:#1b1a17;font:16px/1.5 system-ui,sans-serif;text-align:center}#zugang b{font-size:22px}#zugang p{color:#6b665c}</style>
+<style>
+img.original{display:block;width:auto;height:auto;object-fit:contain;max-width:min(28vw,248px);max-height:68px;box-sizing:border-box}
+footer img.original{background:white;border-radius:4px;padding:5px}
+@media(max-width:900px){img.original{max-height:55px;max-width:57vw}}
+header img.original{mix-blend-mode:multiply;filter:contrast(1.09)}header img.original{max-height:50px;max-width:175px}
+
+.people{width:min(88%,1320px);margin:0 auto;padding:52px 0 80px;border-top:1px solid var(--rule,#ddd)}
+.portraits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:18px}
+.people img{display:block;width:100%;height:auto;border-radius:5px}
+.people .portrait p{margin:12px 0;font-size:15px}
+.people>.portrait{margin-bottom:20px}
+@media(max-width:720px){.people{padding:42px 0}.portraits{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.people{padding-top:55px}.people h2{margin-bottom:26px}.portraits{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}</style>
 </head>
 <body>
 <div id="zugang"><b>Kim Betcher · Entwürfe</b><p>Anmeldung wird geladen …</p><div class="login"></div></div>
@@ -277,18 +290,7 @@
 
 <header>
   <div class="wrap bar">
-    <a class="logo" href="#top" aria-label="Elektro Esswein – Startseite">
-      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-        <rect width="48" height="48" rx="12" fill="#0e1a33"/>
-        <path d="M6 24h9" stroke="#f1ece2" stroke-width="2.6" stroke-linecap="round"/>
-        <path d="M32 24h4" stroke="#f1ece2" stroke-width="2.6" stroke-linecap="round"/>
-        <path class="lever" d="M15 24h16" stroke="#f0ab3f" stroke-width="2.8" stroke-linecap="round"/>
-        <circle cx="15" cy="24" r="3" fill="#0e1a33" stroke="#f1ece2" stroke-width="2.2"/>
-        <circle cx="32" cy="24" r="2.2" fill="#f1ece2"/>
-        <circle class="lamp" cx="39.5" cy="24" r="3.6" fill="#f0ab3f"/>
-      </svg>
-      <span><b>Elektro Esswein</b><small>Installation &amp; Hausgeräte · Königsbronn</small></span>
-    </a>
+    <a class="logo" href="#top" aria-label="Elektro Esswein – Startseite"><img class="original" src="img/elektro_esswein_logo.webp" alt="Elektro Esswein"></a>
     <nav class="main" aria-label="Hauptnavigation">
       <a href="#hausgeraete">Hausgeräte</a>
       <a href="#elektro">Elektro &amp; Wallbox</a>
@@ -464,7 +466,10 @@
     </form>
   </div>
 </section>
-</main>
+<section class="people"><h2>Im Kundendienst</h2><div class="portraits"><div class="portrait"><img loading="lazy" src="img/elektro_esswein_team_01.webp" alt="Im Kundendienst · Elektro Esswein"></div>
+<div class="portrait"><img loading="lazy" src="img/elektro_esswein_team_02.webp" alt="Im Kundendienst · Elektro Esswein"></div>
+<div class="portrait"><img loading="lazy" src="img/elektro_esswein_team_03.webp" alt="Im Kundendienst · Elektro Esswein"></div>
+</div></section></main>
 
 <footer>
   <div class="wrap foot">

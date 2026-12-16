@@ -7,10 +7,10 @@
 <title>BEIER + SEITZ Elektrotechnik GmbH – Schaltschrankbau &amp; Steuerungstechnik, Oberkochen</title>
 <meta name="description" content="BEIER + SEITZ Elektrotechnik GmbH in Oberkochen: Schaltschränke und Steuerungen nach Kundenvorgabe, Anlagenprojektierung, Inbetriebnahme, Montage und Anlagenservice für Industrie und Maschinenbau.">
 <meta name="theme-color" content="#0a121c">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:'Space Grotesk';src:url('fonts/space-grotesk-latin-wght-normal.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+
 :root{
   --bg:#0a121c;
   --bg-2:#0e1826;
@@ -225,6 +225,12 @@ footer{border-top:1px solid var(--line);background:#070d15;padding:34px 0 30px;f
 
 <script defer src="https://clerk.kim-betcher.de/npm/@clerk/ui@1/dist/ui.browser.js" crossorigin="anonymous"></script><script defer crossorigin="anonymous" data-clerk-publishable-key="pk_live_Y2xlcmsua2ltLWJldGNoZXIuZGUk" src="https://clerk.kim-betcher.de/npm/@clerk/clerk-js@6/dist/clerk.browser.js"></script><script defer src="/demos/zugang.js"></script>
 <style>#zugang{display:none}.gesperrt body{display:block!important;margin:0!important;padding:0!important;background:#f6f2ea!important;overflow:auto!important}.gesperrt body>*:not(#zugang){display:none!important}.gesperrt #zugang{display:flex;flex-direction:column;align-items:center;gap:18px;min-height:100vh;padding:56px 16px;background:#f6f2ea;color:#1b1a17;font:16px/1.5 system-ui,sans-serif;text-align:center}#zugang b{font-size:22px}#zugang p{color:#6b665c}</style>
+<style>
+img.original{display:block;width:auto;height:auto;object-fit:contain;max-width:min(28vw,248px);max-height:68px;box-sizing:border-box}
+footer img.original{background:white;border-radius:4px;padding:5px}
+@media(max-width:900px){img.original{max-height:55px;max-width:57vw}}
+img.original{border-radius:3px;padding:0;max-height:54px}
+</style>
 </head>
 <body>
 <div id="zugang"><b>Kim Betcher · Entwürfe</b><p>Anmeldung wird geladen …</p><div class="login"></div></div>
@@ -248,10 +254,7 @@ footer{border-top:1px solid var(--line);background:#070d15;padding:34px 0 30px;f
 
 <header>
   <div class="wrap head">
-    <a class="brand" href="#top" aria-label="BEIER + SEITZ Elektrotechnik GmbH – Startseite">
-      <svg aria-hidden="true"><use href="#logo"/></svg>
-      <span class="brand-t"><b>BEIER <i>+</i> SEITZ</b><span>Elektrotechnik GmbH</span></span>
-    </a>
+    <a class="brand" href="#top" aria-label="BEIER + SEITZ Elektrotechnik GmbH – Startseite"><img class="original" src="img/beier_seitz_logo.webp" alt="BEIER + SEITZ Elektrotechnik GmbH"></a>
     <nav aria-label="Hauptnavigation">
       <a href="#leistungen">Leistungen</a>
       <a href="#ablauf">Projektablauf</a>
@@ -406,10 +409,7 @@ footer{border-top:1px solid var(--line);background:#070d15;padding:34px 0 30px;f
 
 <footer>
   <div class="wrap foot">
-    <a class="brand" href="#top" aria-label="Nach oben">
-      <svg aria-hidden="true"><use href="#logo"/></svg>
-      <span class="brand-t"><b>BEIER <i>+</i> SEITZ</b><span>Elektrotechnik GmbH</span></span>
-    </a>
+    <a class="brand" href="#top" aria-label="Nach oben"><img class="original" src="img/beier_seitz_logo.webp" alt="BEIER + SEITZ Elektrotechnik GmbH"></a>
     <address>BEIER + SEITZ Elektrotechnik GmbH<br>Kapellenweg 29<br>73447 Oberkochen</address>
     <address class="mono"><a href="tel:+49736496220">07364 96220</a><br><a href="mailto:info@beier-seitz.de">info@beier-seitz.de</a></address>
     <div class="f-links"><span>© 2026 BEIER + SEITZ</span><a href="#">Impressum</a><a href="#">Datenschutz</a></div>

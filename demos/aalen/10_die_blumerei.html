@@ -116,12 +116,25 @@ form:focus{outline:none}
 
 <script defer src="https://clerk.kim-betcher.de/npm/@clerk/ui@1/dist/ui.browser.js" crossorigin="anonymous"></script><script defer crossorigin="anonymous" data-clerk-publishable-key="pk_live_Y2xlcmsua2ltLWJldGNoZXIuZGUk" src="https://clerk.kim-betcher.de/npm/@clerk/clerk-js@6/dist/clerk.browser.js"></script><script defer src="/demos/zugang.js"></script>
 <style>#zugang{display:none}.gesperrt body{display:block!important;margin:0!important;padding:0!important;background:#f6f2ea!important;overflow:auto!important}.gesperrt body>*:not(#zugang){display:none!important}.gesperrt #zugang{display:flex;flex-direction:column;align-items:center;gap:18px;min-height:100vh;padding:56px 16px;background:#f6f2ea;color:#1b1a17;font:16px/1.5 system-ui,sans-serif;text-align:center}#zugang b{font-size:22px}#zugang p{color:#6b665c}</style>
+<style>
+img.original{display:block;width:auto;height:auto;object-fit:contain;max-width:min(28vw,248px);max-height:68px;box-sizing:border-box}
+footer img.original{background:white;border-radius:4px;padding:5px}
+@media(max-width:900px){img.original{max-height:55px;max-width:57vw}}
+header img.original{mix-blend-mode:multiply;filter:contrast(1.09)}header img.original{max-height:76px;filter:contrast(1.32) saturate(1.18)}
+
+.people{width:min(88%,1320px);margin:0 auto;padding:52px 0 80px;border-top:1px solid var(--rule,#ddd)}
+.portraits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:18px}
+.people img{display:block;width:100%;height:auto;border-radius:5px}
+.people .portrait p{margin:12px 0;font-size:15px}
+.people>.portrait{margin-bottom:20px}
+@media(max-width:720px){.people{padding:42px 0}.portraits{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.people{display:grid;grid-template-columns:1fr 1.4fr;align-items:center;gap:24px}.portraits{display:block}.people img{max-height:560px;object-fit:contain}@media(max-width:720px){.people{display:block}}</style>
 </head>
 <body>
 <div id="zugang"><b>Kim Betcher · Entwürfe</b><p>Anmeldung wird geladen …</p><div class="login"></div></div>
 
 <header>
-<a class="brand" href="#"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 16C6 -3 42 -3 24 16C41 -2 53 24 32 24C55 25 39 48 27 31C40 52 8 52 21 31C6 48 -5 25 16 24C-6 22 9 -3 24 16ZM24 18a6 6 0 1 0 .1 0"/></svg><div>Die Blumerei<small>Susanne Marterer</small></div></a>
+<a class="brand" href="#"><img class="original" src="img/die_blumerei_logo.webp" alt="Die Blumerei (Susanne Marterer)"></a>
 <nav><a href="#angebot">Floristik</a><a href="#anfrage">Blumen anfragen</a><a href="#kontakt">Kontakt</a></nav><a class="call" href="tel:+49736162535" aria-label="Anrufen unter 07361 62535"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3h3l2 5-2 2q2 4 6 6l2-2 5 2v3q0 3-4 2Q5 18 3 6Q3 3 5 3Z"/></svg><span>07361 62535</span></a>
 </header>
 <main>
@@ -131,7 +144,7 @@ form:focus{outline:none}
 <p>Vom Brautstrauß bis zu den kleinen Vasen auf der Festtafel. Erzählen Sie uns von Ihrem Anlass und Ihren Lieblingsfarben.</p><a class="go" href="#anfrage">Blumen anfragen</a></div>
 <img class="shot" fetchpriority="high" src="img/blumerei_hero.webp" alt="Locker gebundener Brautstrauß">
 </section>
-<div class="wrap line"><span>Rombacher Straße 4 · 73430 Aalen</span><span>Mittwoch 09:00–18:00 Uhr</span><a href="#angebot">Floristik ↓</a></div>
+<div class="wrap line"><span>Rombacher Straße 6 · 73430 Aalen</span><span>Mittwoch 09:00–18:00 Uhr</span><a href="#angebot">Floristik ↓</a></div>
 <section class="wrap split" id="angebot">
 
 <div><span class="tag">Die Blumerei</span><h2>Nach Anlass</h2><button class="pick" type="button"><span>01</span><div><b>Hochzeit</b><p>Brautstrauß, Anstecker und Tischblumen im gleichen Farbton oder bunt gemischt.</p></div></button>
@@ -140,6 +153,8 @@ form:focus{outline:none}
 </div>
 <div class="gallery"><figure><img loading="lazy" src="img/blumerei_1.webp" alt="Blütenkranz in Weiß und Grün"><figcaption>01 &nbsp; / &nbsp; Blütenkranz in Weiß und Grün</figcaption></figure><figure><img loading="lazy" src="img/blumerei_2.webp" alt="Saisonblumen"><figcaption>02 &nbsp; / &nbsp; Saisonblumen</figcaption></figure></div>
 </section>
+<section class="people"><h2>In der Blumerei</h2><div class="portraits"><div class="portrait"><img loading="lazy" src="img/die_blumerei_team_01.webp" alt="Susanne Marterer"><p>Susanne Marterer · Foto © Ulrike Wilpert, Schwäbische Post</p></div>
+</div></section>
 <section id="anfrage"><div class="wrap split">
 <div><span class="tag">Ihre Auswahl</span><h2>Blumen anfragen</h2><div>Wenn Sie schon ein Datum haben, geben Sie es bei der Auswahl mit an.</div></div>
 <form tabindex="-1" autocomplete="off">
@@ -161,7 +176,7 @@ form:focus{outline:none}
 <div class="finish" hidden role="status"><h3>Demo-Ansicht – es wurde nichts versendet.</h3><button type="button" data-step="0">Neu beginnen</button></div>
 </form>
 </div></section>
-<section class="wrap line" id="kontakt"><div><span class="tag">Kontakt</span><h2>Die Blumerei</h2><p>Die Blumerei (Susanne Marterer)<br>Rombacher Straße 4 · 73430 Aalen<br>Mittwoch 09:00–18:00 Uhr</p></div><a class="call" href="tel:+49736162535" aria-label="Anrufen unter 07361 62535"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3h3l2 5-2 2q2 4 6 6l2-2 5 2v3q0 3-4 2Q5 18 3 6Q3 3 5 3Z"/></svg><span>07361 62535</span></a></section>
+<section class="wrap line" id="kontakt"><div><span class="tag">Kontakt</span><h2>Die Blumerei</h2><p>Die Blumerei (Susanne Marterer)<br>Rombacher Straße 6 · 73430 Aalen<br>Mittwoch 09:00–18:00 Uhr</p></div><a class="call" href="tel:+49736162535" aria-label="Anrufen unter 07361 62535"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3h3l2 5-2 2q2 4 6 6l2-2 5 2v3q0 3-4 2Q5 18 3 6Q3 3 5 3Z"/></svg><span>07361 62535</span></a></section>
 </main>
 <div class="dock"><a class="call" href="tel:+49736162535" aria-label="Anrufen unter 07361 62535"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3h3l2 5-2 2q2 4 6 6l2-2 5 2v3q0 3-4 2Q5 18 3 6Q3 3 5 3Z"/></svg><span>Anrufen</span></a><a class="go" href="#anfrage">Blumen anfragen</a></div>
 <footer><span>Entwurf von Juschkin Labs · Inhalte teilweise Beispiele</span><a href="#">Impressum</a></footer>

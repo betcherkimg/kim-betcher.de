@@ -8,10 +8,11 @@
 <meta name="description" content="Ortwein + Sohn Fensterbau – Glaserei in Königsbronn: Fenster aus Holz, Holz-Alu und Kunststoff, Haustüren, Rollläden, Insektenschutz, Wintergärten, Glasreparaturen und Thermografie. Telefon 07328 919166.">
 <meta name="theme-color" content="#23272b">
 <script>document.documentElement.classList.add('js');</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:'Fraunces';src:url('fonts/fraunces-latin-wght-normal.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:'Fraunces';src:url('fonts/fraunces-latin-wght-italic.woff2') format('woff2');font-style:italic;font-weight:100 900;font-display:swap}
+@font-face{font-family:'Plus Jakarta Sans';src:url('fonts/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+
   :root{
     --grund:#f5f1e9;
     --papier:#fbf9f4;
@@ -281,6 +282,12 @@
 
 <script defer src="https://clerk.kim-betcher.de/npm/@clerk/ui@1/dist/ui.browser.js" crossorigin="anonymous"></script><script defer crossorigin="anonymous" data-clerk-publishable-key="pk_live_Y2xlcmsua2ltLWJldGNoZXIuZGUk" src="https://clerk.kim-betcher.de/npm/@clerk/clerk-js@6/dist/clerk.browser.js"></script><script defer src="/demos/zugang.js"></script>
 <style>#zugang{display:none}.gesperrt body{display:block!important;margin:0!important;padding:0!important;background:#f6f2ea!important;overflow:auto!important}.gesperrt body>*:not(#zugang){display:none!important}.gesperrt #zugang{display:flex;flex-direction:column;align-items:center;gap:18px;min-height:100vh;padding:56px 16px;background:#f6f2ea;color:#1b1a17;font:16px/1.5 system-ui,sans-serif;text-align:center}#zugang b{font-size:22px}#zugang p{color:#6b665c}</style>
+<style>
+img.original{display:block;width:auto;height:auto;object-fit:contain;max-width:min(28vw,248px);max-height:68px;box-sizing:border-box}
+footer img.original{background:white;border-radius:4px;padding:5px}
+@media(max-width:900px){img.original{max-height:55px;max-width:57vw}}
+header img.original{mix-blend-mode:multiply;filter:contrast(1.09)}header img.original{max-height:50px;max-width:175px}
+</style>
 </head>
 <body>
 <div id="zugang"><b>Kim Betcher · Entwürfe</b><p>Anmeldung wird geladen …</p><div class="login"></div></div>
@@ -289,14 +296,7 @@
 
 <header class="kopf">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Ortwein + Sohn Fensterbau – Startseite">
-      <svg viewBox="0 0 36 36" aria-hidden="true">
-        <rect x="1.5" y="1.5" width="33" height="33" fill="none" stroke="#23272b" stroke-width="3"/>
-        <rect x="6" y="6" width="9" height="14" fill="#a8743a"/>
-        <path d="M17.5 3v30M3 22.5h30" stroke="#23272b" stroke-width="3"/>
-      </svg>
-      <div><b>Ortwein + Sohn</b><span>Fensterbau · Glaserei</span></div>
-    </a>
+    <a class="logo" href="#top" aria-label="Ortwein + Sohn Fensterbau – Startseite"><img class="original" src="img/ortwein_fensterbau_logo.webp" alt="Ortwein + Sohn Fensterbau"></a>
     <button class="burger" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
     <nav class="nav" id="nav" aria-label="Hauptnavigation">
       <a href="#leistungen">Leistungen</a>
@@ -537,14 +537,7 @@
 
 <footer>
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Nach oben">
-      <svg viewBox="0 0 36 36" aria-hidden="true">
-        <rect x="1.5" y="1.5" width="33" height="33" fill="none" stroke="#fff" stroke-width="3"/>
-        <rect x="6" y="6" width="9" height="14" fill="#d8b684"/>
-        <path d="M17.5 3v30M3 22.5h30" stroke="#fff" stroke-width="3"/>
-      </svg>
-      <div><b>Ortwein + Sohn</b><span>Fensterbau · Glaserei</span></div>
-    </a>
+    <a class="logo" href="#top" aria-label="Nach oben"><img class="original" src="img/ortwein_fensterbau_logo.webp" alt="Ortwein + Sohn Fensterbau"></a>
     <nav aria-label="Rechtliches"><a href="#">Impressum</a><a href="#">Datenschutz</a></nav>
     <div class="f-unten">
       <span>Schwarzer Weg 20 · 89551 Königsbronn · <a href="tel:+497328919166">07328 919166</a></span>

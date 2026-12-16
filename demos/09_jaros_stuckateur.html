@@ -7,10 +7,11 @@
 <title>Manfred Jaros Stuckateurmeisterbetrieb · Putz, Stuck, Fassade &amp; Gerüstbau in Aalen</title>
 <meta name="description" content="Stuckateurmeisterbetrieb Manfred Jaros in Aalen: Stuck, Innen- und Außenputz, Kalkputz, Fassade, Malerarbeiten, Sanierung – mit eigenem Gerüstbau und Gerüstverleih.">
 <meta name="theme-color" content="#f4efe6">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:'Fraunces';src:url('fonts/fraunces-latin-wght-normal.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:'Fraunces';src:url('fonts/fraunces-latin-wght-italic.woff2') format('woff2');font-style:italic;font-weight:100 900;font-display:swap}
+@font-face{font-family:'Instrument Sans';src:url('fonts/instrument-sans-latin-wght-normal.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+
 :root{
   --kalk:#f4efe6; --papier:#fbf8f2; --sand:#e6dac5; --stein:#cdb893;
   --terra:#a9562b; --ocker:#c28a3c; --graphit:#262523; --schiefer:#3a3835;
@@ -222,6 +223,12 @@ form .btn{width:100%;margin-top:16px}
 
 <script defer src="https://clerk.kim-betcher.de/npm/@clerk/ui@1/dist/ui.browser.js" crossorigin="anonymous"></script><script defer crossorigin="anonymous" data-clerk-publishable-key="pk_live_Y2xlcmsua2ltLWJldGNoZXIuZGUk" src="https://clerk.kim-betcher.de/npm/@clerk/clerk-js@6/dist/clerk.browser.js"></script><script defer src="/demos/zugang.js"></script>
 <style>#zugang{display:none}.gesperrt body{display:block!important;margin:0!important;padding:0!important;background:#f6f2ea!important;overflow:auto!important}.gesperrt body>*:not(#zugang){display:none!important}.gesperrt #zugang{display:flex;flex-direction:column;align-items:center;gap:18px;min-height:100vh;padding:56px 16px;background:#f6f2ea;color:#1b1a17;font:16px/1.5 system-ui,sans-serif;text-align:center}#zugang b{font-size:22px}#zugang p{color:#6b665c}</style>
+<style>
+img.original{display:block;width:auto;height:auto;object-fit:contain;max-width:min(28vw,248px);max-height:68px;box-sizing:border-box}
+footer img.original{background:white;border-radius:4px;padding:5px}
+@media(max-width:900px){img.original{max-height:55px;max-width:57vw}}
+header img.original{mix-blend-mode:multiply;filter:contrast(1.09)}header img.original{max-height:50px;max-width:175px}
+</style>
 </head>
 <body>
 <div id="zugang"><b>Kim Betcher · Entwürfe</b><p>Anmeldung wird geladen …</p><div class="login"></div></div>
@@ -230,14 +237,7 @@ form .btn{width:100%;margin-top:16px}
 
 <header class="kopf">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Manfred Jaros Stuckateurmeisterbetrieb – Startseite">
-      <svg viewBox="0 0 40 40" aria-hidden="true">
-        <rect x=".75" y=".75" width="38.5" height="38.5" fill="none" stroke="#262523" stroke-width="1.5"/>
-        <path d="M8 9.5h24l-3.2 6H8z" fill="#a9562b"/>
-        <path d="M24.5 15.5V24a7 7 0 0 1-14 0" fill="none" stroke="#262523" stroke-width="3.4" stroke-linecap="square"/>
-      </svg>
-      <span><b>Manfred Jaros</b><small>Stuckateurmeister · Aalen</small></span>
-    </a>
+    <a class="logo" href="#top" aria-label="Manfred Jaros Stuckateurmeisterbetrieb – Startseite"><img class="original" src="img/jaros_stuckateur_logo.webp" alt="Manfred Jaros Stuckateurmeisterbetrieb"></a>
     <nav class="nav" aria-label="Hauptnavigation">
       <a href="#leistungen">Leistungen</a>
       <a href="#material">Putz &amp; Material</a>
@@ -407,14 +407,7 @@ form .btn{width:100%;margin-top:16px}
 <footer class="fuss">
   <div class="wrap">
     <div>
-      <a class="logo" href="#top">
-        <svg viewBox="0 0 40 40" aria-hidden="true">
-          <rect x=".75" y=".75" width="38.5" height="38.5" fill="none" stroke="#f4efe6" stroke-width="1.5"/>
-          <path d="M8 9.5h24l-3.2 6H8z" fill="#c28a3c"/>
-          <path d="M24.5 15.5V24a7 7 0 0 1-14 0" fill="none" stroke="#f4efe6" stroke-width="3.4" stroke-linecap="square"/>
-        </svg>
-        <span><b>Manfred Jaros</b><small>Stuckateurmeisterbetrieb</small></span>
-      </a>
+      <a class="logo" href="#top"><img class="original" src="img/jaros_stuckateur_logo.webp" alt="Manfred Jaros Stuckateurmeisterbetrieb"></a>
       <address>Gartenstraße 51 · 73430 Aalen<br><a href="tel:+497361680975">07361 680975</a> · <a href="mailto:info@stuckateur-jaros.de">info@stuckateur-jaros.de</a></address>
     </div>
     <p>Stuck · Putz · Fassade · Maler · Gerüstbau</p>
