@@ -13,26 +13,13 @@
   body{font:16px/1.4 Source,system-ui,sans-serif;background:#0a0c10;color:#f8fafc;padding:30px 20px 64px}
   .wrap{max-width:1160px;margin:0 auto}
   .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#38bdf8;font-weight:700}
-  .top,.controls,.tools,.fresh .links,summary{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .top,.controls,.tools,summary{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
   .top,.controls,summary{justify-content:space-between}
   h1{font-size:clamp(32px,4vw,47px);letter-spacing:-.04em;line-height:1.04;margin-top:8px}
   .tools a{border-radius:8px;border:1px solid #343943;padding:10px 16px;font-weight:650;font-size:15px;text-decoration:none;color:#f8fafc}
   .tools a:last-child{background:#e2f4ff;color:#0a1119;border-color:transparent}
   .tools a:hover{background:#38bdf8;color:#101419}
-  .fresh{display:grid;grid-template-columns:1fr;gap:16px;margin-block:24px}
-  .fresh article{display:grid;grid-template-columns:220px 1fr;border:1px solid #2b3039;border-radius:16px;overflow:hidden;background:#141821}
-  .fresh .photo{display:block;position:relative;overflow:hidden;min-height:112px;background:#1f2624}
-  .photo img{width:100%;height:100%;object-fit:cover;object-position:72% 54%;display:block;transition:transform .35s}
-  .photo:hover img{transform:scale(1.04)}
-  .photo.app img{object-fit:contain;padding:8% 14%}
-  .fresh .info{display:flex;flex-direction:column;align-items:flex-start;flex:1;padding:20px;gap:6px}
-  .fresh h2{line-height:1.1;font-size:24px;letter-spacing:-.03em}
-  .fresh a{text-decoration:none;color:inherit}
-  .fresh .links{margin-top:auto;padding-top:12px}
-  .fresh .links a{font-weight:650;font-size:15px;color:#c3ceda}
-  .fresh .links a:first-child{color:#47c2ff}
-  .fresh .links a:hover{text-decoration:underline}
-  details.tours{background:#121620;border-radius:12px;border:1px solid #2b3039;margin:0 0 34px}
+  details.tours{background:#121620;border-radius:12px;border:1px solid #2b3039;margin:24px 0 34px}
   .tours summary{padding:14px 20px;font-weight:700;font-size:18px;cursor:pointer;list-style:none}
   .tours summary::-webkit-details-marker{display:none}
   .tours summary:after{content:"+";color:#38bdf8;font-size:24px;line-height:1}
@@ -42,17 +29,9 @@
   .controls input{background:#151922;border:1px solid #343943;color:#fff;border-radius:9px;min-width:260px;padding:10px 14px;font:inherit}
   .controls input::placeholder{color:#aab8c7}
   #empty{padding:25px 0}
-  @media(max-width:900px){
-   .fresh{grid-template-columns:1fr 1fr}
-   .fresh article:first-child{grid-column:1/-1}
-   .fresh .photo{height:auto;aspect-ratio:2.2}
-  }
   @media(max-width:620px){
    body{padding:20px 14px 50px}.tools{gap:7px}.tools a{padding:9px 13px}.top{gap:20px}
-   .fresh{grid-template-columns:1fr;gap:12px;margin:20px 0}.fresh article{grid-template-columns:34% 1fr}
-   .fresh .photo{height:100%;min-height:96px;aspect-ratio:auto}.fresh h2{font-size:21px}
-   .fresh .info{padding:15px;gap:4px}.fresh .links{padding-top:7px}
-   .photo.app img{padding:8%}.controls input{width:100%;min-width:0}.tours summary{font-size:16px;padding:13px 15px}
+   .controls input{width:100%;min-width:0}.tours summary{font-size:16px;padding:13px 15px}
    .tours .wk{padding:16px;gap:6px}.tours .wk h3{font-size:20px}.tours .wk .kaputt{font-size:13px}
    .tours .runde{padding:5px 10px 14px}.tours .tab{padding:7px 8px}
   }
@@ -162,13 +141,6 @@
     <div><div class="kicker">Juschkin Labs · Kim Betcher</div><h1>Website-Entwürfe</h1></div>
     <nav class="tools" aria-label="Vertrieb"><a href="preise.html">Preise</a><a href="studio.html">Studio-Tarife</a><a href="auftrag.html">Auftrag öffnen →</a></nav>
   </header>
-  <section class="fresh" aria-label="Eigenes Produkt">
-    <article>
-      <a class="photo app" href="einfachwerk/"><img src="einfachwerk/werkbank/marke/first-dunkel.svg" alt="einFachwerk"></a>
-      <div class="info"><span class="meta">Beispielansicht · Fünf Gewerke</span><h2><a href="einfachwerk/">einFachwerk</a></h2>
-      <div class="links"><a href="einfachwerk/">Gewerk auswählen →</a></div></div>
-    </article>
-  </section>
   <details class="tours" id="touren">
   <summary>Vertriebsrunden und Ergebnisse</summary>
   <section class="runde" id="runde">
