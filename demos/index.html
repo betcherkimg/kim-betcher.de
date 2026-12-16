@@ -86,6 +86,19 @@
   .spick summary:after{content:"▾";font-size:13px;color:#38bdf8}
   .spick[open] summary:after{content:"▴"}
   .spick p{margin-top:8px;font-size:13px;line-height:1.5;color:#e2e8f0}
+  .card.is-ja{border-color:rgba(74,222,128,.55);box-shadow:0 0 0 1px rgba(74,222,128,.2)}
+  .card.is-nein{border-color:rgba(248,113,113,.45);opacity:.72}
+  .jn{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:10px}
+  .jn button{font:inherit;font-size:13px;font-weight:700;padding:8px 10px;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:#cbd5e1;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+  .jn .t-ja[aria-pressed="true"]{background:rgba(74,222,128,.2);border-color:#4ade80;color:#4ade80}
+  .jn .t-nein[aria-pressed="true"]{background:rgba(248,113,113,.2);border-color:#f87171;color:#f87171}
+  .jn .t-note{padding:8px 11px;color:#93a5b9}
+  .jn .t-note.hat{border-color:rgba(56,189,248,.5);color:#38bdf8}
+  .stand-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;background:#121620;border:1px solid #2b3039;border-radius:12px;padding:10px 14px;margin:0 0 16px}
+  .stand-info{font-size:13.5px;color:#cbd5e1;font-weight:600}
+  .stand-info .c-ja{color:#4ade80}.stand-info .c-nein{color:#f87171}
+  .stand-btn{font:inherit;font-size:13px;font-weight:700;padding:8px 14px;border-radius:9px;border:0;background:#38bdf8;color:#0a0c10;cursor:pointer}
+  .stand-btn:hover{background:#7dd3fc}
 
   /* Runde: wischen wie Tinder (10.12.2026) */
   .runde{margin:0 0 8px}
@@ -199,6 +212,10 @@
   <div class="tour-head">
     <h2>1. Aalen-Runde · Aalen → B19 → Heidenheim</h2>
     <div class="tour-meta"><span>16 Betriebe · Start 13:00 Uhr</span><a class="route-link" href="https://www.google.com/maps/dir/Dr.+Dietrich+%26+Dr.+Holzinger%2C+Friedrichstra%C3%9Fe+5%2C+73430+Aalen/MUSIKA+Abele%2C+Friedrichstra%C3%9Fe+5%2C+73430+Aalen/Johann-Gottfried-Pahl-Stra%C3%9Fe+6%2C+73430+Aalen/Bahnhofstra%C3%9Fe+5%2C+73430+Aalen/Beinstra%C3%9Fe+4%2C+73430+Aalen/Ro%C3%9Fstra%C3%9Fe+13%2C+73430+Aalen/Spitalstra%C3%9Fe+10%2C+73430+Aalen/Wiener+Stra%C3%9Fe+1%2C+73430+Aalen/Stuttgarter+Stra%C3%9Fe+29%2C+73430+Aalen/Rombacher+Stra%C3%9Fe+6%2C+73430+Aalen" target="_blank" rel="noopener">Route Teil 1 (Aalen Zentrum 1–10) ↗</a><a class="route-link" href="https://www.google.com/maps/dir/Gartenstra%C3%9Fe+51%2C+73430+Aalen/Otto-Schott-Stra%C3%9Fe+29%2C+73431+Aalen/Obere+Bahnstra%C3%9Fe+52%2C+73431+Aalen/Kapellenweg+29%2C+73447+Oberkochen/Kantstra%C3%9Fe+4%2C+89551+K%C3%B6nigsbronn/Schwarzer+Weg+20%2C+89551+K%C3%B6nigsbronn" target="_blank" rel="noopener">Route Teil 2 (Aalen Süd → B19 heim 11–16) ↗</a></div>
+  </div>
+  <div class="stand-bar" id="standBar">
+    <div class="stand-info" id="standInfo">Aalen-Runde: 0 Ja · 0 Nein · 16 Offen</div>
+    <button class="stand-btn" id="bStandKopieren" type="button">Stand für KI kopieren</button>
   </div>
   <div class="grid" id="gridAalen"></div>
 
@@ -396,7 +413,7 @@
   function entscheiden(id, e, el) {
     if (!el) el = $("stapel").querySelector(`.wk[data-id="${id}"]`);
     if (el) { el.classList.add("fliegt"); el.style.transform = `translateX(${e === "ja" ? 140 : -140}%) rotate(${e === "ja" ? 24 : -24}deg)`; el.style.opacity = 0; }
-    S[id] = {e, t: Date.now(), text: ""}; sichern();
+    S[id] = {e, t: Date.now(), text: S[id]?.text || "", swipe: true}; sichern();
     setTimeout(() => { zeichnen(); blattAuf(id); }, el ? 300 : 0);
   }
 
@@ -428,30 +445,84 @@
     setTimeout(() => $("bExport").textContent = "Ergebnisse kopieren", 2000);
   });
 
+  function kartenStatusMalen() {
+    document.querySelectorAll(".card[data-cid]").forEach(c => {
+      const id = c.dataset.cid, s = S[id];
+      c.classList.toggle("is-ja", s?.e === "ja");
+      c.classList.toggle("is-nein", s?.e === "nein");
+      const bJ = c.querySelector(".t-ja"), bN = c.querySelector(".t-nein"), bT = c.querySelector(".t-note");
+      if (bJ) bJ.setAttribute("aria-pressed", String(s?.e === "ja"));
+      if (bN) bN.setAttribute("aria-pressed", String(s?.e === "nein"));
+      if (bT) { bT.classList.toggle("hat", !!s?.text); bT.title = s?.text || "Notiz hinzufügen"; }
+    });
+    const aa = F.filter(f => f.tour === "t2");
+    const ja = aa.filter(f => S[f.id]?.e === "ja").length;
+    const nein = aa.filter(f => S[f.id]?.e === "nein").length;
+    const offenN = aa.length - ja - nein;
+    $("standInfo").innerHTML = `Aalen-Runde: <span class="c-ja">${ja} Ja</span> · <span class="c-nein">${nein} Nein</span> · ${offenN} Offen`;
+  }
+
   for (const [grid, gruppe] of [["gridAalen","t2"],["gridHdh","hdh"]]) {
-    $(grid).innerHTML = F.filter(f => f.tour === gruppe).map(f => `<div class="card">
+    $(grid).innerHTML = F.filter(f => f.tour === gruppe).map(f => `<div class="card" data-cid="${f.id}">
     <a class="thumb-link" href="${esc(f.demo)}"><img class="thumb" loading="lazy" src="${esc(f.img)}" alt="${esc(f.name)}"></a>
     <div class="body">
     <div class="meta">${esc(f.nr)}${badge(f)}</div><h3>${esc(f.name)}</h3><p>${esc(f.kaputt)}</p>
     <div class="addr">${esc(f.addr)}${f.tel ? " · " + esc(f.tel) : ""}${mapsLink(f)}</div>
     ${spickBox(f)}
+    <div class="jn">
+      <button class="t-ja" type="button" data-jn="ja" data-id="${f.id}" aria-pressed="false">✓ Ja</button>
+      <button class="t-nein" type="button" data-jn="nein" data-id="${f.id}" aria-pressed="false">✕ Nein</button>
+      <button class="t-note" type="button" data-note="${f.id}" title="Notiz hinzufügen">✎</button>
+    </div>
     <div class="actions"><a class="btn btn-old" href="${esc(f.alt)}" target="_blank" rel="noopener">Alte Seite ↗</a>${demoLink(f)}</div></div></div>`).join("");
-
   }
+
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-jn]");
+    if (b) {
+      const id = b.dataset.id, val = b.dataset.jn;
+      if (S[id]?.e === val) delete S[id];
+      else S[id] = {e: val, t: Date.now(), text: S[id]?.text || ""};
+      sichern(); zeichnen(); kartenStatusMalen(); return;
+    }
+    const n = e.target.closest("[data-note]");
+    if (n) {
+      const id = n.dataset.note;
+      if (!S[id]) S[id] = {e: "ja", t: Date.now(), text: ""};
+      sichern(); blattAuf(id);
+    }
+  });
+
+  $("bStandKopieren").addEventListener("click", async () => {
+    const aa = F.filter(f => f.tour === "t2");
+    const zeilen = ["AALEN-RUNDE STAND (" + new Date().toLocaleString("de-DE") + "):"];
+    for (const f of aa) {
+      const s = S[f.id];
+      const st = s ? (s.e === "ja" ? "JA" : "NEIN") : "OFFEN";
+      zeilen.push(`${st.padEnd(5)} | ${f.nr.split("·")[0].trim()} | ${f.name}${s?.text ? " | Notiz: " + s.text : ""}`);
+    }
+    const t = zeilen.join("\n");
+    try { await navigator.clipboard.writeText(t); $("bStandKopieren").textContent = "Kopiert ✓"; }
+    catch { if (navigator.share) navigator.share({text: t}).catch(() => {}); else prompt("Stand kopieren:", t); }
+    setTimeout(() => $("bStandKopieren").textContent = "Stand für KI kopieren", 2200);
+  });
+
   const normal = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ß/g,"ss");
   function filtern() {
     const suchtext = normal($("suche").value.trim());
     let anzahl = 0;
     document.querySelectorAll(".grid").forEach(grid => {
-      const kopf = grid.previousElementSibling;
+      const kopf = grid.previousElementSibling?.classList.contains("tour-head") ? grid.previousElementSibling : grid.previousElementSibling?.previousElementSibling;
       const karten = [...grid.querySelectorAll(".card")];
       karten.forEach(karte => {
         karte.hidden = !normal(karte.textContent).includes(suchtext);
         if (!karte.hidden) anzahl++;
       });
-      kopf.hidden = grid.hidden = karten.every(karte => karte.hidden);
-      const meta = kopf.querySelector(".tour-meta");
-      if (meta) meta.hidden = !!suchtext;
+      if (kopf) {
+        kopf.hidden = grid.hidden = karten.every(karte => karte.hidden);
+        const meta = kopf.querySelector(".tour-meta");
+        if (meta) meta.hidden = !!suchtext;
+      }
     });
     $("empty").hidden = anzahl > 0;
   }
@@ -464,8 +535,12 @@
     .then(() => { document.querySelectorAll("[data-demo]").forEach(a => { if (fehlt.has(a.dataset.demo)) { a.classList.add("aus"); a.textContent = "Demo folgt"; } }); });
 
   zeichnen();
-  // Entscheidung ohne Ergebnistext (z. B. Handy weggesteckt): Frage beim nächsten Öffnen wieder stellen
-  const ohne = F.filter(f => S[f.id] && !S[f.id].text).sort((a, b) => S[b.id].t - S[a.id].t)[0];
+  kartenStatusMalen();
+  const _origSpeichern = $("bSpeichern");
+  _origSpeichern.addEventListener("click", kartenStatusMalen);
+  $("bZurueck").addEventListener("click", kartenStatusMalen);
+  // Entscheidung ohne Ergebnistext (nur aus Swipe): Frage beim nächsten Öffnen wieder stellen
+  const ohne = F.filter(f => S[f.id] && S[f.id].swipe && !S[f.id].text).sort((a, b) => S[b.id].t - S[a.id].t)[0];
   if (ohne) { $("touren").open = true; blattAuf(ohne.id); }
 })();
 </script>
