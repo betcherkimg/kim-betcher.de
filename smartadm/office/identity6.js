@@ -15,49 +15,6 @@ if(location.pathname.startsWith(sales)&&parent!==window&&parent.deskModule&&pare
  return;
 }
 const keyName="smartoffice6.device",enc=new TextEncoder(),hex=b=>Array.from(new Uint8Array(b),v=>v.toString(16).padStart(2,"0")).join("");
-// Die Arbeit mit dem bisherigen Arbeitgeber endet nach der Serverzeit.
-let soTimer,soPending,soWasOpen=false;
-async function soCheck(){
- if(soPending)return soPending;
- soPending=(async()=>{
-   clearTimeout(soTimer);
-   const res=await fetch(api+"stand",{cache:"no-store",credentials:"omit",signal:AbortSignal.timeout(10000)});
-   if(!res.ok)throw Error();
-   const status=await res.json();
-   if(!status.closed){
-     soWasOpen=true;
-     soTimer=setTimeout(soCheck,Math.min(86400000,Math.max(150,status.cut-status.now)));
-     return;
-   }
-   document.documentElement.dataset.retired="true";
-   const digest=async id=>hex(await crypto.subtle.digest("SHA-256",enc.encode(id)));
-   const old=["smartadm.v1","smartadm.synergie","smartadm.widgets","smartadm.tarifwidget","smartadm.band","smartadm.prov-verborgen","smartadm.office.callView.v1","smartadm.office.callView.v2","kompass.tab"];
-   for(const storage of [localStorage,sessionStorage]){
-     for(const key of Object.keys(storage)){
-       const call="smartadm.office.calls.v1:",salesKey="smartadm.cloud.v1.";
-       if(old.includes(key) ||
-         (key.startsWith(salesKey)&&status.sales===await digest(key.slice(salesKey.length))) ||
-         (key.startsWith(call)&&status.calls.includes(await digest(key.slice(call.length))))){
-         storage.removeItem(key);
-       }
-     }
-   }
-   if(navigator.serviceWorker){
-     const registration=await navigator.serviceWorker.getRegistration(base).catch(()=>null);
-     if(registration?.getNotifications)for(const note of await registration.getNotifications().catch(()=>[])){
-       if(/call|contact|task|pool|sales/i.test(note.tag))note.close();
-     }
-   }
-   if(soWasOpen||document.querySelector("#salesModule")||new URLSearchParams(location.search).has("modul")){
-     if(!location.pathname.startsWith(signin))location.replace(base);
-   }
- })().catch(()=>{soTimer=setTimeout(soCheck,60000)}).finally(()=>{soPending=null});
- return soPending;
-}
-soCheck();
-addEventListener("online",soCheck);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)soCheck()});
-
 const target=()=>location.pathname.includes("/vertrieb/")?sales:base;
 const deviceId=()=>sessionStorage.getItem(keyName)||localStorage.getItem(keyName);
 const goLogin=()=>{sessionStorage.setItem("so6.dest",location.pathname+location.search);location.replace(signin)};

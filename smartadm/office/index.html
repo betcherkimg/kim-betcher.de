@@ -2980,7 +2980,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
           <form id="taskRequestForm">
             <div class="form-grid">
               <div class="field full"><label for="requestTitle">Worum geht es?</label><input id="requestTitle" type="text" maxlength="160" required placeholder="z. B. Kunde wünscht Rückruf"></div>
-              <label class="shMark"><input type="checkbox" id="requestLegacy"> Kundenbezug Schwäbisch Hall · Löschung am 01.03.2027</label>
+              <label class="shMark"><input type="checkbox" id="requestLegacy"> Kundenbezug Schwäbisch Hall</label>
               <div class="field full"><label for="requestDescription">Details (optional)</label><textarea id="requestDescription" rows="3" maxlength="2000" placeholder="Name, Telefonnummer, Anliegen, Wunschzeit"></textarea></div>
               <div class="field"><label for="requestPriority">Dringlichkeit</label>
                 <select id="requestPriority"><option value="normal">Normal</option><option value="high">Dringend</option><option value="low">Hat Zeit</option></select></div>
@@ -3194,7 +3194,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
               <div class="field"><label for="taskPriority">Priorität</label>
                 <select id="taskPriority"><option value="normal">Normal</option><option value="high">Hoch</option><option value="low">Niedrig</option></select></div>
               <div class="field full"><label for="taskTitle">Aufgabe</label><input id="taskTitle" type="text" maxlength="160" required placeholder="z. B. Rückrufliste für Freitag vorbereiten"></div>
-              <label class="shMark"><input type="checkbox" id="taskLegacy"> Kundenbezug Schwäbisch Hall · Löschung am 01.03.2027</label>
+              <label class="shMark"><input type="checkbox" id="taskLegacy"> Kundenbezug Schwäbisch Hall</label>
               <div class="field full"><label for="taskDescription">Beschreibung</label><input id="taskDescription" type="text" maxlength="2000" placeholder="Optionaler Hinweis"></div>
               <div class="field"><label for="taskDueDate">Fällig bis</label><input id="taskDueDate" type="date"></div>
             </div>
@@ -3695,7 +3695,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
 </dialog>
 
 <script defer src="vendor/html2pdf.min.js" integrity="sha384-VGr7TCa4NLwA0aENl4mc9NMvj4eIE/OIbntSpfqvdOuoxUhrB7ZDtWskMdnfar5e" crossorigin="anonymous"></script>
-<script src="/smartadm/office/identity6.js?v=70"></script>
+<script src="/smartadm/office/identity6.js?v=82"></script>
 
 <script src="../date-inputs.js"></script>
 <script src="week-planner.js"></script>
@@ -4113,7 +4113,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
    }
    function openModule(key,item=null){
      protocol=item;
-     if(!modules.has(key)||document.documentElement.hasAttribute("data-retired"))return;
+     if(!modules.has(key))return;
      showPage("deskSales");
      if(!area.classList.contains("active"))return;
      if(!frame){
@@ -4183,7 +4183,6 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
    function search(){
     results.replaceChildren();
     for(const n of nav.querySelectorAll("button,a")){
-     if((n.closest("[data-group=Kunden]")||n.dataset.module)&&document.documentElement.hasAttribute("data-retired"))continue;
      if(!(n.textContent+(n.dataset.module==="banken"?" Filialen Videocalls Buchungslinks":"")).toLowerCase().replace(/[- ]/g,"").includes(input.value.toLowerCase().trim().replace(/[- ]/g,"")))continue;
      const link=n.cloneNode(true);link.addEventListener("click",()=>finder.close());if(n.textContent.trim().toLowerCase()===input.value.trim().toLowerCase())results.prepend(link);else results.append(link);
     }
@@ -4228,11 +4227,10 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
 
 
   function showPage(pageId) {
-    if(pageId==="termine" && state.role==="boss" && window.deskModule && !document.documentElement.hasAttribute("data-retired")){
+    if(pageId==="termine" && state.role==="boss" && window.deskModule){
       return window.deskModule.open("banken");
     }
     if (!$(pageId)) return;
-    if(document.documentElement.hasAttribute("data-retired")&&["telefon","kundenarchiv","termine","deskSales"].includes(pageId))pageId=homePage();
     // Während des 5. Versuchs bleibt die Telefonliste offen, bis das Ergebnis gewählt ist
     if (pageId !== "telefon" && document.body.classList.contains("final-modus")) pageId = "telefon";
     $$(".nav button").forEach(b => b.classList.toggle("active", b.dataset.page === pageId));
@@ -8024,7 +8022,6 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
   const callStoreKey = () => `smartadm.office.calls.v1:${state.bootstrappedFor || "none"}`;
 
   function restoreCallStore() {
-    if(document.documentElement.hasAttribute("data-retired"))return;
     try {
       const saved = JSON.parse(localStorage.getItem(callStoreKey()) || "{}");
       state.callDrafts = saved.notes && typeof saved.notes === "object" ? saved.notes : {};
@@ -8036,7 +8033,6 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
   }
 
   function saveCallStore() {
-    if(document.documentElement.hasAttribute("data-retired"))return;
     try {
       localStorage.setItem(callStoreKey(), JSON.stringify({ notes: state.callDrafts, finalDial: [...state.finalDial] }));
     } catch {}

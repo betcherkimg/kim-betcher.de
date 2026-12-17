@@ -1,11 +1,9 @@
 // Always ask on a fresh start. No mode or consultation input is stored.
 (() => {
   const scriptURL = document.currentScript.src;
-  const retired=()=>document.documentElement.hasAttribute("data-retired");
   let active,enabled=false,loadIntro;
   function choose(trigger=null,loader) {
     if(loader)loadIntro=loader;
-    if(retired())return Promise.resolve();
     enabled=true;
     if(active)return active;
     let resume;
@@ -51,7 +49,7 @@
       customer.focus({preventScroll:true});
     }
     function present(){
-      if(frame || retired())return;
+      if(frame)return;
       start.hidden=true;
       frame=document.createElement("iframe");
       frame.setAttribute("sandbox","allow-scripts allow-modals");
@@ -128,7 +126,7 @@
     if(e.persisted && enabled)document.documentElement.classList.add("modePending");
   });
   window.addEventListener("pageshow",e=>{
-    if(e.persisted && enabled && !active && !retired())choose();
+    if(e.persisted && enabled && !active)choose();
     document.documentElement.classList.remove("modePending");
   });
 })();

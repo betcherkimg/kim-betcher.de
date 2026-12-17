@@ -51,7 +51,6 @@ html[data-theme=dark] body[data-office-role] #officeApp #deskHero *,html[data-th
 
 .shMark{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-soft);grid-column:1/-1}
 .shMark input{width:18px;height:18px}
-html[data-retired] :is(.shMark,.so6Desk,.soSales,.deskTools,[data-group="Kunden"],[data-module],[data-page="telefon"],[data-page="kundenarchiv"],[data-page="termine"],[data-task-template],#clientMode,#deskSales,#telefon,#kundenarchiv,#termine){display:none!important}
 #clientMode{display:inline-flex;align-items:center;gap:8px;background:var(--officeSoft);color:var(--office);border:1px solid var(--line);border-radius:8px;cursor:pointer;min-height:38px;padding:0 12px;font-weight:600;font-size:14px}
 #clientMode:hover{border-color:var(--office)}
 @media(max-width:1320px){body[data-office-role=boss] #deskFind{width:auto}body[data-office-role=boss] :is(#deskFind kbd,#monthPill,#currentUserName){display:none!important}}
@@ -66,7 +65,6 @@ html[data-theme=dark] .syn-hinweise{color:var(--gelb)}
 #deskHelp details{margin-top:12px;padding:18px 22px}
 #deskHelp summary{cursor:pointer;font-size:16px;font-weight:600;line-height:1.45}
 #deskHelp p{line-height:1.65;color:var(--ink-soft);margin:14px 0}
-html[data-retired] #deskHelp .shHelp{display:none}
 
 /* Gruppierte Bereiche im Büro */
 #deskNav{gap:12px}
@@ -80,7 +78,7 @@ html[data-retired] #deskHelp .shHelp{display:none}
 #mobileMenu details[open] summary svg:last-child{transform:rotate(180deg)}
 #mobileMenu .deskGroups details :is(a,button){padding-left:34px;display:flex;align-items:center;gap:10px;min-height:44px;width:100%;text-decoration:none;color:var(--ink)}
 #mobileMenu .deskGroups details [aria-current]{background:var(--accent-wash);color:var(--accent)}
-html[data-retired] :is([data-group="Vertrieb"],[data-group="Rechner"]),body[data-office-role=boss] #officeApp .soSales{display:none!important}
+body[data-office-role=boss] #officeApp .soSales{display:none!important}
 #employeeDemo{font-weight:600;color:var(--ink);font-size:13px;text-align:center;padding:8px 10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-bottom:12px}
 
 /* Provision und Abzüge */

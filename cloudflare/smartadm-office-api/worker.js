@@ -629,7 +629,6 @@ function parseTaskBody(body) {
   const dueDate = body?.due_date ? String(body.due_date) : null;
   const priority = PRIORITIES.includes(body?.priority) ? body.priority : "normal";
 
-  if (so6Closed() && /^\[BSH\] |^Notiz zu |^Neue Kontaktdaten:|^Kunde wünscht Rückruf von Kim$|^Neue Nummern für die Telefonliste$/i.test(title)) return {error:"Dieser Bestand ist geschlossen."};
   if (!title) return { error: "Bitte einen Aufgabentitel eingeben." };
   if (dueDate && !validDate(dueDate)) return { error: "Ungültiges Fälligkeitsdatum." };
   return { title, description, dueDate, priority };
@@ -5651,7 +5650,6 @@ async function saveKompass({ request, env, userId }) {
 // This is the advisor's public-facing introduction. Never include Office records here.
 async function advisorIntro({env,userId}){
   if (!isBoss(env,userId) || !s5Allowed(env,userId) || userId!==S5_USER_ID) return err("Kein Zugriff.",403);
-  if (so6Closed()) return err("Der Beratungsbereich wurde geschlossen.",410);
   const row=await first(env,"SELECT profile FROM so6_advice WHERE owner=?",userId);
   if(!row)return err("Beratung derzeit nicht verfügbar.",404);
   return new Response(row.profile,{headers:{...corsHeaders,"Content-Type":"application/json; charset=utf-8","Cache-Control":"private, no-store"}});
@@ -6069,68 +6067,20 @@ async function soCleanup(env){
 }
 
 
-// 01.03.2027, 00:00 MEZ. Ausnahmslos die Uhr des Workers entscheidet.
-const SO6_END = Date.parse("2027-03-01T00:00:00+01:00");
-const so6Closed = () => Date.now() >= SO6_END;
-const so6LegacyRoutes = /^\/(?:admin\/)?(?:calls|branches|pool|contact-history)(?:\/|$)/;
-async function so6Retire(env) {
-  if (!so6Closed() || env.SECURITY_MONITOR_ONLY === "true") return;
-  const owner = S5_USER_ID;
-  if (!isBoss(env,owner) || !s5Allowed(env,owner)) throw Error("Unerwartetes Archivkonto");
-  await run(env, "CREATE TABLE IF NOT EXISTS so6_retirement(id INTEGER PRIMARY KEY,finished_at TEXT NOT NULL)");
-  if (await first(env, "SELECT 1 FROM so6_retirement WHERE id=1")) return;
-  await run(env,"CREATE TABLE IF NOT EXISTS so6_advice(owner TEXT PRIMARY KEY, profile TEXT NOT NULL)");
-  const scoped = sql => stmt(env,sql,[owner]);
-  // Die 12 geprüften manuellen Aufgaben, Kundenrückmeldungen und explizit markierte Folgeaufgaben.
-  // Keine pauschale Löschung von Freitext, Abrechnungen, Systemaufgaben oder Mitarbeiterkonten.
-  const statements=[
-    stmt(env,"INSERT INTO so6_retirement VALUES(1,CURRENT_TIMESTAMP)"),
-    scoped(`DELETE FROM office_tasks WHERE
-      id IN (SELECT fk_task_id FROM office_calls WHERE created_by=? AND fk_task_id IS NOT NULL)
-      OR (created_by='system' AND title LIKE 'Falsche Nummer%')
-      OR (created_by IN (SELECT clerk_user_id FROM office_members) AND
-         (id IN (41,59,72,73,83,87,88,89,90,91,92,93) OR title LIKE '[BSH] %'
-          OR title LIKE 'Notiz zu %' OR title LIKE 'Neue Kontaktdaten:%'
-          OR title IN ('Kunde wünscht Rückruf von Kim','Neue Nummern für die Telefonliste')))`),
-    stmt(env,"DROP TRIGGER IF EXISTS office_calls_preserve"),
-    scoped("DELETE FROM office_calls WHERE created_by=?"),
-    stmt(env,`CREATE TRIGGER IF NOT EXISTS office_calls_preserve BEFORE DELETE ON office_calls
-      BEGIN SELECT RAISE(ABORT, 'Kontakte bleiben im Archiv erhalten.'); END`),
-    scoped("DELETE FROM office_call_pool WHERE created_by=?"),
-    // Auch beim Löschen entstehen historische Snapshots. Erst anschließend entfernen.
-    scoped("DELETE FROM office_contact_history WHERE json_extract(snapshot,'$.created_by')=?"),
-    // Ausschließlich die alte Office-Filialtabelle. Neue Aufträge verwenden eigene Standorte.
-    stmt(env,`DELETE FROM office_branches WHERE NOT EXISTS
-      (SELECT 1 FROM office_calls WHERE branch_id=office_branches.id)
-      AND NOT EXISTS (SELECT 1 FROM office_call_pool WHERE branch_id=office_branches.id)`),
-    scoped("DELETE FROM so6_advice WHERE owner=?"),
-    scoped("DELETE FROM s5_items WHERE user_id=?"),
-    scoped("DELETE FROM s5_meta WHERE user_id=?"),
-    scoped("DELETE FROM kompass_state WHERE clerk_user_id=?")
-  ];
-  // D1 führt den Batch atomar aus. Bei einem Fehler bleiben Schutztrigger und Wiederholbarkeit erhalten.
-  await env.DB.batch(statements);
-}
-async function so6Stand(env) {
-  const now=Date.now(), closed=now>=SO6_END;
-  const state={now,closed,cut:SO6_END};
-  if(closed){
-    state.sales=await soHash(S5_USER_ID);
-    const members=await all(env,"SELECT owner FROM so6_accounts");
-    state.calls=await Promise.all(members.map(m=>soHash(m.owner)));
-  }
-  const response=json(state);
+// Bereits installierte App-Versionen fragen weiterhin einen Stichtag ab.
+// Ein rollierender Tagesabstand hält deren Timer ruhig. Es gibt keine Sperre.
+function so6Stand() {
+  const now=Date.now();
+  const response=json({now,closed:false,cut:now+86400000});
   response.headers.set("Cache-Control","no-store");
   return response;
 }
-
 
 export default {
   // Cron-Trigger (Cloudflare → Worker → Einstellungen → Trigger): */15 * * * *
   async scheduled(event, env, exec) {
     exec.waitUntil((async () => {
       if (env.SECURITY_MONITOR_ONLY === "true") { await monitorSecurity(env); return; }
-      await so6Retire(env).catch(()=>console.error("SmartOffice: Archivbereinigung wird erneut versucht"));
       await soCleanup(env).catch(()=>console.warn('SmartOffice session cleanup delayed'));
       await ensureCutoffs(env).catch(e => console.error("ensureCutoffs:", e.message));
       await checkPlans(env, exec).catch(e => console.error("checkPlans:", e.message));
@@ -6158,7 +6108,7 @@ export default {
       return json({ status: db?.ok === 1 ? "ok" : "degraded", database: db?.ok === 1 }, db?.ok === 1 ? 200 : 503);
     }
 
-    if(url.pathname==="/so6/stand" && request.method==="GET")return so6Stand(env);
+    if(url.pathname==="/so6/stand" && request.method==="GET")return so6Stand();
     if(url.pathname.startsWith("/so6/")){
       try { return await soAuth(request,env,url.pathname.slice(5)); }
       catch {return err("Anmeldung gerade nicht verfügbar. Bitte erneut versuchen.",503)}
@@ -6178,16 +6128,6 @@ export default {
       console.warn(JSON.stringify({ event: "security.auth_denied", reason: "invalid_or_missing_token" }));
       exec.waitUntil(recordSecurityMetric(env, "auth_denied").catch(() => {}));
       return err("Nicht autorisiert.", 401);
-    }
-
-    // Die alten APIs dürfen ab dem Stichtag auch während eines verzögerten Cron-Laufs
-    // keinen Altbestand ausliefern oder aus einem Offline-Cache wieder anlegen.
-    if(so6Closed()){
-      if(url.pathname==="/admin/kompass"||url.pathname.startsWith("/s5/"))return err("Dieser Bestand ist geschlossen.",410);
-      if(so6LegacyRoutes.test(url.pathname)){
-        if(request.method!=="GET")return err("Dieser Bestand ist geschlossen.",410);
-        return json(url.pathname.endsWith("/contact-history")?{items:[],next:null}:[]);
-      }
     }
 
     if (url.pathname.startsWith("/s5/")) {
@@ -6210,10 +6150,6 @@ export default {
       return err("Keine Boss-Berechtigung.", 403);
     }
 
-    if(so6Closed() && /^\/(?:admin\/)?tasks(?:\/|$)/.test(url.pathname)){
-      try { await so6Retire(env); }
-      catch { return err("Aufgaben sind während der Archivbereinigung kurz gesperrt.",503); }
-    }
     for (const r of routes) {
       const match = r.method === request.method && r.pattern.exec(url.pathname);
       if (!match) continue;

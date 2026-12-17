@@ -30,7 +30,7 @@ test("Testprofil sieht nur eigene Pakete und kann keine Teamkontakte nehmen",asy
   assert.equal(db.prepare("SELECT count(*) n FROM office_calls").get().n,0);
  }finally{db.close()}
 });
-test("Persönliche Beratung ist auf den ursprünglichen Inhaber und den Übergangszeitraum begrenzt",async()=>{
+test("Persönliche Beratung ist auf den ursprünglichen Inhaber begrenzt",async()=>{
  const code=fs.readFileSync("cloudflare/smartadm-office-api/worker.js","utf8");
  const scope=vm.createContext({Response,Request,TextEncoder,TextDecoder,URL,Intl,crypto:require("node:crypto").webcrypto});
  vm.runInContext(code.replace("export default {","globalThis.worker = {")+
@@ -46,6 +46,6 @@ test("Persönliche Beratung ist auf den ursprünglichen Inhaber und den Übergan
  assert.match(result.headers.get("Cache-Control"),/no-store/);
  assert.deepEqual(await result.json(),{name:"Demo"});
  vm.runInContext("Date.now=()=>1803855600000",scope);
- assert.equal((await scope.advisorIntro({env,userId:scope.owner})).status,410);
- assert.equal(queries,1);
+ assert.equal((await scope.advisorIntro({env,userId:scope.owner})).status,200);
+ assert.equal(queries,2);
 });
