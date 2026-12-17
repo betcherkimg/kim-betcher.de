@@ -2196,7 +2196,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
 @media (max-width:640px){.mf-step{flex-wrap:wrap}.mf-act{width:100%;justify-content:flex-start;padding-left:38px}}
 </style>
 <link rel="stylesheet" href="../date-inputs.css">
-<link rel="stylesheet" href="transition6.css?v=6"><link rel="stylesheet" href="workspace6.css?v=62"><link rel="stylesheet" href="kaertchen/kaertchen.css"><link rel="stylesheet" href="labs6.css?v=70"><link rel="stylesheet" href="presentation.css?v=70"><link rel="stylesheet" href="team6.css?v=83"><script defer src="presentation.js?v=74"></script></head>
+<link rel="stylesheet" href="transition6.css?v=6"><link rel="stylesheet" href="workspace6.css?v=62"><link rel="stylesheet" href="kaertchen/kaertchen.css"><link rel="stylesheet" href="labs6.css?v=70"><link rel="stylesheet" href="presentation.css?v=70"><link rel="stylesheet" href="team6.css?v=84"><script defer src="presentation.js?v=74"></script></head>
 
 <body class="auth-pending">
 
@@ -3096,6 +3096,13 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
             <div class="dec-info"><span id="decPlace"></span><strong id="decTime"></strong></div>
             <div class="field"><label for="decMessage">Notiz für Kim <span>(optional)</span></label>
               <textarea rows="3" maxlength="2000" id="decMessage" placeholder="E-Mail-Adresse oder Infos für den Termin"></textarea></div>
+            <label class="dec-request"><input id="decRequest" type="checkbox" aria-controls="decEmailField">
+              <span>Kunde möchte eine E-Mail-Bestätigung</span></label>
+            <div class="field" id="decEmailField" hidden>
+              <label for="decEmail">E-Mail-Adresse des Kunden</label>
+              <input id="decEmail" type="email" placeholder="name@beispiel.de" inputmode="email" maxlength="254"
+                autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="decStatus">
+            </div>
             <p id="decStatus" role="status"></p>
             <div class="dec-actions"><button type="button" class="btn ghost" id="decNo" autofocus>Nein</button>
               <button type="button" class="btn primary" id="decYes">Ja, buchen</button></div>
@@ -7511,26 +7518,46 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
     if(!slot){drawExtras();refreshExtras();return toast("Termin nicht mehr frei.");}
     extraChoice={call,slot};
     $("decMessage").value=noteDraft(call);
+    $("decRequest").checked=false;
+    $("decEmail").value="";
+    $("decEmail").required=false;
+    $("decEmailField").hidden=true;
     setText("decQuestion","Willst du diesen Termin für "+call.customer_name+" wählen?");
     setText("decPlace","Filiale "+slot.branch+" · "+extraDate(slot));
     setText("decTime",extraTime(slot));
-    setText("decStatus","Diese Notiz wird per E-Mail an Kim geschickt und steht im Kalendereintrag.");
+    setText("decStatus","Kim erhält die Notiz per E-Mail.");
     $("decYes").disabled=false;
     openDialog($("decConfirm"));
   }
+  $("decRequest").onchange=()=>{
+    const wanted=$("decRequest").checked;
+    $("decEmailField").hidden=!wanted;
+    $("decEmail").required=wanted;
+    setText("decStatus",wanted?"Kim bekommt Adresse und Notiz per E-Mail und bestätigt den Termin selbst.":"Kim erhält die Notiz per E-Mail.");
+    if(wanted)$("decEmail").focus();
+  };
+  $("decEmail").oninput=()=>{
+    if($("decEmail").validity.valid&&/^.+@.+[.].+$/.test($("decEmail").value.trim()))
+      setText("decStatus","Kim bekommt Adresse und Notiz per E-Mail und bestätigt den Termin selbst.");
+  };
   $("decNo").onclick=()=>closeDialog($("decConfirm"));
   $("decConfirm").addEventListener("cancel",e=>{if(extraBusy)e.preventDefault()});
-  $("decConfirm").addEventListener("close",()=>{extraChoice=null;$("decMessage").value=""});
+  $("decConfirm").addEventListener("close",()=>{extraChoice=null;$("decMessage").value="";$("decEmail").value=""});
   $("decYes").onclick=async()=>{
     if(extraBusy||!extraChoice)return;
+    const confirmationEmail=$("decRequest").checked?$("decEmail").value.trim():null;
+    if(confirmationEmail!==null&&(!$("decEmail").validity.valid||!/^.+@.+[.].+$/.test(confirmationEmail))){
+      setText("decStatus","Bitte gib eine gültige E-Mail-Adresse für die Bestätigung ein.");
+      $("decEmail").focus();return;
+    }
     const {call,slot}=extraChoice,id=String(call.id);
     extraBusy=true;
-    $("decMessage").readOnly=$("decYes").disabled=$("decNo").disabled=true;
+    $("decRequest").disabled=$("decEmail").readOnly=$("decMessage").readOnly=$("decYes").disabled=$("decNo").disabled=true;
     setText("decStatus","Termin wird gebucht …");
     try{
       cancelNoteSave(id);
       await versucheAbwarten([pendingAttempts.get(id)]);
-      await api("/calls/"+id+"/dec26","POST",{slot:slot.id,name:call.customer_name,invitation:$("decMessage").value,note:noteDraft(call)},{keepalive:true});
+      await api("/calls/"+id+"/dec26","POST",{slot:slot.id,name:call.customer_name,confirmationEmail,invitation:$("decMessage").value,note:noteDraft(call)},{keepalive:true});
       state.finalDial.delete(id);delete state.callDrafts[id];saveCallStore();
       state.calls=state.calls.filter(c=>String(c.id)!==id);
       if(extraTimes)extraTimes.slots=extraTimes.slots.filter(s=>s.id!==slot.id);
@@ -7543,7 +7570,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
       $("decYes").disabled=error.status===409||error.status===403;
       if(error.status===409)await loadCalls();
     }finally{
-      extraBusy=false;$("decMessage").readOnly=$("decNo").disabled=false;
+      extraBusy=false;$("decRequest").disabled=$("decEmail").readOnly=$("decMessage").readOnly=$("decNo").disabled=false;
     }
   };
 

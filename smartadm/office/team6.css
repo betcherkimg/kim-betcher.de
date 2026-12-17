@@ -227,3 +227,10 @@ html[data-theme=dark] #leaveRequestDialog .leave-date-choice input:checked+span{
 #decConfirm textarea{font-size:16px;min-height:84px;resize:vertical}
 body[data-office-role=employee] #decConfirm.picker[open]{padding-bottom:max(20px,env(safe-area-inset-bottom))}
 #decConfirm[open]>*{flex-shrink:0}
+#decConfirm .dec-request{display:flex;align-items:center;gap:10px;font-size:15px;line-height:1.35;min-height:44px;font-weight:550;cursor:pointer;margin:0 0 6px}
+#decConfirm .dec-request input{flex:none;width:21px;height:21px;accent-color:var(--team-topic);margin:0}
+#decConfirm #decEmailField[hidden]{display:none}
+#decConfirm #decEmail{font-size:16px;min-width:0;width:100%}
+#decConfirm h2{margin:0}
+#decConfirm .dec-info{padding:10px 12px}
+#decConfirm[open]{scroll-padding:14px}
