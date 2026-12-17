@@ -200,3 +200,30 @@ html[data-theme=dark] #leaveRequestDialog .leave-date-choice input:checked+span{
  #poolImport .pi-foot .btn{width:100%}
  #poolImport .pi-row .pi-notes{justify-self:stretch}
 }
+
+/* Einmalige Zusatztermine in der aufgeklappten Kontaktkarte */
+.dec-extra,#decConfirm .dec-info{background:var(--team-neutral);color:var(--team-text);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.dec-extra summary,.dec-extra .dec-row{display:flex;align-items:center;gap:10px;padding:12px;cursor:pointer;line-height:1.35;font:inherit;font-weight:600;list-style:none}
+.dec-extra summary::-webkit-details-marker{display:none}
+.dec-extra small,#decBoss small{display:block;color:var(--ink-soft);font-weight:450;margin-top:3px;font-size:13px}
+.dec-extra .dec-icon{color:var(--team-topic);display:flex}
+.dec-extra svg{width:20px;height:20px}
+.dec-arrow{margin-left:auto;font-size:20px}
+.dec-extra[open] .dec-arrow{transform:rotate(180deg)}
+.dec-extra .dec-row{width:100%;border:0;border-top:1px solid var(--line);color:var(--ink);background:var(--surface);min-height:50px;justify-content:space-between;font-size:15px;font-variant-numeric:tabular-nums}
+.dec-row b{color:var(--team-topic);font-size:13px}
+.dec-row:active{background:var(--team-neutral)}
+#decConfirm{padding:20px;color:var(--ink);max-width:min(420px,100%);overflow:auto}
+#decConfirm h2{font-size:19px;overflow-wrap:anywhere;line-height:1.35}
+#decConfirm .dec-info{padding:14px;margin:12px 0}
+#decTime{display:block;font-size:21px;margin-top:4px}
+#decStatus{color:var(--ink-soft);font-size:14px;line-height:1.5;margin:0 0 16px}
+#decConfirm .dec-actions{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+#decConfirm button{min-height:46px}
+#decBoss details{padding:10px 0;border-top:1px solid var(--line)}
+#decBoss summary{cursor:pointer}
+#decConfirm .field{display:grid;gap:6px;margin:2px 0 8px}
+#decConfirm .field span{font-weight:400;color:var(--ink-soft)}
+#decConfirm textarea{font-size:16px;min-height:84px;resize:vertical}
+body[data-office-role=employee] #decConfirm.picker[open]{padding-bottom:max(20px,env(safe-area-inset-bottom))}
+#decConfirm[open]>*{flex-shrink:0}

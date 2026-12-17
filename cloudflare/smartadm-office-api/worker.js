@@ -5702,8 +5702,8 @@ async function decemberBook({env,userId,request,id,exec}){
   const nonce=soRandom(), label=dec26Label(slot);
   const note=String(body.note||"").trim();
   const invitation=String(body.invitation||"").replace(/\r\n?/g,"\n").trim();
-  if(invitation.length>800)return err("Bitte den Einladungstext auf 800 Zeichen kürzen.");
-  const protocol="Zusatztermin "+label+(invitation?"\nEinladung: "+invitation:"")+(note?"\n"+note:"");
+  if(invitation.length>2000)return err("Bitte den Einladungstext auf 2000 Zeichen kürzen.");
+  const protocol="Zusatztermin "+label+(invitation?"\nEinladung: "+invitation:"")+(note&&note!==invitation?"\n"+note:"");
   if(protocol.length>2000)return err("Bitte die Notiz etwas kürzen.");
   // Reservierung, Abschluss und Versandauftrag in einer D1-Transaktion.
   // Nur die Anfrage, deren Nonce im Slot steht, darf den Kontakt abschließen.

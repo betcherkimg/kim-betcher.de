@@ -2196,7 +2196,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
 @media (max-width:640px){.mf-step{flex-wrap:wrap}.mf-act{width:100%;justify-content:flex-start;padding-left:38px}}
 </style>
 <link rel="stylesheet" href="../date-inputs.css">
-<link rel="stylesheet" href="transition6.css?v=6"><link rel="stylesheet" href="workspace6.css?v=62"><link rel="stylesheet" href="kaertchen/kaertchen.css"><link rel="stylesheet" href="labs6.css?v=70"><link rel="stylesheet" href="presentation.css?v=70"><link rel="stylesheet" href="team6.css?v=77"><script defer src="presentation.js?v=74"></script></head>
+<link rel="stylesheet" href="transition6.css?v=6"><link rel="stylesheet" href="workspace6.css?v=62"><link rel="stylesheet" href="kaertchen/kaertchen.css"><link rel="stylesheet" href="labs6.css?v=70"><link rel="stylesheet" href="presentation.css?v=70"><link rel="stylesheet" href="team6.css?v=83"><script defer src="presentation.js?v=74"></script></head>
 
 <body class="auth-pending">
 
@@ -3043,6 +3043,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
           <small class="search-result" id="callSearchResult" aria-live="polite"></small>
         </div>
 
+        <div class="card section-card" id="decBoss" hidden></div>
         <div class="card section-card" data-role="boss" id="poolCard">
           <div class="card-head split">
             <div>
@@ -3090,6 +3091,15 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
               <button class="btn ghost" type="button" id="requestNumbersBtn">Neue Nummern</button>
             </div>
           </div>
+          <dialog id="decConfirm" class="picker" aria-labelledby="decQuestion" aria-describedby="decPlace decTime decStatus">
+            <h2 id="decQuestion"></h2>
+            <div class="dec-info"><span id="decPlace"></span><strong id="decTime"></strong></div>
+            <div class="field"><label for="decMessage">Notiz für Kim <span>(optional)</span></label>
+              <textarea rows="3" maxlength="2000" id="decMessage" placeholder="E-Mail-Adresse oder Infos für den Termin"></textarea></div>
+            <p id="decStatus" role="status"></p>
+            <div class="dec-actions"><button type="button" class="btn ghost" id="decNo" autofocus>Nein</button>
+              <button type="button" class="btn primary" id="decYes">Ja, buchen</button></div>
+          </dialog>
           <dialog id="bookingPicker" class="picker" aria-labelledby="bookingPickerTitle">
             <div class="picker-head">
               <strong id="bookingPickerTitle">Filiale oder Videocall wählen</strong>
@@ -7439,6 +7449,104 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
   const VIDEO_CALL_NOTE = "Videocall";
   const isVideoCall = branch => branch?.note === VIDEO_CALL_NOTE;
 
+  // Die fünf Dezembertermine sind unabhängig vom regulären Bookings-Link.
+  let extraTimes=null, extraTimer, extraChoice=null, extraBusy=false, extraVersion=0;
+  const extraNow=()=>Date.now()+(extraTimes?.offset||0);
+  const extraDate=s=>(s.date==="2026-12-22"?"Dienstag, 22.12.":"Mittwoch, 23.12.");
+  const extraTime=s=>s.start+"–"+s.end+" Uhr";
+  const extraFor=c=>!c||c.teams||c.hold_note||contactRequest(c)||!extraTimes?.calls?.includes(Number(c.id)) ? []
+    : (extraTimes.slots||[]).filter(s=>s.at>extraNow()&&s.branch===c.branch_name);
+
+  function extraHtml(c){
+    const slots=extraFor(c);
+    if(!slots.length)return "";
+    const s=slots[0];
+    return `<details class="dec-extra"><summary>
+      <span class="dec-icon">${ICONS.calendar}</span><span>Zusatztermin ${esc(s.branch)}
+      <small>${extraDate(s)} · ${slots.length} ${slots.length===1?"Termin frei":"Termine frei"}</small></span>
+      <span class="dec-arrow" aria-hidden="true">⌄</span></summary>
+      ${slots.map(t=>`<button type="button" class="dec-row" data-extra-slot="${t.id}" aria-label="${extraTime(t)} wählen">
+        <span>${extraTime(t)}</span><b>Wählen</b></button>`).join("")}</details>`;
+  }
+  function drawExtras(){
+    const box=$("decBoss"), rows=extraTimes?.bookings||[];
+    box.hidden=state.role!=="boss"||!rows.length||extraNow()>=extraTimes.until;
+    box.innerHTML=box.hidden?"":`<h2>Gebuchte Zusatztermine</h2>${rows.map(r=>
+      `<details><summary>${esc(r.label)} · ${esc(r.customer_name)}
+       <small>${r.sent_at?"Einladung versendet":"Versand ausstehend"}</small></summary>
+       <p>${esc(r.phones.join(" · "))}</p><p style="white-space:pre-wrap">${esc(r.protocol||"")}</p></details>`).join("")}`;
+    for(const node of $$("#callList [data-extra-contact]")){
+      const c=findCall(node.dataset.extraContact),html=extraHtml(c);
+      if(node.dataset.rendered===html)continue;
+      const expanded=node.querySelector("details")?.open;
+      node.dataset.rendered=html;node.innerHTML=html;node.hidden=!html;
+      if(expanded&&html)node.firstElementChild.open=true;
+    }
+  }
+  async function refreshExtras(){
+    const version=++extraVersion;
+    clearTimeout(extraTimer);
+    if(extraNow()>=Date.parse("2026-12-23T19:30:00+01:00")&&!extraTimes){return;}
+    try{
+      const data=await api("/dec26");
+      if(version!==extraVersion)return;
+      extraTimes={...data,offset:data.now-Date.now()};
+      drawExtras();
+      const next=Math.min(...(data.slots||[]).map(s=>s.at),data.until||Infinity);
+      if(Number.isFinite(next)&&next>data.now){
+        extraTimer=setTimeout(()=>{drawExtras();if(!document.hidden)refreshExtras()},Math.min(60000,next-data.now+50));
+      }
+    }catch{
+      if(version!==extraVersion)return;
+      drawExtras();
+      extraTimer=setTimeout(()=>{if(!document.hidden)refreshExtras()},30000);
+    }
+  }
+  document.addEventListener("visibilitychange",()=>{
+    if(!document.hidden&&state.callsLoaded&&extraNow()<Date.parse("2026-12-24T00:00:00+01:00"))refreshExtras();
+    else if(!document.hidden&&extraTimes)drawExtras();
+  });
+  function chooseExtra(call,key){
+    const slot=extraFor(call).find(s=>s.id===Number(key));
+    if(!slot){drawExtras();refreshExtras();return toast("Termin nicht mehr frei.");}
+    extraChoice={call,slot};
+    $("decMessage").value=noteDraft(call);
+    setText("decQuestion","Willst du diesen Termin für "+call.customer_name+" wählen?");
+    setText("decPlace","Filiale "+slot.branch+" · "+extraDate(slot));
+    setText("decTime",extraTime(slot));
+    setText("decStatus","Diese Notiz wird per E-Mail an Kim geschickt und steht im Kalendereintrag.");
+    $("decYes").disabled=false;
+    openDialog($("decConfirm"));
+  }
+  $("decNo").onclick=()=>closeDialog($("decConfirm"));
+  $("decConfirm").addEventListener("cancel",e=>{if(extraBusy)e.preventDefault()});
+  $("decConfirm").addEventListener("close",()=>{extraChoice=null;$("decMessage").value=""});
+  $("decYes").onclick=async()=>{
+    if(extraBusy||!extraChoice)return;
+    const {call,slot}=extraChoice,id=String(call.id);
+    extraBusy=true;
+    $("decMessage").readOnly=$("decYes").disabled=$("decNo").disabled=true;
+    setText("decStatus","Termin wird gebucht …");
+    try{
+      cancelNoteSave(id);
+      await versucheAbwarten([pendingAttempts.get(id)]);
+      await api("/calls/"+id+"/dec26","POST",{slot:slot.id,name:call.customer_name,invitation:$("decMessage").value,note:noteDraft(call)},{keepalive:true});
+      state.finalDial.delete(id);delete state.callDrafts[id];saveCallStore();
+      state.calls=state.calls.filter(c=>String(c.id)!==id);
+      if(extraTimes)extraTimes.slots=extraTimes.slots.filter(s=>s.id!==slot.id);
+      if(finalUi.id===id)finalSheet(null);
+      renderOwnCalls();closeDialog($("decConfirm"));
+      toast("Termin gebucht · Einladung an Kim vorgemerkt");
+      await loadCalls();
+    }catch(error){
+      setText("decStatus",error.message);
+      $("decYes").disabled=error.status===409||error.status===403;
+      if(error.status===409)await loadCalls();
+    }finally{
+      extraBusy=false;$("decMessage").readOnly=$("decNo").disabled=false;
+    }
+  };
+
   function renderBookingPicker() {
     const list = state.branches.filter(b => b.booking_url);
     $("bookingPickerList").innerHTML = list.length
@@ -8197,6 +8305,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
       ${open ? `<div class="cc-body">
         ${callBriefing(c) ? `<div class="cc-text"><b>Hinweis</b>${esc(callBriefing(c))}</div>` : ""}
         <div class="phone-stack">${phones}${script}</div>
+        <div data-extra-contact="${c.id}" hidden></div>
         ${scriptOpen ? scriptHtml(c) : ""}
         ${help ? `<p class="call-help is-warn">${help}</p>` : ""}
         ${state.callErrors[id] ? `<div class="notice warn">${esc(state.callErrors[id])}</div>` : ""}
@@ -8233,6 +8342,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
     const active = host.contains(document.activeElement) && document.activeElement.id ? document.activeElement : null;
     const caret = active && "selectionStart" in active ? [active.selectionStart, active.selectionEnd] : null;
     host.innerHTML = heldHtml + openHtml;
+    drawExtras();
     renderPoolBox();
     finalAnwenden();
     const again = active && $(active.id);
@@ -8609,6 +8719,8 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
       return renderOwnCalls();
     }
 
+    const selected=event.target.closest("[data-extra-slot]");
+    if(selected)return chooseExtra(call,selected.dataset.extraSlot);
     if (event.target.closest("[data-script-toggle]")) {
       state.scriptExpanded.has(id) ? state.scriptExpanded.delete(id) : state.scriptExpanded.add(id);
       return renderOwnCalls();
@@ -9000,6 +9112,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
   });
 
   async function loadCalls() {
+    refreshExtras();
     try {
       if (state.role === "boss") {
         const [open, returned, archived, kk] = await Promise.all(
