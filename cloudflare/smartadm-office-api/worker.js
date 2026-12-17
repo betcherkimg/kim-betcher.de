@@ -5701,9 +5701,13 @@ async function decemberBook({env,userId,request,id,exec}){
   if(!call||contactRequestName(call)||body.name!==call.customer_name)return err("Kontakt geändert. Bitte neu laden.",409);
   const nonce=soRandom(), label=dec26Label(slot);
   const note=String(body.note||"").trim();
-  const invitation=String(body.invitation||"").replace(/\r\n?/g,"\n").trim();
+  const message=String(body.invitation||"").replace(/\r\n?/g,"\n").trim();
+  const address=String(body.confirmationEmail||"").trim();
+  if(body.confirmationEmail!=null && (address.length>254||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)))
+    return err("Bitte die E-Mail-Adresse für die Bestätigung prüfen.");
+  const invitation=[address&&"Bitte Termin per E-Mail bestätigen: "+address,message].filter(Boolean).join("\n\n");
   if(invitation.length>2000)return err("Bitte den Einladungstext auf 2000 Zeichen kürzen.");
-  const protocol="Zusatztermin "+label+(invitation?"\nEinladung: "+invitation:"")+(note&&note!==invitation?"\n"+note:"");
+  const protocol="Zusatztermin "+label+(invitation?"\nEinladung: "+invitation:"")+(note&&note!==message?"\n"+note:"");
   if(protocol.length>2000)return err("Bitte die Notiz etwas kürzen.");
   // Reservierung, Abschluss und Versandauftrag in einer D1-Transaktion.
   // Nur die Anfrage, deren Nonce im Slot steht, darf den Kontakt abschließen.

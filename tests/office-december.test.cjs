@@ -36,7 +36,7 @@ test("Fünf Zusatztermine, Filialbindung, Doppelvergabe, Einladung und Ablauf",a
     };
     const env={DB,BOSS_USER_ID:ctx.boss};
     const slots=async(userId="s")=>(await ctx.decemberSlots({env,userId})).json();
-    const book=(id,slot,userId="s")=>ctx.decemberBook({env,userId,id,request:{json:async()=>({slot,name:"Muster, Maria",note:"intern",invitation:"test@example.org"})}});
+    const book=(id,slot,userId="s",confirmationEmail="lea@example.org")=>ctx.decemberBook({env,userId,id,request:{json:async()=>({slot,confirmationEmail,name:"Muster, Maria",note:"intern",invitation:"Unterlagen mitbringen"})}});
     const relay=(data,t=token)=>ctx.worker.fetch(new Request("https://office.invalid/dec26/relay",{
       method:"POST",headers:{authorization:"Bearer "+t},body:JSON.stringify(data)}),env,{});
     assert.deepEqual((await slots()).slots.map(r=>[r.branch,r.date,r.start,r.end]),[
@@ -45,6 +45,7 @@ test("Fünf Zusatztermine, Filialbindung, Doppelvergabe, Einladung und Ablauf",a
       ["Hüttlingen","2026-12-23","18:00","19:30"]]);
     assert.deepEqual((await slots("other")).slots,[]);
     for(const args of [[1,3],[4,2],[7,2],[8,1],[9,1],[2,1,"other"],[1,6]])assert.ok((await book(...args)).status>=400);
+    for(const bad of ["","ohne-at","foo@bar","a@b.de\nCc: c@b.de"])assert.equal((await book(1,1,"s",bad)).status,400);
     db.exec("CREATE TRIGGER stop BEFORE UPDATE ON office_calls BEGIN SELECT RAISE(ABORT,'rollback'); END");
     await assert.rejects(book(1,1),/rollback/);
     db.exec("DROP TRIGGER stop");
@@ -60,7 +61,7 @@ test("Fünf Zusatztermine, Filialbindung, Doppelvergabe, Einladung und Ablauf",a
     assert.equal((await relay({claim:true},"a".repeat(64))).status,403);
     const job=(await (await relay({claim:true})).json()).job;
     assert.equal(job.name,"Muster, Maria");
-    assert.equal(job.invitation,"test@example.org");
+    assert.equal(job.invitation,"Bitte Termin per E-Mail bestätigen: lea@example.org\n\nUnterlagen mitbringen");
     assert.ok(!JSON.stringify(job).includes("intern"));
     assert.equal((await (await relay({claim:true})).json()).job,null);
     ctx.now+=181000;
@@ -73,7 +74,8 @@ test("Fünf Zusatztermine, Filialbindung, Doppelvergabe, Einladung und Ablauf",a
     ctx.now=Date.parse("2026-12-22T17:30:00Z");
     assert.equal((await book(3,2)).status,409);
     assert.deepEqual((await slots()).slots.map(r=>r.id),[3,4,5]);
-    assert.equal((await book(5,4)).status,200);
+    assert.equal((await book(5,4,"s",null)).status,200);
+    assert.equal((await (await relay({claim:true})).json()).job.invitation,"Unterlagen mitbringen");
     ctx.now=Date.parse("2026-12-23T18:30:00Z");
     assert.deepEqual((await slots()).slots,[]);
     assert.equal((await book(6,5)).status,409);
