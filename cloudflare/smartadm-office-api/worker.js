@@ -5655,7 +5655,99 @@ async function advisorIntro({env,userId}){
   return new Response(row.profile,{headers:{...corsHeaders,"Content-Type":"application/json; charset=utf-8","Cache-Control":"private, no-store"}});
 }
 
+// Nur für diese fünf Zeitfenster. Wochenplan, Bookings und fremde Aufträge bleiben getrennt.
+const dec26 = [
+  ["Ebnat","2026-12-22","17:00","18:30"],
+  ["Ebnat","2026-12-22","18:30","20:00"],
+  ["Hüttlingen","2026-12-23","15:00","16:30"],
+  ["Hüttlingen","2026-12-23","16:30","18:00"],
+  ["Hüttlingen","2026-12-23","18:00","19:30"]
+].map(([branch,date,start,end],i)=>({id:i+1,branch,date,start,end,at:Date.parse(date+"T"+start+":00+01:00")}));
+const dec26Label=s=>s.branch+" · "+s.date.slice(8)+".12. · "+s.start+"–"+s.end+" Uhr";
+const dec26End=Date.parse("2026-12-23T19:30:00+01:00");
+const dec26Access=env=>first(env,"SELECT * FROM so6_dec26_access WHERE singleton=1");
+function dec26Json(data){
+  const res=json(data);
+  res.headers.set("Cache-Control","private, no-store");
+  return res;
+}
+async function decemberSlots({env,userId}){
+  const now=Date.now();
+  if(now>=dec26End)return dec26Json({now,slots:[]});
+  const access=await dec26Access(env);
+  if(!access||access.boss!==S5_USER_ID||!isBoss(env,access.boss))return dec26Json({now,slots:[]});
+  if(userId===access.boss){
+    const rows=await all(env,`SELECT i.slot,i.sent_at,c.customer_name,c.phones,c.protocol FROM so6_dec26_invites i
+      JOIN office_calls c ON c.id=i.call_id AND c.created_by=? ORDER BY i.slot`,userId);
+    return dec26Json({now,until:dec26End,bookings:rows.map(r=>({...r,phones:safeParse(r.phones)||[],label:dec26Label(dec26[r.slot-1])}))});
+  }
+  if(userId!==access.agent)return dec26Json({now,slots:[]});
+  const booked=await all(env,"SELECT slot FROM so6_dec26_invites");
+  const calls=await all(env,`SELECT c.id FROM office_calls c WHERE c.assigned_to=? AND c.created_by=?
+    AND status='open' AND hold_note IS NULL AND archived_at IS NULL AND teams=0
+    AND NOT EXISTS (SELECT 1 FROM so6_dec26_invites i WHERE i.call_id=c.id)`,userId,access.boss);
+  return dec26Json({now,calls:calls.map(c=>c.id),slots:dec26.filter(s=>s.at>now&&!booked.some(r=>r.slot===s.id))});
+}
+async function decemberBook({env,userId,request,id,exec}){
+  const body=await readJson(request);
+  const slot=dec26.find(s=>s.id===body?.slot);
+  if(!slot||!Number.isSafeInteger(id))return err("Ungültige Terminwahl.");
+  const access=await dec26Access(env);
+  if(userId!==access?.agent||access.boss!==S5_USER_ID||!isBoss(env,access.boss))return err("Keine Freigabe.",403);
+  const existing=()=>first(env,"SELECT slot FROM so6_dec26_invites WHERE call_id=? AND booked_by=?",id,userId);
+  if((await existing())?.slot===slot.id)return ok({booked:true});
+  if(Date.now()>=slot.at)return err("Dieser Termin hat bereits begonnen.",409);
+  const call=await first(env,"SELECT briefing,customer_name FROM office_calls WHERE id=? AND assigned_to=? AND created_by=?",id,userId,access.boss);
+  if(!call||contactRequestName(call)||body.name!==call.customer_name)return err("Kontakt geändert. Bitte neu laden.",409);
+  const nonce=soRandom(), label=dec26Label(slot);
+  const note=String(body.note||"").trim();
+  const invitation=String(body.invitation||"").replace(/\r\n?/g,"\n").trim();
+  if(invitation.length>800)return err("Bitte den Einladungstext auf 800 Zeichen kürzen.");
+  const protocol="Zusatztermin "+label+(invitation?"\nEinladung: "+invitation:"")+(note?"\n"+note:"");
+  if(protocol.length>2000)return err("Bitte die Notiz etwas kürzen.");
+  // Reservierung, Abschluss und Versandauftrag in einer D1-Transaktion.
+  // Nur die Anfrage, deren Nonce im Slot steht, darf den Kontakt abschließen.
+  const [reservation]=await env.DB.batch([
+    stmt(env,`INSERT INTO so6_dec26_invites(slot,call_id,booked_by,booked_at,reservation,invite_name,invite_note)
+      SELECT ?,c.id,c.assigned_to,?,?,c.customer_name,? FROM office_calls c JOIN office_branches b ON b.id=c.branch_id
+      WHERE c.id=? AND c.assigned_to=? AND c.created_by=? AND c.status='open' AND c.hold_note IS NULL
+      AND c.archived_at IS NULL AND c.teams=0 AND b.name=? AND c.customer_name=? AND c.briefing IS ?
+      AND unixepoch()*1000<? ON CONFLICT DO NOTHING`,
+      [slot.id,Date.now(),nonce,invitation,id,userId,access.boss,slot.branch,call.customer_name,call.briefing,slot.at]),
+    stmt(env,`UPDATE office_calls SET status='R_TA_mT', protocol=?, closed_at=CURRENT_TIMESTAMP, updated_at=CURRENT_TIMESTAMP
+      WHERE id=? AND EXISTS (SELECT 1 FROM so6_dec26_invites WHERE call_id=? AND reservation=?)`,
+      [protocol,id,id,nonce])
+  ]);
+  if(!reservation.meta?.changes){
+    if((await existing())?.slot===slot.id)return ok({booked:true});
+    return err("Termin oder Kontakt ist inzwischen nicht mehr verfügbar.",409);
+  }
+  await runLater(exec,notifyUser(env,access.boss,{title:"Zusatztermin gebucht",body:label,tag:"dec26-"+slot.id,url:hrUrl("telefon")}).catch(()=>{}));
+  return ok({booked:true});
+}
+
+// Nur der eng begrenzte Versandauftrag enthält Name und Einladungstext. Keine internen Gesprächsnotizen.
+async function decemberRelay(request,env){
+  const token=/^Bearer ([a-f0-9]{64})$/.exec(request.headers.get("authorization")||"")?.[1];
+  if(!token||Date.now()>=dec26End)return err("Nicht verfügbar.",403);
+  const access=await dec26Access(env);
+  if(!access||await soHash(token)!==access.relay_digest)return err("Nicht verfügbar.",403);
+  const body=await readJson(request),now=Date.now();
+  if(body?.ack){
+    if(!/^[a-f0-9]{64}$/.test(body.ack))return err("Ungültig.");
+    return changed(await run(env,`UPDATE so6_dec26_invites SET sent_at=COALESCE(sent_at,?), invite_name=NULL, invite_note=NULL WHERE lease=?`,now,body.ack),"Versandauftrag abgelaufen.");
+  }
+  if(body?.claim!==true)return err("Ungültig.");
+  const lease=soRandom();
+  const next=await first(env,`UPDATE so6_dec26_invites SET lease=?,lease_until=? WHERE slot=(
+    SELECT slot FROM so6_dec26_invites WHERE sent_at IS NULL AND lease_until<=? ORDER BY slot LIMIT 1)
+    RETURNING slot,booked_at,invite_name AS name,invite_note AS invitation`,lease,now+180000,now);
+  return dec26Json({job:next?{...next,lease}:null});
+}
+
 const routes = [
+  route("GET","/dec26",decemberSlots),
+  route("POST","/calls/:id/dec26",decemberBook),
   route("GET", "/admin/beratung", advisorIntro),
   route("GET", "/admin/kompass", getKompass),
   route("PUT", "/admin/kompass", saveKompass),
@@ -6108,6 +6200,10 @@ export default {
       return json({ status: db?.ok === 1 ? "ok" : "degraded", database: db?.ok === 1 }, db?.ok === 1 ? 200 : 503);
     }
 
+    if(url.pathname==="/dec26/relay" && request.method==="POST"){
+      try { return await decemberRelay(request,env); }
+      catch { return err("Versand vorübergehend nicht verfügbar.",503); }
+    }
     if(url.pathname==="/so6/stand" && request.method==="GET")return so6Stand();
     if(url.pathname.startsWith("/so6/")){
       try { return await soAuth(request,env,url.pathname.slice(5)); }
