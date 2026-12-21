@@ -5663,6 +5663,8 @@ const dec26 = [
   ["Hüttlingen","2026-12-23","16:30","18:00"],
   ["Hüttlingen","2026-12-23","18:00","19:30"]
 ].map(([branch,date,start,end],i)=>({id:i+1,branch,date,start,end,at:Date.parse(date+"T"+start+":00+01:00")}));
+// Hüttlingen, 23.12. um 18 Uhr ist extern vergeben. Die ursprünglichen IDs bleiben stabil.
+const dec26Bookable = dec26.filter(slot => slot.id !== 5);
 const dec26Label=s=>s.branch+" · "+s.date.slice(8)+".12. · "+s.start+"–"+s.end+" Uhr";
 const dec26End=Date.parse("2026-12-23T19:30:00+01:00");
 const dec26Access=env=>first(env,"SELECT * FROM so6_dec26_access WHERE singleton=1");
@@ -5686,11 +5688,12 @@ async function decemberSlots({env,userId}){
   const calls=await all(env,`SELECT c.id FROM office_calls c WHERE c.assigned_to=? AND c.created_by=?
     AND status='open' AND hold_note IS NULL AND archived_at IS NULL AND teams=0
     AND NOT EXISTS (SELECT 1 FROM so6_dec26_invites i WHERE i.call_id=c.id)`,userId,access.boss);
-  return dec26Json({now,calls:calls.map(c=>c.id),slots:dec26.filter(s=>s.at>now&&!booked.some(r=>r.slot===s.id))});
+  return dec26Json({now,calls:calls.map(c=>c.id),slots:dec26Bookable.filter(s=>s.at>now&&!booked.some(r=>r.slot===s.id))});
 }
 async function decemberBook({env,userId,request,id,exec}){
   const body=await readJson(request);
-  const slot=dec26.find(s=>s.id===body?.slot);
+  const slot=dec26Bookable.find(s=>s.id===body?.slot);
+  if(!slot && body?.slot===5)return err("Dieser Termin wurde bereits vergeben.",409);
   if(!slot||!Number.isSafeInteger(id))return err("Ungültige Terminwahl.");
   const access=await dec26Access(env);
   if(userId!==access?.agent||access.boss!==S5_USER_ID||!isBoss(env,access.boss))return err("Keine Freigabe.",403);
