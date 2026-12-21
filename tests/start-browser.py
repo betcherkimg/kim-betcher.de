@@ -101,8 +101,8 @@ try:
         expect(page.locator("#preview-title")).to_have_text("SmartADM 5")
         expect(page.locator(".preview-counter")).to_have_text("1 / 2")
         page.keyboard.press("Escape")
-        # Every project opens a gallery; BlankofleX is linked in its card only, not in the footer.
-        expect(page.locator(".build-shot[data-preview]")).to_have_count(5)
+        # Every listed project opens its own gallery.
+        expect(page.locator(".build-shot[data-preview]")).to_have_count(4)
         # Begleiter: lässt sich antippen, packen und versetzen; der Platz wird gemerkt
         if page.locator(".stage.is-3d").count():
             page.evaluate("document.querySelector('#weg').scrollIntoView({behavior: 'instant'})")
@@ -155,11 +155,11 @@ try:
             page.evaluate("window.scrollTo(0, document.documentElement.scrollHeight)")
             expect(page.locator("[data-next]")).to_be_hidden()
             page.evaluate("window.scrollTo(0, 0)")
-        for key, count in (("blankoflex", 3), ("iquest", 3), ("heimello", 4), ("roadlands", 6)):
+        for key, count in (("iquest", 3), ("heimello", 4), ("roadlands", 6)):
             page.locator(f'.build-shot[data-gallery="{key}"]').click()
             expect(page.locator(".preview-counter")).to_have_text(f"1 / {count}")
             page.keyboard.press("Escape")
-        assert "BlankofleX" not in page.locator(".site-footer").inner_text()
+        assert "blankoflex" not in page.content().lower()
         # Alle Verweise auf Juschkin Labs führen auf Kims Seite dort
         links = page.eval_on_selector_all('a[href*="juschkinlabs.de"]', "els => els.map(a => a.getAttribute('href'))")
         assert len(links) == 3 and set(links) == {"https://juschkinlabs.de/kim"}, links

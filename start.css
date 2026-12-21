@@ -610,9 +610,7 @@ a:hover > .photo img, a.photo:hover img, .collage .photo:hover img { filter: bri
 
 .node-when { display: block; margin-bottom: 6px; font-family: var(--font); font-size: 15px; font-weight: 600; color: var(--gold); }
 
-.build-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 40px 24px; margin-top: 52px; }
-.build { grid-column: span 2; }
-.build:nth-child(-n+2) { grid-column: span 3; }
+.build-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; margin-top: 52px; }
 .build-shot { aspect-ratio: 16 / 10; }
 /* Projektbilder bleiben in ihren echten Farben und werden beim Überfahren etwas größer */
 .build-shot img, .partner-shot img { filter: none; }
@@ -620,7 +618,7 @@ a:hover > .photo img, a.photo:hover img, .collage .photo:hover img { filter: bri
 a.build-shot:hover img, a.partner-shot:hover img { filter: none; scale: 1.04; }
 .shot-count { position: absolute; right: 12px; bottom: 12px; z-index: 3; padding: 4px 10px; border-radius: 4px; background: rgba(255, 255, 255, .82); color: var(--gold); font-family: var(--font); font-size: 14.5px; font-weight: 600; }
 .build-shot img { object-position: top left; }
-.build:nth-child(n+4) .build-shot img, .build:nth-child(2) .build-shot img { object-position: center; }
+.build-shot[data-gallery="heimello"] img, .build-shot[data-gallery="roadlands"] img { object-position: center; }
 .build h3 { margin-top: 18px; font-size: clamp(22px, 2vw, 27px); }
 .build p { margin-top: 8px; max-width: 34em; color: var(--soft); }
 .partner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px clamp(24px, 4vw, 56px); align-items: center; margin-top: 56px; padding: clamp(20px, 3vw, 36px); }
@@ -730,7 +728,6 @@ a.build-shot:hover img, a.partner-shot:hover img { filter: none; scale: 1.04; }
   .service-grid { grid-template-columns: 1fr; max-width: 640px; }
   .webapp-grid, .insight-panel, .proof-grid, .detail-hero-inner { grid-template-columns: minmax(0, 1fr); }
   .pipeline { max-width: 560px; }
-  .build, .build:nth-child(-n+2) { grid-column: span 3; }
   .track-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -743,8 +740,7 @@ a.build-shot:hover img, a.partner-shot:hover img { filter: none; scale: 1.04; }
   .collage { justify-self: start; max-width: 460px; }
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .tiles-one { justify-self: start; }
-  .build, .build:nth-child(-n+2) { grid-column: span 6; }
-  .build-grid { gap: 32px; }
+  .build-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .value-list div { grid-template-columns: minmax(0, 1fr); }
   .tile-text { padding: 14px 14px 14px; }
   .tile-text strong { font-size: 19px; }
