@@ -1863,6 +1863,7 @@ if(window.top===window.self){
 
   .t-reihe:last-child{border-bottom:none;}
   .t-reihe.anders{background:var(--gelb-wash);}
+  .t-treue .t-bez,.t-treue .t-wert{color:var(--ink);font-weight:600;}
 
   .t-bez{
     font-size:12.5px;
@@ -6054,6 +6055,7 @@ var TARIFE = [["B-","B-","23.01.85 - 23.11.88","1.26","6,14 € (7,67 €)","50"
 var TARIF_GRUPPEN = [
   {titel:"Allgemein", zeilen:[
     ["Tarifbezeichnung", 0], ["Kurzbezeichnung", 1], ["Zeitraum", 2],
+    ["Treueprämie", 23, " %"],
     ["Abschlussgeb\u00fchr", 12, " %"], ["Mindest-BSS", 26, " \u20ac"]
   ]},
   {titel:"Sparphase", zeilen:[
@@ -6071,7 +6073,7 @@ var TARIF_GRUPPEN = [
   ]},
   {titel:"Bonifikationen", zeilen:[
     ["Bonifikation bei Wahlzuteilung", 19], ["Bonifikation bei Teilung", 20],
-    ["Bonifikation bei Erm\u00e4\u00dfigung", 21], ["Treuepr\u00e4mie", 23],
+    ["Bonifikation bei Erm\u00e4\u00dfigung", 21],
     ["Sonderverg\u00fctung", 24]
   ]},
   {titel:"Optionen", zeilen:[
@@ -6111,7 +6113,7 @@ function tarifWert(t, feld, einheit){
   if(!w || w === "---") return "";
 
   var zahl = zahlDeutsch(w);
-  if(zahl !== null) return zahl + (einheit || "");
+  if(zahl !== null) return (feld === 23 ? "ca. " : "") + zahl + (einheit || "");
   return w;
 }
 
@@ -6143,7 +6145,7 @@ function tarifZeichnen(){
       if(tarifNurUnterschiede && a && b && !anders) return;
       if(!wa && !wb) return;
 
-      zeilen += '<div class="t-reihe' + (anders ? " anders" : "") + '">'
+      zeilen += '<div class="t-reihe' + (z[1] === 23 ? " t-treue" : "") + (anders ? " anders" : "") + '">'
               +   '<span class="t-bez">' + esc(z[0]) + '</span>'
               +   '<span class="t-wert' + (wa ? "" : " leer") + '">'
               +     '<b>' + esc(a ? a[1] : "Tarif 1") + '</b>' + esc(wa || "\u2013") + '</span>'
@@ -7133,6 +7135,7 @@ var WIDGET_ARTEN = {
                    + '<div class="kennzahl-zeile"><span>Sollzins</span><b>' + esc(tarifWert(t,13," %") || "–") + '</b></div>'
                    + '<div class="kennzahl-zeile"><span>Effektivzins</span><b>' + esc(tarifWert(t,14," %") || "–") + '</b></div>'
                    + '<div class="kennzahl-zeile"><span>Guthabenszins</span><b>' + esc(tarifWert(t,10," %") || "–") + '</b></div>'
+                   + '<div class="kennzahl-zeile"><span>Treueprämie</span><b>' + esc(tarifWert(t,23," %") || "–") + '</b></div>'
                    + '</div>', zahl:""};
     }
   }
