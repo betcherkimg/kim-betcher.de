@@ -7459,7 +7459,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
   // Die fünf Dezembertermine sind unabhängig vom regulären Bookings-Link.
   let extraTimes=null, extraTimer, extraChoice=null, extraBusy=false, extraVersion=0;
   const extraNow=()=>Date.now()+(extraTimes?.offset||0);
-  const extraDate=s=>(s.date==="2026-12-22"?"Dienstag, 22.12.":"Mittwoch, 23.12.");
+  const extraDate=s=>new Intl.DateTimeFormat("de-DE",{weekday:"long",day:"2-digit",month:"2-digit",year:"numeric",timeZone:"Europe/Berlin"}).format(s.at);
   const extraTime=s=>s.start+"–"+s.end+" Uhr";
   const extraFor=c=>!c||c.teams||c.hold_note||contactRequest(c)||!extraTimes?.calls?.includes(Number(c.id)) ? []
     : (extraTimes.slots||[]).filter(s=>s.at>extraNow()&&s.branch===c.branch_name);
@@ -7493,9 +7493,8 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
   async function refreshExtras(){
     const version=++extraVersion;
     clearTimeout(extraTimer);
-    if(extraNow()>=Date.parse("2026-12-23T19:30:00+01:00")&&!extraTimes){return;}
     try{
-      const data=await api("/dec26");
+      const data=await api("/extra-slots");
       if(version!==extraVersion)return;
       extraTimes={...data,offset:data.now-Date.now()};
       drawExtras();
@@ -7510,7 +7509,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
     }
   }
   document.addEventListener("visibilitychange",()=>{
-    if(!document.hidden&&state.callsLoaded&&extraNow()<Date.parse("2026-12-24T00:00:00+01:00"))refreshExtras();
+    if(!document.hidden&&state.callsLoaded)refreshExtras();
     else if(!document.hidden&&extraTimes)drawExtras();
   });
   function chooseExtra(call,key){
@@ -7557,7 +7556,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
     try{
       cancelNoteSave(id);
       await versucheAbwarten([pendingAttempts.get(id)]);
-      await api("/calls/"+id+"/dec26","POST",{slot:slot.id,name:call.customer_name,confirmationEmail,invitation:$("decMessage").value,note:noteDraft(call)},{keepalive:true});
+      await api("/calls/"+id+"/extra-slots","POST",{slot:slot.id,name:call.customer_name,confirmationEmail,invitation:$("decMessage").value,note:noteDraft(call)},{keepalive:true});
       state.finalDial.delete(id);delete state.callDrafts[id];saveCallStore();
       state.calls=state.calls.filter(c=>String(c.id)!==id);
       if(extraTimes)extraTimes.slots=extraTimes.slots.filter(s=>s.id!==slot.id);
