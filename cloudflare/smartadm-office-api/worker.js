@@ -1017,13 +1017,6 @@ function absenceTotals(rows = []) {
   };
 }
 
-function roundVacation(value) {
-  const safe = Math.max(0, Number(value) || 0);
-  const whole = Math.floor(safe);
-  const fraction = safe - whole;
-  return fraction >= 0.5 ? whole + 1 : Math.round(safe * 100) / 100;
-}
-
 function monthEnd(month) {
   const [y, m] = month.split("-").map(Number);
   return new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10);
@@ -1039,48 +1032,6 @@ function fullMonthsBetween(start, end) {
   let months = (ey - sy) * 12 + (em - sm);
   if (ed < sd) months -= 1;
   return Math.max(0, months);
-}
-
-function calculateVacationStats({ workDates = [], absences = [], employment = {}, month }) {
-  const year = Number(month.slice(0, 4));
-  const yearStart = `${year}-01-01`;
-  const yearEnd = `${year}-12-31`;
-  const asOf = [monthEnd(month), employment.end_date || yearEnd, yearEnd].sort()[0];
-  const activeStart = employment.start_date && employment.start_date > yearStart ? employment.start_date : yearStart;
-
-  const worked = new Set(workDates.filter(d => d >= activeStart && d <= asOf));
-  const relevantAbsences = absences.filter(a => a.absence_date >= activeStart && a.absence_date <= asOf);
-  const equivalent = new Set([...worked, ...relevantAbsences.map(a => a.absence_date)]);
-
-  const activeDays = asOf >= activeStart
-    ? Math.max(7, Math.round((Date.parse(asOf) - Date.parse(activeStart)) / 86400000) + 1)
-    : 7;
-  const avgWorkdaysPerWeek = Math.min(6, equivalent.size / activeDays * 7);
-  const annualBase = Math.min(24, avgWorkdaysPerWeek * 4);
-
-  let entitlementFactor = 1;
-  if (employment.start_date && employment.start_date >= yearStart) {
-    const months = fullMonthsBetween(employment.start_date, asOf);
-    if (months < 6) entitlementFactor = Math.min(1, months / 12);
-  }
-  if (employment.end_date && employment.end_date <= `${year}-06-30`) {
-    const from = employment.start_date && employment.start_date > yearStart ? employment.start_date : yearStart;
-    entitlementFactor = Math.min(entitlementFactor, fullMonthsBetween(from, employment.end_date) / 12);
-  }
-
-  const entitlement = roundVacation(annualBase * entitlementFactor);
-  const taken = new Set(relevantAbsences.filter(a => a.absence_type === "vacation").map(a => a.absence_date)).size;
-  return {
-    year,
-    asOf,
-    workedDays: worked.size,
-    equivalentDays: equivalent.size,
-    averageWorkdaysPerWeek: Math.round(avgWorkdaysPerWeek * 100) / 100,
-    entitlement,
-    taken,
-    remaining: Math.round((entitlement - taken) * 100) / 100,
-    provisional: asOf < yearEnd && (!employment.end_date || employment.end_date > asOf)
-  };
 }
 
 function mondayOfWeek(date) {
@@ -4885,7 +4836,8 @@ const leaveRoundPartial=n=>{const whole=Math.floor(n+1e-9);return n-whole>=.5-1e
 function leaveYearValue({year,asOf,job,terms=[],dutyDates=[]}) {
   const ys=`${year}-01-01`,ye=`${year}-12-31`,start=[ys,job.start_date||ys].sort().at(-1),end=[ye,job.end_date||ye].sort()[0];
   if(start>end||asOf<start)return {entitlement:0,provisional:false,annual:0,waitingEnd:leaveWaitingEnd(job.start_date)};
-  const finish=[end,asOf].sort()[0],eligible=finish>leaveWaitingEnd(job.start_date);
+  const finish=[end,asOf].sort()[0],waitingEnd=leaveWaitingEnd(job.start_date);
+  const eligible=finish>waitingEnd;
   const periods=[];let legacy=false;
   const monthWeight=(a,b)=>{let n=0;for(const d of leaveDays(a,b)){const [y,m]=d.split('-').map(Number);n+=1/new Date(Date.UTC(y,m,0)).getUTCDate();}return n;};
   const duration=monthWeight(start,end);
@@ -4904,11 +4856,14 @@ function leaveYearValue({year,asOf,job,terms=[],dutyDates=[]}) {
   const annual=duration>0?weighted/duration:0;
   let factor=1;
   const entryYear=String(job.start_date||'').slice(0,4)===String(year);
-  if(!eligible)factor=entryYear?Math.min(1,fullMonthsBetween(job.start_date,finish)/12):0;
+  // § 5 Abs. 1 a/b BUrlG: Endet das Arbeitsverhältnis vor erfüllter Wartezeit,
+  // zählen auch volle Monate des Folgejahrs. Vorjahre führt leaveAccount getrennt.
+  const leavingBeforeWait=job.end_date && job.end_date<=waitingEnd;
+  if(!eligible)factor=entryYear||leavingBeforeWait ? Math.min(1,fullMonthsBetween(start,finish)/12) : 0;
   else if(job.end_date&&job.end_date<=`${year}-06-30`)factor=Math.min(1,fullMonthsBetween(start,end)/12);
   const partial=factor<1;
   const raw=annual*factor;
-  return {entitlement:partial?leaveRoundPartial(raw):Math.round(raw*100)/100,annual:Math.round(annual*100)/100,provisional:legacy,waitingEnd:leaveWaitingEnd(job.start_date),periods,asOf:finish,partial};
+  return {entitlement:partial?leaveRoundPartial(raw):Math.round(raw*100)/100,annual:Math.round(annual*100)/100,provisional:legacy,waitingEnd,periods,asOf:finish,partial};
 }
 async function leaveContext(env,owner) {
   await ensureLeave(env);

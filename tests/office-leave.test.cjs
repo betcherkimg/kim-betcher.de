@@ -588,3 +588,60 @@ test('Teilmonat mit erfasstem Ende zur Monatsmitte: Regeltage zählen, volle Sä
   end(null);assert.equal((await get()).appointments,40);
  }finally{f.close()}
 });
+
+test('Teilurlaub bei Austritt in der Wartezeit zählt volle Monate nach dem Jahreswechsel',async()=>{
+ const f=fixture();
+ try{
+  await signedRegular(f);
+  const end=value=>f.db.prepare("UPDATE employee_profiles SET end_date=? WHERE clerk_user_id='sasi'").run(value);
+  const account=async date=>f.t.leaveAccount(await f.t.leaveContext(f.env,'sasi'),2027,date);
+  end('2027-02-15');
+  const before=await account('2027-01-30');
+  assert.equal(before.carried,3);assert.equal(before.remaining,3);assert.equal(before.projected,4);
+  const jan=await account('2027-01-31');
+  assert.equal(jan.annualEntitlement,1);assert.equal(jan.remaining,4);
+  const feb=await account('2027-02-15');
+  assert.equal(feb.entitlement,4);assert.equal(feb.planningRemaining,4);
+  end('2027-01-15');assert.equal((await account('2027-01-31')).remaining,3);
+  end('2027-02-28');assert.equal((await account('2027-02-28')).remaining,5);
+  end(null);const ongoing=await account('2027-02-15');
+  assert.equal(ongoing.remaining,3);assert.equal(ongoing.projected,15);
+ }finally{f.close()}
+});
+
+test('Urlaubskonto, Kalender und Monatsabschluss stimmen vor und nach vier genehmigten Urlaubstagen überein',async()=>{
+ const f=fixture(),month='2027-02',owner='sasi';
+ try{
+  await signedRegular(f);
+  f.db.prepare("UPDATE employee_profiles SET end_date='2027-02-15' WHERE clerk_user_id='sasi'").run();
+  f.db.prepare("INSERT INTO payroll_settings(clerk_user_id)VALUES('sasi')").run();
+  f.setTime('2027-02-01T14:00:00Z');
+  const summary=()=>f.t.getLeaveSummary({env:f.env,owner,url:url('/admin/leave-summary?month='+month)}).then(read);
+  const calendar=async()=> (await read(await f.t.getLeaveCalendar({env:f.env,userId:owner,url:url('/calendar?month='+month)}))).accounts.find(a=>a.year===2027);
+  assert.equal((await calendar()).remaining,4);assert.equal((await summary()).remaining,4);
+  const r=await requestLeave(f,['2027-02-08','2027-02-10','2027-02-12','2027-02-15']);
+  assert.equal((await calendar()).planningRemaining,0);
+  await read(await approve(f,r,{advance_confirmed:false}));
+  const days=JSON.parse(f.db.prepare('SELECT snapshot_json FROM leave_requests WHERE id=?').get(r.id).snapshot_json).days;
+  assert.deepEqual(days.map(d=>d.leave_year),[2026,2026,2026,2027]);
+  assert.equal((await calendar()).remaining,0);
+  f.setTime('2027-03-10T12:00:00Z');
+  for(const date of ['2027-02-01','2027-02-03','2027-02-05']){
+   f.db.prepare("INSERT INTO work_entries(clerk_user_id,work_date,start_time,end_time,work_minutes,regular_slot)VALUES('sasi',?,'08:00','10:00',120,?)").run(date,date);
+  }
+  for(const week of ['2027-02-01','2027-02-08','2027-02-15']){
+   const w=await weekData(f,week);assert.equal(w.missingMinutes,0);
+   await read(await f.t.completeRegularWeek({env:f.env,userId:owner,exec:f.exec,request:f.request({week,state_hash:w.stateHash})}));
+  }
+  const boss={env:f.env,owner,userId:'boss',exec:f.exec};
+  const prep=await f.t.prepareCalendarPayroll(f.env,owner,month);
+  assert.equal(prep.blockers.length,0,prep.blockers.join(' | '));
+  await read(await f.t.confirmPayrollPreparation({...boss,request:f.request({month,hash:prep.hash,confirmed:true})}));
+  const closing=await f.t.createMonthlyClosing({...boss,request:f.request({month})});
+  assert.equal(closing.status,201,await closing.text());
+  const snap=JSON.parse(f.db.prepare('SELECT snapshot_json FROM monthly_closings WHERE payroll_month=?').get(month).snapshot_json);
+  for(const a of [await summary(),await calendar(),snap.vacation]){
+   assert.equal(a.entitlement,4);assert.equal(a.carried,3);assert.equal(a.taken,4);assert.equal(a.remaining,0);
+  }
+ }finally{f.close()}
+});

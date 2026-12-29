@@ -3716,7 +3716,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
 
 <script src="../date-inputs.js"></script>
 <script src="week-planner.js"></script>
-<script src="absence-calendar.js?v=4"></script>
+<script src="absence-calendar.js?v=5"></script>
 <script src="regular-week.js?v=11"></script>
 <script src="guided-intro.js?v=70"></script>
 <script>
@@ -5361,7 +5361,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
     state.selectedUserId = userId;
     state.regularGoalsByMonth = {};
     state.regularPatterns=[];state.regularCredits=[];state.chosenWorkdays={owner:userId,status:"loading"};renderChosenWorkdays();
-    loadLeavePayrollSummary();
+    state.leaveAccounts = {};
     if($('kalender').classList.contains('active'))officeCalendar.load();
     renderEmployeeSelects();
     setProfileInputs(state.profiles[userId]);
@@ -5417,7 +5417,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
       alert("Mitarbeiterdaten konnten nicht geladen werden: " + error.message);
     }
     renderEmployeeData();
-    if(state.selectedUserId===userId)await loadCalendarPayroll();
+    if(state.selectedUserId===userId)await Promise.all([loadLeavePayrollSummary(),loadCalendarPayroll()]);
   }
 
   function renderEmployeeData() {
@@ -5516,8 +5516,8 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
     const month = event.target.value || isoMonth();
     $("bossMonth").value = month;
     $("payrollMonth").value = month;
-    state.payrollPreparation=null;loadLeavePayrollSummary();loadCalendarPayroll();
     applyMonthBounds();
+    state.payrollPreparation=null;loadLeavePayrollSummary();loadCalendarPayroll();
     renderEmployeeData();
   }));
   $("closingMonth").addEventListener("change", applyMonthBounds);
@@ -5612,7 +5612,15 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
         const saved = await api(forUser("/admin/employee-profile", userId), "PUT", sent);
         const lost = missingKeys(saved, ["nationality", "activity_key", "other_employment", "registered_at"]);
         state.employeeProfiles[userId] = lost.length ? { ...sent, ...saved, ...Object.fromEntries(lost.map(k => [k, sent[k]])) } : saved;
-        if (state.selectedUserId === userId) fillFields("data-emp", state.employeeProfiles[userId]);
+        delete state.leaveAccounts[userId];
+        if (state.selectedUserId === userId) {
+          fillFields("data-emp", state.employeeProfiles[userId]);
+          applyMonthBounds();
+          state.regularGoalsByMonth={};
+          state.payrollPreparation=null;
+          renderAbsenceData();
+          await Promise.all([loadLeavePayrollSummary(),loadCalendarPayroll()]);
+        }
         if (lost.length) setStatus("employeeProfileStatus", `Grunddaten gespeichert. ${WORKER_HINT}`, true);
         else setStatus("employeeProfileStatus", "Gespeichert ✓");
         renderPayrollPreview();
@@ -5686,66 +5694,13 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
     paid_leave: "Bezahlte Freistellung"
   };
 
-  function vacationRound(value) {
-    const safe = Math.max(0, Number(value) || 0);
-    const whole = Math.floor(safe);
-    return safe - whole >= 0.5 ? whole + 1 : Math.round(safe * 100) / 100;
-  }
-
   function monthEnd(ym) {
     const [y, m] = ym.split("-").map(Number);
     return isoDate(new Date(y, m, 0));
   }
 
-  function fullMonthsBetween(start, end) {
-    if (!start || !end || end < start) return 0;
-    const [sy, sm, sd] = start.split("-").map(Number);
-    const [ey, em, ed] = isoPlusDays(end, 1).split("-").map(Number); // 01.10.–31.10. = 1 voller Monat (§ 5 BUrlG)
-    let months = (ey - sy) * 12 + (em - sm);
-    if (ed < sd) months -= 1;
-    return Math.max(0, months);
-  }
-
-  function calculateVacationStats(entries, absences, employment, month) {
-    const cached=state.leaveAccounts?.[state.selectedUserId]?.[month];
-    if(cached)return cached;
-    const year = Number(month.slice(0, 4));
-    const yearStart = `${year}-01-01`;
-    const yearEnd = `${year}-12-31`;
-    const asOf = [monthEnd(month), employment?.end_date || yearEnd, yearEnd].sort()[0];
-    const activeStart = employment?.start_date && employment.start_date > yearStart ? employment.start_date : yearStart;
-
-    const worked = new Set(entries
-      .map(e => e.date)
-      .filter(d => d >= activeStart && d <= asOf));
-    const relevantAbsences = absences.filter(a => a.date >= activeStart && a.date <= asOf);
-    const equivalent = new Set([...worked, ...relevantAbsences.map(a => a.date)]);
-
-    const activeDays = asOf >= activeStart
-      ? Math.max(7, Math.round((Date.parse(asOf) - Date.parse(activeStart)) / 86400000) + 1)
-      : 7;
-    const averageWorkdaysPerWeek = CONTRACT_MAX_WORKDAYS_PER_WEEK;
-    const annualBase = averageWorkdaysPerWeek * 4;
-
-    let factor = 1;
-    if (employment?.start_date) {
-      const months = fullMonthsBetween(employment.start_date, asOf);
-      if (months < 6) factor = employment.start_date >= yearStart ? Math.min(1, months / 12) : 0;
-    }
-    if (employment?.end_date && employment.end_date <= `${year}-06-30`) {
-      const from = employment.start_date && employment.start_date > yearStart ? employment.start_date : yearStart;
-      factor = Math.min(factor, fullMonthsBetween(from, employment.end_date) / 12);
-    }
-
-    const entitlement = vacationRound(annualBase * factor);
-    const taken = new Set(relevantAbsences.filter(a => a.type === "vacation").map(a => a.date)).size;
-    return {
-      year, asOf, workedDays: worked.size, equivalentDays: equivalent.size,
-      averageWorkdaysPerWeek: Math.round(averageWorkdaysPerWeek * 100) / 100,
-      entitlement, taken, remaining: Math.round((entitlement - taken) * 100) / 100,
-      provisional: asOf < yearEnd && (!employment?.end_date || employment.end_date > asOf)
-    };
-  }
+  // Nur das Urlaubskonto kennt Überträge, Genehmigungen und Korrekturen.
+  const vacationSummary = month => state.leaveAccounts[state.selectedUserId]?.[month];
 
   function absencePayload() {
     return {
@@ -5771,14 +5726,15 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
   function renderAbsenceData() {
     const month = payrollMonth();
     const year = month.slice(0, 4);
-    const employment = selectedEmployment();
-    const stats = calculateVacationStats(state.employeeEntries, state.employeeAbsences, employment, month);
-    setText("vacationWorkedDays", stats.workedDays);
-    setText("vacationEntitlement", fmtVacation(stats.entitlement));
-    setText("vacationTaken", fmtVacation(stats.taken));
-    setText("vacationRemaining", fmtVacation(stats.remaining));
-    setText("vacationCalcNote",
-      `Stand ${fmtDate(stats.asOf||monthEnd(month))}: Grundlage sind ${decimal(stats.averageWorkdaysPerWeek,2)} vereinbarte Arbeitstage pro Woche. Bei drei Tagen sind das 12 Urlaubstage im vollen Jahr und im Eintrittsjahr ein Tag je vollem Beschäftigungsmonat. Erfasste Arbeitszeiten verändern diese Grundlage nicht.`);
+    const stats = vacationSummary(month);
+    setText("vacationWorkedDays", stats?.workedDays ?? "–");
+    setText("vacationEntitlement", stats ? fmtVacation(stats.entitlement) : "–");
+    setText("vacationTaken", stats ? fmtVacation(stats.taken) : "–");
+    setText("vacationRemaining", stats ? fmtVacation(stats.remaining) : "–");
+    const carry = stats?.carried ? ` Davon stammen ${fmtVacation(stats.carried)} aus Vorjahren.` : "";
+    setText("vacationCalcNote", stats
+      ? `Zum ${fmtDate(stats.asOf||monthEnd(month))} beträgt der Anspruch ${fmtVacation(stats.entitlement)}.${carry} Grundlage sind ${decimal(stats.averageWorkdaysPerWeek,2)} vereinbarte Arbeitstage pro Woche.`
+      : state.selectedUserId ? "Urlaubskonto wird geladen …" : "Bitte einen Mitarbeiter auswählen.");
     renderContractWorkdayWarning("contractWorkdayStatus");
 
     const rows = state.employeeAbsences.filter(a => a.date?.slice(0, 4) === year)
@@ -5800,8 +5756,12 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
   }
 
   async function reloadAbsences(userId) {
-    state.employeeAbsences = toAbsences(await api(forUser("/admin/absences", userId)));
+    const rows=await api(forUser("/admin/absences", userId));
+    if(userId!==state.selectedUserId)return;
+    state.employeeAbsences=toAbsences(rows);
+    delete state.leaveAccounts[userId];
     renderEmployeeData();
+    await loadLeavePayrollSummary();
   }
 
   $("absenceForm").addEventListener("submit", event => {
@@ -6726,7 +6686,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
   function renderPayrollPreview() {
     applyMonthBounds();
     const p = currentPayroll();
-    const vacation = calculateVacationStats(state.employeeEntries, state.employeeAbsences, selectedEmployment(), payrollMonth());
+    const vacation = vacationSummary(payrollMonth());
     const gross = state.selectedUserId ? euro(p.gross) : "–";
     const values = {
       bossGross: gross,
@@ -6736,7 +6696,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
       payrollAppointments:p.appts,
       payrollHours: fmtMinutes(p.mins),
       payrollDays: p.days,
-      payrollVacation: `${p.vacationDays} / ${Number(vacation.remaining).toLocaleString("de-DE", { maximumFractionDigits: 2 })}`,
+      payrollVacation: `${p.vacationDays} / ${vacation ? Number(vacation.remaining).toLocaleString("de-DE", { maximumFractionDigits: 2 }) : "–"}`,
       payrollSickDays: p.sickDays,
       payrollTimePay: euro(p.timePay),
       payrollCommission: euro(p.commission),
@@ -6925,6 +6885,11 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
       return null;
     }
     const month = payrollMonth();
+    const vacation = vacationSummary(month);
+    if (!vacation) {
+      alert("Das Urlaubskonto ist noch nicht verfügbar. Bitte lade die Abrechnung erneut.");
+      return null;
+    }
     return {
       employeeName: employeeName(employee),
       month,
@@ -6949,7 +6914,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
           absence_date: a.date, absence_type: a.type, paid_minutes: a.paidMinutes,
           paid_amount_cents: a.paidAmountCents, note: a.note
         })),
-      vacation: calculateVacationStats(state.employeeEntries, state.employeeAbsences, selectedEmployment(), month),
+      vacation,
       contract: {
         weeklyHours: CONTRACT_WEEKLY_HOURS,
         maxWorkdaysPerWeek: CONTRACT_MAX_WORKDAYS_PER_WEEK,
@@ -13221,13 +13186,25 @@ $("soNews").onclick=()=>showWhatsNewDialog(false);
     employeeOptions:()=>state.employees.map(u=>`<option value="${esc(u.clerk_user_id)}">${esc(employeeName(u))}${u.is_test?" · Testkonto":""}</option>`).join(""),
     openRegular:async week=>{showPage("zeiten");await regularWeek.selectWeek(week);},
     replayIntro:async()=>{await loadOwnAddendum();showWhatsNewDialog(true);},
-    onChanged:async()=>{if(state.role==='employee')await loadPlans();else if(state.selectedUserId){await reloadAbsences(state.selectedUserId);await loadLeavePayrollSummary();await loadCalendarPayroll();}}
+    onChanged:async()=>{if(state.role==='employee')await loadPlans();else if(state.selectedUserId){await reloadAbsences(state.selectedUserId);await loadCalendarPayroll();}}
   });
+  let leaveSummaryGeneration=0;
   async function loadLeavePayrollSummary(){
+    const generation=++leaveSummaryGeneration;
     const owner=state.selectedUserId,month=payrollMonth();if(state.role!=='boss'||!owner)return;
-    try{const value=await api(forUser('/admin/leave-summary',owner)+'&month='+month);if(owner!==state.selectedUserId||month!==payrollMonth())return;
+    const current=()=>generation===leaveSummaryGeneration&&owner===state.selectedUserId&&month===payrollMonth();
+    try{
+      const value=await api(forUser('/admin/leave-summary',owner)+'&month='+month);
+      if(!current())return;
+      if(!Number.isFinite(value?.entitlement)||!Number.isFinite(value?.remaining))throw Error("Unvollständige Urlaubsdaten.");
       state.chosenWorkdays={owner,status:'ready',patterns:asArray(value.regularPatterns)};renderChosenWorkdays();state.leaveAccounts[owner]??={};state.leaveAccounts[owner][month]=value;state.regularPatterns=value.regularPatterns||[];state.regularCredits=value.holidayCredits||[];state.regularGoalsByMonth??={};state.regularGoalsByMonth[month]=value.goals;renderAbsenceData();renderPayrollPreview();renderHr();
-    }catch(error){if(owner===state.selectedUserId){state.chosenWorkdays={owner,status:'error'};renderChosenWorkdays();}setText('vacationCalcNote','Urlaubskonto konnte noch nicht geladen werden: '+error.message);}
+    }catch(error){
+      if(!current())return;
+      if(state.leaveAccounts[owner])delete state.leaveAccounts[owner][month];
+      state.chosenWorkdays={owner,status:'error'};
+      renderChosenWorkdays();renderAbsenceData();renderPayrollPreview();
+      setText('vacationCalcNote','Urlaubskonto konnte nicht geladen werden. '+error.message);
+    }
   }
 
   let payrollPreparationGeneration=0;
