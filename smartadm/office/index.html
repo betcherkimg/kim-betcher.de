@@ -9071,7 +9071,31 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
     renderAdminCalls();
   });
 
-  function renderAdminCalls() {
+  // Bei einem Abschluss nur die betroffene Zeile anfassen. Offene Karten,
+  // Entwürfe und der Fokus in anderen Zeilen bleiben so erhalten.
+  const pendingArchives = new Set();
+  let archiveRevision = 0;
+  let adminLoadVersion = 0;
+  function renderAdminCalls(change) {
+    const patch = change?.scope;
+    function paint(id, scope, rows, empty) {
+      if (patch && patch !== scope) return;
+      const host = $(id);
+      const row = c => scope === "kk" ? kkRowHtml(c) : adminCallHtml(c, scope);
+      if (!rows.length) {
+        host.innerHTML = `<div class="notice">${empty}</div>`;
+      } else if (!patch) {
+        host.innerHTML = rows.map(row).join("");
+      } else {
+        host.querySelector(`[data-acall="${change.id}"]`)?.remove();
+        const index = rows.findIndex(c => String(c.id) === change.id);
+        if (index < 0) return;
+        host.querySelector(":scope > .notice")?.remove();
+        const next = host.children[index];
+        if (next) next.insertAdjacentHTML("beforebegin", row(rows[index]));
+        else host.insertAdjacentHTML("beforeend", row(rows[index]));
+      }
+    }
     const query = nameQuery("callSearch");
     const filter = $("callFilter").value;
     const found = (items, scope) => {
@@ -9079,44 +9103,49 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
       return scope === "open" && !$("callSort").value ? newestAssignedFirst(sorted) : sorted;
     };
     const narrowed = hasQuery(query) || filter;
-    const hits = Object.fromEntries(ADMIN_SCOPES.map(([scope]) => [scope, found(state.adminCalls[scope], scope)]));
-    const list = (scope, row, empty) => hits[scope].length
-      ? hits[scope].map(row).join("")
-      : `<div class="notice">${narrowed ? "Kein Treffer." : empty}</div>`;
-
-    $("callReturnedList").innerHTML = list("returned", c => adminCallHtml(c, "returned"), "Keine neuen Rückläufer.");
-    $("callOpenList").innerHTML = list("open", c => adminCallHtml(c, "open"), "Keine offenen Kontakte.");
+    const hits = Object.fromEntries(ADMIN_SCOPES.map(([scope]) => {
+      const items = state.adminCalls[scope];
+      // Für Suchzähler muss das Archiv weder sortiert noch neu aufgebaut werden.
+      if (scope === "archived" || scope === "kk" || (patch && scope !== patch)) {
+        return [scope, narrowed ? items.filter(c => matchesName(c, query) && matchesFilter(c, filter)) : items];
+      }
+      return [scope, found(items, scope)];
+    }));
+    paint("callReturnedList", "returned", hits.returned, narrowed ? "Kein Treffer." : "Keine neuen Rückläufer.");
+    paint("callOpenList", "open", hits.open, narrowed ? "Kein Treffer." : "Keine offenen Kontakte.");
 
     // Kundenarchiv (eigene Seite) mit eigener Suche
     const archiveQuery = nameQuery("archiveSearch");
     const archiveFilter = $("archiveFilter").value;
     const archiveNarrowed = hasQuery(archiveQuery) || archiveFilter;
-    const archived = sortCalls(state.adminCalls.archived.filter(c => matchesName(c, archiveQuery) && matchesFilter(c, archiveFilter)), "archive");
+    const archiveRows = scope => {
+      const items = state.adminCalls[scope];
+      const shown = archiveNarrowed ? items.filter(c => matchesName(c, archiveQuery) && matchesFilter(c, archiveFilter)) : items;
+      return patch && scope !== patch ? shown : sortCalls(shown, "archive");
+    };
+    const archived = archiveRows("archived"), kkShown = archiveRows("kk");
     const archiveTotal = state.adminCalls.archived.length;
     const kkTotal = state.adminCalls.kk.length;
     setText("archiveSearchResult", archiveNarrowed
-      ? `${archived.length} von ${archiveTotal} abgeschlossen · ${state.adminCalls.kk.filter(c => matchesName(c, archiveQuery) && matchesFilter(c, archiveFilter)).length} von ${kkTotal} ohne Kontakt`
+      ? `${archived.length} von ${archiveTotal} abgeschlossen · ${kkShown.length} von ${kkTotal} ohne Kontakt`
       : `${archiveTotal} abgeschlossen · ${kkTotal} ohne Kontakt`);
-    $("callArchiveList").innerHTML = archived.length
-      ? archived.map(c => adminCallHtml(c, "archived")).join("")
-      : `<div class="notice">${archiveNarrowed ? "Kein Treffer." : "Noch keine erledigten Kontakte."}</div>`;
-    const removedPools = new Map();
-    asArray(state.contactHistory).forEach(h => { if (h.source === "pool") removedPools.set(h.source_id, h); });
-    $("poolArchiveList").innerHTML = [...removedPools.values()]
-      .filter(h => h.contact.archived_at && matchesName(h.contact, archiveQuery) && matchesFilter(h.contact, archiveFilter))
-      .map(h => `<div class="acall"><div class="acall-body"><b>${esc(h.contact.customer_name)}</b><small>${esc(h.contact.phones.join(", "))}</small>${contactHistoryHtml(historyFor("pool", h.source_id))}</div></div>`).join("")
-      || '<div class="notice">Keine früheren Paketkontakte für diese Auswahl.</div>';
-    const kkShown = sortCalls(state.adminCalls.kk.filter(c => matchesName(c, archiveQuery) && matchesFilter(c, archiveFilter)), "archive");
-    $("callKkList").innerHTML = kkShown.length
-      ? kkShown.map(kkRowHtml).join("")
-      : `<div class="notice">${archiveNarrowed ? "Kein Treffer." : "Keine Kontakte ohne Erreichbarkeit."}</div>`;
+    paint("callArchiveList", "archived", archived, archiveNarrowed ? "Kein Treffer." : "Noch keine erledigten Kontakte.");
+    paint("callKkList", "kk", kkShown, archiveNarrowed ? "Kein Treffer." : "Keine Kontakte ohne Erreichbarkeit.");
+    if (!patch) {
+      const removedPools = new Map();
+      asArray(state.contactHistory).forEach(h => { if (h.source === "pool") removedPools.set(h.source_id, h); });
+      $("poolArchiveList").innerHTML = [...removedPools.values()]
+        .filter(h => h.contact.archived_at && matchesName(h.contact, archiveQuery) && matchesFilter(h.contact, archiveFilter))
+        .map(h => `<div class="acall"><div class="acall-body"><b>${esc(h.contact.customer_name)}</b><small>${esc(h.contact.phones.join(", "))}</small>${contactHistoryHtml(historyFor("pool", h.source_id))}</div></div>`).join("")
+        || '<div class="notice">Keine früheren Paketkontakte für diese Auswahl.</div>';
+      renderPoolAdmin();
+    }
 
     const kk = state.adminCalls.kk.length;
     $("kkReleaseOldestBtn").disabled = !kk;
     renderFolds({ returned: hits.returned.length, open: hits.open.length, archived: archived.length, kk: kkShown.length });
 
-    renderPoolAdmin();
-    const poolHits = state.adminPool.filter(c => matchesName(c, query) && matchesFilter(c, filter)).length;
+    const poolHits = narrowed ? state.adminPool.filter(c => matchesName(c, query) && matchesFilter(c, filter)).length : 0;
     const parts = ADMIN_SCOPES.filter(([scope]) => hits[scope].length).map(([scope, label]) => `${hits[scope].length} × ${label}`);
     if (poolHits) parts.unshift(`${poolHits} × in Paketen`);
     setText("callSearchResult", !narrowed
@@ -9124,7 +9153,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
       : parts.length ? `Gefunden: ${parts.join(" · ")}`
       : hasQuery(query) && !filter ? "Kein Kontakt mit diesem Namen vorhanden." : "Kein Kontakt passt zu Suche und Filter.");
     updateCallSummary();
-    renderDashboardWidgets();
+    if (!patch || document.body.dataset.currentPage === "boss-dashboard") renderDashboardWidgets();
   }
 
   ["callSearchLast", "callSearchFirst", "archiveSearchLast", "archiveSearchFirst"].forEach(id => $(id).addEventListener("input", renderAdminCalls));
@@ -9137,18 +9166,26 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
     });
   });
 
-  async function loadCalls() {
+  async function loadCalls({quiet = false} = {}) {
     refreshExtras();
+    const version = ++adminLoadVersion;
     try {
       if (state.role === "boss") {
-        const [open, returned, archived, kk] = await Promise.all(
-          ["open", "returned", "archived", "kk"].map(scope => api(`/admin/calls?scope=${scope}`)));
+        const revision = archiveRevision;
+        const [open, returned, archived, kk, history] = await Promise.all([
+          ...["open", "returned", "archived", "kk"].map(scope => api(`/admin/calls?scope=${scope}`)),
+          loadContactHistory(false)
+        ]);
+        if (state.role !== "boss" || version !== adminLoadVersion) return;
+        // Ein älterer Abruf darf einen inzwischen erledigten Kontakt nicht zurückholen.
+        if (revision !== archiveRevision) return loadCalls({quiet});
+        const visible = rows => asArray(rows).filter(c => !pendingArchives.has(String(c.id)));
         state.adminCalls = {
-          open: asArray(open), returned: asArray(returned), archived: asArray(archived),
+          open: visible(open), returned: visible(returned), archived: visible(archived),
           // Nur echte Archiveinträge – schützt davor, dass ein Worker ohne kk-Scope offene Kontakte liefert.
-          kk: asArray(kk).filter(c => c.kk_archived_at)
+          kk: visible(kk).filter(c => c.kk_archived_at)
         };
-        await loadContactHistory();
+        state.contactHistory = history;
         state.callsLoaded = true;
         renderAdminCalls();
         loadPool();
@@ -9162,6 +9199,11 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
       }
     } catch (error) {
       console.error(error);
+      if (state.role === "boss" && version !== adminLoadVersion) return;
+      if (quiet || (state.role === "boss" && state.callsLoaded)) {
+        if (!quiet) toast("Kontakte konnten nicht aktualisiert werden.");
+        return;
+      }
       const text = `<div class="notice warn">Telefonliste konnte nicht geladen werden: ${esc(error.message)}</div>`;
       ["callList", "callOpenList", "callReturnedList", "callKkList", "callArchiveList"].forEach(id => ($(id).innerHTML = text));
       $$("[data-call-summary]").forEach(el => (el.textContent = "Telefonliste nicht verfügbar."));
@@ -9578,7 +9620,8 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
     return rows;
   }
 
-  async function loadContactHistory() {
+  async function loadContactHistory(save = true) {
+    const revision = archiveRevision;
     const history = [];
     let after = 0;
     do {
@@ -9589,7 +9632,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
       if (next && next <= after) throw new Error("Office-Verlauf konnte nicht vollständig geladen werden.");
       after = next;
     } while (after);
-    state.contactHistory = history;
+    if (save && revision === archiveRevision) state.contactHistory = history;
     return history;
   }
 
@@ -10453,8 +10496,57 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
     });
   });
 
+  async function finishAdminCall(id, scope) {
+    if (pendingArchives.has(id)) return;
+    const rows = state.adminCalls[scope];
+    const index = rows.findIndex(c => String(c.id) === id);
+    if (index < 0) return;
+    const [call] = rows.splice(index, 1);
+    pendingArchives.add(id);
+    renderAdminCalls({scope, id});
+
+    const action = scope === "kk" ? "kk-done" : "archive";
+    let result;
+    try {
+      result = await api(`/admin/calls/${id}/${action}`, "PUT", undefined, {keepalive:true});
+      if (!result?.success) throw new Error("Keine Speicherbestätigung erhalten.");
+    } catch (error) {
+      pendingArchives.delete(id);
+      archiveRevision++;
+      const list = state.adminCalls[scope];
+      list.push(call);
+      const field = scope === "kk" ? "kk_archived_at" : "closed_at";
+      const dir = scope === "kk" ? 1 : -1;
+      list.sort((a,b) => dir * (String(a[field] || "").localeCompare(String(b[field] || "")) || a.id-b.id));
+      renderAdminCalls({scope, id});
+      // Bei einem Verbindungsabbruch kann der Server schon gespeichert haben.
+      if (!error.status || error.status === 404 || error.status >= 500) loadCalls({quiet:true});
+      alert("Abschluss für " + call.customer_name + " nicht bestätigt. " + error.message);
+      return;
+    }
+
+    pendingArchives.delete(id);
+    archiveRevision++;
+    state.adminExpanded.delete(id);
+    state.kkReviewed.delete(id);
+    delete state.phoneFixDrafts[id];
+    const entry = result.history;
+    if (!entry?.contact?.archived_at || entry.source !== "call" || String(entry.source_id) !== id || String(entry.contact.id) !== id) {
+      // Kompatibel mit der alten API während der Veröffentlichung.
+      await loadCalls();
+      return;
+    }
+    const archived = state.adminCalls.archived;
+    archived.unshift({...call, ...entry.contact});
+    archived.sort((a,b) => b.archived_at.localeCompare(a.archived_at) || b.id-a.id);
+    // Schnelle Folgeklicks können in umgekehrter Reihenfolge bestätigt werden.
+    const pos = state.contactHistory.findLastIndex(h => h.id <= entry.id);
+    if (state.contactHistory[pos]?.id !== entry.id) state.contactHistory.splice(pos + 1, 0, entry);
+    renderAdminCalls({scope:"archived", id});
+    toast("Im Kundenarchiv gespeichert.");
+  }
+
   const CALL_ADMIN_ACTIONS = {
-    archive: { path: id => `/admin/calls/${id}/archive`, method: "PUT" },
     reopen: { path: id => `/admin/calls/${id}/reopen`, method: "PUT",
               confirm: "Kontakt erneut zuweisen? Die Versuche starten wieder bei 0, das Protokoll bleibt sichtbar." },
     delete: { path: id => `/admin/calls/${id}`, method: "DELETE",
@@ -10467,7 +10559,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
       if (toggle) {
         const id = toggle.closest("[data-acall]").dataset.acall;
         state.adminExpanded.has(id) ? state.adminExpanded.delete(id) : state.adminExpanded.add(id);
-        return renderAdminCalls();
+        return renderAdminCalls({scope: listId === "callOpenList" ? "open" : listId === "callReturnedList" ? "returned" : "archived", id});
       }
 
       const button = event.target.closest("[data-call-admin]");
@@ -10480,6 +10572,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
         window.deskModule.open("termine",{ref:`office-${c.id}-${c.closed_at||c.rounds||1}`,name:c.customer_name});
         return;
       }
+      if (act === "archive") return finishAdminCall(button.dataset.id, "returned");
       if (act === "edit") return editCall(button.dataset.id);
       if (act === "phones") return replacePhones(button);
 
@@ -10522,8 +10615,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
   const KK_ACTIONS = {
     release: { path: id => `/admin/calls/${id}/kk-release`,
                confirm: c => `„${c.customer_name}“ wieder freigeben? Neuer Durchlauf mit 0 Versuchen – die bisherige Historie bleibt.` },
-    done: { path: id => `/admin/calls/${id}/kk-done`,
-            confirm: c => `„${c.customer_name}“ endgültig erledigen? Der Kontakt bleibt samt Protokoll im Kundenarchiv – bitte anschließend im BSH-System als erledigt setzen.` }
+    done: { confirm: c => `„${c.customer_name}“ endgültig erledigen? Der Kontakt bleibt samt Protokoll im Kundenarchiv – bitte anschließend im BSH-System als erledigt setzen.` }
   };
 
   $("callKkList").addEventListener("click", event => {
@@ -10531,7 +10623,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
     if (toggle) {
       const id = toggle.closest("[data-acall]").dataset.acall;
       state.adminExpanded.has(id) ? state.adminExpanded.delete(id) : state.adminExpanded.add(id);
-      return renderAdminCalls();
+      return renderAdminCalls({scope:"kk", id});
     }
 
     const edit = event.target.closest("[data-call-admin='edit']");
@@ -10546,11 +10638,12 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
 
     if (act === "keep") {
       state.kkReviewed.add(id);
-      return renderAdminCalls();
+      return renderAdminCalls({scope:"kk", id});
     }
 
     const action = KK_ACTIONS[act];
     if (!confirm(action.confirm(c))) return;
+    if (act === "done") return finishAdminCall(id, "kk");
     withBusy(button, async () => {
       try {
         await api(action.path(id), "PUT");

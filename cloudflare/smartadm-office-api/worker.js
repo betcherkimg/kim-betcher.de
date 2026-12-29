@@ -2767,14 +2767,25 @@ async function reopenCall({ env, id, exec }) {
   return ok();
 }
 
-async function archiveCall({ env, id }) {
-  const result = await run(env,
-    `UPDATE office_calls SET archived_at = CURRENT_TIMESTAMP, updated_at = CURRENT_TIMESTAMP
-     WHERE id = ? AND status <> 'open' AND archived_at IS NULL`,
-    id);
-  if (result.meta?.changes) await syncFkTask(env);
-  return changed(result, "Kontakt nicht gefunden oder bereits erledigt.");
+// Änderung und exakten Verlaufseintrag gemeinsam lesen. Kein kompletter
+// Neuabruf aller Listen und Verlaufseiten nach einem einzelnen Abschluss.
+async function archiveContact(env, id, fromKk) {
+  const predicate = fromKk ? "kk_state = 'archived'" : "status NOT IN ('open','R_TA_kK') AND kk_state IS NULL";
+  const [update, history] = await env.DB.batch([
+    stmt(env, `UPDATE office_calls SET archived_at = CURRENT_TIMESTAMP, kk_state = NULL, updated_at = CURRENT_TIMESTAMP
+      WHERE id = ? AND archived_at IS NULL AND ${predicate}`, [id]),
+    stmt(env, `SELECT * FROM office_contact_history WHERE source = 'call' AND source_id = ?
+      ORDER BY id DESC LIMIT 1`, [id])
+  ]);
+  if (!update.meta?.changes) return err(fromKk ? "Kontakt nicht im Kein-Kontakt-Archiv." : "Kontakt nicht gefunden oder bereits erledigt.", 404);
+  const entry = history.results?.[0];
+  const contact = entry && safeParse(entry.snapshot);
+  if (!fromKk && (!contact || contact.status === "R_TA_fK")) await syncFkTask(env);
+  if (!contact?.archived_at) return ok(); // ältere Datenbank ohne Verlaufstrigger
+  return ok({history: mapHistoryEntry(entry)});
 }
+
+const archiveCall = ({ env, id }) => archiveContact(env, id, false);
 
 // Rückläufer: Nummer(n) direkt in der Karte ersetzen → Kontakt geht mit neuem Durchlauf zurück.
 // Versuchs-Historie (attempt_log, round_log) und Protokoll bleiben erhalten.
@@ -2841,10 +2852,7 @@ async function releaseOldestKkCalls({ request, env, exec }) {
 }
 
 // Erledigt bleibt im Kundenarchiv einschließlich Protokoll und Versuchen.
-const finishKkCall = async ({ env, id }) =>
-  changed(await run(env,
-    "UPDATE office_calls SET archived_at = CURRENT_TIMESTAMP, kk_state = NULL, updated_at = CURRENT_TIMESTAMP WHERE id = ? AND kk_state = 'archived' AND archived_at IS NULL", id),
-    "Kontakt nicht im Kein-Kontakt-Archiv.");
+const finishKkCall = ({ env, id }) => archiveContact(env, id, true);
 
 /* Kontaktverlauf: Datenbank-Trigger sichern jede gespeicherte Fassung atomar.
  * Kein Ablaufdatum; keine Personen-Zusammenführung über gemeinsam genutzte Nummern.
@@ -2889,6 +2897,8 @@ async function ensureContactHistory(env) {
   try { await setup; } catch (error) { contactHistoryReady.delete(env.DB); throw error; }
 }
 
+const mapHistoryEntry = r => ({...r, contact: mapCall(safeParse(r.snapshot) || {}), snapshot: undefined});
+
 async function listContactHistory({env, url}) {
   await ensureContactHistory(env);
   const after = nonNegInt(url.searchParams.get("after"), 0);
@@ -2896,7 +2906,7 @@ async function listContactHistory({env, url}) {
   const rows = await all(env, `SELECT * FROM office_contact_history WHERE id > ?
     ${source && sourceId ? "AND source = ? AND source_id = ?" : ""} ORDER BY id LIMIT 250`,
     after, ...(source && sourceId ? [source, sourceId] : []));
-  return json({items: rows.map(r => ({...r, contact: mapCall(safeParse(r.snapshot) || {}), snapshot: undefined})),
+  return json({items: rows.map(mapHistoryEntry),
     next: rows.length === 250 ? rows.at(-1).id : null});
 }
 

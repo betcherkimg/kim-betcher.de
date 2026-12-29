@@ -19,7 +19,7 @@ function fixture(){
  query('CREATE TABLE office_members(clerk_user_id TEXT PRIMARY KEY, display_name TEXT, email TEXT)');
  query('CREATE TABLE office_branches(id INTEGER PRIMARY KEY,name TEXT,booking_url TEXT)');
  const ctx=vm.createContext({console,Request,Response,Headers,URL,TextEncoder,TextDecoder,crypto:globalThis.crypto,atob,btoa});
- vm.runInContext(source.replace('export default {','const worker = {')+`;globalThis.t={worker,ensureContactHistory,listContactHistory,deleteCall,finishKkCall,reopenCall,saveCallNote,deletePoolContact,clearPool,takeFromPool,listAdminPool,listAdminCalls};syncFkTask=async()=>{};notifyCalls=async()=>{};notifyUser=async()=>[];verifyClerkToken=async()=>({userId:'employee'});`,ctx);
+ vm.runInContext(source.replace('export default {','const worker = {')+`;globalThis.t={worker,ensureContactHistory,listContactHistory,deleteCall,archiveCall,finishKkCall,reopenCall,saveCallNote,deletePoolContact,clearPool,takeFromPool,listAdminPool,listAdminCalls};syncFkTask=async()=>{};notifyCalls=async()=>{};notifyUser=async()=>[];verifyClerkToken=async()=>({userId:'employee'});`,ctx);
  const env={DB:db,BOSS_USER_ID:'boss-user'};
  return {t:ctx.t,env,query,ctx,close(){fs.rmSync(dir,{recursive:true,force:true})}};
 }
@@ -45,7 +45,12 @@ test('initial stock, later notes, archive and reopened attempts remain available
 test('finishing unreachable contacts keeps the record and full protocol in the customer archive',async()=>{
  const f=fixture();try{
   const id=addCall(f,{status:'R_TA_kK',kk_state:'archived',kk_archived_at:'2026-10-26 09:00:00',attempts:5});await f.t.ensureContactHistory(f.env);
-  assert.equal((await f.t.finishKkCall({env:f.env,id})).status,200);
+  const response=await f.t.finishKkCall({env:f.env,id});
+  assert.equal(response.status,200);
+  const {history}=await response.json();
+  assert.equal(history.contact.kk_state,null);
+  assert.ok(history.contact.archived_at);
+  assert.equal(history.source_id,id);
   const a=await (await f.t.listAdminCalls({env:f.env,url:new URL('https://test.invalid?scope=archived')})).json();assert.equal(a.length,1);assert.match(a[0].protocol,/Förderungen/);
   const kk=await (await f.t.listAdminCalls({env:f.env,url:new URL('https://test.invalid?scope=kk')})).json();assert.equal(kk.length,0);
  }finally{f.close()}
@@ -77,5 +82,30 @@ test('history pagination does not lose old contacts and employees cannot read th
   const r=await f.t.worker.fetch(new Request('https://test.invalid/admin/contact-history'),f.env,{waitUntil(p){p.catch(()=>{})}});
   // Office membership is checked before admin access; supply approved profile.
   assert.equal(r.status,403);
+ }finally{f.close()}
+});
+
+test('archive returns the committed snapshot once, without reloading lists or changing other contacts',async()=>{
+ const f=fixture();try{
+  const open=addCall(f), id=addCall(f,{status:'R_TA_mT'}), fk=addCall(f,{status:'R_TA_fK'});
+  await f.t.ensureContactHistory(f.env);
+  let syncs=0;
+  f.ctx.syncFkTask=async()=>{syncs++};
+  const archive=id=>f.t.archiveCall({env:f.env,id});
+  assert.equal((await archive(open)).status,404);
+  const {success,history}=await (await archive(id)).json();
+  assert.ok(success);
+  assert.equal(history.source_id,id);
+  assert.equal(history.source,'call');
+  assert.equal(history.contact.status,'R_TA_mT');
+  assert.equal(history.contact.archived_at,f.query("SELECT archived_at FROM office_calls WHERE id=?",[id]).results[0].archived_at);
+  assert.match(history.contact.protocol,/Förderungen/);
+  assert.deepEqual(history.contact.phones,["07361 123456"]);
+  assert.ok(!('snapshot' in history));
+  assert.equal((await archive(id)).status,404);
+  assert.equal(f.query("SELECT COUNT(*) AS n FROM office_contact_history WHERE source_id=? AND event='updated'",[id]).results[0].n,1);
+  assert.equal(syncs,0);
+  assert.equal((await archive(fk)).status,200);
+  assert.equal(syncs,1);
  }finally{f.close()}
 });
