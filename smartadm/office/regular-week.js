@@ -30,6 +30,8 @@ function create(b){
    pattern=p;data=w;b.changed?.(p,w);render();return w;
   }catch(error){$('regularStatus').textContent='Wochenansicht konnte nicht geladen werden: '+error.message;}
  }
+ const release=()=>data?.sendFrom||add(week,4);
+ const canSubmit=()=>data?.week===week&&data.active&&!data.confirmed&&release()<=b.today();
  function render(){
   const active=Boolean(data?.active&&(data?.days?.length||data?.slots?.length));$('regularWeekCard').hidden=!active&&!pattern?.patterns?.length;
   $('planCard').hidden=true;$('legacyTimeOverview').hidden=active;$('timeCard').hidden=active&&$('timeFormWrap').hidden;$('openTimeFormBtn').hidden=active||!$('timeFormWrap').hidden;
@@ -56,18 +58,21 @@ function create(b){
   const canAdd=!locked&&(data.days||[]).some(d=>d.date<=now&&!d.holidayName&&!d.absence);
   $('regularRows').innerHTML=(dayRows||'<p class="muted" style="margin:14px 0 4px;text-align:center">Noch nichts eingetragen.</p>')+(canAdd?`<div class="btn-row" style="margin-top:12px"><button class="btn ghost" style="width:100%" type="button" data-regular-day="${now<add(week,4)?now:add(week,4)}">+ Arbeitszeit eintragen</button></div>`:'');
   $('regularPhaseNotice').hidden=true;
-  const messages=[],sendFrom=add(week,4);
+  const messages=[],sendFrom=release(),early=sendFrom<add(week,4)&&b.today()<add(week,4);
+  const reminder='Nach deiner letzten Arbeitszeit kannst du die Woche absenden und danach den Dezember abschließen.';
   if(data.overtimeMinutes)messages.push(`${b.minutes(data.overtimeMinutes)} mehr als geplant – Kim prüft das.`);
   if(data.correctionOpen&&!data.confirmed)messages.push('Kim hat die Woche zur Korrektur geöffnet.');
   else if(data.confirmed)messages.push(data.confirmation?.automatic?'Automatisch übernommen.':'Für Korrekturen bitte Kim fragen.');
-  else if(sendFrom>b.today())messages.push('Absenden ab Freitag möglich.');
+  else if(sendFrom>b.today())messages.push(early?'Du kannst die Woche ab Mittwoch, 30.12., absenden.':'Absenden ab Freitag möglich.');
+  else if(early)messages.push(reminder);
   else messages.push('Bis Sonntag absenden – sonst übernimmt Office automatisch.');
   if(data.review)messages.push('Kim hat die Woche eingeordnet.');
   $('regularStatus').textContent=messages.join(' ');
-  $('regularComplete').disabled=!data.active||add(week,4)>b.today()||data.confirmed;
+  $('regularComplete').disabled=!canSubmit();
   $('regularComplete').textContent=data.confirmed?'Abgesendet ✓':'Woche absenden';
-  const today=b.today(),wd=new Date(today+'T12:00Z').getUTCDay();$('regularSendNotice').hidden=!data.active||data.confirmed||week!==mon(today)||![5,6,0].includes(wd);
-  $('regularSendNoticeText').textContent=wd===5?'Bitte heute prüfen und absenden.':'Bitte bis Sonntag prüfen und absenden.';
+  const today=b.today(),wd=new Date(today+'T12:00Z').getUTCDay();$('regularSendNotice').hidden=!canSubmit()||week!==mon(today);
+  $('regularSendNotice').querySelector('strong').textContent=early?'Dezember abschließen':'Heute bitte die Arbeitszeiten abschicken';
+  $('regularSendNoticeText').textContent=early?reminder:wd===5?'Bitte heute prüfen und absenden.':'Bitte bis Sonntag prüfen und absenden.';
  }
  function fillDays(days=[]){$('regularDayChoices').innerHTML=[1,2,3,4,5].map(d=>`<label class="regular-choice"><input type="checkbox" value="${d}"${days.includes(d)?' checked':''}>${names[d]}</label>`).join('');}
  async function choose(required=false){
@@ -124,7 +129,7 @@ function create(b){
   if(!data||!data.active||busy)return;try{await flush();await load();}catch{return;}let note='';if(data.missingMinutes>0){note=prompt(`Es fehlen ${b.minutes(data.missingMinutes)}. Kurz begründen:`)||'';if(!note.trim())return;}
   if(!confirm('Woche jetzt absenden? Danach kann nur noch Kim etwas ändern.'))return;
   busy=true;$('regularComplete').disabled=true;
-  try{await flush();await load();await api('/regular-week/complete','POST',{week,state_hash:data.stateHash,note});await load();await b.onSubmitted?.();b.toast('Woche abgesendet ✓');}catch(error){$('regularStatus').textContent=error.message;}finally{busy=false;$('regularComplete').disabled=!data?.active||add(week,4)>b.today()||!!data?.confirmed;}
+  try{await flush();await load();await api('/regular-week/complete','POST',{week,state_hash:data.stateHash,note});await load();await b.onSubmitted?.();b.toast('Woche abgesendet ✓');}catch(error){$('regularStatus').textContent=error.message;}finally{busy=false;$('regularComplete').disabled=!canSubmit();}
  }
  $('regularRows').addEventListener('click',e=>{const slot=e.target.closest('[data-regular-slot]'),edit=e.target.closest('[data-regular-edit]');const details=e.target.closest('[data-regular-details]');if(details)document.querySelector('[data-regular-entries="'+details.dataset.regularDetails+'"]').open=true;if(slot)openEntry(slot.dataset.regularSlot);if(edit)b.editEntry(edit.dataset.regularEdit);const day=e.target.closest('[data-regular-day]'),fix=e.target.closest('[data-regular-fix]'),rm=e.target.closest('[data-regular-remove]');if(day)b.openEntry(day.dataset.regularDay,week);if(rm)b.removeEntry(rm.dataset.regularRemove);if(fix){const a=(data.allocations||[]).find(x=>String(x.id)===fix.dataset.regularFix);if(a)b.openEntry(a.work_date,week,a);}});
  $('regularPrev').addEventListener('click',()=>{week=add(week,-7);load()});$('regularNext').addEventListener('click',()=>{week=add(week,7);load()});$('regularToday').addEventListener('click',()=>{week=mon(b.today());load()});

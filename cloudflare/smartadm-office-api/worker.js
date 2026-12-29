@@ -13,7 +13,15 @@ const HOURLY_RATE_CENTS = 1390;            // Stundenlohn 2026 (= Mindestlohn)
 const officePayRates = new Map([[2026,1390],[2027,1460]]);
 const hourlyRateCents = month => [...officePayRates].filter(([year])=>year<=Number(String(month||"2026").slice(0,4))).sort((a,b)=>b[0]-a[0])[0]?.[1] || HOURLY_RATE_CENTS;
 const DEFAULT_YEAR_RULES={kv:.13,rvEmployer:.15,rvFull:.186,rvMinBase:17500,u1:.008,u2:.0022,insolvency:.0015,flatTax:.02};
-const officeYearRules=new Map([[2026,{...DEFAULT_YEAR_RULES,year:2026,limit:60300,confirmed:true}],[2027,{...DEFAULT_YEAR_RULES,year:2027,limit:63300,confirmed:false}]]);
+// Ganze Cent und ganzzahlige Satzanteile vermeiden Rundungsfehler bei 17,5 % (z. B. 102,60 €).
+const rateAmount = (cents, rate) => Math.round(cents * Math.round(rate * 1e6) / 1e6);
+// Gewerbliche Minijobs, Stand 29.12.2026. Nur beschlossene Sätze übernehmen.
+// https://magazin.minijob-zentrale.de/minijob-2027-alle-aenderungen/
+// https://www.bmas.de/DE/Service/Presse/Pressemitteilungen/2026/das-aendert-sich-im-neuen-jahr.html
+const officeYearRules=new Map([
+  [2026,{...DEFAULT_YEAR_RULES,year:2026,limit:60300,confirmed:true}],
+  [2027,{...DEFAULT_YEAR_RULES,year:2027,limit:63300,kv:.175,insolvency:.0012,confirmed:true}]
+]);
 const yearRules=month=>officeYearRules.get(Number(String(month).slice(0,4)))||{...DEFAULT_YEAR_RULES,year:Number(String(month).slice(0,4)),limit:0,confirmed:false};
 const COMMISSION_RATE_CENTS = 500;
 const targetGrossFor=(owner,month)=>['user_3JNFepxrEB8HUQ0ADo9FHDNFC5u','user_3JNA7KXodzRQQ7I2egc5wdCfLVv'].includes(owner)&&month>='2026-10'&&month<='2026-12'?60000:0;
@@ -1178,7 +1186,7 @@ function calculatePayroll({ month, mins, days, appts, profile, employment = {}, 
   };
 
   const employer = Object.fromEntries(
-    Object.entries(EMPLOYER_RATES).map(([k,rate])=>{const rates={employerKv:profile.employerKv?yr.kv:0,employerRv:profile.employerRv?yr.rvEmployer:0,u1:profile.u1?yr.u1:0,u2:profile.u2?yr.u2:0,insolvency:profile.insolvency?yr.insolvency:0,employerFlatTax:profile.flatTax&&!profile.flatTaxEmployee?yr.flatTax:0};return [k,Math.round(gross*(k==='accident'?rate(profile):rates[k]))]})
+    Object.entries(EMPLOYER_RATES).map(([k,rate])=>{const rates={employerKv:profile.employerKv?yr.kv:0,employerRv:profile.employerRv?yr.rvEmployer:0,u1:profile.u1?yr.u1:0,u2:profile.u2?yr.u2:0,insolvency:profile.insolvency?yr.insolvency:0,employerFlatTax:profile.flatTax&&!profile.flatTaxEmployee?yr.flatTax:0};return [k,k==='employerKv'?rateAmount(gross,rates[k]):Math.round(gross*(k==='accident'?rate(profile):rates[k]))]})
   );
   const sum = obj => Object.values(obj).reduce((a, b) => a + b, 0);
   const employeeDeductions = sum(employee);
@@ -1606,7 +1614,7 @@ function calculateMinijobContributions(grossCents, profile, svDays = 30,month=be
   const gross = nonNegInt(grossCents);
   const days = Math.max(0, Math.min(30, nonNegInt(svDays, 30) || 30));
 
-  const kv = profile.employerKv ? Math.round(gross * yr.kv) : 0;
+  const kv = profile.employerKv ? rateAmount(gross, yr.kv) : 0;
   const rvEmployer = profile.employerRv ? Math.round(gross * yr.rvEmployer) : 0;
 
   // Arbeitnehmer-RV nur bei bestehender Versicherungspflicht.
@@ -1870,6 +1878,7 @@ async function upsertContributionReport({ request, env, userId, owner }) {
   if (needsConfirmation && JSON.stringify(body.portal_fields) !== JSON.stringify(portalFields)) {
     return err("Die Portalwerte haben sich geändert. Bitte neu laden und vor Bestätigung mit der tatsächlichen Meldung vergleichen.", 409);
   }
+  const yr = yearRules(month);
   const snapshot = {
     baseFields, priorFields: priorFields || {}, portalFields, manualGross: body.manual_gross === true,
     basis: closing && Number(closing.gross_cents) === estimatedGrossCents ? "final" : "estimate",
@@ -1879,13 +1888,13 @@ async function upsertContributionReport({ request, env, userId, owner }) {
     profile,
     svDays,
     rates: {
-      kv: profile.employerKv ? 0.13 : 0,
-      rvEmployer: profile.employerRv ? RV_EMPLOYER_RATE : 0,
-      rvEmployee: profile.employeeRv ? RV_EMPLOYEE_RATE : 0,
-      u1: profile.u1 ? 0.008 : 0,
-      u2: profile.u2 ? 0.0022 : 0,
-      insolvency: profile.insolvency ? 0.0015 : 0,
-      flatTax: profile.flatTax ? 0.02 : 0
+      kv: profile.employerKv ? yr.kv : 0,
+      rvEmployer: profile.employerRv ? yr.rvEmployer : 0,
+      rvEmployee: profile.employeeRv ? Math.round((yr.rvFull - yr.rvEmployer) * 1e6) / 1e6 : 0,
+      u1: profile.u1 ? yr.u1 : 0,
+      u2: profile.u2 ? yr.u2 : 0,
+      insolvency: profile.insolvency ? yr.insolvency : 0,
+      flatTax: profile.flatTax ? yr.flatTax : 0
     },
     accidentInsuranceIncluded: false
   };
@@ -2192,7 +2201,8 @@ async function closeMonthEarly({ request, env, userId, exec }) {
   const cuts = await cutoffMap(env, userId), month = payMonthOf(cuts, today), end = monthEnd(month);
   if (String(body.month || "") !== month) return err("Der Monat hat sich geändert. Bitte die Seite neu laden.", 409);
   if (cuts[month]) return ok({ already: true, month, end_date: cuts[month] });
-  if (today >= end) return err("Heute ist der letzte Tag des Monats. Ein vorzeitiger Abschluss ist nicht nötig.");
+  const yearEnd = today === "2026-12-31" && await regularSendFrom(env, userId, mondayOfWeek(today)) <= today;
+  if (today >= end && !yearEnd) return err("Heute ist der letzte Tag des Monats. Ein vorzeitiger Abschluss ist nicht nötig.");
   if (today < addDays(end, -(EARLY_CLOSE_DAYS - 1))) return err(`Vorzeitig abschließen geht erst in den letzten ${EARLY_CLOSE_DAYS} Tagen des Monats.`);
   if (await first(env, "SELECT 1 FROM monthly_closings WHERE clerk_user_id = ? AND payroll_month = ?", userId, month)) return err("Der Monat ist bereits abgeschlossen.", 409);
   const [from] = payPeriod(cuts, month);
@@ -5297,6 +5307,11 @@ async function groupLegacyRegularWeek(env,owner,patterns,week){
     stmt(env,"UPDATE work_entries SET regular_slot=?,updated_at=CURRENT_TIMESTAMP WHERE clerk_user_id=? AND work_date BETWEEN ? AND ? AND record_kind='actual' AND submission_id IS NULL",[slot,owner,week,addDays(week,6)])
   ]);
 }
+// Einmalige Freigabe für die fest zugeordnete Mitarbeiterin zum Jahreswechsel.
+async function regularSendFrom(env, owner, week) {
+  if (week === '2026-12-28' && owner && owner === await addendumTarget(env)) return '2026-12-30';
+  return addDays(week, 4);
+}
 async function getRegularWeek({env,owner,userId,url}){
   owner=owner||userId;const week=String(url.searchParams.get('week')||mondayOfWeek(berlinToday()));
   if(!validDate(week)||mondayOfWeek(week)!==week)return err('Ungültige Kalenderwoche.');
@@ -5346,7 +5361,7 @@ async function getRegularWeek({env,owner,userId,url}){
   }
   const days=leaveDays(week,addDays(week,4)).map(date=>({date,weekday:regularWeekday(date),regular:!!regularAt(patterns,date)?.weekdays.includes(regularWeekday(date)),holiday:holidays.find(h=>h.date===date)||null,holidayName:leaveHolidays(Number(date.slice(0,4)),context.regionAt(date))[date]||null,absence:absences.find(a=>a.absence_date===date)||null,entries:entries.filter(e=>e.work_date===date&&e.record_kind!=='weekly_allocation')}));
   const allocations=entries.filter(e=>e.record_kind==='weekly_allocation'&&!(e.work_minutes===0&&!e.appointments));
-  return json({days,allocations,transition,regularStart:declared?.valid_from||null,correctionOpen:await regularCorrectionOpen(env,owner,week),monthGoals:monthInfos.map(m=>({month:m.month,appointments:m.appointments,cutAppointments:m.cutAppointments,baseMinutes:m.baseMinutes,holidayMinutes:m.holidayMinutes})),week,end,active:activeDates.length>0||!!declared,current,patterns,slots:slots.filter(s=>s.pattern_id),unassigned,entries,holidays,absences,workMinutes:mins,holidayMinutes:credit,absenceMinutes:other,baseMinutes:baseline,targetMinutes:target,fulfilledMinutes:fulfilled,missingMinutes:Math.max(0,target-mins),overtimeMinutes:Math.max(0,mins-target),actualWorkdays:new Set(entries.filter(e=>e.record_kind!=='weekly_allocation').map(e=>e.work_date)).size,review,stateHash,confirmed:!!confirmation,confirmation,overdue:pastWeeks,patternReview:latestWeeks.filter(Boolean).length>=4,today:berlinToday()});
+  return json({sendFrom:await regularSendFrom(env,owner,week),days,allocations,transition,regularStart:declared?.valid_from||null,correctionOpen:await regularCorrectionOpen(env,owner,week),monthGoals:monthInfos.map(m=>({month:m.month,appointments:m.appointments,cutAppointments:m.cutAppointments,baseMinutes:m.baseMinutes,holidayMinutes:m.holidayMinutes})),week,end,active:activeDates.length>0||!!declared,current,patterns,slots:slots.filter(s=>s.pattern_id),unassigned,entries,holidays,absences,workMinutes:mins,holidayMinutes:credit,absenceMinutes:other,baseMinutes:baseline,targetMinutes:target,fulfilledMinutes:fulfilled,missingMinutes:Math.max(0,target-mins),overtimeMinutes:Math.max(0,mins-target),actualWorkdays:new Set(entries.filter(e=>e.record_kind!=='weekly_allocation').map(e=>e.work_date)).size,review,stateHash,confirmed:!!confirmation,confirmation,overdue:pastWeeks,patternReview:latestWeeks.filter(Boolean).length>=4,today:berlinToday()});
 }
 // A weekly allocation is explicitly a reference row, never an invented actual workday or clock interval.
 async function saveRegularSlot({env,userId,request}){
@@ -5376,7 +5391,11 @@ async function saveRegularSlot({env,userId,request}){
 }
 async function completeRegularWeek(ctx){
   const {env,userId,request,exec}=ctx,automatic=ctx.automatic===true,body=await readJson(request),week=String(body?.week||'');
-  if(!validDate(week)||mondayOfWeek(week)!==week||addDays(week,4)>berlinToday())return err('Die Arbeitswoche kann ab Freitag abgesendet werden.');
+  if(!validDate(week)||mondayOfWeek(week)!==week)return err('Ungültige Kalenderwoche.');
+  const sendFrom = automatic ? addDays(week,4) : await regularSendFrom(env,userId,week);
+  if(sendFrom>berlinToday())return err(sendFrom<addDays(week,4)
+    ? 'Du kannst die Woche ab Mittwoch, 30.12., absenden.'
+    : 'Die Arbeitswoche kann ab Freitag abgesendet werden.');
   const response=await getRegularWeek({...ctx,url:new URL('https://local/regular-week?week='+week)});if(response.status!==200)return response;const data=await response.json();
   if(!data.active)return err('Für diese Woche ist noch keine neue Regelverteilung aktiv.');
   if(data.confirmed)return ok({already_submitted:true,week});

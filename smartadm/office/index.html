@@ -2690,7 +2690,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
         <div class="card section-card person-bar">
           <div class="field"><label>Mitarbeiter</label><select data-employee-select></select></div>
           <div class="field"><label for="payrollMonth">Abrechnungsmonat</label><input id="payrollMonth" type="month"></div>
-          <p class="person-hint" id="payrollRateIntro">Arbeitsstunden × 13,90 € + gesetzte Termine × 5,00 €.</p>
+          <p class="person-hint" id="payrollRateIntro">Stundenlohn und Terminvergütung für den gewählten Monat.</p>
         </div>
         <div class="card section-card month-flow" id="monthFlow">
           <h2 id="mfTitle">Monat</h2>
@@ -2848,7 +2848,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
             <p>Wird pro Mitarbeiter gespeichert und gilt für Vorschau, Monatsabschluss und Beitragsnachweis.</p>
           </div>
           <div class="form-grid narrow">
-            <div class="field"><label>Stundenlohn</label><input id="payrollRateField" value="13,90 € / Stunde" disabled></div>
+            <div class="field"><label>Stundenlohn</label><input id="payrollRateField" value="" disabled></div>
             <div class="field"><label>Provision</label><input value="5,00 € / gesetztem Termin" disabled></div>
           </div>
           <div class="payroll-profile">
@@ -2872,7 +2872,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
               <p>Nur Arbeitgeberkosten, kein Abzug vom Brutto.</p>
               <div class="check-list">
                 <label class="check-row"><input data-profile="employerKv" type="checkbox">
-                  <span>Krankenversicherung 13 %<small>Pauschalbeitrag bei gesetzlich krankenversichertem Minijobber.</small></span></label>
+                  <span>Krankenversicherung <span id="kvRateLabel"></span><small>Pauschalbeitrag bei gesetzlich krankenversichertem Minijobber.</small></span></label>
                 <label class="check-row"><input data-profile="employerRv" type="checkbox">
                   <span>Rentenversicherung 15 %<small>Pauschalbeitrag des Arbeitgebers.</small></span></label>
                 <label class="check-row"><input data-profile="u1" type="checkbox">
@@ -2880,7 +2880,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
                 <label class="check-row"><input data-profile="u2" type="checkbox">
                   <span>Umlage U2 0,22 %<small>Aufwendungsausgleich bei Mutterschaft.</small></span></label>
                 <label class="check-row"><input data-profile="insolvency" type="checkbox">
-                  <span>Insolvenzgeldumlage 0,15 %<small>Arbeitgeberumlage 2026.</small></span></label>
+                  <span>Insolvenzgeldumlage <span id="insolvencyRateLabel"></span><small>Arbeitgeberumlage.</small></span></label>
               </div>
               <div class="rate-inline">
                 <label class="check-row"><input data-profile="accident" type="checkbox">
@@ -3717,7 +3717,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
 <script src="../date-inputs.js"></script>
 <script src="week-planner.js"></script>
 <script src="absence-calendar.js?v=4"></script>
-<script src="regular-week.js?v=10"></script>
+<script src="regular-week.js?v=11"></script>
 <script src="guided-intro.js?v=70"></script>
 <script>
 (() => {
@@ -3732,7 +3732,9 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
   const MINIJOB_LIMIT = 603;                 // Geringfügigkeitsgrenze 2026 je Monat
   // Ab 2027: Mindestlohn 14,60 € → Stundenlohn mindestens 14,60 €, Minijob-Grenze 633 €
   const hourlyRateCents = month => state.payRates?.filter(r=>r.year<=Number(String(month||"2026").slice(0,4))).sort((a,b)=>b.year-a.year)[0]?.rate || (String(month || "") >= "2027-01" ? 1460 : HOURLY_RATE_CENTS);
-  const uiYearRules=month=>state.payrollYears?.find(r=>r.year===Number(String(month).slice(0,4)))||{kv:.13,rvEmployer:.15,rvFull:.186,rvMinBase:17500,u1:.008,u2:.0022,insolvency:.0015,flatTax:.02,limit:String(month)>="2027-01"?63300:60300};
+  // Ganze Cent und ganzzahlige Satzanteile vermeiden Rundungsfehler bei 17,5 % (z. B. 102,60 €).
+  const rateAmount = (cents, rate) => Math.round(cents * Math.round(rate * 1e6) / 1e6);
+  const uiYearRules=month=>state.payrollYears?.find(r=>r.year===Number(String(month).slice(0,4)))||{kv:.13,rvEmployer:.15,rvFull:.186,rvMinBase:17500,u1:.008,u2:.0022,insolvency:.0015,flatTax:.02,limit:60300,...(String(month).startsWith("2027-")?{kv:.175,insolvency:.0012,limit:63300}:{})};
   const minijobLimit=month=>uiYearRules(month).limit/100;
   const RV_MIN_BASE_CENTS = 17500;           // Mindestbeitragsbemessungsgrundlage (§ 163 Abs. 8 SGB VI)
   const RV_FULL_RATE = 0.186;
@@ -5939,7 +5941,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
       employeeFlatTax: profile.flatTax && profile.flatTaxEmployee ? Math.round(gross * yr.flatTax) : 0
     };
     const employer = Object.fromEntries(
-      Object.entries(EMPLOYER_RATES).map(([key,rate])=>{const rates={employerKv:profile.employerKv?yr.kv:0,employerRv:profile.employerRv?yr.rvEmployer:0,u1:profile.u1?yr.u1:0,u2:profile.u2?yr.u2:0,insolvency:profile.insolvency?yr.insolvency:0,employerFlatTax:profile.flatTax&&!profile.flatTaxEmployee?yr.flatTax:0};return [key,Math.round(gross*(key==='accident'?rate(profile):rates[key]))]})
+      Object.entries(EMPLOYER_RATES).map(([key,rate])=>{const rates={employerKv:profile.employerKv?yr.kv:0,employerRv:profile.employerRv?yr.rvEmployer:0,u1:profile.u1?yr.u1:0,u2:profile.u2?yr.u2:0,insolvency:profile.insolvency?yr.insolvency:0,employerFlatTax:profile.flatTax&&!profile.flatTaxEmployee?yr.flatTax:0};return [key,key==='employerKv'?rateAmount(gross,rates[key]):Math.round(gross*(key==='accident'?rate(profile):rates[key]))]})
     );
     const total = obj => Object.values(obj).reduce((a, b) => a + b, 0);
     const employeeDeductions = total(employee);
@@ -6160,12 +6162,12 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
       const base = Math.round((yr.rvMinBase * svDays) / 30);
       employeeRv = Math.max(0, Math.round((profile.rvMinBaseApplies && gross < base ? base : gross) * yr.rvFull) - Math.round(gross * yr.rvEmployer));
     }
-    const kv = profile.employerKv ? Math.round(gross * 0.13) : 0;
-    const rv = profile.employerRv ? Math.round(gross * RV_EMPLOYER_RATE) : 0;
-    const u1 = profile.u1 ? Math.round(gross * 0.008) : 0;
-    const u2 = profile.u2 ? Math.round(gross * 0.0022) : 0;
-    const insolvency = profile.insolvency ? Math.round(gross * 0.0015) : 0;
-    const flatTax = profile.flatTax ? Math.round(gross * 0.02) : 0;
+    const kv = profile.employerKv ? rateAmount(gross, yr.kv) : 0;
+    const rv = profile.employerRv ? Math.round(gross * yr.rvEmployer) : 0;
+    const u1 = profile.u1 ? Math.round(gross * yr.u1) : 0;
+    const u2 = profile.u2 ? Math.round(gross * yr.u2) : 0;
+    const insolvency = profile.insolvency ? Math.round(gross * yr.insolvency) : 0;
+    const flatTax = profile.flatTax ? Math.round(gross * yr.flatTax) : 0;
     const totalCents = kv + rv + u1 + u2 + insolvency + flatTax + employeeRv;
     return {
       gross: gross / 100, kv: kv / 100, rv: rv / 100, u1: u1 / 100, u2: u2 / 100,
@@ -6179,14 +6181,21 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
       "0500": profile.employeeRv ? 0 : cents(c.rv), U1: cents(c.u1), U2: cents(c.u2),
       "0050": cents(c.insolvency), St: cents(c.flatTax) };
   }
+  // Wie im Worker gilt der gespeicherte Monatsabschluss, einschließlich der damaligen Cent-Rundung.
+  function closedContributionFields(closing, month) {
+    const {profile, payroll:p, employee} = closing.snapshot;
+    if (p && ["employerKv","employerRv","employeeRv","u1","u2","insolvency","employerFlatTax","employeeFlatTax"].every(k => typeof p[k] === "number")) {
+      return contributionFieldCents({kv:p.employerKv, rv:p.employerRv, employeeRv:p.employeeRv,
+        u1:p.u1, u2:p.u2, insolvency:p.insolvency, flatTax:p.employerFlatTax + p.employeeFlatTax}, profile);
+    }
+    return contributionFieldCents(contributionBreakdownFromGross(closing.gross, profile, month, employee || selectedEmployment()), profile);
+  }
   function priorMonthFields(month) {
     const prior = previousContributionMonth(month);
     const record = readContributionRecord(state.selectedUserId, prior);
     const closing = state.closings.find(row => row.payroll_month === prior);
     if (!record.confirmed || !record.snapshot?.baseFields || !closing?.snapshot?.profile) return {};
-    const profile = closing.snapshot.profile;
-    const c = contributionBreakdownFromGross(closing.gross, profile, prior, closing.snapshot.employee || selectedEmployment());
-    const fields = contributionFieldCents(c, profile);
+    const fields = closedContributionFields(closing, prior);
     return Object.fromEntries(Object.keys(fields).map(key => [key, fields[key] - (record.snapshot.baseFields[key] || 0)]));
   }
   function priorMonthCorrection(month) {
@@ -6214,15 +6223,17 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
   }
 
   // Zeilen wie im Beitragsnachweis der Minijob-Zentrale (gewerblich)
-  function svNachweisRows(c, profile) {
+  const ratePercent = rate => (rate*100).toLocaleString("de-DE",{maximumFractionDigits:4})+" %";
+  function svNachweisRows(c, profile, month) {
+    const yr = uiYearRules(month);
     return [
-      profile.employerKv && ["6000", "Krankenversicherung – Pauschalbeitrag (13 %)", c.kv],
+      profile.employerKv && ["6000", `Krankenversicherung – Pauschalbeitrag (${ratePercent(yr.kv)})`, c.kv],
       profile.employeeRv
         ? ["0100", "Rentenversicherung – voller Beitrag (18,6 %)", c.rv + c.employeeRv]
         : profile.employerRv && ["0500", "Rentenversicherung – Pauschalbeitrag (15 %)", c.rv],
       profile.u1 && ["U1", "Umlage Krankheitsaufwendungen (0,80 %)", c.u1],
       profile.u2 && ["U2", "Umlage Mutterschaftsaufwendungen (0,22 %)", c.u2],
-      profile.insolvency && ["0050", "Insolvenzgeldumlage (0,15 %)", c.insolvency],
+      profile.insolvency && ["0050", `Insolvenzgeldumlage (${ratePercent(yr.insolvency)})`, c.insolvency],
       profile.flatTax && ["St", "Einheitliche Pauschsteuer (2 %)", c.flatTax]
     ].filter(Boolean);
   }
@@ -6651,8 +6662,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
       const closingRow = state.closings.find(c => c.payroll_month === month);
       let due = null;
       if (closingRow?.snapshot?.profile) {
-        const prof = closingRow.snapshot.profile;
-        const actual = contributionFieldCents(contributionBreakdownFromGross(closingRow.gross, prof, month, closingRow.snapshot.employee || selectedEmployment()), prof);
+        const actual = closedContributionFields(closingRow, month);
         // Die Vormonatskorrektur bleibt Teil der Zahlung; nur der Monatsanteil wird durch den Ist-Wert ersetzt
         due = Object.fromEntries(Object.keys(reported).map(key => [key, (actual[key] || 0) + (reported[key] || 0) - (base[key] || 0)]));
       }
@@ -6746,6 +6756,8 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
         : "");
 
     const LIMIT = minijobLimit(payrollMonth());
+    setText("kvRateLabel", ratePercent(uiYearRules(payrollMonth()).kv));
+    setText("insolvencyRateLabel", ratePercent(uiYearRules(payrollMonth()).insolvency));
     setText("payrollRateIntro", `Arbeitsstunden × ${euro(hourlyRateCents(payrollMonth()) / 100)} + gesetzte Termine × ${euro(COMMISSION_RATE_CENTS / 100)}. Es zählen alle Einträge des gewählten Monats.`);
     $("payrollRateField").value = `${euro(hourlyRateCents(payrollMonth()) / 100)} / Stunde`;
     const over = p.gross > LIMIT;
@@ -11161,14 +11173,15 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
   }
 
   function employerDocHtml(doc) {
+    const yr = uiYearRules(doc.month);
     const { payroll: p, profile, note, year } = doc;
     const name = doc.employee?.full_name || doc.employeeName;
     const rows = [
-      ["Krankenversicherung Arbeitgeber (13 %)", p.employerKv],
+      [`Krankenversicherung Arbeitgeber (${ratePercent(yr.kv)})`, p.employerKv],
       ["Rentenversicherung Arbeitgeber (15 %)", p.employerRv],
       ["Umlage U1 (0,80 %)", p.u1],
       ["Umlage U2 (0,22 %)", p.u2],
-      ["Insolvenzgeldumlage (0,15 %)", p.insolvency],
+      [`Insolvenzgeldumlage (${ratePercent(yr.insolvency)})`, p.insolvency],
       ["Pauschsteuer Arbeitgeber (2 %)", p.employerFlatTax],
       [`Unfallversicherung / BG (${accidentRateLabel(profile)})`, p.accident]
     ].filter(([, amount]) => Number(amount) > 0);
@@ -11734,16 +11747,16 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
     // Beitragsnachweis Minijob-Zentrale (so wie im SV-Meldeportal)
     const c = { kv: p.employerKv || 0, rv: p.employerRv || 0, employeeRv: p.employeeRv || 0, u1: p.u1 || 0, u2: p.u2 || 0,
       insolvency: p.insolvency || 0, flatTax: (p.employerFlatTax || 0) + (p.employeeFlatTax || 0) };
-    const nachweis = svNachweisRows(c, profile);
+    const nachweis = svNachweisRows(c, profile, doc.month);
     const toMjz = nachweis.reduce((a, r) => a + Number(r[2] || 0), 0);
-    y = vSectionTitle(k, y, "Beitragsnachweis Minijob-Zentrale (Werte fürs SV-Meldeportal)");
+    y = vSectionTitle(k, y, "Beiträge des Abrechnungsmonats ohne Vormonatsausgleich");
     y = vTable(k, y, {
       cols: [{ w: 10, mono: true }, { w: 66 }, { w: 24, align: "right", mono: true }],
       head: ["Gruppe", "Bezeichnung", "Betrag EUR"],
       rows: nachweis.length ? nachweis.map(([key, label, v]) => [key, label, num(v)]) : [["", "Keine Abgaben im Profil aktiviert.", ""]],
       foot: ["", "Summe an die Minijob-Zentrale", num(toMjz)]
     });
-    k.cell("Enthält den RV-Anteil der Arbeitnehmerin (vom Lohn einbehalten). Fällig laut Fälligkeitskalender der Minijob-Zentrale.", L, y + 3.1, W, { size: 5.8, color: VP.soft, pad: 0 });
+    k.cell("Die gemeldeten Werte und den Ausgleich findest du im Beitragsnachweis des Monats.", L, y + 3.1, W, { size: 5.8, color: VP.soft, pad: 0 });
     y += 7;
 
     const own = Number(p.employerContributions || 0);
@@ -13513,12 +13526,14 @@ $("soNews").onclick=()=>showWhatsNewDialog(false);
     const today = isoDate(), cuts = state.ownCuts || {}, month = ownPayMonth(), end = monthEnd(month), cal = today.slice(0, 7);
     // Bis Monatsende zeigen, dass der Monat schon abgeschlossen ist
     if (cuts[cal]) return { done: true, month: cal, end: cuts[cal], next: nextMonthKey(cal) };
-    if (cuts[month] || today >= end || today < shiftIso(end, -(EARLY_CLOSE_DAYS - 1))) return null;
+    const wk = regularWeek.data;
+    const yearEnd = today === "2026-12-31" && wk?.sendFrom === "2026-12-30";
+    if (cuts[month] || (today >= end && !yearEnd) || today < shiftIso(end, -(EARLY_CLOSE_DAYS - 1))) return null;
     // Erst wenn die laufende Woche abgesendet ist
-    const wk = regularWeek.data, monday = shiftIso(today, -((new Date(today + "T12:00:00Z").getUTCDay() + 6) % 7));
-    if (wk?.week === monday && wk.active && !wk.confirmed) return null;
+    const monday = shiftIso(today, -((new Date(today + "T12:00:00Z").getUTCDay() + 6) % 7));
+    if (!wk || (wk.active && (wk.week !== monday || !wk.confirmed))) return null;
     const rest = []; for (let d = shiftIso(today, 1); d <= end; d = shiftIso(d, 1)) { const w = new Date(d + "T12:00:00Z").getUTCDay(); if (w >= 1 && w <= 5) rest.push(d); }
-    return { done: false, month, end, next: nextMonthKey(month), rest };
+    return { done: false, month, end, next: nextMonthKey(month), rest, lastDay: today === end };
   }
   function renderEarlyClose() {
     const card = $("earlyCloseCard"); if (!card) return;
@@ -13527,14 +13542,14 @@ $("soNews").onclick=()=>showWhatsNewDialog(false);
     card.className = "card section-card early-close" + (s.done ? " is-done" : "");
     card.innerHTML = s.done
       ? `<p><b>${esc(monthWord(s.month))} ist abgeschlossen.</b> Ab ${esc(fmtDate(shiftIso(s.end, 1)))} zählt alles zum ${esc(monthWord(s.next))}.</p>`
-      : `<div class="card-head"><h2>Monat abschließen</h2></div><p>Fertig mit dem ${esc(monthWord(s.month))}? Dann kannst du ihn heute schon abschließen. Die restlichen Tage zählen zum ${esc(monthWord(s.next))}.</p><button class="btn primary" type="button" id="earlyCloseBtn">${esc(monthWord(s.month))} abschließen</button>`;
+      : `<div class="card-head"><h2>Monat abschließen</h2></div><p>Fertig mit dem ${esc(monthWord(s.month))}? Dann kannst du ihn heute schon abschließen. ${s.lastDay ? '' : 'Die restlichen Tage zählen zum ' + esc(monthWord(s.next)) + '.'}</p><button class="btn primary" type="button" id="earlyCloseBtn">${esc(monthWord(s.month))} abschließen</button>`;
   }
   document.addEventListener("click", event => {
     if (!event.target.closest("#earlyCloseBtn")) return;
     const s = earlyCloseState(); if (!s || s.done) return;
     const days = s.rest.map(dayLong), n = days.length;
     setText("earlyCloseTitle", `${monthWord(s.month)} jetzt schon abschließen?`);
-    setText("earlyCloseText", n
+    setText("earlyCloseText", s.lastDay ? "Danach kannst du deine Dezember-Einträge nicht mehr ändern." : n
       ? `${n > 1 ? days.slice(0, -1).join(", ") + " und " + days.at(-1) : days[0]} ${n === 1 ? "ist noch ein Arbeitstag. Er zählt" : "sind noch Arbeitstage. Sie zählen"} dann zum ${monthWord(s.next)}. Danach kannst du für den ${monthWord(s.month)} nichts mehr ändern.`
       : `Die restlichen Tage zählen dann zum ${monthWord(s.next)}. Danach kannst du für den ${monthWord(s.month)} nichts mehr ändern.`);
     setStatus("earlyCloseStatus", "");

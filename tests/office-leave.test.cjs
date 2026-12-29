@@ -503,3 +503,61 @@ test('no appointment corrections in an ended month',async()=>{
   assert.equal(r.status,409);assert.match(await r.text(),/beendet/);
  }finally{f.close()}
 });
+
+test('Jahreswechsel: nur die Mitarbeiterin darf ab Mittwoch Berliner Zeit abgeben und direkt den Dezember abschließen',async()=>{
+ const f=fixture(),week='2026-12-28',month='2026-12';
+ try{
+  await signedRegular(f);
+  f.db.prepare("INSERT INTO payroll_settings(clerk_user_id)VALUES('sasi')").run();
+  const early=()=>f.t.closeMonthEarly({env:f.env,userId:'sasi',exec:f.exec,request:f.request({month})});
+  const send=(day,hash,userId='sasi',automatic=false)=>f.t.completeRegularWeek({env:f.env,userId,exec:f.exec,automatic,request:f.request({week:day,state_hash:hash,note:'Abgestimmt'})});
+  f.setTime('2026-12-29T22:59:59Z');
+  const before=await weekData(f,week);
+  assert.equal(before.sendFrom,'2026-12-30');
+  assert.equal((await send(week,before.stateHash)).status,400);
+  f.setTime('2026-12-29T23:00:00Z');
+  assert.equal((await send(week,before.stateHash,'sasi',true)).status,400);
+  assert.equal((await send(week,before.stateHash,'other')).status,400);
+  assert.equal((await send(week,before.stateHash,f.t.TEST_LEAVE_USER_ID)).status,400);
+  assert.equal((await weekData(f,'2027-01-04')).sendFrom,'2027-01-08');
+  assert.equal((await send(week,'stale')).status,409);
+  f.setTime('2026-12-30T15:00:00Z');
+  for(const date of ['2026-12-28','2026-12-30'])assert.equal((await record(f,date,null,0)).status,201);
+  for(const w of ['2026-11-30','2026-12-07','2026-12-14','2026-12-21']){
+   f.db.prepare("INSERT INTO week_reviews(clerk_user_id,week_start,result,note)VALUES('sasi',?,'excused','Abgestimmt')").run(w);
+   await read(await send(w,(await weekData(f,w)).stateHash));
+  }
+  assert.equal((await early()).status,409);
+  const d=await weekData(f,week);
+  assert.equal(d.targetMinutes,240);assert.equal(d.holidayMinutes,120);assert.equal(d.missingMinutes,0);
+  await read(await send(week,d.stateHash));
+  assert.equal((await read(await early())).end_date,'2026-12-30');
+  const p=await f.t.prepareCalendarPayroll(f.env,'sasi',month);
+  assert.equal(p.blockers.length,0,p.blockers.join(' | '));assert.equal(p.provisional,false);
+  assert.equal(p.items.length,1);assert.equal(p.items[0].date,'2026-12-25');
+  assert.equal(p.cents.timePay,5560);
+  await read(await f.t.confirmPayrollPreparation({env:f.env,owner:'sasi',userId:'boss',request:f.request({month,hash:p.hash,confirmed:true})}));
+  const closing=await f.t.createMonthlyClosing({env:f.env,owner:'sasi',userId:'boss',exec:f.exec,request:f.request({month})});
+  assert.equal(closing.status,201,await closing.text());
+  const jan=await f.t.prepareCalendarPayroll(f.env,'sasi','2027-01');
+  assert.equal(jan.items.find(i=>i.date==='2027-01-01').amount_cents,2920);
+  assert.equal(jan.items.find(i=>i.date==='2027-01-06').amount_cents,2920);
+  assert.ok(!jan.blockers.some(b=>b.includes('Jahreswerte')));
+ }finally{f.close()}
+});
+
+test('Januar und Februar 2027: Stundenlohn, Verdienstgrenze, feste Terminprovision und Beitragswerte',()=>{
+ const f=fixture();
+ try{
+  const profile={employerKv:true,employerRv:true,employeeRv:false,flatTax:true,insolvency:true,u1:true,u2:true};
+  for(const month of ['2026-12','2027-01','2027-02']){
+   const next=month!=='2026-12';
+   const p=f.t.calculatePayroll({month,mins:120,days:1,appts:1,profile}).cents;
+   assert.equal(p.timePay,next?2920:2780);assert.equal(p.commission,500);
+   assert.equal(f.t.yearRules(month).limit,next?63300:60300);
+   const report=f.t.calculateMinijobContributions(50000,profile,30,month);
+   assert.equal(report.kv_cents,next?8750:6500);assert.equal(report.insolvency_cents,next?60:75);
+   assert.equal(report.total_cents,next?17820:15585);
+  }
+ }finally{f.close()}
+});

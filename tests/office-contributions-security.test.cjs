@@ -228,3 +228,27 @@ test('push uses Workers-compatible manual redirect handling without forwarding c
   assert.equal((await f.t.sendPush(f.env,{}, {endpoint:'https://other.invalid/'}, {})).status,0);assert.equal(calls.length,1);
  }finally{f.close()}
 });
+
+test('January applies only the December base difference at December rates, using new rates on January wages',async()=>{
+ const f=fixture();try{
+  const profile=await f.t.contributionProfile(f.env,'sasi');
+  const draft=await json(await f.save({month:'2026-12',status:'draft'}));
+  const snapshot={...draft.snapshot,submissionConfirmation:{submittedDate:'2026-12-21'},
+    priorFields:{'6000':-100},portalFields:{...draft.snapshot.baseFields,'6000':6400}};
+  f.db.prepare("UPDATE minijob_contribution_reports SET status='paid',submitted_at='2026-12-21',paid_at='2026-12-28',snapshot_json=?,prior_correction_cents=-100,amount_due_cents=15485 WHERE id=?").run(JSON.stringify(snapshot),draft.id);
+  assert.equal(await f.t.previousContributionFields(f.env,'sasi','2027-01'),null);
+  f.db.prepare('INSERT INTO monthly_closings VALUES(1,?,?,?,?)').run('sasi','2026-12',50000,JSON.stringify({month:'2026-12',profile,payroll:{svDays:30}}));
+  const jan=async()=>json(await f.save({month:'2027-01',status:'draft'}));
+  const row=await jan();
+  assert.equal(row.prior_correction_cents,0);
+  assert.equal(row.amount_due_cents,17820);
+  assert.equal(row.snapshot.rates.kv,.175);assert.equal(row.snapshot.rates.insolvency,.0012);
+  assert.equal(row.snapshot.portalFields['6000'],8750);
+  f.db.exec("UPDATE monthly_closings SET gross_cents=40000 WHERE id=1");
+  const lower=await jan();
+  assert.equal(lower.snapshot.priorFields['6000'],-1300);
+  assert.equal(lower.prior_correction_cents,-3117);
+  assert.equal(lower.amount_due_cents,14703);
+  assert.equal(f.t.calculateMinijobContributions(10260,profile,30,'2027-02').kv_cents,1796);
+ }finally{f.close()}
+});
