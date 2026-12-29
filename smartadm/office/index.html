@@ -5024,10 +5024,15 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
     if(changed&&state.payrollPreparation?.owner===owner)await loadCalendarPayroll();
     if(state.selectedUserId===owner)renderDashboardWidgets();
   }
+  function ownMonthlyGoals() {
+    const goals=state.regularGoalsByMonth?.[ownPayMonth()];
+    if (!goals?.baseMinutes) return state.settings;
+    return {goalHours:((goals.partialGoalMinutes ?? goals.baseMinutes)-goals.holidayMinutes)/60,
+      goalAppointments:goals.appointments,cutAppointments:goals.cutAppointments};
+  }
   function renderEmployeeDashboard() {
     renderAppointmentStandings();
-    let {goalHours,goalAppointments,cutAppointments}=state.settings;
-    const goals=state.regularGoalsByMonth?.[isoMonth()];if(goals){goalHours=(goals.baseMinutes-goals.holidayMinutes)/60;goalAppointments=goals.appointments;cutAppointments=goals.cutAppointments;}
+    const {goalHours,goalAppointments,cutAppointments}=ownMonthlyGoals();
     const month = inMonth(state.entries, ownPayMonth());
     const { mins, appts: entryAppts, days } = summarize(month);
     const ownAdjust = adjustSum(adjustmentsFor(state.ownAdjustments, ownPayMonth()));
@@ -5354,6 +5359,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
     }
 
     state.selectedUserId = userId;
+    state.regularGoalsByMonth = {};
     state.regularPatterns=[];state.regularCredits=[];state.chosenWorkdays={owner:userId,status:"loading"};renderChosenWorkdays();
     loadLeavePayrollSummary();
     if($('kalender').classList.contains('active'))officeCalendar.load();
@@ -5959,7 +5965,7 @@ html[data-theme="dark"] :is(.my-hero,.my-group,.wk-progress,#regularRows,.wk-nav
     return {
       // „eligible" = vergütete Termine; der Name bleibt, weil gespeicherte Monatsabschlüsse ihn verwenden.
       mins, appts, eligible: appts, days, entryAppts, apptAdjust,
-      goalMinutes: Math.round(Number(state.settings.goalHours || 24) * 60),
+      goalMinutes: state.regularGoalsByMonth?.[month]?.partialGoalMinutes ?? Math.round(Number(state.settings.goalHours || 24) * 60),
       paidMinutes, overtimeMinutes: 0,
       vacationDays: count("vacation"), sickDays: count("sick"),
       holidayDays: count("holiday"), paidLeaveDays: count("paid_leave"),
@@ -12929,7 +12935,7 @@ $("soNews").onclick=()=>showWhatsNewDialog(false);
       </div>`;
     },
     monat(compact) {
-      const { goalHours, goalAppointments, cutAppointments } = state.settings;
+      const { goalHours, goalAppointments, cutAppointments } = ownMonthlyGoals();
       const month = inMonth(state.entries, ownPayMonth());
       const { mins, appts: raw } = summarize(month);
       const appts = Math.max(0, raw + adjustSum(adjustmentsFor(state.ownAdjustments, ownPayMonth())));
@@ -13056,7 +13062,7 @@ $("soNews").onclick=()=>showWhatsNewDialog(false);
       <span class="my-tile-head"><span class="my-tile-icon">${myIcon(key)}</span><span class="my-tile-title">${esc(title)}</span><svg class="i my-tile-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
       ${value !== "" ? `<span class="my-tile-val">${esc(value)}</span>` : ""}${sub ? `<span class="my-tile-sub">${esc(sub)}</span>` : ""}${extra}</div>`;
     if (key === "telefon") { const open = (state.calls || []).filter(c => !isHeld(c)); return tile("telefon", "Telefonliste", String(open.length), open.length ? (big && open[0] ? `offen · als Nächstes ${open[0].customer_name}` : "offen") : "alles erledigt"); }
-    if (key === "monat") { const m = inMonth(state.entries, ownPayMonth()), adj = adjustSum(adjustmentsFor(state.ownAdjustments, ownPayMonth())), st = appointmentStanding(m, adj), goal = state.settings.cutAppointments || 50, p = Math.min(100, Math.round(st.total / goal * 100));
+    if (key === "monat") { const m = inMonth(state.entries, ownPayMonth()), adj = adjustSum(adjustmentsFor(state.ownAdjustments, ownPayMonth())), st = appointmentStanding(m, adj), goal = ownMonthlyGoals().cutAppointments ?? 50, p = goal ? Math.min(100, Math.round(st.total / goal * 100)) : 0;
       return tile("zeiten", "Termine", `${st.total}/${goal}`, st.hasDrafts ? `${st.provisional} vorläufig` : "bestätigt", `<span class="my-tile-bar"><span style="width:${p}%"></span></span>`); }
     if (key === "kalender") return tile("kalender", "Kalender", big ? "" : fmtMonth(isoMonth()).split(" ")[0], big ? "" : "Urlaub & freie Tage", big ? miniCalendarHtml() : "");
     if (key === "aufgaben") { const open = displayedTasks().filter(t => t.status === "open" && !isInbox(t)); return tile("aufgaben", "Aufgaben", String(open.length), open.length ? (big ? open.slice(0, 2).map(t => t.title).join(" · ") : "offen") : "nichts offen"); }
@@ -13240,7 +13246,8 @@ $("soNews").onclick=()=>showWhatsNewDialog(false);
       const canEnd=!early&&!closedNow&&today<=monthEnd(month)&&endDay>=shiftIso(monthEnd(month),-7)&&endDay.slice(0,7)===month;
       const earlyNote=early?`<div class="duty"><div><b>Vorzeitig abgeschlossen</b><small>Zeitraum ${esc(fmtDate(p.period.from))} – ${esc(fmtDate(p.period.to))} · ab ${esc(fmtDate(shiftIso(p.period.to,1)))} zählt alles zum ${esc(monthWord(nextMonthKey(month)))}</small></div>${closedNow?'':`<button class="btn ghost small" type="button" data-undo-early="${esc(month)}">Aufheben</button>`}</div>`
         :canEnd?`<div class="duty"><div><b>${esc(monthWord(month))} vorzeitig beenden</b><small>Endet am ${esc(fmtDate(endDay))}. Ab ${esc(fmtDate(shiftIso(endDay,1)))} zählt alles zum ${esc(monthWord(nextMonthKey(month)))}.</small></div><button class="btn primary small" type="button" data-end-early="${esc(month)}" data-end-date="${esc(endDay)}">Jetzt beenden</button></div>`:'';
-      $("calendarPayrollLines").innerHTML=earlyNote+p.items.map(i=>`<div class="duty"><div><b>${esc(fmtDate(i.date))} · ${i.kind==='holiday'?'Feiertag':i.kind==='paid_leave'?'Bezahlte Freistellung':'Genehmigter Urlaub'}</b><small>${esc(fmtMinutes(i.minutes))}${i.manual?' · gesondert geprüfter Betrag':' · automatisch berechnet'}</small></div><b>${euro(i.amount_cents/100)}</b></div>`).join('')+(p.payroll.targetBonus?`<p>Zielbonus: ${euro(p.payroll.targetBonus)}</p>`:'')+`<p><b>Brutto ${euro(p.payroll.gross)} · Auszahlung ${euro(p.payroll.net)}</b></p>`;
+      const goalNote=p.goals?.partialGoalMinutes ? `<p><b>Anteiliges Monatsziel</b> · ${esc(fmtMinutes(p.goals.partialGoalMinutes))} Sollzeit · ${p.goals.appointments} Termine als Richtwert · volles Ziel bei ${p.goals.cutAppointments} Terminen</p>` : "";
+      $("calendarPayrollLines").innerHTML=earlyNote+goalNote+p.items.map(i=>`<div class="duty"><div><b>${esc(fmtDate(i.date))} · ${i.kind==='holiday'?'Feiertag':i.kind==='paid_leave'?'Bezahlte Freistellung':'Genehmigter Urlaub'}</b><small>${esc(fmtMinutes(i.minutes))}${i.manual?' · gesondert geprüfter Betrag':' · automatisch berechnet'}</small></div><b>${euro(i.amount_cents/100)}</b></div>`).join('')+(p.payroll.targetBonus?`<p>Zielbonus: ${euro(p.payroll.targetBonus)}</p>`:'')+`<p><b>Brutto ${euro(p.payroll.gross)} · Auszahlung ${euro(p.payroll.net)}</b></p>`;
       $("calendarPayrollStatus").textContent=p.blockers.length?p.blockers.join(' '):p.checked?'Berechnung geprüft. Bei späteren Änderungen wird eine neue Bestätigung nötig.':p.provisional?'Aktueller Zwischenstand. Nach Monatsende erneut prüfen; endgültige Berechnungsgrundlagen können sich noch ändern.':'Alle Beträge berechnet. Bitte die angezeigten Grundlagen prüfen und übernehmen.';
       $("calendarPayrollConfirm").disabled=p.blockers.length>0||p.checked||p.provisional||state.closings.some(c=>c.payroll_month===month);
       renderPayrollPreview();

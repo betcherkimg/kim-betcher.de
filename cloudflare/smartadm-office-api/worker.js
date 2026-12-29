@@ -1472,6 +1472,7 @@ async function createMonthlyClosing({ request, env, userId, owner, exec, confirm
   const apptAdjust = adjustmentSum(adjustments);
 
   const profile = mapPayrollSettings(settings, owner);
+  const monthlyGoals = await regularMonthInfo(env,owner,month);
   const { cents, payroll } = calculatePayroll({
     month,
     mins: Number(work?.mins || 0),
@@ -1480,8 +1481,8 @@ async function createMonthlyClosing({ request, env, userId, owner, exec, confirm
     profile,
     employment: employee || {},
     absences,
-    targetAppointments:(await regularMonthInfo(env,owner,month)).cutAppointments,targetGrossCents:targetGrossFor(owner,month),
-    goalHours: Number(officeSettings?.goal_hours || SETTINGS_DEFAULTS.goalHours)
+    targetAppointments:monthlyGoals.cutAppointments,targetGrossCents:targetGrossFor(owner,month),
+    goalHours: monthlyGoals.partialGoalMinutes ? monthlyGoals.partialGoalMinutes / 60 : Number(officeSettings?.goal_hours || SETTINGS_DEFAULTS.goalHours)
   });
 
   const snapshot = {
@@ -5261,6 +5262,7 @@ async function regularHolidayRows(env,owner,from,to,patterns=null,knownContext=n
   const context=knownContext||await leaveContext(env,owner),result=[];
   const maps=new Map();
   for(const date of leaveDays(from,to)){
+    if(context.job.end_date&&date>context.job.end_date)continue;
     const p=regularAt(patterns,date),weekday=regularWeekday(date);if(!p||!p.weekdays.includes(weekday))continue;
     const y=Number(date.slice(0,4));if(!maps.has(y))maps.set(y,leaveHolidays(y,context.regionAt(date)));const name=leaveHolidays(y,context.regionAt(date))[date];if(!name)continue;
     await run(env,'INSERT OR IGNORE INTO regular_holidays(clerk_user_id,holiday_date,pattern_id) VALUES(?,?,?)',owner,date,p.id);
@@ -5284,7 +5286,17 @@ async function regularMonthInfo(env,owner,month,patterns=null,context=null){
   const settings=await first(env,'SELECT * FROM office_settings WHERE id=1'),holidays={},[pFrom,pTo]=payPeriod(context.cuts,month);
   for(const date of leaveDays(pFrom,pTo)){const name=leaveHolidays(Number(date.slice(0,4)),context.regionAt(date))[date];if(name)holidays[date]=name;}
   const dates=leaveDays(pFrom,pTo).filter(date=>regularAt(patterns,date)?.weekdays.includes(regularWeekday(date))&&date>=(context.job.start_date||date)&&(!context.job.end_date||date<=context.job.end_date));
-  const baseMinutes=dates.length*120,holidayMinutes=dates.filter(d=>holidays[d]).length*120,factor=baseMinutes?(baseMinutes-holidayMinutes)/baseMinutes:1;
+  const baseMinutes=dates.length*120,holidayMinutes=dates.filter(d=>holidays[d]).length*120;
+  // Nur beim erfassten Austritt zur Monatsmitte. Der Nenner bleibt der volle
+  // Kalendermonat, auch wenn ein Vormonat vorzeitig abgeschlossen wurde.
+  const partial = context.job.end_date===month+'-15' && baseMinutes>0 && owner===await addendumTarget(env);
+  const scheduled = d=>regularAt(patterns,d)?.weekdays.includes(regularWeekday(d));
+  const monthDays = partial ? leaveDays(month+'-01',monthEnd(month)).filter(scheduled) : [];
+  const partialDays = monthDays.filter(d=>d<=context.job.end_date && d>=(context.job.start_date||d));
+  const goalMinutes = partial ? partialDays.length*120 : baseMinutes;
+  const fullMinutes = partial ? monthDays.length*120 : baseMinutes;
+  const lost = partial ? partialDays.filter(d=>holidays[d]).length*120 : holidayMinutes;
+  const factor=fullMinutes?Math.max(0,goalMinutes-lost)/fullMinutes:1;
   const appointments=Math.round((settings?.goal_appointments||40)*factor),cutAppointments=Math.round((settings?.cut_appointments||50)*factor);
   const performance=await all(env,'SELECT work_date,SUM(appointments) appointments FROM performance_entries WHERE clerk_user_id=? AND work_date BETWEEN ? AND ? GROUP BY work_date ORDER BY work_date',owner,pFrom,pTo);
   // Cut zählt wie der Lohn: Termine abzüglich Kims Abzüge. Nur zur Anzeige.
@@ -5292,7 +5304,7 @@ async function regularMonthInfo(env,owner,month,patterns=null,context=null){
   let n=adjustmentSum(adjustments),cutDate=null;for(const p of performance){n+=p.appointments;if(!cutDate&&n>=cutAppointments)cutDate=p.work_date;}
   // Keine automatische Freistellung nach dem Cut: Kim entscheidet selbst, wann Saskia aufhört.
   const releaseDays=[];
-  return {month,from:pFrom,to:pTo,baseMinutes,holidayMinutes,appointments,cutAppointments,cutDate,releaseDays};
+  return {month,from:pFrom,to:pTo,baseMinutes,holidayMinutes,appointments,cutAppointments,cutDate,releaseDays,...(partial?{partialGoalMinutes:goalMinutes}: {})};
 }
 async function groupLegacyRegularWeek(env,owner,patterns,week){
   const pattern=patterns[0];if(!pattern||!pattern.weekdays?.length)return;
@@ -5332,7 +5344,7 @@ async function getRegularWeek({env,owner,userId,url}){
   const dateFor=d=>addDays(week,d-1),weekdaySet=new Set((current||declared)?.weekdays||[]);
   for(const date of leaveDays(week,addDays(week,4))){const p=regularAt(patterns,date);if(p?.weekdays.includes(regularWeekday(date)))weekdaySet.add(regularWeekday(date));}
   const slotDates=transition&&legacyPlans.length?[...new Set([...legacyPlans.map(p=>p.plan_date),...entries.map(e=>e.regular_slot||e.work_date)])].filter(d=>regularWeekday(d)>=1&&regularWeekday(d)<=5).sort():[...weekdaySet].sort().map(dateFor);
-  const slots=slotDates.map(date=>{
+  const slots=slotDates.filter(d=>!context.job.end_date||d<=context.job.end_date).map(date=>{
     const day=regularWeekday(date),p=regularAt(patterns,date)||declared,holiday=holidays.find(h=>h.date===date),absence=absences.find(a=>a.absence_date===date);
     return {date,weekday:day,pattern_id:p?.id||null,legacy:transition,holiday:holiday||null,absence:absence||null,entries:entries.filter(e=>e.regular_slot===date||!e.regular_slot&&e.work_date===date)};
   });
@@ -5349,6 +5361,7 @@ async function getRegularWeek({env,owner,userId,url}){
   const submittedWeeks=new Set((await all(env,"SELECT week_start FROM regular_week_confirmations WHERE clerk_user_id=? AND id NOT IN(SELECT CAST(json_extract(detail_json,'$.submission_id') AS INTEGER) FROM regular_submission_events WHERE clerk_user_id=? AND event='reopened')",owner,owner)).map(r=>r.week_start));
   const initial=patterns.filter(p=>p.valid_from).map(p=>p.valid_from).sort()[0];
   if(initial){for(let w=mondayOfWeek(initial),i=0;w<=mondayOfWeek(berlinToday())&&i<110;i++,w=addDays(w,7)){
+    if(context.job.end_date&&w>context.job.end_date)break;
     if(addDays(w,6)>berlinToday())continue;
     const confirmed=submittedWeeks.has(w);
     if((!confirmed||w===week&&!confirmation)&&!closedOn(context,addDays(w,4)))pastWeeks.push(w);
@@ -5359,9 +5372,9 @@ async function getRegularWeek({env,owner,userId,url}){
     const w=addDays(mondayOfWeek(berlinToday()),-7*(i+1)),ds=context.work.filter(e=>e.work_date>=w&&e.work_date<=addDays(w,6));
     if(ds.length)latestWeeks.push(ds.some(e=>e.record_kind!=='weekly_allocation'&&!regularAt(patterns,e.work_date)?.weekdays.includes(regularWeekday(e.work_date))));
   }
-  const days=leaveDays(week,addDays(week,4)).map(date=>({date,weekday:regularWeekday(date),regular:!!regularAt(patterns,date)?.weekdays.includes(regularWeekday(date)),holiday:holidays.find(h=>h.date===date)||null,holidayName:leaveHolidays(Number(date.slice(0,4)),context.regionAt(date))[date]||null,absence:absences.find(a=>a.absence_date===date)||null,entries:entries.filter(e=>e.work_date===date&&e.record_kind!=='weekly_allocation')}));
+  const days=leaveDays(week,addDays(week,4)).map(date=>({date,weekday:regularWeekday(date),regular:activeDates.includes(date),holiday:holidays.find(h=>h.date===date)||null,holidayName:leaveHolidays(Number(date.slice(0,4)),context.regionAt(date))[date]||null,absence:absences.find(a=>a.absence_date===date)||null,entries:entries.filter(e=>e.work_date===date&&e.record_kind!=='weekly_allocation')}));
   const allocations=entries.filter(e=>e.record_kind==='weekly_allocation'&&!(e.work_minutes===0&&!e.appointments));
-  return json({sendFrom:await regularSendFrom(env,owner,week),days,allocations,transition,regularStart:declared?.valid_from||null,correctionOpen:await regularCorrectionOpen(env,owner,week),monthGoals:monthInfos.map(m=>({month:m.month,appointments:m.appointments,cutAppointments:m.cutAppointments,baseMinutes:m.baseMinutes,holidayMinutes:m.holidayMinutes})),week,end,active:activeDates.length>0||!!declared,current,patterns,slots:slots.filter(s=>s.pattern_id),unassigned,entries,holidays,absences,workMinutes:mins,holidayMinutes:credit,absenceMinutes:other,baseMinutes:baseline,targetMinutes:target,fulfilledMinutes:fulfilled,missingMinutes:Math.max(0,target-mins),overtimeMinutes:Math.max(0,mins-target),actualWorkdays:new Set(entries.filter(e=>e.record_kind!=='weekly_allocation').map(e=>e.work_date)).size,review,stateHash,confirmed:!!confirmation,confirmation,overdue:pastWeeks,patternReview:latestWeeks.filter(Boolean).length>=4,today:berlinToday()});
+  return json({sendFrom:await regularSendFrom(env,owner,week),days,allocations,transition,regularStart:declared?.valid_from||null,correctionOpen:await regularCorrectionOpen(env,owner,week),monthGoals:monthInfos.map(m=>({month:m.month,appointments:m.appointments,cutAppointments:m.cutAppointments,partialGoalMinutes:m.partialGoalMinutes,baseMinutes:m.baseMinutes,holidayMinutes:m.holidayMinutes})),week,end,active:activeDates.length>0||!!declared,current,patterns,slots:slots.filter(s=>s.pattern_id),unassigned,entries,holidays,absences,workMinutes:mins,holidayMinutes:credit,absenceMinutes:other,baseMinutes:baseline,targetMinutes:target,fulfilledMinutes:fulfilled,missingMinutes:Math.max(0,target-mins),overtimeMinutes:Math.max(0,mins-target),actualWorkdays:new Set(entries.filter(e=>e.record_kind!=='weekly_allocation').map(e=>e.work_date)).size,review,stateHash,confirmed:!!confirmation,confirmation,overdue:pastWeeks,patternReview:latestWeeks.filter(Boolean).length>=4,today:berlinToday()});
 }
 // A weekly allocation is explicitly a reference row, never an invented actual workday or clock interval.
 async function saveRegularSlot({env,userId,request}){
@@ -5541,7 +5554,7 @@ async function prepareCalendarPayroll(env,owner,month){
   const draft=await first(env,"SELECT COUNT(*) n FROM work_entries WHERE clerk_user_id=? AND work_date BETWEEN ? AND ? AND entry_state='draft'",owner,pFrom,pTo);
   if(draft.n)blockers.push(`${draft.n} Arbeitszeiteintrag/-einträge sind noch Entwürfe. Saskia muss die betroffenen Wochen absenden.`);
   for(let w=mondayOfWeek(pFrom);w<=pTo;w=addDays(w,7)){
-    const hasRegularDay=leaveDays(w,addDays(w,4)).some(d=>inPeriod(d)&&regularAt(patterns,d)?.weekdays.includes(regularWeekday(d)));
+    const hasRegularDay=leaveDays(w,addDays(w,4)).some(d=>inPeriod(d)&&(!context.job.end_date||d<=context.job.end_date)&&regularAt(patterns,d)?.weekdays.includes(regularWeekday(d)));
     if(!hasRegularDay)continue;
     const submitted=await first(env,"SELECT 1 FROM regular_week_confirmations WHERE clerk_user_id=? AND week_start=? AND id NOT IN(SELECT CAST(json_extract(detail_json,'$.submission_id') AS INTEGER) FROM regular_submission_events WHERE clerk_user_id=? AND week_start=? AND event='reopened') LIMIT 1",owner,w,owner,w);
     if(!submitted)blockers.push(`${isoWeekLabel(w)} ist noch nicht abgesendet. Vorher kann der Monat nicht endgültig abgerechnet werden.`);
@@ -5575,7 +5588,7 @@ async function prepareCalendarPayroll(env,owner,month){
     absences.push({absence_date:h.date,absence_type:'holiday',paid_minutes:h.minutes,paid_amount_cents:amount,note:unpaid?'Entgeltausfall nach dokumentierter Prüfung § 2 Abs. 3 EFZG':'Regeltag: Feiertagsentgelt automatisch berechnet'});
   }
   const mins=work.reduce((n,w)=>n+w.work_minutes,0),appts=Math.max(0,perf.reduce((n,p)=>n+p.appointments,0)+adjustmentSum(adjustments));
-  const result=calculatePayroll({month,mins,days:new Set(work.map(w=>w.work_date)).size,appts,profile:mapPayrollSettings(settings,owner),employment:context.job,absences,goalHours:office?.goal_hours||24,targetAppointments:info.cutAppointments,targetGrossCents:targetGrossFor(owner,month)});
+  const result=calculatePayroll({month,mins,days:new Set(work.map(w=>w.work_date)).size,appts,profile:mapPayrollSettings(settings,owner),employment:context.job,absences,goalHours:info.partialGoalMinutes ? info.partialGoalMinutes/60 : (office?.goal_hours||24),targetAppointments:info.cutAppointments,targetGrossCents:targetGrossFor(owner,month)});
   // A missing record is never itself an unexcused absence.
   const reviews=await all(env,'SELECT week_start,result,note FROM week_reviews WHERE clerk_user_id=?',owner);
   for(let w=mondayOfWeek(pFrom);w<=pTo;w=addDays(w,7)){
@@ -5588,8 +5601,7 @@ async function prepareCalendarPayroll(env,owner,month){
     if(covered<expected&&!reviews.some(r=>r.week_start===w))blockers.push(`${isoWeekLabel(w)}: ${expected-covered} Minuten fehlen. Unter „Einsatz & Zeiten“ einordnen.`);
   }
   const holidayMinutes=holidayRows.reduce((n,h)=>n+h.minutes,0),baseMinutes=leaveDays(pFrom,pTo).filter(date=>{const p=regularAt(patterns,date);return p?.weekdays.includes(regularWeekday(date))&&date>=(context.job.start_date||date)&&(!context.job.end_date||date<=context.job.end_date)}).length*120;
-  const factor=baseMinutes>0?Math.max(0,(baseMinutes-holidayMinutes)/baseMinutes):1;
-  const goals={baseMinutes,holidayMinutes,appointments:info.appointments,cutAppointments:info.cutAppointments};
+  const goals={baseMinutes,holidayMinutes,appointments:info.appointments,cutAppointments:info.cutAppointments,partialGoalMinutes:info.partialGoalMinutes};
   const sources={month,targetGrossCents:targetGrossFor(owner,month),yearRules:yearRules(month),work,perf,adjustments:adjustments.map(a=>[a.id,a.delta]),items:items.map(i=>({...i,quote:i.quote})),absences:absences.map(a=>[a.absence_date,a.absence_type,a.paid_minutes,a.paid_amount_cents]),profile:mapPayrollSettings(settings,owner),goals,requests:context.requests.filter(r=>(safeParse(r.dates_json)||[]).some(inPeriod)).map(r=>[r.id,r.status]),reviews};
   if(pFrom!==month+'-01'||pTo!==monthEnd(month))sources.period=[pFrom,pTo];
   const hash=await sha256Hex(JSON.stringify(sources));

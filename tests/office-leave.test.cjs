@@ -561,3 +561,30 @@ test('Januar und Februar 2027: Stundenlohn, Verdienstgrenze, feste Terminprovisi
   }
  }finally{f.close()}
 });
+
+test('Teilmonat mit erfasstem Ende zur Monatsmitte: Regeltage zählen, volle Sätze bleiben erhalten',async()=>{
+ const f=fixture(),month='2027-02';
+ try{
+  await signedRegular(f);f.setTime('2027-03-02T15:00:00Z');
+  const get=()=>f.t.regularMonthInfo(f.env,'sasi',month);
+  const full=await get();
+  assert.equal(full.baseMinutes,1440);assert.equal(full.appointments,40);assert.equal(full.cutAppointments,50);
+  const end=date=>f.db.prepare("UPDATE employee_profiles SET end_date=? WHERE clerk_user_id='sasi'").run(date);
+  end(month+'-15');
+  const partial=await get();
+  assert.equal(partial.baseMinutes,840);assert.equal(partial.partialGoalMinutes,840);
+  assert.equal(partial.appointments,23);assert.equal(partial.cutAppointments,29);
+  const w=await weekData(f,month+'-15');assert.equal(w.targetMinutes,120);
+  assert.equal(w.monthGoals[0].cutAppointments,29);
+  assert.equal(w.days.filter(d=>d.regular).length,1);
+  const next=await weekData(f,month+'-22');assert.equal(next.active,false);
+  const prep=await f.t.prepareCalendarPayroll(f.env,'sasi',month);
+  assert.equal(prep.goals.appointments,23);assert.equal(prep.goals.cutAppointments,29);
+  assert.equal(prep.payroll.goalMinutes,840);
+  assert.ok(!prep.blockers.some(b=>/KW 8\b|22\.02/.test(b)),prep.blockers);
+  const result=f.t.calculatePayroll({month,mins:840,days:7,appts:29,profile:{}}).cents;
+  assert.equal(result.timePay,20440);assert.equal(result.commission,14500);assert.equal(result.targetBonus,0);
+  end(month+'-28');assert.equal((await get()).cutAppointments,50);
+  end(null);assert.equal((await get()).appointments,40);
+ }finally{f.close()}
+});

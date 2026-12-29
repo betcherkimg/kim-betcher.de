@@ -4,7 +4,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 scope={"__file__":str(Path(__file__).with_name("office-browser-flows.py"))}
 source=Path(scope["__file__"]).read_text().split("with sync_playwright() as pw:")[0]
-source=source.replace("xlsxLib};","xlsxLib,regularWeek,renderEarlyClose,contributionBreakdownFromGross,hourlyRateCents,minijobLimit,svNachweisRows};")
+source=source.replace("xlsxLib};","xlsxLib,regularWeek,renderEarlyClose,ownMonthlyGoals,myTileHtml,contributionBreakdownFromGross,hourlyRateCents,minijobLimit,svNachweisRows};")
 exec(compile(source,scope["__file__"],"exec"),scope)
 expect=scope["expect"]
 
@@ -69,5 +69,16 @@ with scope['sync_playwright']() as pw:
         assert not errors,errors
         print(api.date,'OK')
         context.close()
+    context,page,errors=scope['page_for'](browser,December(),390,"2027-02-08T10:00:00Z")
+    page.wait_for_load_state('networkidle')
+    result=page.evaluate("""()=>{
+        __t.state.regularGoalsByMonth={'2027-02':{appointments:23,cutAppointments:29,
+            partialGoalMinutes:840,baseMinutes:840,holidayMinutes:0}};
+        return [__t.ownMonthlyGoals(),__t.myTileHtml("monat")];
+    }""")
+    assert result[0]==dict(goalHours=14,goalAppointments=23,cutAppointments=29)
+    assert '0/29' in result[1] and not errors,errors
+    print('Anteiliges Monatsziel OK')
+    context.close()
     browser.close()
     scope['server'].shutdown()
